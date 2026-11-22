@@ -116,6 +116,7 @@ New points appear only where lines and circles cross. Everything in this course 
               answer: 2 * Math.sqrt(8),
               tol: 0.01,
               wrong: [{ v: 2 * Math.sqrt(3), tol: 0.01, why: 'That’s for radius 2. With radius 3 the circles overlap more, so the crossings are farther apart.' }],
+              hint: r`Draw the line through the two centres and the line through the two crossing points: they meet at right angles, halfway between the centres. From one centre to that midpoint is 1, and from the centre to a crossing point is the radius, 3. Pythagoras gives half the gap.`,
               explain: r`The line through the crossing points cuts the line of centres at its midpoint, 1 from each centre. Pythagoras gives a half-chord of $\sqrt{3^2 - 1^2} = \sqrt8$, so the crossings are $2\sqrt8 = 4\sqrt2 \approx 5.66$ apart. Same construction, a different square root: any length built from squares and square roots can be drawn this way.`,
             },
             {
@@ -417,6 +418,7 @@ From a point $P$ **outside** the circle it's trickier: where does the tangent to
               prompt: r`From a point 10 cm from the centre of a circle of radius 5 cm, two tangents are drawn. What angle do they make with each other?`,
               unit: '°',
               answer: 60,
+              hint: r`Draw the radius to one touching point and the line from the point to the centre. That makes a right triangle with hypotenuse 10 and the radius 5 opposite the half-angle at the point. Which angle has $\sin = \frac{5}{10}$? Then double it.`,
               explain: r`Each tangent makes a right angle with its radius, and $\sin(\text{half-angle}) = \frac{5}{10}$, so the half-angle is $30°$ and the tangents meet at **60°**.`,
             },
             {

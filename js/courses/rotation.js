@@ -68,18 +68,6 @@ export default {
           icon: 'reset',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Opening a door',
-              prompt: 'Where should you push a heavy door to open it most easily?',
-              choices: [
-                { t: 'At the edge farthest from the hinges', ok: true },
-                { t: 'Right next to the hinges', why: 'Try it: pushing near the hinges is very hard. The farther from the pivot, the more turning effect.' },
-                { t: 'It doesn’t matter where', why: 'The distance from the hinges makes a huge difference.' },
-              ],
-              explain: r`The turning effect of a force, called **torque**, depends on both the force and how far from the pivot it's applied. Push far from the hinges and a small force does the job.`,
-            },
-            {
               type: 'explain',
               title: 'Torque',
               body: r`$$\tau = F \times d$$
@@ -89,6 +77,17 @@ A seesaw balances when the torques on each side match. For masses on a beam, tha
 $$m_1 d_1 = m_2 d_2.$$
 Archimedes is said to have boasted: "Give me a place to stand and a lever long enough, and I will move the world."`,
               widget: seesaw({ params: { dR: { min: 0.5, max: 5, step: 0.5, value: 4, label: r`$d_\text{right}$`, color: 'coral', format: (v) => `${fix(v, 1)} m` } } }),
+            },
+            {
+              type: 'mcq',
+              title: 'Opening a door',
+              prompt: 'Where should you push a heavy door to open it most easily?',
+              choices: [
+                { t: 'At the edge farthest from the hinges', ok: true },
+                { t: 'Right next to the hinges', why: 'Try it: pushing near the hinges is very hard. The farther from the pivot, the more turning effect.' },
+                { t: 'It doesn’t matter where', why: 'The distance from the hinges makes a huge difference.' },
+              ],
+              explain: r`The turning effect of a force, called **torque**, depends on both the force and how far from the pivot it's applied. Push far from the hinges and a small force does the job.`,
             },
             {
               type: 'interactive',

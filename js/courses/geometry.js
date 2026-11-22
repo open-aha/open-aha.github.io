@@ -71,8 +71,33 @@ export default {
           icon: 'pencil',
           steps: [
             {
+              type: 'explain',
+              title: 'Crossing lines',
+              body: r`A full turn is 360°, so half a turn, the angle along a straight line, is **180°**. Angles that sit side by side on a straight line always add up to 180°.
+
+When two lines cross, they make four angles. Drag the point to rotate one line.`,
+              widget: {
+                ...CANVAS, ymax: 6, grid: false,
+                params: { t: { min: 15, max: 165, step: 1, value: 60, slider: false } },
+                points: [{ x: (p) => 5 + 3.5 * Math.cos(rad(p.t)), y: (p) => 3 + 3.5 * Math.sin(rad(p.t)), color: 'blue', drag: { key: 't', fn: (x, y) => { let a = (Math.atan2(y - 3, x - 5) * 180) / Math.PI; if (a < 0) a += 180; return { t: a }; } }, ariaLabel: 'Rotate line' }],
+                extra: ({ plot, p, s }) => {
+                  const O = [5, 3], u = [Math.cos(rad(p.t)), Math.sin(rad(p.t))];
+                  const P1 = [O[0] + 4 * u[0], O[1] + 4 * u[1]], P2 = [O[0] - 4 * u[0], O[1] - 4 * u[1]];
+                  const L1 = [1, 3], L2 = [9, 3];
+                  return [
+                    wedge(plot, s, L2, O, P1, 34, 'fl-blue'), wedge(plot, s, P2, O, L1, 34, 'fl-blue'),
+                    wedge(plot, s, P1, O, L1, 26, 'fl-coral'), wedge(plot, s, L2, O, P2, 26, 'fl-coral'),
+                    seg(plot, s, L1, L2, { stroke: 'var(--ink)', 'stroke-width': 3 }),
+                    seg(plot, s, P1, P2, { stroke: 'var(--ink)', 'stroke-width': 3 }),
+                    angleLabel(plot, s, L2, O, P1, `${n0(p.t)}°`, 58, 'lbl fl-blue'), angleLabel(plot, s, P2, O, L1, `${n0(p.t)}°`, 58, 'lbl fl-blue'),
+                    angleLabel(plot, s, P1, O, L1, `${n0(180 - p.t)}°`, 52, 'lbl fl-coral'), angleLabel(plot, s, L2, O, P2, `${n0(180 - p.t)}°`, 52, 'lbl fl-coral'),
+                  ];
+                },
+              },
+              after: r`**Vertically opposite** angles (across the crossing point) are always equal. Neighbouring angles sit on a straight line, so they add up to 180°.`,
+            },
+            {
               type: 'numeric',
-              kicker: 'Warm-up',
               title: 'On a straight line',
               widget: {
                 kind: 'figure', w: 600, h: 200, label: 'Two angles on a straight line',
@@ -102,30 +127,6 @@ export default {
                 { v: 130, why: 'The two angles together make a straight line. They aren’t equal.' },
               ],
               explain: r`Angles on a straight line add up to 180°: $x = 180° - 130° = 50°$.`,
-            },
-            {
-              type: 'explain',
-              title: 'Crossing lines',
-              body: r`When two lines cross, they make four angles. Drag the point to rotate one line.`,
-              widget: {
-                ...CANVAS, ymax: 6, grid: false,
-                params: { t: { min: 15, max: 165, step: 1, value: 60, slider: false } },
-                points: [{ x: (p) => 5 + 3.5 * Math.cos(rad(p.t)), y: (p) => 3 + 3.5 * Math.sin(rad(p.t)), color: 'blue', drag: { key: 't', fn: (x, y) => { let a = (Math.atan2(y - 3, x - 5) * 180) / Math.PI; if (a < 0) a += 180; return { t: a }; } }, ariaLabel: 'Rotate line' }],
-                extra: ({ plot, p, s }) => {
-                  const O = [5, 3], u = [Math.cos(rad(p.t)), Math.sin(rad(p.t))];
-                  const P1 = [O[0] + 4 * u[0], O[1] + 4 * u[1]], P2 = [O[0] - 4 * u[0], O[1] - 4 * u[1]];
-                  const L1 = [1, 3], L2 = [9, 3];
-                  return [
-                    wedge(plot, s, L2, O, P1, 34, 'fl-blue'), wedge(plot, s, P2, O, L1, 34, 'fl-blue'),
-                    wedge(plot, s, P1, O, L1, 26, 'fl-coral'), wedge(plot, s, L2, O, P2, 26, 'fl-coral'),
-                    seg(plot, s, L1, L2, { stroke: 'var(--ink)', 'stroke-width': 3 }),
-                    seg(plot, s, P1, P2, { stroke: 'var(--ink)', 'stroke-width': 3 }),
-                    angleLabel(plot, s, L2, O, P1, `${n0(p.t)}°`, 58, 'lbl fl-blue'), angleLabel(plot, s, P2, O, L1, `${n0(p.t)}°`, 58, 'lbl fl-blue'),
-                    angleLabel(plot, s, P1, O, L1, `${n0(180 - p.t)}°`, 52, 'lbl fl-coral'), angleLabel(plot, s, L2, O, P2, `${n0(180 - p.t)}°`, 52, 'lbl fl-coral'),
-                  ];
-                },
-              },
-              after: r`**Vertically opposite** angles (across the crossing point) are always equal. Neighbouring angles sit on a straight line, so they add up to 180°.`,
             },
             {
               type: 'numeric',
@@ -327,11 +328,14 @@ Notice that $110° = 50° + 60°$. **An exterior angle always equals the sum of 
             {
               type: 'explain',
               title: 'Beyond triangles',
-              body: r`Any polygon can be cut into triangles by drawing lines from one corner. An $n$-sided polygon splits into $n - 2$ triangles, so its interior angles add up to
-$$(n - 2) \times 180°$$`,
+              body: r`You know the three angles of a triangle add up to 180°. For a shape with more corners, **cut it into triangles**.
+
+Pick one corner and draw straight lines from it to the other corners. A square becomes 2 triangles. The angles of those 2 triangles together fill the square's 4 corners exactly, so a square's angles add up to $2 \times 180° = 360°$. (Check: $4 \times 90° = 360°$.)
+
+Use the slider to add sides and count the triangles each time.`,
               widget: {
                 kind: 'graph', equal: true, xmin: -1.25, xmax: 1.25, ymin: -1.15, ymax: 1.25, grid: false, axes: false,
-                params: { n: { min: 3, max: 10, step: 1, value: 5, label: '$n$', color: 'violet', format: (v) => `${v} sides` } },
+                params: { n: { min: 3, max: 10, step: 1, value: 4, label: 'Sides', color: 'violet', format: (v) => `${v} sides` } },
                 extra: ({ plot, p, s }) => {
                   const V = Array.from({ length: p.n }, (_, k) => [Math.cos(Math.PI / 2 + (2 * Math.PI * k) / p.n), Math.sin(Math.PI / 2 + (2 * Math.PI * k) / p.n)]);
                   const cols = ['fl-blue', 'fl-coral', 'fl-teal', 'fl-amber', 'fl-violet', 'fl-pink', 'fl-blue', 'fl-coral'];
@@ -340,8 +344,17 @@ $$(n - 2) \times 180°$$`,
                   els.push(poly(plot, s, V, { fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
                   return els;
                 },
-                readout: (p) => r`$${p.n - 2}$ triangles $\Rightarrow (${p.n} - 2) \times 180° = ${(p.n - 2) * 180}°$`,
+                readout: (p) => `${p.n} sides → ${p.n - 2} triangles → angles add up to ${p.n - 2} × 180° = ${(p.n - 2) * 180}°`,
               },
+              after: r`The pattern: 3 sides give 1 triangle, 4 sides give 2, 5 sides give 3, 6 sides give 4. There are always **2 fewer triangles than sides**.
+
+Why 2 fewer? Every triangle uses one side of the shape, the side opposite your chosen corner. Only the 2 sides that touch your chosen corner don't get a triangle of their own.
+
+::: key
+A shape with $n$ sides cuts into $n - 2$ triangles, so its angles add up to $(n - 2) \times 180°$.
+:::
+
+Example: a pentagon has 5 sides, so it cuts into $5 - 2 = 3$ triangles, and its angles add up to $3 \times 180° = 540°$.`,
             },
             {
               type: 'numeric',
@@ -388,8 +401,26 @@ $$(n - 2) \times 180°$$`,
           icon: 'layers',
           steps: [
             {
+              type: 'explain',
+              title: 'Slice and slide',
+              body: r`Cut a triangle off one end of the parallelogram and slide it to the other end. Drag the slider.`,
+              widget: {
+                kind: 'graph', equal: true, xmin: -0.5, xmax: 9.5, ymin: -0.8, ymax: 5, grid: 1, axes: false,
+                params: { t: { min: 0, max: 1, step: 0.01, value: 0, label: 'slide', color: 'coral', format: (v) => `${Math.round(v * 100)}%` } },
+                extra: ({ plot, p, s }) => {
+                  const k = ease(p.t) * 6;
+                  return [
+                    poly(plot, s, [[3, 0], [6, 0], [9, 4], [3, 4]], { class: 'fl-blue-soft', stroke: 'var(--blue)', 'stroke-width': 3 }),
+                    poly(plot, s, [[0 + k, 0], [3 + k, 0], [3 + k, 4]], { class: 'fl-coral', opacity: 0.55, stroke: 'var(--coral)', 'stroke-width': 3 }),
+                  ];
+                },
+                readout: (p) => (p.t > 0.98 ? r`A $6 \times 4$ rectangle: area $= 24$` : r`Same pieces, same area`),
+              },
+              after: r`Nothing is added or removed, so the area stays the same. The parallelogram becomes a rectangle with the same base and the same height:
+$$A = b \times h$$`,
+            },
+            {
               type: 'numeric',
-              kicker: 'Warm-up',
               title: 'A leaning rectangle',
               body: r`This parallelogram has a base of 6, a slanted side of 5, and a height of 4.`,
               widget: {
@@ -408,26 +439,7 @@ $$(n - 2) \times 180°$$`,
                 { v: 20, why: 'Base times height: 6 × 4.' },
                 { v: 12, why: 'That’s half of it. A parallelogram isn’t a triangle.' },
               ],
-              explain: r`Area $= \text{base} \times \text{height} = 6 \times 4 = 24$. The slanted side doesn't matter. The next screen shows why.`,
-            },
-            {
-              type: 'explain',
-              title: 'Slice and slide',
-              body: r`Cut a triangle off one end of the parallelogram and slide it to the other end. Drag the slider.`,
-              widget: {
-                kind: 'graph', equal: true, xmin: -0.5, xmax: 9.5, ymin: -0.8, ymax: 5, grid: 1, axes: false,
-                params: { t: { min: 0, max: 1, step: 0.01, value: 0, label: 'slide', color: 'coral', format: (v) => `${Math.round(v * 100)}%` } },
-                extra: ({ plot, p, s }) => {
-                  const k = ease(p.t) * 6;
-                  return [
-                    poly(plot, s, [[3, 0], [6, 0], [9, 4], [3, 4]], { class: 'fl-blue-soft', stroke: 'var(--blue)', 'stroke-width': 3 }),
-                    poly(plot, s, [[0 + k, 0], [3 + k, 0], [3 + k, 4]], { class: 'fl-coral', opacity: 0.55, stroke: 'var(--coral)', 'stroke-width': 3 }),
-                  ];
-                },
-                readout: (p) => (p.t > 0.98 ? r`A $6 \times 4$ rectangle: area $= 24$` : r`Same pieces, same area`),
-              },
-              after: r`Nothing is added or removed, so the area stays the same. The parallelogram becomes a rectangle with the same base and the same height:
-$$A = b \times h$$`,
+              explain: r`Area $= \text{base} \times \text{height} = 6 \times 4 = 24$. The slanted side doesn't matter, exactly as slicing and sliding showed.`,
             },
             {
               type: 'explain',
@@ -518,8 +530,33 @@ $$A = \tfrac12\, b\, h$$`,
           icon: 'sparkle',
           steps: [
             {
+              type: 'explain',
+              title: 'Squares on the sides',
+              body: r`In a right triangle, the two sides that make the right angle are the **legs** ($\blue{a}$ and $\coral{b}$). The longest side, opposite the right angle, is the **hypotenuse** ($\teal{c}$).
+
+Build a square on each side. The two smaller squares, $\blue{a^2} + \coral{b^2}$, have exactly the same total area as the big one, $\teal{c^2}$:
+$$\blue{a}^2 + \coral{b}^2 = \teal{c}^2$$
+Here the legs are 3 and 4: $9 + 16 = 25$. To get the hypotenuse back from its square, ask which number squared gives 25. That's the **square root**: $c = \sqrt{25} = 5$.
+
+Try it on the next slide. After that you'll see **why** the rule is true.`,
+              widget: {
+                kind: 'graph', equal: true, xmin: -4.4, xmax: 8.4, ymin: -4.6, ymax: 7.6, grid: false, axes: false,
+                extra: ({ plot, s }) => {
+                  const A = [0, 0], B = [4, 0], C = [0, 3];
+                  return [
+                    poly(plot, s, [[0, 0], [4, 0], [4, -4], [0, -4]], { class: 'fl-coral', opacity: 0.35, stroke: 'var(--coral)', 'stroke-width': 2 }),
+                    poly(plot, s, [[0, 0], [0, 3], [-3, 3], [-3, 0]], { class: 'fl-blue', opacity: 0.35, stroke: 'var(--blue)', 'stroke-width': 2 }),
+                    poly(plot, s, [[4, 0], [0, 3], [3, 7], [7, 4]], { class: 'fl-teal', opacity: 0.35, stroke: 'var(--teal)', 'stroke-width': 2 }),
+                    poly(plot, s, [A, B, C], { class: 'fl-card', stroke: 'var(--ink)', 'stroke-width': 3 }),
+                    label(plot, s, [-1.5, 1.5], 'a² = 9', 0, 6, { class: 'lbl fl-blue' }),
+                    label(plot, s, [2, -2], 'b² = 16', 0, 6, { class: 'lbl fl-coral' }),
+                    label(plot, s, [3.5, 3.5], 'c² = 25', 0, 6, { class: 'lbl fl-teal' }),
+                  ];
+                },
+              },
+            },
+            {
               type: 'numeric',
-              kicker: 'Warm-up',
               title: 'The shortcut',
               body: r`You walk 3 blocks east and 4 blocks north. A bird flies straight from your start to your finish.`,
               widget: {
@@ -538,30 +575,8 @@ $$A = \tfrac12\, b\, h$$`,
                 { v: 7, why: 'That’s the walking route. The straight line is shorter than going around the corner.' },
                 { v: 3.5, why: 'The diagonal is longer than either of the two sides, so it must be more than 4.' },
               ],
-              hint: 'Count the grid squares, or try the squares of the sides: 3² and 4².',
-              explain: r`It's 5 blocks. As you'll see, $3^2 + 4^2 = 9 + 16 = 25 = 5^2$.`,
-            },
-            {
-              type: 'explain',
-              title: 'Squares on the sides',
-              body: r`Build a square on each side of a right triangle. The two smaller squares, $\blue{a^2} + \coral{b^2}$, have exactly the same total area as the big one, $\teal{c^2}$:
-$$\blue{a}^2 + \coral{b}^2 = \teal{c}^2$$
-Here $9 + 16 = 25$. But **why**?`,
-              widget: {
-                kind: 'graph', equal: true, xmin: -4.4, xmax: 8.4, ymin: -4.6, ymax: 7.6, grid: false, axes: false,
-                extra: ({ plot, s }) => {
-                  const A = [0, 0], B = [4, 0], C = [0, 3];
-                  return [
-                    poly(plot, s, [[0, 0], [4, 0], [4, -4], [0, -4]], { class: 'fl-coral', opacity: 0.35, stroke: 'var(--coral)', 'stroke-width': 2 }),
-                    poly(plot, s, [[0, 0], [0, 3], [-3, 3], [-3, 0]], { class: 'fl-blue', opacity: 0.35, stroke: 'var(--blue)', 'stroke-width': 2 }),
-                    poly(plot, s, [[4, 0], [0, 3], [3, 7], [7, 4]], { class: 'fl-teal', opacity: 0.35, stroke: 'var(--teal)', 'stroke-width': 2 }),
-                    poly(plot, s, [A, B, C], { class: 'fl-card', stroke: 'var(--ink)', 'stroke-width': 3 }),
-                    label(plot, s, [-1.5, 1.5], 'a² = 9', 0, 6, { class: 'lbl fl-blue' }),
-                    label(plot, s, [2, -2], 'b² = 16', 0, 6, { class: 'lbl fl-coral' }),
-                    label(plot, s, [3.5, 3.5], 'c² = 25', 0, 6, { class: 'lbl fl-teal' }),
-                  ];
-                },
-              },
+              hint: r`The two walks are the legs: $a = 3$ and $b = 4$. Work out $a^2 + b^2$, then find the number that squares to it.`,
+              explain: r`The walks are the legs and the bird's path is the hypotenuse: $c^2 = 3^2 + 4^2 = 9 + 16 = 25$. Which number squared is 25? $c = \sqrt{25} = 5$ blocks.`,
             },
             {
               type: 'explain',
@@ -649,6 +664,7 @@ That's the whole proof. It works for **every** right triangle.`,
             {
               type: 'numeric',
               title: 'Find a leg',
+              body: r`This time you know the hypotenuse and want a leg. Use the same rule, $a^2 + b^2 = c^2$, and fill in what you know: $6^2 + b^2 = 10^2$, so $36 + b^2 = 100$. What must $b^2$ be? Then take its square root.`,
               prompt: r`The hypotenuse of a right triangle is 10 and one leg is 6. How long is the other leg?`,
               answer: 8,
               wrong: [
@@ -674,6 +690,7 @@ That's the whole proof. It works for **every** right triangle.`,
             {
               type: 'numeric',
               title: 'Distance between points',
+              body: r`To find the straight-line distance between two points, draw a right triangle: go **across** from the first point, then **up** to the second. The across gap and the up gap are the legs, and the distance is the hypotenuse.`,
               prompt: r`How far apart are the points $(1, 2)$ and $(7, 10)$?`,
               answer: 10,
               wrong: [{ v: 14, why: r`That's $6 + 8$, walking around the corner. The straight-line distance uses $\sqrt{6^2 + 8^2}$.` }],
@@ -714,21 +731,6 @@ That's the whole proof. It works for **every** right triangle.`,
           icon: 'reset',
           steps: [
             {
-              type: 'numeric',
-              kicker: 'Warm-up',
-              title: 'One turn',
-              body: r`A wheel 1 metre across rolls along the ground for exactly one full turn.`,
-              prompt: 'About how far does it travel? (Give a decimal.)',
-              unit: 'm',
-              answer: Math.PI,
-              tol: 0.06,
-              wrong: [
-                { v: 1, why: 'The distance is the wheel’s circumference, which is more than its width. Picture the edge unrolling onto the ground.' },
-                { v: 2, tol: 0.05, why: 'A bit more than that. The circumference is just over 3 times the diameter.' },
-              ],
-              explain: r`One turn lays the whole rim down on the ground: the **circumference**. For a diameter of 1 m that's $\pi \approx 3.14$ m.`,
-            },
-            {
               type: 'explain',
               title: 'π is a ratio',
               body: r`For **every** circle, the circumference divided by the diameter is the same number:
@@ -741,6 +743,20 @@ So $C = \pi d = 2\pi r$. Change the size: the ratio never changes.`,
                 extra: ({ plot, p, s }) => [seg(plot, s, [-p.R, 0], [p.R, 0], { stroke: 'var(--coral)', 'stroke-width': 3 })],
                 readout: (p) => r`$C = ${(2 * Math.PI * p.R).toFixed(2)},\ d = ${(2 * p.R).toFixed(1)},\ C/d = ${((2 * Math.PI * p.R) / (2 * p.R)).toFixed(5)}$`,
               },
+            },
+            {
+              type: 'numeric',
+              title: 'One turn',
+              body: r`A wheel 1 metre across rolls along the ground for exactly one full turn.`,
+              prompt: 'About how far does it travel? (Give a decimal.)',
+              unit: 'm',
+              answer: Math.PI,
+              tol: 0.06,
+              wrong: [
+                { v: 1, why: 'The distance is the wheel’s circumference, which is more than its width. Picture the edge unrolling onto the ground.' },
+                { v: 2, tol: 0.05, why: 'A bit more than that. The circumference is just over 3 times the diameter.' },
+              ],
+              explain: r`One turn lays the whole rim down on the ground: the **circumference**. For a diameter of 1 m that's $\pi \approx 3.14$ m.`,
             },
             {
               type: 'explain',
@@ -854,19 +870,6 @@ $$A = \pi r \times r = \pi r^2.$$`,
           icon: 'layers',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Double it',
-              prompt: 'You double every side of a square. What happens to its area?',
-              cols: 2,
-              choices: [
-                { t: 'It becomes 4 times as big', ok: true },
-                { t: 'It doubles', why: 'Both the width **and** the height double: 2 × 2.' },
-                { t: 'It becomes 8 times as big', why: r`8 would be for a cube's volume: $2 \times 2 \times 2$.` },
-              ],
-              explain: r`A $1 \times 1$ square becomes a $2 \times 2$ square, which holds four of the original.`,
-            },
-            {
               type: 'explain',
               title: 'Lengths, areas, volumes',
               body: r`Scale a shape by a factor $k$ (keeping its proportions) and you get a **similar** shape:
@@ -883,6 +886,18 @@ $$A = \pi r \times r = \pi r^2.$$`,
                 ],
                 readout: (p) => r`side $\times ${fix(p.k, 1)}$, $\;$ area $\times ${fix(p.k * p.k, 2)}$, $\;$ volume of a cube $\times ${fix(p.k ** 3, 3)}$`,
               },
+            },
+            {
+              type: 'mcq',
+              title: 'Double it',
+              prompt: 'You double every side of a square. What happens to its area?',
+              cols: 2,
+              choices: [
+                { t: 'It becomes 4 times as big', ok: true },
+                { t: 'It doubles', why: 'Both the width **and** the height double: 2 × 2.' },
+                { t: 'It becomes 8 times as big', why: r`8 would be for a cube's volume: $2 \times 2 \times 2$.` },
+              ],
+              explain: r`A $1 \times 1$ square becomes a $2 \times 2$ square, which holds four of the original.`,
             },
             {
               type: 'numeric',
@@ -1174,6 +1189,17 @@ A beautiful example: draw the altitude from the right angle of a right triangle 
               answer: 13,
               wrong: [{ v: 17, why: 'That’s the horizontal plus vertical distance. The straight-line distance uses Pythagoras.' }, { v: 169, why: 'That’s the distance squared.' }],
               explain: r`Gaps: $10 - (-2) = 12$ across and $6 - 1 = 5$ up, so $\sqrt{144 + 25} = \sqrt{169} = 13$. Watch the signs when a coordinate is negative.`,
+            },
+            {
+              type: 'explain',
+              title: 'Slopes and lines',
+              body: r`The **slope** of a line is how much it rises for each step across:
+$$\text{slope} = \frac{\text{rise}}{\text{run}} = \frac{y_2 - y_1}{x_2 - x_1}$$
+From $(1, 1)$ to $(3, 5)$ the line rises 4 while going 2 across, so its slope is $\frac42 = 2$.
+
+A line with slope $m$ that crosses the $y$-axis at height $c$ has the equation $y = mx + c$. To find $c$, put any point on the line into the equation: if $y = 2x + c$ passes through $(1, 5)$, then $5 = 2 + c$, so $c = 3$.
+
+**Perpendicular** lines meet at a right angle. Turn a line through 90° and "1 across, $m$ up" becomes "$m$ back, 1 up", so the slope becomes $-\frac{1}{m}$. For example, slopes $3$ and $-\frac13$ are perpendicular. (Their product is always $-1$.)`,
             },
             {
               type: 'mcq',

@@ -47,6 +47,7 @@ export default {
                 { t: 'The metal bench', why: 'They’ve both been sitting in the same air all night, so they’ve reached the same temperature.' },
                 { t: 'The wooden bench', why: 'They’re at the same temperature. The difference is how fast each one pulls heat from your hand.' },
               ],
+              hint: 'Left out all night, both benches come to the same temperature as the air around them. So why might the metal still feel colder? Think about how quickly each one takes heat away from your warm hand.',
               explain: r`Both are at the air temperature. Metal **conducts** heat much faster than wood, so it drains heat from your hand quickly, and that feels cold. Your skin senses heat flow, not temperature.`,
             },
             {
@@ -109,18 +110,6 @@ Absolute zero is 0 K $= -273.15$ °C. Water freezes at 273.15 K and boils at 373
           icon: 'sparkle',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Beach day',
-              prompt: 'On a sunny day, the sand gets scorching hot while the sea stays cool. Why?',
-              choices: [
-                { t: 'Water needs much more energy to warm up by each degree', ok: true },
-                { t: 'The sun shines less on water', why: 'Both get about the same sunlight. Water just resists temperature change.' },
-                { t: 'Water reflects all the sunlight', why: 'Water absorbs most of the sunlight that hits it. It just takes a lot of energy to warm.' },
-              ],
-              explain: r`Water has an unusually high **specific heat capacity**: it takes a lot of energy to raise its temperature. The same sunlight warms dry sand several times more.`,
-            },
-            {
               type: 'explain',
               title: 'Specific heat',
               body: r`**Heat** is energy flowing because of a temperature difference. It always flows from hot to cold, until the two reach the same temperature (**thermal equilibrium**).
@@ -135,6 +124,17 @@ where $c$ is the material's **specific heat**: the energy needed for 1 kg to ris
 | Aluminium | 900 |
 | Sand | ~800 |
 | Iron | 450 |`,
+            },
+            {
+              type: 'mcq',
+              title: 'Beach day',
+              prompt: 'On a sunny day, the sand gets scorching hot while the sea stays cool. Why?',
+              choices: [
+                { t: 'Water needs much more energy to warm up by each degree', ok: true },
+                { t: 'The sun shines less on water', why: 'Both get about the same sunlight. Water just resists temperature change.' },
+                { t: 'Water reflects all the sunlight', why: 'Water absorbs most of the sunlight that hits it. It just takes a lot of energy to warm.' },
+              ],
+              explain: r`Water has an unusually high **specific heat capacity**: it takes a lot of energy to raise its temperature. The same sunlight warms dry sand several times more.`,
             },
             {
               type: 'numeric',
@@ -205,19 +205,6 @@ where $c$ is the material's **specific heat**: the energy needed for 1 kg to ris
           icon: 'layers',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Squeeze',
-              prompt: 'You push in a sealed syringe, halving the volume of air inside (keeping the temperature the same). What happens to the pressure?',
-              cols: 2,
-              choices: [
-                { t: 'It doubles', ok: true },
-                { t: 'It halves', why: 'Less room means more frequent collisions with the walls, so the pressure rises.' },
-                { t: 'It stays the same', why: 'You can feel it push back harder as you squeeze.' },
-              ],
-              explain: r`The same molecules, moving at the same speeds, now have half the space, so each wall gets hit twice as often. The pressure doubles. This is **Boyle's law**: $PV$ = constant (at constant temperature).`,
-            },
-            {
               type: 'explain',
               kicker: 'Explore',
               title: 'Pressure from collisions',
@@ -232,6 +219,18 @@ where $c$ is the material's **specific heat**: the energy needed for 1 kg to ris
                 ready: true,
               },
               after: r`The measured pressure (it fluctuates, because molecules hit the walls randomly) tracks the prediction: pressure goes **up** with more molecules or higher temperature, and **down** with more volume.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Squeeze',
+              prompt: 'You push in a sealed syringe, halving the volume of air inside (keeping the temperature the same). What happens to the pressure?',
+              cols: 2,
+              choices: [
+                { t: 'It doubles', ok: true },
+                { t: 'It halves', why: 'Less room means more frequent collisions with the walls, so the pressure rises.' },
+                { t: 'It stays the same', why: 'You can feel it push back harder as you squeeze.' },
+              ],
+              explain: r`The same molecules, moving at the same speeds, now have half the space, so each wall gets hit twice as often. The pressure doubles. This is **Boyle's law**: $PV$ = constant (at constant temperature).`,
             },
             {
               type: 'explain',
@@ -286,19 +285,6 @@ Special cases: at fixed $T$, $PV$ is constant (Boyle). At fixed $P$, $V \propto 
           icon: 'reset',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Stuck at zero',
-              body: r`You heat a pan of ice cubes from −10 °C at a steady rate and record the temperature.`,
-              prompt: 'What happens to the temperature while the ice is melting?',
-              choices: [
-                { t: 'It stays at 0 °C until all the ice has melted', ok: true },
-                { t: 'It keeps rising steadily', why: 'While melting, the energy goes into breaking the ice’s crystal structure, not into raising the temperature.' },
-                { t: 'It drops below 0 °C', why: 'It doesn’t cool down. It just stops rising for a while.' },
-              ],
-              explain: r`During melting, the heat breaks the bonds holding the ice crystal together, rather than speeding molecules up. The temperature holds steady at 0 °C until all the ice is gone.`,
-            },
-            {
               type: 'explain',
               title: 'Heating curve',
               body: r`Heating 1 kg of ice from −20 °C to steam at 120 °C at a steady rate gives a graph with two long **flat** sections: melting at 0 °C and boiling at 100 °C.`,
@@ -321,6 +307,18 @@ Special cases: at fixed $T$, $PV$ is constant (Boyle). At fixed $P$, $V \propto 
                 ],
               },
               after: r`The energy absorbed during a phase change is the **latent heat**: $Q = mL$. For water, $L_\text{melt} = 334$ kJ/kg and $L_\text{boil} = 2260$ kJ/kg. Boiling a kilogram of water away takes over 5 times more energy than heating it from 0 °C to 100 °C!`,
+            },
+            {
+              type: 'mcq',
+              title: 'Stuck at zero',
+              body: r`You heat a pan of ice cubes from −10 °C at a steady rate and record the temperature.`,
+              prompt: 'What happens to the temperature while the ice is melting?',
+              choices: [
+                { t: 'It stays at 0 °C until all the ice has melted', ok: true },
+                { t: 'It keeps rising steadily', why: 'While melting, the energy goes into breaking the ice’s crystal structure, not into raising the temperature.' },
+                { t: 'It drops below 0 °C', why: 'It doesn’t cool down. It just stops rising for a while.' },
+              ],
+              explain: r`During melting, the heat breaks the bonds holding the ice crystal together, rather than speeding molecules up. The temperature holds steady at 0 °C until all the ice is gone.`,
             },
             {
               type: 'numeric',

@@ -237,15 +237,6 @@ In Königsberg, all four land masses had odd degree (5, 3, 3, 3). Hopeless.`,
           icon: 'hand',
           steps: [
             {
-              type: 'numeric',
-              kicker: 'Warm-up',
-              title: 'Total degree',
-              prompt: 'A graph has 7 edges. What is the sum of the degrees of all its vertices?',
-              answer: 14,
-              wrong: [{ v: 7, why: 'Each edge has two ends, and each end adds 1 to some vertex’s degree.' }],
-              explain: r`Each edge has 2 ends, and each end adds 1 to a degree. So the total degree is always $2 \times (\text{number of edges}) = 14$.`,
-            },
-            {
               type: 'explain',
               title: 'The handshake lemma',
               body: r`::: key
@@ -255,6 +246,14 @@ The sum of all the degrees equals twice the number of edges.
 At a party, if everyone counts their handshakes and you add up the counts, you get exactly twice the number of handshakes, because each handshake gets counted by both people.
 
 **Consequence:** the number of odd-degree vertices is always **even**. (The total is even, and even-degree vertices contribute an even amount, so the odd ones must come in pairs.)`,
+            },
+            {
+              type: 'numeric',
+              title: 'Total degree',
+              prompt: 'A graph has 7 edges. What is the sum of the degrees of all its vertices?',
+              answer: 14,
+              wrong: [{ v: 7, why: 'Each edge has two ends, and each end adds 1 to some vertex’s degree.' }],
+              explain: r`Each edge has 2 ends, and each end adds 1 to a degree. So the total degree is always $2 \times (\text{number of edges}) = 14$.`,
             },
             {
               type: 'mcq',
@@ -521,6 +520,7 @@ A graph can be coloured with 2 colours exactly when it has **no odd cycle**.
               prompt: 'You must connect 8 towns with roads so that every town can reach every other, using as few roads as possible. How many roads do you need?',
               answer: 7,
               wrong: [{ v: 8, why: 'With 8 roads there’s always a loop, and one road in it could be removed.' }, { v: 28, why: 'That connects every pair directly. You only need each town to be reachable.' }],
+              hint: 'Start with a single town. Each new road can bring at most one more town into the network. How many roads until all 8 are joined?',
               explain: r`7 roads. Each new road can join at most one new town to the network, so you need at least 7, and 7 is enough.`,
             },
             {
@@ -742,6 +742,20 @@ Why? Start from a single vertex: $1 - 0 + 1 = 2$. Adding an edge to a new vertex
               explain: r`It's a 3 × 3 grid with a diamond around the centre point: 4 corner triangles, 4 inner triangles and the outside, so $F = 9$, and indeed $9 - 16 + 9 = 2$.`,
             },
             {
+              type: 'explain',
+              title: 'Every edge has two sides',
+              body: r`Here's a counting trick you'll need. Go round every face and count the edges along its border, then add up the counts for all the faces.
+
+Each edge separates two faces, one on each side, so **every edge gets counted twice**:
+$$\text{(sum of the face border counts)} = 2E$$
+
+Check it on a cube drawn flat: 6 faces with 4 edges each give $6 \times 4 = 24$, and the cube has 12 edges: $2 \times 12 = 24$. ✓
+
+If every face has **at least 3** edges on its border (true whenever there are no doubled edges), the sum is at least $3F$. So
+$$3F \le 2E$$
+If there are no triangles at all, every face has at least 4 edges, and $4F \le 2E$.`,
+            },
+            {
               type: 'mcq',
               title: 'Three utilities',
               widget: { kind: 'network', mode: 'view', ...K33, caption: 'Houses A, B, C; gas (G), water (W) and electricity (E)' },
@@ -755,14 +769,39 @@ Why? Start from a single vertex: $1 - 0 + 1 = 2$. Adding an edge to a new vertex
               explain: r`It's impossible. Suppose it could be drawn: $V = 6$, $E = 9$, so $F = 2 - 6 + 9 = 5$. Every pipe joins a house to a utility, so there are no triangles and each face is bounded by at least 4 edges. Each edge borders 2 faces, so $4F \le 2E = 18$, giving $F \le 4$. Contradiction! This graph is called $K_{3,3}$. Kuratowski proved in 1930 that a graph is planar **unless** it contains $K_{3,3}$ or the complete graph $K_5$ hidden inside it.`,
             },
             {
+              type: 'explain',
+              title: 'A limit on edges',
+              body: r`Put the two facts together to see how many edges a planar graph can hold. Take **5 vertices**:
+
+1. Euler's formula gives the faces: $F = 2 - V + E = 2 - 5 + E = E - 3$.
+2. The counting trick says $3F \le 2E$, so $3(E - 3) \le 2E$.
+3. Multiply out: $3E - 9 \le 2E$. Take $2E$ from both sides: $E \le 9$.
+
+So a planar graph with 5 vertices has **at most 9 edges**. The complete graph $K_5$, with every pair of its 5 vertices joined, has 10 edges, so it can never be drawn without a crossing.`,
+            },
+            {
               type: 'numeric',
               title: 'How many lines fit?',
               body: r`In a planar drawing (with at least 3 vertices, and no repeated edges), every face is bounded by at least 3 edges.`,
               prompt: 'What is the largest number of edges a planar graph with 10 vertices can have?',
               answer: 24,
               wrong: [{ v: 45, why: 'That’s every pair joined, which can’t be drawn flat. Use 3F ≤ 2E together with Euler’s formula.' }, { v: 27, why: r`Combine $3F \le 2E$ with $F = 2 - V + E$ to get $E \le 3V - 6$.` }],
-              hint: r`Each edge borders 2 faces, so $3F \le 2E$. Substitute $F = 2 - V + E$.`,
+              hint: r`Repeat the 5-vertex example with $V = 10$: Euler gives $F = 2 - 10 + E = E - 8$. Then solve $3(E - 8) \le 2E$.`,
               explain: r`From $3F \le 2E$ and $F = 2 - V + E$: $3(2 - V + E) \le 2E$, so $E \le 3V - 6 = 24$. This also proves $K_5$ is not planar: it has $V = 5$ and $E = 10$, but $3 \times 5 - 6 = 9$.`,
+            },
+            {
+              type: 'explain',
+              title: 'Counting a ball of patches',
+              body: r`Euler's formula also works for a closed ball made of patches: the patches are the faces. Here's how to count everything, using a ball of $S$ **squares** and $H$ **hexagons**, with three patches meeting at every corner.
+
+- **Faces:** $F = S + H$.
+- **Edges:** the patches have $4S + 6H$ edges in total, but each edge is shared by 2 patches: $E = \frac{4S + 6H}{2}$.
+- **Corners:** the patches have $4S + 6H$ corners in total, but each corner is shared by 3 patches: $V = \frac{4S + 6H}{3}$.
+
+Put these into $V - E + F = 2$ and multiply everything by 6 to clear the fractions:
+$$2(4S + 6H) - 3(4S + 6H) + 6(S + H) = 12$$
+$$8S + 12H - 12S - 18H + 6S + 6H = 12$$
+The $H$ terms add to $12H - 18H + 6H = 0$ and cancel! What's left is $2S = 12$, so $S = 6$. Every such ball has exactly **6 squares**, however many hexagons it has.`,
             },
             {
               type: 'numeric',
@@ -772,7 +811,7 @@ Why? Start from a single vertex: $1 - 0 + 1 = 2$. Adding an edge to a new vertex
               prompt: 'However many hexagons there are, how many pentagons must such a closed ball have?',
               answer: 12,
               wrong: [{ v: 20, why: 'That’s the number of hexagons on a classic football. Try P pentagons and H hexagons in Euler’s formula: the H terms cancel.' }, { v: 0, why: 'All hexagons can tile a flat plane but cannot close up into a ball. Euler’s formula forces some pentagons.' }, { v: 6, why: r`Count carefully: $E = \frac{5P + 6H}{2}$ and $V = \frac{5P + 6H}{3}$, since 3 patches meet at each corner.` }],
-              hint: r`With $P$ pentagons and $H$ hexagons: $F = P + H$, $E = \frac{5P + 6H}{2}$, $V = \frac{5P + 6H}{3}$. Put these into $V - E + F = 2$ and multiply by 6.`,
+              hint: r`Copy the squares-and-hexagons example, with 5 edges per pentagon instead of 4. With $P$ pentagons and $H$ hexagons: $F = P + H$, $E = \frac{5P + 6H}{2}$, $V = \frac{5P + 6H}{3}$. Put these into $V - E + F = 2$ and multiply by 6.`,
               explain: r`Multiplying $V - E + F = 2$ by 6: $2(5P + 6H) - 3(5P + 6H) + 6(P + H) = 12$, which simplifies to $P = 12$. The hexagons cancel completely! So every such ball, from a football (20 hexagons) to the C₆₀ "buckyball" molecule to many virus shells, has exactly 12 pentagons.`,
             },
           ],
@@ -790,8 +829,18 @@ Why? Start from a single vertex: $1 - 0 + 1 = 2$. Adding an edge to a new vertex
           icon: 'bulb',
           steps: [
             {
+              type: 'numeric',
+              title: 'Friends of friends',
+              body: r`Suppose everyone has 100 friends, and (unrealistically) no two of your friends share any other friends.`,
+              prompt: 'What is the smallest number of steps that could reach all 8 billion people?',
+              unit: 'steps',
+              answer: 5,
+              wrong: [{ v: 4, why: r`$100^4 = 10^8$, only 100 million.` }, { v: 6, why: r`$100^5 = 10^{10}$ already exceeds 8 billion.` }],
+              hint: r`After 1 step you reach 100 people; after 2 steps $100 \times 100 = 10{,}000$; after 3 steps $100^3 = 1{,}000{,}000$. Keep going: when does $100^k$ first pass 8 billion?`,
+              explain: r`Within $k$ steps you reach about $100^k$ people: $100^4 = 10^8$ falls short, but $100^5 = 10^{10}$ is more than 8 billion. Exponential growth makes 5 or 6 steps plausible.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Letters to Boston',
               body: r`In 1967 the psychologist Stanley Milgram gave letters to people in Nebraska and Kansas, addressed to a stranger in Massachusetts. Each person could only pass the letter on to someone they knew personally, who would pass it on again, and so on.`,
               prompt: 'Among the letters that arrived, how many people handled a typical letter?',
@@ -801,17 +850,8 @@ Why? Start from a single vertex: $1 - 0 + 1 = 2$. Adding an edge to a new vertex
                 { t: 'About 500', why: 'Far fewer. Most letters never arrived, but those that did took only a handful of steps.' },
                 { t: 'About 5000', why: 'Far fewer: the US had 200 million people, but chains were only a few steps long.' },
               ],
+              hint: 'You have just worked out how quickly friends of friends multiply: five steps of 100 friends each could reach everyone on Earth. Real friends overlap, so it takes a little longer. Is a typical chain closer to 6 people or to 100?',
               explain: r`Completed chains had about 5 intermediaries, about 6 steps. Many letters were lost on the way, so the experiment is far from conclusive, but later studies of email, phone and social networks keep finding the same thing: almost everyone is linked by short chains. The phrase "**six degrees of separation**" comes from here.`,
-            },
-            {
-              type: 'numeric',
-              title: 'Friends of friends',
-              body: r`Suppose everyone has 100 friends, and (unrealistically) no two of your friends share any other friends.`,
-              prompt: 'What is the smallest number of steps that could reach all 8 billion people?',
-              unit: 'steps',
-              answer: 5,
-              wrong: [{ v: 4, why: r`$100^4 = 10^8$, only 100 million.` }, { v: 6, why: r`$100^5 = 10^{10}$ already exceeds 8 billion.` }],
-              explain: r`Within $k$ steps you reach about $100^k$ people: $100^4 = 10^8$ falls short, but $100^5 = 10^{10}$ is more than 8 billion. Exponential growth makes 5 or 6 steps plausible.`,
             },
             {
               type: 'explain',

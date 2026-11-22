@@ -26,8 +26,18 @@ export default {
           icon: 'play',
           steps: [
             {
+              type: 'explain',
+              title: 'Push, then let go',
+              body: r`This block sits on frictionless ice. Press **Play**: a 10 N push acts for **1 second only**, then stops. Watch the velocity graph after the push ends.`,
+              widget: {
+                kind: 'forces', m: 2, F: 10, muS: 0, muK: 0, pushTime: 1, T: 4, show: ['applied'], scale: 6, vgraph: { ymin: 0, ymax: 8, step: 2 },
+                readout: ({ v, t }) => (t <= 1 ? r`Pushing… $\;v = ${fix(v, 2)}$ m/s` : r`No force now. $\;v = ${fix(v, 2)}$ m/s`),
+                ready: true,
+              },
+              after: r`During the push, the velocity rises. After the push, it stays at 5 m/s. The block doesn't need a force to **keep** moving, only to **change** how it moves.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'The endless rink',
               body: r`Imagine a hockey puck sliding across perfectly smooth, frictionless ice that goes on forever. There's no air either.`,
               prompt: 'What happens to the puck?',
@@ -38,17 +48,6 @@ export default {
                 { t: 'It curves to one side', why: 'Nothing pushes it sideways, so its direction can’t change.' },
               ],
               explain: r`With no friction and no air, nothing acts on the puck to change its motion. So it keeps the same speed and direction forever.`,
-            },
-            {
-              type: 'explain',
-              title: 'Push, then let go',
-              body: r`This block sits on frictionless ice. Press **Play**: a 10 N push acts for **1 second only**, then stops. Watch the velocity graph after the push ends.`,
-              widget: {
-                kind: 'forces', m: 2, F: 10, muS: 0, muK: 0, pushTime: 1, T: 4, show: ['applied'], scale: 6, vgraph: { ymin: 0, ymax: 8, step: 2 },
-                readout: ({ v, t }) => (t <= 1 ? r`Pushing… $\;v = ${fix(v, 2)}$ m/s` : r`No force now. $\;v = ${fix(v, 2)}$ m/s`),
-                ready: true,
-              },
-              after: r`During the push, the velocity rises. After the push, it stays at 5 m/s. The block doesn't need a force to **keep** moving, only to **change** how it moves.`,
             },
             { /*anim:forces*/
               type: 'explain',
@@ -251,19 +250,6 @@ The unit of force is the **newton**: 1 N is the force that gives 1 kg an acceler
           icon: 'layers',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Splat',
-              body: r`A moving truck hits a mosquito.`,
-              prompt: 'Which feels the bigger force during the collision?',
-              choices: [
-                { t: 'They feel forces of the same size', ok: true },
-                { t: 'The mosquito', why: 'The mosquito comes off worse, but that’s because of its tiny mass, not a bigger force.' },
-                { t: 'The truck', why: 'The truck is bigger, but that doesn’t mean it exerts a bigger force. The forces are a matched pair.' },
-              ],
-              explain: r`The truck pushes the mosquito, and the mosquito pushes the truck back **equally hard**. But $a = F/m$: the same force on a tiny mass gives an enormous acceleration (splat), while the truck's change in speed is far too small to notice.`,
-            },
-            {
               type: 'explain',
               title: 'Newton’s third law',
               body: r`::: key
@@ -275,6 +261,18 @@ The two forces in a pair:
 - act on **different** objects, so they never cancel each other out.
 
 You push on a wall, and the wall pushes back on you. You walk by pushing backward on the ground, and the ground pushes you forward.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Splat',
+              body: r`A moving truck hits a mosquito.`,
+              prompt: 'Which feels the bigger force during the collision?',
+              choices: [
+                { t: 'They feel forces of the same size', ok: true },
+                { t: 'The mosquito', why: 'The mosquito comes off worse, but that’s because of its tiny mass, not a bigger force.' },
+                { t: 'The truck', why: 'The truck is bigger, but that doesn’t mean it exerts a bigger force. The forces are a matched pair.' },
+              ],
+              explain: r`The truck pushes the mosquito, and the mosquito pushes the truck back **equally hard**. But $a = F/m$: the same force on a tiny mass gives an enormous acceleration (splat), while the truck's change in speed is far too small to notice.`,
             },
             {
               type: 'mcq',
@@ -377,8 +375,15 @@ The real partners are: Earth pulls the book ↔ the book pulls Earth, and the ta
           icon: 'down',
           steps: [
             {
+              type: 'explain',
+              title: 'Mass and weight are different',
+              body: r`- **Mass** (kg) measures how much matter something has, and how hard it is to accelerate. It's the same everywhere.
+- **Weight** (N) is the force of gravity on it: $W = mg$. It depends on where you are.
+
+On the Moon, $g \approx 1.6$ m/s², so the same 60 kg person weighs only about 96 N, but is just as hard to push sideways.`,
+            },
+            {
               type: 'numeric',
-              kicker: 'Warm-up',
               title: 'Mass vs. weight',
               prompt: r`A person has a mass of 60 kg. What is their weight on Earth? (Use $g = 9.8$ m/s².)`,
               unit: 'N',
@@ -389,14 +394,6 @@ The real partners are: Earth pulls the book ↔ the book pulls Earth, and the ta
                 { v: 6.12, tol: 0.05, why: r`Multiply by $g$, don't divide: $W = mg$.` },
               ],
               explain: r`$W = mg = 60 \times 9.8 = 588$ N.`,
-            },
-            {
-              type: 'explain',
-              title: 'Mass and weight are different',
-              body: r`- **Mass** (kg) measures how much matter something has, and how hard it is to accelerate. It's the same everywhere.
-- **Weight** (N) is the force of gravity on it: $W = mg$. It depends on where you are.
-
-On the Moon, $g \approx 1.6$ m/s², so the same 60 kg person weighs only about 96 N, but is just as hard to push sideways.`,
             },
             {
               type: 'explain',
@@ -766,6 +763,7 @@ The **spring constant** $k$ (in N/m) measures stiffness: a stiff car suspension 
                 { t: 'Half as stiff', why: 'That’s for springs joined end to end (in series), where each one feels the full load.' },
                 { t: 'The same stiffness', why: 'Each spring now carries only half the weight, so the stretch halves.' },
               ],
+              hint: 'Side by side, each spring carries only half the load. Half the force means half the stretch. Is a spring that stretches less stiffer or softer?',
               explain: r`Side by side (in parallel), the load is shared: $k_{\text{pair}} = 2k$. End to end (in series), each spring feels the full load and stretches fully, so the total stretch doubles: $k_{\text{pair}} = \frac{k}{2}$.`,
             },
             {

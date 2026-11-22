@@ -60,18 +60,6 @@ export default {
           icon: 'sigma',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'A guess',
-              prompt: r`Take the populations of all the world's towns and look at the first digit of each (e.g. 2,754 → 2). Roughly what fraction start with 1?`,
-              choices: [
-                { t: 'About 30%', ok: true },
-                { t: 'About 11% (one in nine)', why: 'That would be true if all nine digits were equally likely. Surprisingly, they aren’t.' },
-                { t: 'About 50%', why: 'It’s high, but not that high: about 30%.' },
-              ],
-              explain: r`About 30% of such numbers start with 1, and fewer than 5% start with 9. This pattern, noticed by Simon Newcomb in 1881 (from worn pages in books of logarithms) and by Frank Benford in 1938, is called **Benford's law**.`,
-            },
-            {
               type: 'explain',
               kicker: 'Explore',
               title: 'Powers of two',
@@ -94,6 +82,17 @@ export default {
                 },
               },
               after: r`Why? Benford's law holds for quantities spread over many orders of magnitude, where the logarithm is evenly spread. On a logarithmic scale, the stretch from 1 to 2 takes up $\log_{10} 2 \approx 30\%$ of each factor of 10, while 9 to 10 takes only $\log_{10}\frac{10}{9} \approx 4.6\%$.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Town populations',
+              prompt: r`Take the populations of all the world's towns and look at the first digit of each (e.g. 2,754 → 2). Roughly what fraction start with 1?`,
+              choices: [
+                { t: 'About 30%', ok: true },
+                { t: 'About 11% (one in nine)', why: 'That would be true if all nine digits were equally likely. Surprisingly, they aren’t.' },
+                { t: 'About 50%', why: 'It’s high, but not that high: about 30%.' },
+              ],
+              explain: r`About 30% of such numbers start with 1, and fewer than 5% start with 9. This pattern, noticed by Simon Newcomb in 1881 (from worn pages in books of logarithms) and by Frank Benford in 1938, is called **Benford's law**.`,
             },
             { /*anim:powerlaws*/
               type: 'explain',

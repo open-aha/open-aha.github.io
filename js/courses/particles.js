@@ -80,6 +80,7 @@ export default {
               type: 'mcq',
               kicker: 'Warm-up',
               title: 'Smaller still',
+              body: r`In the late 1960s, physicists at Stanford fired very fast electrons at protons, much as Rutherford had fired alpha particles at gold. Some electrons bounced off sharply, as if they had hit tiny hard points **inside** the proton.`,
               prompt: 'Atoms contain nuclei, and nuclei contain protons and neutrons. Are protons fundamental (made of nothing smaller)?',
               choices: [
                 { t: 'No: each is made of three quarks', ok: true },
@@ -328,6 +329,7 @@ Every force you've ever felt (friction, tension, a push) is electromagnetism bet
               title: 'A mirror electron',
               body: r`In 1928, Paul Dirac's equation for the electron predicted a twin particle with the same mass but the opposite charge. In 1932, Carl Anderson found it in cosmic rays.`,
               prompt: 'What is this particle called?',
+              hint: 'It must have exactly the electron’s mass but a positive charge. The proton is positive too, but it is about 1836 times heavier than an electron.',
               cols: 2,
               choices: [
                 { t: 'The positron', ok: true },
@@ -355,6 +357,7 @@ Every force you've ever felt (friction, tension, a push) is electromagnetism bet
               answer: 2 * 938.3,
               tol: 0.5,
               wrong: [{ v: 938.3, tol: 0.5, why: 'It must create two particles: a proton and an antiproton.' }],
+              hint: 'Pair production is annihilation run backwards. The energy has to supply at least the rest energy of both new particles.',
               explain: r`At least $2 \times 938.3 = 1876.6$ MeV, available in the centre-of-mass frame: $E = mc^2$ run backwards. Firing a proton at a stationary target wastes most of the energy on motion, so the Bevatron at Berkeley was built with 6.2 GeV beams, and in 1955 it produced the first antiprotons.`,
             },
             { /*anim:particles*/

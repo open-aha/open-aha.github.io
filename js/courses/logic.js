@@ -31,19 +31,6 @@ export default {
           icon: 'layers',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Or means…?',
-              body: r`A menu says: "Lunch comes with soup **or** salad." In everyday speech that usually means one or the other, but not both.`,
-              prompt: 'In mathematical logic, when is "P or Q" true?',
-              choices: [
-                { t: 'When at least one of P, Q is true (including both)', ok: true },
-                { t: 'When exactly one of them is true', why: 'That’s "exclusive or". Mathematicians use the inclusive "or", which also allows both.' },
-                { t: 'Only when both are true', why: 'That’s "and".' },
-              ],
-              explain: r`Mathematical "or" is **inclusive**: "P or Q" is true if P is true, Q is true, or both. It's false only when both are false.`,
-            },
-            {
               type: 'explain',
               title: 'Truth tables',
               body: r`A **truth table** lists every combination of true (T) and false (F):
@@ -53,7 +40,26 @@ export default {
 | T | T | T | T | F |
 | T | F | F | T | F |
 | F | T | F | T | T |
-| F | F | F | F | T |`,
+| F | F | F | F | T |
+
+Read each column as a rule:
+- **P and Q** is true only when **both** are true.
+- **P or Q** is true when **at least one** is true, including when both are. (Everyday "soup or salad" usually means just one, but in logic "or" always allows both.)
+- **not P** flips true and false.
+
+The **negation** (opposite) of a statement is whatever is true exactly when the statement is false.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Or means…?',
+              body: r`A menu says: "Lunch comes with soup **or** salad." In everyday speech that usually means one or the other, but not both.`,
+              prompt: 'In mathematical logic, when is "P or Q" true?',
+              choices: [
+                { t: 'When at least one of P, Q is true (including both)', ok: true },
+                { t: 'When exactly one of them is true', why: 'That’s "exclusive or". Mathematicians use the inclusive "or", which also allows both.' },
+                { t: 'Only when both are true', why: 'That’s "and".' },
+              ],
+              explain: r`Mathematical "or" is **inclusive**: "P or Q" is true if P is true, Q is true, or both. It's false only when both are false.`,
             },
             {
               type: 'interactive',
@@ -91,6 +97,7 @@ $$(A \text{ or } B) \text{ and } (\text{not } A \text{ or } C)$$`,
                 { t: 'It is not sunny AND not warm', why: 'Too strong. A sunny, cold day also makes the original statement false.' },
                 { t: 'It is cloudy and cold', why: 'That’s only one of the ways the original can fail.' },
               ],
+              hint: 'Look at the "and" column of the truth table: "sunny and warm" is false as soon as either part is false. The opposite must cover all of those cases.',
               explain: r`"Sunny and warm" fails if **either** part fails. This is one of **De Morgan's laws**:
 $$\text{not}(P \text{ and } Q) = (\text{not } P) \text{ or } (\text{not } Q)$$
 and likewise, $\text{not}(P \text{ or } Q) = (\text{not } P) \text{ and } (\text{not } Q)$.`,
@@ -105,6 +112,7 @@ and likewise, $\text{not}(P \text{ or } Q) = (\text{not } P) \text{ and } (\text
                 { t: 'All swans are not white', why: 'That says no swan is white. To refute "all", one exception is enough.' },
                 { t: 'Some swans are white', why: 'That’s consistent with the original statement. It doesn’t contradict it.' },
               ],
+              hint: 'What is the least you would need to find to prove "all swans are white" wrong?',
               explain: r`To disprove "all X are Y", you need just **one** counterexample. (Europeans long assumed all swans were white, until black swans were found in Australia.) Similarly, the negation of "some X is Y" is "no X is Y".`,
             },
           ],
@@ -121,8 +129,18 @@ and likewise, $\text{not}(P \text{ or } Q) = (\text{not } P) \text{ and } (\text
           icon: 'right',
           steps: [
             {
+              type: 'explain',
+              title: 'Implication',
+              body: r`"If P then Q" (written $P \Rightarrow Q$) is false in exactly one case: P true and Q false.
+
+Related statements:
+- **Converse:** $Q \Rightarrow P$. Not equivalent to the original!
+- **Contrapositive:** $\text{not } Q \Rightarrow \text{not } P$. Always equivalent.
+
+"If it's raining, the ground is wet" is true. Its converse ("if the ground is wet, it's raining") isn't: maybe a sprinkler is on. Its contrapositive ("if the ground is dry, it isn't raining") is true.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'The four cards',
               body: r`Each card has a letter on one side and a number on the other. The rule is: **"If a card has a vowel on one side, then it has an even number on the other."**`,
               widget: cardFig(['E', 'K', '4', '7']),
@@ -134,18 +152,8 @@ and likewise, $\text{not}(P \text{ or } Q) = (\text{not } P) \text{ and } (\text
                 { t: 'E only', why: 'The 7 matters too. If it has a vowel on the back, the rule is broken.' },
                 { t: 'All four', why: 'K and 4 can’t break the rule, whatever is on their backs.' },
               ],
+              hint: 'The rule is broken only by a card with a vowel on one side and an odd number on the other. For each card, ask: could its hidden side make it that kind of card?',
               explain: r`Only a vowel paired with an odd number breaks the rule. **E** might hide an odd number, and **7** might hide a vowel. K and 4 can't break it. This is the famous **Wason selection task**. Fewer than 10% of people get it right on their first try.`,
-            },
-            {
-              type: 'explain',
-              title: 'Implication',
-              body: r`"If P then Q" (written $P \Rightarrow Q$) is false in exactly one case: P true and Q false.
-
-Related statements:
-- **Converse:** $Q \Rightarrow P$. Not equivalent to the original!
-- **Contrapositive:** $\text{not } Q \Rightarrow \text{not } P$. Always equivalent.
-
-"If it's raining, the ground is wet" is true. Its converse ("if the ground is wet, it's raining") isn't: maybe a sprinkler is on. Its contrapositive ("if the ground is dry, it isn't raining") is true.`,
             },
             {
               type: 'mcq',
@@ -586,19 +594,6 @@ Legend says the ancient Pythagoreans were so disturbed by this discovery that th
           icon: 'layers',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Dominoes',
-              body: r`An infinite line of dominoes stands upright.`,
-              prompt: 'What do you need to know to be sure they ALL fall?',
-              choices: [
-                { t: 'The first one falls, and each falling domino knocks over the next', ok: true },
-                { t: 'The first one falls', why: 'If there’s a big gap somewhere, the chain stops there.' },
-                { t: 'Each domino knocks over the next', why: 'If none of them ever starts falling, nothing happens.' },
-              ],
-              explain: r`You need **both**: a start (the first one falls) and a chain (each one topples the next). This is **mathematical induction**.`,
-            },
-            {
               type: 'explain',
               title: 'Proof by induction',
               body: r`To prove a statement $S(n)$ for every $n \ge 1$:
@@ -610,6 +605,18 @@ Legend says the ancient Pythagoreans were so disturbed by this discovery that th
 - Step: assume it holds for $k$. Add $k + 1$ to both sides:
 $$\frac{k(k+1)}{2} + (k + 1) = \frac{(k+1)(k+2)}{2}.$$
 That's the formula for $k + 1$. ✓ So it holds for every $n$.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Dominoes',
+              body: r`An infinite line of dominoes stands upright.`,
+              prompt: 'What do you need to know to be sure they ALL fall?',
+              choices: [
+                { t: 'The first one falls, and each falling domino knocks over the next', ok: true },
+                { t: 'The first one falls', why: 'If there’s a big gap somewhere, the chain stops there.' },
+                { t: 'Each domino knocks over the next', why: 'If none of them ever starts falling, nothing happens.' },
+              ],
+              explain: r`You need **both**: a start (the first one falls) and a chain (each one topples the next). This is **mathematical induction**.`,
             },
             {
               type: 'explain',
@@ -677,15 +684,6 @@ That's the formula for $k + 1$. ✓ So it holds for every $n$.`,
           icon: 'target',
           steps: [
             {
-              type: 'numeric',
-              kicker: 'Warm-up',
-              title: 'Socks in the dark',
-              prompt: 'A drawer contains black and white socks. In the dark, how many socks must you take out to be sure of getting a matching pair?',
-              answer: 3,
-              wrong: [{ v: 2, why: 'Two socks might be one black and one white.' }, { v: 4, why: 'With 3 socks and only 2 colours, two of them must match.' }],
-              explain: r`With 3 socks and only 2 colours, at least two must share a colour.`,
-            },
-            {
               type: 'explain',
               title: 'The principle',
               body: r`::: key
@@ -693,6 +691,14 @@ If $n + 1$ pigeons fly into $n$ holes, at least one hole contains two or more pi
 :::
 
 It sounds obvious, but it proves surprising things, often without telling you **which** hole is crowded.`,
+            },
+            {
+              type: 'numeric',
+              title: 'Socks in the dark',
+              prompt: 'A drawer contains black and white socks. In the dark, how many socks must you take out to be sure of getting a matching pair?',
+              answer: 3,
+              wrong: [{ v: 2, why: 'Two socks might be one black and one white.' }, { v: 4, why: 'With 3 socks and only 2 colours, two of them must match.' }],
+              explain: r`With 3 socks and only 2 colours, at least two must share a colour.`,
             },
             {
               type: 'mcq',

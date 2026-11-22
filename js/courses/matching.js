@@ -617,6 +617,7 @@ Each says what the rooms are worth to them (summing to the rent): Alice values t
               title: 'Possible swaps',
               prompt: r`Ten incompatible patient–donor pairs join a registry. If every pair could in principle swap with every other, how many possible two-way swaps would there be to consider?`,
               answer: 45,
+              hint: 'Each of the 10 pairs could swap with 9 others, giving 10 × 9. But a swap between pair A and pair B is the same swap as one between B and A, so every swap has been counted twice.',
               explain: r`$\binom{10}{2} = \frac{10 \times 9}{2} = 45$. Real compatibility rules out most of them, and the hard part is choosing a set of swaps and chains that don’t overlap, an optimisation problem solved by computer in national programmes.`,
             },
             {

@@ -71,19 +71,6 @@ export default {
           icon: 'target',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Average salary',
-              body: r`A small company has 9 employees earning \$40,000 each, and a CEO earning \$1,000,000.`,
-              prompt: 'Which number best describes a typical salary at this company?',
-              choices: [
-                { t: r`The median: \$40,000`, ok: true },
-                { t: r`The mean: \$136,000`, why: 'The mean is pulled way up by one huge salary. Nine out of ten people earn far less than it.' },
-                { t: 'They describe it equally well', why: 'One extreme value (an outlier) drags the mean far from what is typical.' },
-              ],
-              explain: r`The **mean** is $\frac{9 \times 40{,}000 + 1{,}000{,}000}{10} = \$136{,}000$, yet nobody except the CEO earns anywhere near that. The **median** (the middle value when sorted) is \$40,000. Medians resist outliers.`,
-            },
-            {
               type: 'explain',
               kicker: 'Explore',
               title: 'Drag the data',
@@ -104,6 +91,18 @@ export default {
                 readout: (p) => { const v = dotVals(p, 7); return r`mean $= ${f1(mean(v))}$, $\quad$ median $= ${f1(median(v))}$`; },
               },
               after: r`One extreme dot drags the mean a long way, but the median only moves if the dot crosses the middle. Use the median for skewed data like incomes or house prices.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Average salary',
+              body: r`A small company has 9 employees earning \$40,000 each, and a CEO earning \$1,000,000.`,
+              prompt: 'Which number best describes a typical salary at this company?',
+              choices: [
+                { t: r`The median: \$40,000`, ok: true },
+                { t: r`The mean: \$136,000`, why: 'The mean is pulled way up by one huge salary. Nine out of ten people earn far less than it.' },
+                { t: 'They describe it equally well', why: 'One extreme value (an outlier) drags the mean far from what is typical.' },
+              ],
+              explain: r`The **mean** is $\frac{9 \times 40{,}000 + 1{,}000{,}000}{10} = \$136{,}000$, yet nobody except the CEO earns anywhere near that. The **median** (the middle value when sorted) is \$40,000. Medians resist outliers.`,
             },
             {
               type: 'numeric',
@@ -325,18 +324,6 @@ Drag the dots and watch $\sigma$.`,
           icon: 'question',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Asking a few',
-              prompt: 'A poll asks 1000 randomly chosen voters out of 50 million. Can that tell you anything reliable about all 50 million?',
-              choices: [
-                { t: 'Yes, within a few percentage points, if the sample is truly random', ok: true },
-                { t: 'No: 1000 is a tiny fraction of 50 million', why: 'Surprisingly, the size of the population barely matters. What counts is the sample size, and whether it is random.' },
-                { t: 'Only if they ask at least 1 million people', why: 'A random 1000 is already accurate to about ±3 points.' },
-              ],
-              explain: r`A random sample of 1000 pins down the true percentage to within about ±3 points, 95% of the time, whether the population is 50 thousand or 50 million. Like tasting soup: one spoonful tells you about the whole pot, **if it's well stirred**.`,
-            },
-            {
               type: 'explain',
               title: 'Margin of error',
               body: r`For a poll of $n$ random people, the 95% **margin of error** on a percentage is roughly
@@ -349,6 +336,17 @@ $$\pm \frac{1}{\sqrt{n}}$$
                 points: [{ x: (p) => p.n, y: (p) => 1 / Math.sqrt(p.n), color: 'teal' }],
                 readout: (p) => r`$n = ${p.n}$: margin of error $\approx \pm ${f1(100 / Math.sqrt(p.n))}$ points`,
               },
+            },
+            {
+              type: 'mcq',
+              title: 'Asking a few',
+              prompt: 'A poll asks 1000 randomly chosen voters out of 50 million. Can that tell you anything reliable about all 50 million?',
+              choices: [
+                { t: 'Yes, within a few percentage points, if the sample is truly random', ok: true },
+                { t: 'No: 1000 is a tiny fraction of 50 million', why: 'Surprisingly, the size of the population barely matters. What counts is the sample size, and whether it is random.' },
+                { t: 'Only if they ask at least 1 million people', why: 'A random 1000 is already accurate to about ±3 points.' },
+              ],
+              explain: r`A random sample of 1000 pins down the true percentage to within about ±3 points, 95% of the time, whether the population is 50 thousand or 50 million. Like tasting soup: one spoonful tells you about the whole pot, **if it's well stirred**.`,
             },
             {
               type: 'numeric',
@@ -675,18 +673,6 @@ A **box plot** draws the box from $Q_1$ to $Q_3$, a line at the median, and whis
           summary: 'When the data you see isn’t the whole story',
           icon: 'question',
           steps: [
-            {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'The returning planes',
-              prompt: r`In World War II, analysts studied bombers returning from missions and marked where they'd been hit by bullets. Most holes were in the wings and fuselage, few in the engines. Where should extra armour go?`,
-              choices: [
-                { t: 'On the engines: planes hit there mostly didn’t come back to be counted', ok: true },
-                { t: 'On the wings and fuselage, where the holes are', why: 'Those planes survived their hits. The missing data is from planes that didn’t return.' },
-                { t: 'Evenly everywhere', why: 'The pattern of holes is informative, just not in the obvious way.' },
-              ],
-              explain: r`The statistician Abraham Wald pointed out that the sample only contained **survivors**. Holes in returning planes show where a plane can be hit and still fly home. This is **survivorship bias**: drawing conclusions from the examples that made it through a filter.`,
-            },
             { /*anim:statistics*/
               type: 'explain',
               kicker: 'Explore',
@@ -709,6 +695,17 @@ A **box plot** draws the box from $Q_1$ to $Q_3$, a line at the median, and whis
                 readout: (p) => { const n = Math.min(70, Math.floor(p.t)), back = PLANE_HITS.slice(0, n).filter((pl) => !pl.lost).length; return `planes sent: ${n} · came back: ${back} · holes recorded: ${4 * back}`; },
               },
               after: r`The returning planes are riddled with holes on the wings, body and tail, and almost none on the engines or cockpit. It's tempting to add armour where the holes are. The statistician Abraham Wald pointed out the opposite: planes **were** hit on the engines just as often, but those planes never came back to be counted. The missing holes mark exactly where armour is needed. That's **survivorship bias**: studying only the survivors.`,
+            },
+            {
+              type: 'mcq',
+              title: 'The returning planes',
+              prompt: r`In World War II, analysts studied bombers returning from missions and marked where they'd been hit by bullets. Most holes were in the wings and fuselage, few in the engines. Where should extra armour go?`,
+              choices: [
+                { t: 'On the engines: planes hit there mostly didn’t come back to be counted', ok: true },
+                { t: 'On the wings and fuselage, where the holes are', why: 'Those planes survived their hits. The missing data is from planes that didn’t return.' },
+                { t: 'Evenly everywhere', why: 'The pattern of holes is informative, just not in the obvious way.' },
+              ],
+              explain: r`The statistician Abraham Wald pointed out that the sample only contained **survivors**. Holes in returning planes show where a plane can be hit and still fly home. This is **survivorship bias**: drawing conclusions from the examples that made it through a filter.`,
             },
             {
               type: 'mcq',

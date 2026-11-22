@@ -62,8 +62,16 @@ export default {
           icon: 'bolt',
           steps: [
             {
+              type: 'explain',
+              title: 'Momentum',
+              body: r`**Momentum** is
+$$p = m\,v$$
+measured in kg·m/s. Like velocity, it has a **direction**: in one dimension, the sign tells you which way.
+
+Newton originally wrote his second law in terms of momentum: the net force equals the rate of change of momentum, $F = \frac{\Delta p}{\Delta t}$. For a constant mass, this is the same as $F = ma$.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Harder to stop',
               prompt: 'Which is harder to stop: a 1500 kg car rolling at 2 m/s, or a 0.06 kg tennis ball served at 50 m/s?',
               choices: [
@@ -72,15 +80,6 @@ export default {
                 { t: 'They’re equally hard to stop', why: 'Compare mass × velocity for each.' },
               ],
               explain: r`What matters is **momentum**, mass times velocity. The slow car has 1000 times the momentum of the fast ball.`,
-            },
-            {
-              type: 'explain',
-              title: 'Momentum',
-              body: r`**Momentum** is
-$$p = m\,v$$
-measured in kg·m/s. Like velocity, it has a **direction**: in one dimension, the sign tells you which way.
-
-Newton originally wrote his second law in terms of momentum: the net force equals the rate of change of momentum, $F = \frac{\Delta p}{\Delta t}$. For a constant mass, this is the same as $F = ma$.`,
             },
             {
               type: 'numeric',
@@ -165,19 +164,6 @@ That's the idea behind airbags, crumple zones, bending your knees when you land,
           icon: 'layers',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Push apart',
-              body: r`Two skaters stand still on frictionless ice, then push off each other. One has twice the mass of the other.`,
-              prompt: 'How do their speeds compare afterwards?',
-              choices: [
-                { t: 'The lighter skater moves twice as fast', ok: true },
-                { t: 'They move at the same speed', why: 'They get equal and opposite pushes (third law), so equal and opposite momenta, but different masses.' },
-                { t: 'The heavier skater moves faster', why: 'The same push gives the lighter skater a bigger velocity.' },
-              ],
-              explain: r`They push on each other with equal and opposite forces for the same time, so they get equal and opposite momenta: $m v_1 = 2m\,v_2$, which means $v_1 = 2v_2$. Their total momentum was zero before, and it's still zero after.`,
-            },
-            {
               type: 'explain',
               title: 'Conservation of momentum',
               body: r`::: key
@@ -187,6 +173,18 @@ If no outside force acts on a system, its total momentum stays constant.
 Why? Inside the system, forces come in third-law pairs. Every push one part gets, another part gets in the opposite direction, for exactly the same time. Their momentum changes cancel.
 
 This law holds even when energy seems to vanish into heat or sound. It's one of the most fundamental laws in physics.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Push apart',
+              body: r`Two skaters stand still on frictionless ice, then push off each other. One has twice the mass of the other.`,
+              prompt: 'How do their speeds compare afterwards?',
+              choices: [
+                { t: 'The lighter skater moves twice as fast', ok: true },
+                { t: 'They move at the same speed', why: 'They get equal and opposite pushes (third law), so equal and opposite momenta, but different masses.' },
+                { t: 'The heavier skater moves faster', why: 'The same push gives the lighter skater a bigger velocity.' },
+              ],
+              explain: r`They push on each other with equal and opposite forces for the same time, so they get equal and opposite momenta: $m v_1 = 2m\,v_2$, which means $v_1 = 2v_2$. Their total momentum was zero before, and it's still zero after.`,
             },
             {
               type: 'explain',

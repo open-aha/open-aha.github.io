@@ -435,6 +435,7 @@ and the day after's are $xP^2$. Matrix multiplication adds up all the paths auto
               answer: 0.75,
               tol: 0.001,
               wrong: [{ v: 0.9, why: r`That's one transition. Balance the flows: $\pi_S \times 0.1 = \pi_R \times 0.3$.` }, { v: 0.6, why: r`Solve $\pi_S = 0.9\pi_S + 0.3(1 - \pi_S)$.` }],
+              hint: r`Do what you did on the last slide: find the chance of sun $x$ that stays the same from one day to the next. Tomorrow’s chance is $0.9x + 0.3(1 - x)$; set it equal to $x$ and solve.`,
               explain: r`In the long run, the flow from sun to rain must balance the flow from rain to sun: $0.1\,\pi_S = 0.3\,\pi_R$. So $\pi_S = 3\pi_R$, giving $\pi_S = \frac34$. For a two-state chain, $\pi_S = \frac{a}{a + b}$ where $a$ = P(rain → sun) and $b$ = P(sun → rain).`,
             },
             {

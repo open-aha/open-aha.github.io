@@ -83,7 +83,9 @@ This puzzle is named after Heinrich Olbers (1823), though Kepler and others rais
             {
               type: 'mcq',
               title: 'Shells of stars',
+              body: r`Light from a star spreads out over a growing sphere. A sphere twice as big has **4 times** the area, so a star twice as far away looks **4 times** dimmer. Brightness falls as $\frac{1}{r^2}$.`,
               prompt: r`Divide space into thin shells around us, all equally thick. A shell twice as far away looks dimmer star-by-star. How does its **total** light compare with a nearer shell?`,
+              hint: r`A shell's area is $4\pi r^2$. Double $r$ and the shell has 4 times the area, so (with stars spread evenly) it holds 4 times as many stars. Each one is 4 times dimmer. What is the total?`,
               choices: [
                 { t: 'The same: each star is 4× dimmer, but the shell holds 4× as many stars', ok: true },
                 { t: 'A quarter as much', why: 'Each star is a quarter as bright, but the shell’s area (and number of stars) grows as r², which cancels exactly.' },

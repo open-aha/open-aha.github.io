@@ -169,18 +169,6 @@ export default {
           icon: 'eye',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Full-length mirror',
-              prompt: 'What is the shortest wall mirror in which you can see your whole body, from head to toe?',
-              choices: [
-                { t: 'Half your height', ok: true },
-                { t: 'Your full height', why: 'Surprisingly, you need only half. Light from your feet reflects off the mirror halfway between your eyes and your feet.' },
-                { t: 'It depends on how far away you stand', why: 'Strangely, it doesn’t! Stepping back makes your image smaller, but it also shrinks the part of the mirror you use, by the same amount.' },
-              ],
-              explain: r`Light from your toes reaches your eyes by bouncing off the mirror at the point halfway (in height) between your eyes and your toes. The same goes for the top of your head. So the mirror only needs to span half your height, wherever you stand.`,
-            },
-            {
               type: 'explain',
               title: 'The law of reflection',
               body: r`A ray hitting a mirror bounces off at the **same angle** it arrived at. Both angles are measured from the **normal**, the line perpendicular to the surface:
@@ -200,6 +188,18 @@ $$\theta_\text{in} = \theta_\text{out}$$`,
                   ];
                 },
               },
+            },
+            {
+              type: 'mcq',
+              title: 'Full-length mirror',
+              prompt: 'What is the shortest wall mirror in which you can see your whole body, from head to toe?',
+              choices: [
+                { t: 'Half your height', ok: true },
+                { t: 'Your full height', why: 'Surprisingly, you need only half. Light from your feet reflects off the mirror halfway between your eyes and your feet.' },
+                { t: 'It depends on how far away you stand', why: 'Strangely, it doesn’t! Stepping back makes your image smaller, but it also shrinks the part of the mirror you use, by the same amount.' },
+              ],
+              hint: 'Equal angles mean light from your toes bounces off the mirror at the height halfway between your toes and your eyes. Light from the top of your head bounces halfway between your head and your eyes. How far apart are those two points?',
+              explain: r`Light from your toes reaches your eyes by bouncing off the mirror at the point halfway (in height) between your eyes and your toes. The same goes for the top of your head. So the mirror only needs to span half your height, wherever you stand.`,
             },
             {
               type: 'numeric',
@@ -304,8 +304,15 @@ $$\theta_\text{in} = \theta_\text{out}$$`,
           icon: 'pencil',
           steps: [
             {
+              type: 'explain',
+              kicker: 'Explore',
+              title: 'Into the glass',
+              body: r`Light goes from air (top) into a material with refractive index $n_2$ (bottom). Change the angle and the material.`,
+              widget: refraction({ angle: 45 }),
+              after: r`Going into a denser material (a bigger $n$), the ray bends **toward** the normal. Head-on ($\theta_1 = 0$), it doesn't bend at all.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Bent straw',
               prompt: 'A straw in a glass of water looks broken at the water’s surface. Why?',
               choices: [
@@ -314,14 +321,6 @@ $$\theta_\text{in} = \theta_\text{out}$$`,
                 { t: 'The straw really bends', why: 'Pull it out: it’s perfectly straight.' },
               ],
               explain: r`Light travels more slowly in water than in air, and it **bends** as it crosses the boundary. Your brain assumes light travels in straight lines, so it places the underwater part of the straw in the wrong spot.`,
-            },
-            {
-              type: 'explain',
-              kicker: 'Explore',
-              title: 'Into the glass',
-              body: r`Light goes from air (top) into a material with refractive index $n_2$ (bottom). Change the angle and the material.`,
-              widget: refraction({ angle: 45 }),
-              after: r`Going into a denser material (a bigger $n$), the ray bends **toward** the normal. Head-on ($\theta_1 = 0$), it doesn't bend at all.`,
             },
             {
               type: 'explain',
@@ -516,8 +515,15 @@ It only happens going from a slower material to a faster one (from a larger $n$ 
           icon: 'eye',
           steps: [
             {
+              type: 'explain',
+              kicker: 'Explore',
+              title: 'Ray diagrams',
+              body: r`Two easy rays locate any image: one travelling **parallel** to the axis (it bends through the far focal point F), and one through the **centre** of the lens (it goes straight on). Where they meet, an image forms. Move the {teal:object}.`,
+              widget: lensDiagram({ dO: 6, f: 2 }),
+              after: r`Far away: a small, upside-down **real** image (light really converges there, so you could catch it on a screen). Closer than F: the rays spread out, and you see an upright, bigger **virtual** image. That's a magnifying glass.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Burning point',
               prompt: 'A magnifying glass held in sunlight can focus the light to a bright dot. Why there?',
               choices: [
@@ -526,14 +532,6 @@ It only happens going from a slower material to a faster one (from a larger $n$ 
                 { t: 'The glass gets hot', why: 'The glass stays cool. The heat comes from all the light concentrated in one spot.' },
               ],
               explain: r`A **converging** lens is thicker in the middle. Refraction at its curved surfaces bends parallel rays inward so they meet at the **focal point**, a distance $f$ (the **focal length**) from the lens.`,
-            },
-            {
-              type: 'explain',
-              kicker: 'Explore',
-              title: 'Ray diagrams',
-              body: r`Two easy rays locate any image: one travelling **parallel** to the axis (it bends through the far focal point F), and one through the **centre** of the lens (it goes straight on). Where they meet, an image forms. Move the {teal:object}.`,
-              widget: lensDiagram({ dO: 6, f: 2 }),
-              after: r`Far away: a small, upside-down **real** image (light really converges there, so you could catch it on a screen). Closer than F: the rays spread out, and you see an upright, bigger **virtual** image. That's a magnifying glass.`,
             },
             {
               type: 'explain',
@@ -585,18 +583,6 @@ and the magnification is $m = -\frac{d_i}{d_o}$. A negative $m$ means the image 
           icon: 'sparkle',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Newton’s prism',
-              prompt: 'In 1666, Isaac Newton passed sunlight through a glass prism and saw a band of rainbow colours. What did he conclude?',
-              choices: [
-                { t: 'White light is a mixture of all the colours', ok: true },
-                { t: 'The glass added colour to the light', why: 'Newton showed this was wrong: a second prism could recombine the colours back into white light.' },
-                { t: 'Sunlight is secretly red', why: 'All the colours were there, and they recombine into white.' },
-              ],
-              explain: r`Newton showed that white light is a **mixture** of colours, and that the prism just separates them. A second, upside-down prism merges them back into white.`,
-            },
-            {
               type: 'explain',
               title: 'Colour is wavelength',
               body: r`Light is a wave, and its colour is set by its **wavelength**. Visible light runs from about **700 nm (red)** down to about **400 nm (violet)**, where 1 nm is a billionth of a metre.
@@ -616,6 +602,17 @@ Glass has a slightly different refractive index for each wavelength: violet bend
                   return els;
                 },
               },
+            },
+            {
+              type: 'mcq',
+              title: 'Newton’s prism',
+              prompt: 'In 1666, Isaac Newton passed sunlight through a glass prism and saw a band of rainbow colours. What did he conclude?',
+              choices: [
+                { t: 'White light is a mixture of all the colours', ok: true },
+                { t: 'The glass added colour to the light', why: 'Newton showed this was wrong: a second prism could recombine the colours back into white light.' },
+                { t: 'Sunlight is secretly red', why: 'All the colours were there, and they recombine into white.' },
+              ],
+              explain: r`Newton showed that white light is a **mixture** of colours, and that the prism just separates them. A second, upside-down prism merges them back into white.`,
             },
             {
               type: 'mcq',

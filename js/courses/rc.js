@@ -304,6 +304,16 @@ large at low frequencies, small at high frequencies.`,
           icon: 'hand',
           steps: [
             {
+              type: 'explain',
+              title: 'What a capacitor can do',
+              body: r`A capacitor is two conductors close together, separated by an insulator. Four facts explain almost every use:
+
+- **It stores charge**: $Q = CV$. Like a small water tank, it can fill up while the supply is high and give charge back while the supply dips.
+- **It stores energy**: $E = \tfrac12 CV^2$, and it can release that energy very quickly. (The next lesson shows where the $\tfrac12$ comes from.)
+- **It takes time to fill and empty**: through a resistor $R$, the voltage changes on a time scale of $RC$, the **time constant**. While charging, the voltage reaches $1 - e^{-t/RC}$ of its final value after time $t$.
+- **Its capacitance depends on its surroundings.** Bring another conductor close, even a finger, and the capacitance changes, which electronics can measure.`,
+            },
+            {
               type: 'mcq',
               title: 'Smoothing',
               prompt: r`A phone charger converts mains AC into DC. After rectifying, the voltage still has bumps 100 or 120 times per second. Why is a large capacitor added?`,
@@ -312,6 +322,7 @@ large at low frequencies, small at high frequencies.`,
                 { t: 'It raises the voltage', why: 'It doesn’t boost the voltage. It acts as a short-term reservoir between peaks.' },
                 { t: 'It converts AC to DC by itself', why: 'Diodes do the rectifying. The capacitor smooths what’s left.' },
               ],
+              hint: 'A charged capacitor is a small store of charge. The voltage peaks 100 or 120 times a second and dips in between. What could the store do during the dips?',
               explain: r`The capacitor acts like a water tower: it fills at each peak and drains a little between them. The larger $RC$ is compared with the gap between peaks, the smaller the leftover "ripple".`,
             },
             {
@@ -323,6 +334,7 @@ large at low frequencies, small at high frequencies.`,
                 { t: 'It detects the pressure of your finger', why: 'That’s how old resistive screens worked. Modern screens respond even to a feather-light touch, because they sense capacitance.' },
                 { t: 'It detects the heat of your finger', why: 'Heat isn’t involved. That’s why a gloved finger doesn’t work but a special conductive stylus does.' },
               ],
+              hint: 'Your body conducts electricity, a bit like a metal plate. A capacitor is two conductors close together. What would bringing another conductor (your finger) near one of them change?',
               explain: r`A fine grid of transparent electrodes forms many tiny capacitors. Your body is a conductor, so a nearby finger alters the electric field and the measured capacitance at that spot. The phone scans the grid many times per second to locate multiple fingers. It's also why touchscreens don't respond to ordinary gloves.`,
             },
             {

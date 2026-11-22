@@ -106,18 +106,6 @@ export default {
           icon: 'layers',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Two answers?',
-              prompt: r`What is $2 + 3 \times 4$?`,
-              choices: [
-                { t: '14', ok: true },
-                { t: '20', why: 'That adds first: (2 + 3) × 4. By convention, multiplication is done before addition.' },
-                { t: '24', why: 'There’s no way to combine these numbers to get 24 with one + and one ×.' },
-              ],
-              explain: r`Multiplication comes before addition: $3 \times 4 = 12$, then $2 + 12 = 14$. Reading strictly left to right would give 20. Both are reasonable, so mathematicians agreed on a **convention** so that every expression has exactly one meaning.`,
-            },
-            {
               type: 'explain',
               title: 'The agreed order',
               body: r`To work out an expression:
@@ -129,6 +117,17 @@ export default {
 Many people remember this as **BIDMAS** or **PEMDAS**. Watch out for one trap: multiplication does **not** come before division. They have equal rank and are done in the order they appear, left to right. The same goes for addition and subtraction.
 
 $$20 - 6 \div 2 \times 3 = 20 - 3 \times 3 = 20 - 9 = 11$$`,
+            },
+            {
+              type: 'mcq',
+              title: 'Two answers?',
+              prompt: r`What is $2 + 3 \times 4$?`,
+              choices: [
+                { t: '14', ok: true },
+                { t: '20', why: 'That adds first: (2 + 3) × 4. By convention, multiplication is done before addition.' },
+                { t: '24', why: 'There’s no way to combine these numbers to get 24 with one + and one ×.' },
+              ],
+              explain: r`Multiplication comes before addition: $3 \times 4 = 12$, then $2 + 12 = 14$. Reading strictly left to right would give 20. Both are reasonable, so mathematicians agreed on a **convention** so that every expression has exactly one meaning.`,
             },
             {
               type: 'numeric',
@@ -173,6 +172,7 @@ $$20 - 6 \div 2 \times 3 = 20 - 3 \times 3 = 20 - 9 = 11$$`,
                 { t: r`$9$`, why: r`That's $(-3)^2$. Without brackets, the power applies only to the 3, and the minus sign is applied afterwards.` },
                 { t: r`$-6$`, why: r`Squaring means multiplying by itself, not doubling.` },
               ],
+              hint: r`Powers come before almost everything, including a minus sign written in front. So square the 3 first, then apply the minus.`,
               explain: r`The power binds more tightly than the minus sign: $-3^2 = -(3^2) = -9$. Calculators and spreadsheets don't all agree on this one (some spreadsheets give 9!), which is a good reason to write brackets whenever there's any doubt.`,
             },
             {

@@ -132,20 +132,6 @@ export default {
           icon: 'sparkle',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Perfect dice',
-              prompt: 'A “fair” die has identical regular faces, with the same number meeting at every corner. Which of these numbers of faces is possible for such a die?',
-              cols: 2,
-              choices: [
-                { t: '20', ok: true },
-                { t: '10', why: 'A 10-sided die exists, but its faces aren’t regular polygons. Only 5 perfectly regular solids exist: 4, 6, 8, 12 and 20 faces.' },
-                { t: '7', why: 'There’s no perfectly regular solid with 7 faces.' },
-                { t: '16', why: 'There’s no perfectly regular solid with 16 faces.' },
-              ],
-              explain: r`Only five convex solids have identical regular polygon faces with the same number meeting at each corner: the **Platonic solids**, with 4, 6, 8, 12 and 20 faces. Tabletop gamers know them all as dice.`,
-            },
-            {
               type: 'explain',
               kicker: 'Explore',
               title: 'The five solids',
@@ -171,6 +157,19 @@ export default {
                 },
                 readout: (p) => { const { V, E } = SOLIDS[p.k]; const F = FACES[NAMES[p.k]]; return r`${NAMES[p.k]}: $V = ${V.length}$, $E = ${E.length}$, $F = ${F}$`; },
               },
+            },
+            {
+              type: 'mcq',
+              title: 'Perfect dice',
+              prompt: 'A “fair” die has identical regular faces, with the same number meeting at every corner. Which of these numbers of faces is possible for such a die?',
+              cols: 2,
+              choices: [
+                { t: '20', ok: true },
+                { t: '10', why: 'A 10-sided die exists, but its faces aren’t regular polygons. Only 5 perfectly regular solids exist: 4, 6, 8, 12 and 20 faces.' },
+                { t: '7', why: 'There’s no perfectly regular solid with 7 faces.' },
+                { t: '16', why: 'There’s no perfectly regular solid with 16 faces.' },
+              ],
+              explain: r`Only five convex solids have identical regular polygon faces with the same number meeting at each corner: the **Platonic solids**, with 4, 6, 8, 12 and 20 faces. Tabletop gamers know them all as dice.`,
             },
             {
               type: 'mcq',
@@ -333,6 +332,7 @@ Euler noticed this in 1750. It holds for **every** convex polyhedron: a prism, a
               unit: r`$\times\,\pi$ cm³`,
               answer: 90,
               wrong: [{ v: 30, why: r`$V = \pi r^2 h = \pi \times 9 \times 10$. Remember to square the radius.` }, { v: 60, why: r`Square the radius: $3^2 = 9$, not 6.` }],
+              hint: r`A cylinder is a stack of identical circles, so its volume is (area of the circle) × (height) $= \pi r^2 h$.`,
               explain: r`A cylinder is a stack of circles: $V = \pi r^2 h = \pi \times 9 \times 10 = 90\pi \approx 283$ cm³.`,
             },
             {
@@ -456,6 +456,7 @@ Using Cavalieri's principle: at every height, a slice of the hemisphere has the 
                 { t: 'A circle', why: 'A flat cut through flat faces always gives straight sides.' },
                 { t: 'A pentagon', why: 'The cut crosses only the three faces meeting at the corner, so it has three sides.' },
               ],
+              hint: 'Three faces of the cube meet at a corner. A flat cut crosses each of those faces in one straight line. How many straight sides does the new face have?',
               explain: r`Three faces meet at the corner, and the cut crosses each of them in a straight line: a triangle. In general, each side of a cross-section is where the plane crosses one face of the solid.`,
             },
             {
@@ -494,6 +495,7 @@ Using Cavalieri's principle: at every height, a slice of the hemisphere has the 
                 { t: 'No', ok: true },
                 { t: 'Yes, at the right angle', why: 'Each side of the slice lies in a different face of the cube, and a cube has only 6 faces.' },
               ],
+              hint: 'Each side of the slice is the line where the plane crosses one face of the cube, and a flat plane can cross a flat face at most once. How many faces does a cube have?',
               explain: r`A plane meets each flat face in at most one straight segment, so every side of the slice comes from a different face. A cube has 6 faces, so 6 sides is the maximum. A dodecahedron, with 12 faces, can be sliced into a decagon.`,
             },
             {

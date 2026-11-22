@@ -587,6 +587,17 @@ $$(a^2 + b^2)(c^2 + d^2) = (ac - bd)^2 + (ad + bc)^2 = (ac + bd)^2 + (ad - bc)^2
           icon: 'check',
           steps: [
             {
+              type: 'explain',
+              title: 'Two ways to test a number',
+              body: r`**Trial division.** Try dividing $n$ by smaller numbers. You can stop at $\sqrt n$: if $n = a \times b$, the two factors can't both be bigger than $\sqrt n$, or their product would be bigger than $n$. So any factor pair has one member at most $\sqrt n$. For example, $\sqrt{91} \approx 9.5$, so trying 2 to 9 is enough, and 7 works: $91 = 7 \times 13$.
+
+That's fine for small numbers, but hopeless for numbers with hundreds of digits.
+
+**Fermat's test.** Fermat's little theorem says: if $p$ is prime, then $a^{p-1}$ leaves remainder **1** when divided by $p$ (for any $a$ that isn't a multiple of $p$). Check it with $p = 7$, $a = 2$: $2^6 = 64 = 9 \times 7 + 1$. ✓
+
+So if $a^{n-1}$ does **not** leave remainder 1, $n$ is certainly composite. But if it does, $n$ is only *probably* prime: a few composites pass too. Such a composite is a **pseudoprime**, and the base $a$ that let it through is called a **liar**.`,
+            },
+            {
               type: 'numeric',
               title: 'Trial division',
               prompt: r`To prove that $10{,}403$ is prime (or not) by trial division, you only need to try divisors up to $\sqrt{10{,}403} \approx 101.99$. What is the largest whole number you'd need to try?`,

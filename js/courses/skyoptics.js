@@ -305,6 +305,19 @@ Between the two bows, the sky is noticeably darker. No light from one or two ref
           icon: 'eye',
           steps: [
             {
+              type: 'explain',
+              kicker: 'Explore',
+              title: 'Rays that turn back up',
+              body: r`Air just above a hot road is thinner, so light bends **upward** as it skims the road. Trace rays from an eye 1.5 m up, looking down the road at small angles (the height is stretched hugely). Turn up the heating.`,
+              widget: {
+                kind: 'graph', xmin: 0, xmax: 300, ymin: 0, ymax: 3, grid: false, height: 260, axes: { xlabel: 'distance along road (m)', ylabel: 'height (m)', xticks: 50, yticks: 1 },
+                params: { k: { min: 0, max: 3, step: 0.05, value: 1, label: 'heating (bending)', color: 'coral', format: (v) => v.toFixed(2) } },
+                extra: ({ plot, p, s }) => { const out = [], K = p.k * 1e-4; for (let deg = 0.2; deg <= 1.81; deg += 0.2) { const a = Math.tan((deg * Math.PI) / 180); let d = '', hit = false; for (let x = 0; x <= 300; x += 2) { const y = 1.5 - a * x + 0.5 * K * x * x; if (y < 0) { hit = true; break; } if (y > 3) break; d += (d ? 'L' : 'M') + plot.X(x).toFixed(1) + ' ' + plot.Y(y).toFixed(1); } out.push(s('path', { d, fill: 'none', stroke: hit ? 'var(--amber)' : 'var(--blue)', 'stroke-width': 2 })); } out.push(s('circle', { cx: plot.X(0), cy: plot.Y(1.5), r: 6, class: 'fl-ink' })); return out; },
+                readout: (p) => { if (p.k === 0) return 'no bending: every downward ray hits the road (amber)'; const ac = Math.sqrt(2 * p.k * 1e-4 * 1.5); return `rays aimed less than **${((ac * 180) / Math.PI).toFixed(2)}°** down curve back up to the sky (blue) · “water” appears from about ${(1.5 / ac).toFixed(0)} m away`; },
+              },
+              after: r`A blue ray started downward but ended up in the sky, so when you look down along it you see sky, apparently lying on the road: it looks like a puddle. The hotter the road, the steeper the angles that turn back, and the nearer the “water” appears. Mirage water always recedes as you approach, because it is really just the sky.`,
+            },
+            {
               type: 'mcq',
               title: 'Water on the road',
               prompt: r`On a hot day, a road ahead seems to have shimmering pools of water that vanish as you approach. What are you actually seeing?`,
@@ -324,6 +337,7 @@ Between the two bows, the sky is noticeably darker. No light from one or two ref
                 { t: 'Reflections from the clouds', why: 'Clouds don’t reflect like mirrors. The air’s temperature layers bend the light.' },
                 { t: 'An inferior mirage, like a hot road', why: 'Inferior mirages appear below the object; here the air near the surface is colder, not hotter.' },
               ],
+              hint: 'Light bends towards colder, denser air, the opposite of the hot road. Over a cold sea the dense air is at the bottom, so light from a distant ship curves downwards on its way to you. Looking back along that curved ray, where does the ship seem to be?',
               explain: r`When cold, dense air lies under warm air, light curves downward, following the Earth's curve, and objects beyond the horizon can come into view. Complex, shifting versions are called **Fata Morgana**, after the sorceress said to conjure castles in the air.`,
             },
             {
@@ -345,19 +359,6 @@ Between the two bows, the sky is noticeably darker. No light from one or two ref
                 { t: 'Nothing: the effect is too small to notice', why: 'Half a degree is about the whole width of the Sun, which adds a couple of minutes of daylight.' },
               ],
               explain: r`Refraction lifts the Sun's image by about its own diameter, so it stays visible a few minutes longer than it otherwise would. Because the bottom edge is lifted more than the top, the setting Sun also looks **squashed**. And in very clear air, the last sliver can flash green: the famous green flash.`,
-            },
-            {
-              type: 'explain',
-              kicker: 'Explore',
-              title: 'Rays that turn back up',
-              body: r`Air just above a hot road is thinner, so light bends **upward** as it skims the road. Trace rays from an eye 1.5 m up, looking down the road at small angles (the height is stretched hugely). Turn up the heating.`,
-              widget: {
-                kind: 'graph', xmin: 0, xmax: 300, ymin: 0, ymax: 3, grid: false, height: 260, axes: { xlabel: 'distance along road (m)', ylabel: 'height (m)', xticks: 50, yticks: 1 },
-                params: { k: { min: 0, max: 3, step: 0.05, value: 1, label: 'heating (bending)', color: 'coral', format: (v) => v.toFixed(2) } },
-                extra: ({ plot, p, s }) => { const out = [], K = p.k * 1e-4; for (let deg = 0.2; deg <= 1.81; deg += 0.2) { const a = Math.tan((deg * Math.PI) / 180); let d = '', hit = false; for (let x = 0; x <= 300; x += 2) { const y = 1.5 - a * x + 0.5 * K * x * x; if (y < 0) { hit = true; break; } if (y > 3) break; d += (d ? 'L' : 'M') + plot.X(x).toFixed(1) + ' ' + plot.Y(y).toFixed(1); } out.push(s('path', { d, fill: 'none', stroke: hit ? 'var(--amber)' : 'var(--blue)', 'stroke-width': 2 })); } out.push(s('circle', { cx: plot.X(0), cy: plot.Y(1.5), r: 6, class: 'fl-ink' })); return out; },
-                readout: (p) => { if (p.k === 0) return 'no bending: every downward ray hits the road (amber)'; const ac = Math.sqrt(2 * p.k * 1e-4 * 1.5); return `rays aimed less than **${((ac * 180) / Math.PI).toFixed(2)}°** down curve back up to the sky (blue) · “water” appears from about ${(1.5 / ac).toFixed(0)} m away`; },
-              },
-              after: r`A blue ray started downward but ended up in the sky, so when you look down along it you see sky, apparently lying on the road: it looks like a puddle. The hotter the road, the steeper the angles that turn back, and the nearer the “water” appears. Mirage water always recedes as you approach, because it is really just the sky.`,
             },
             {
               type: 'mcq',

@@ -516,8 +516,16 @@ Used as on/off switches, transistors build the logic gates of the Digital Logic 
           icon: 'sun',
           steps: [
             {
+              type: 'explain',
+              title: 'Light in, current out',
+              body: r`Three ideas from earlier lessons make a solar cell:
+
+- **Photons and the band gap.** A photon of wavelength $\lambda$ carries $E \approx \frac{1240}{\lambda\,[\text{nm}]}$ eV. If $E$ is bigger than silicon's band gap (1.1 eV), it lifts an electron into the conduction band and leaves a **hole** behind. Any energy beyond 1.1 eV is shaken off as heat. A photon with less than 1.1 eV can't free an electron at all, and passes through.
+- **The junction's built-in field.** Where p-type meets n-type silicon, an electric field sits across the junction. It pushes freed electrons towards the n side and holes towards the p side, so they can't simply recombine. Connect a wire and they flow round the circuit: a current made by light.
+- **Power and efficiency.** Electrical power is $P = IV$. A panel's **efficiency** is the electrical power out divided by the power of the sunlight falling on it.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'A diode in sunlight',
               prompt: 'A solar cell is a large p–n junction. When sunlight hits it, what makes a current flow?',
               choices: [
@@ -525,6 +533,7 @@ Used as on/off switches, transistors build the logic gates of the Digital Logic 
                 { t: 'The light heats the cell, and heat makes current', why: 'Heat actually lowers a solar cell’s output. The current comes from photons freeing charges.' },
                 { t: 'Sunlight contains electric current', why: 'Light carries energy in photons; the cell turns that energy into separated charges.' },
               ],
+              hint: 'From the earlier lessons: a photon with enough energy lifts an electron across the band gap, leaving a hole behind. What does the junction’s built-in electric field then do to that electron and that hole?',
               explain: r`A photon with more energy than the band gap lifts an electron into the conduction band, leaving a hole. Near the junction, the built-in electric field drives the electron to the n side and the hole to the p side. Connect a wire and they flow round to meet again: a current driven by light, the **photovoltaic effect**.`,
             },
             {
@@ -562,6 +571,7 @@ Used as on/off switches, transistors build the logic gates of the Digital Logic 
                 { t: 'Silicon reflects two-thirds of all light', why: 'Anti-reflection coatings cut reflection to a few per cent. The real limit is the band gap.' },
                 { t: 'Electricity always loses two-thirds in wires', why: 'Wiring losses are small. The fundamental limit comes from how photons interact with the band gap.' },
               ],
+              hint: 'Silicon’s band gap is 1.1 eV. What happens to a photon with less energy than that? And a 3 eV blue photon still frees only one electron: where does its extra energy go?',
               explain: r`Infrared photons with less than 1.1 eV pass straight through. A blue photon with 3 eV still produces just one electron–hole pair, and the extra 1.9 eV becomes heat. Balancing these losses gives the **Shockley–Queisser limit**, about 33% for a single junction. Stacking cells with different band gaps (multi-junction cells, used on satellites) has reached over 47%.`,
             },
             {
@@ -598,8 +608,18 @@ Used as on/off switches, transistors build the logic gates of the Digital Logic 
           icon: 'bolt',
           steps: [
             {
+              type: 'explain',
+              title: 'Doubling, again and again',
+              body: r`If something **doubles** every $T$ years, then after $t$ years it has doubled $\frac{t}{T}$ times, and grown by a factor of
+$$2^{t/T}$$
+Doubling every 3 years for 12 years is 4 doublings: $2^4 = 16$ times bigger. Growth like this is **exponential**. On a chart with a logarithmic scale, where each step up multiplies by 10, it shows up as a straight line.
+
+Packing more transistors onto the same chip means making each one smaller. Area and width are linked: shrink a square's width by a factor $k$ and its area shrinks by $k^2$.
+
+Shrinking can't go on for ever. A silicon atom is about 0.2 nm across, and very thin insulating layers start to leak, because electrons can **tunnel** through barriers only a few atoms thick (a quantum effect from the Quantum Physics course).`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Gordon Moore’s guess',
               prompt: r`In 1965, Gordon Moore (later a founder of Intel) noticed that the number of transistors on a chip was doubling at a regular pace. In 1975 he revised his prediction to doubling about every two years. Over 50 years, how many doublings is that?`,
               choices: [
@@ -632,6 +652,7 @@ Used as on/off switches, transistors build the logic gates of the Digital Logic 
               answer: 1 / Math.SQRT2,
               tol: 0.001,
               wrong: [{ v: 0.5, why: r`Area goes as width squared, so halving the area shrinks the width by $\frac{1}{\sqrt2}$.` }],
+              hint: r`A square transistor’s area is width × width. If the area is multiplied by $\frac12$, the width is multiplied by the number whose square is $\frac12$.`,
               explain: r`Half the area means $\frac{1}{\sqrt2} \approx 0.707$ of the width: about 30% narrower every two years. Today's smallest features are only a few dozen atoms across, which is why Moore's law has slowed and chips now grow by stacking transistors in 3D and packaging several chips together.`,
             },
             {
@@ -643,6 +664,7 @@ Used as on/off switches, transistors build the logic gates of the Digital Logic 
                 { t: 'Smaller transistors are always slower', why: 'Smaller transistors have generally been faster. The problems are quantum leakage and atomic size.' },
                 { t: 'Silicon becomes radioactive when small', why: 'Size doesn’t make silicon radioactive. Quantum tunnelling and the size of atoms are the real limits.' },
               ],
+              hint: 'A silicon atom is about 0.2 nm across, so how many atoms wide is a 5 nm feature? And recall tunnelling from Quantum Physics: what can electrons do when a barrier is very thin?',
               explain: r`A silicon atom is about 0.2 nm across, so a 5 nm feature is only about 25 atoms wide. At that scale electrons **tunnel** through thin insulating layers (a quantum effect from the Quantum Physics course), leaking current and heat. Engineers keep finding clever workarounds, from 3D "gate-all-around" transistors to stacked chips.`,
             },
             {

@@ -40,8 +40,16 @@ export default {
           icon: 'target',
           steps: [
             {
+              type: 'explain',
+              title: 'Mechanical advantage',
+              body: r`The **mechanical advantage** (MA) of a machine is how much it multiplies your force:
+$$\text{MA} = \frac{\text{load force}}{\text{effort force}}$$
+For a lever, $\text{MA} = \dfrac{\text{effort arm}}{\text{load arm}}$ (the distances from the pivot).
+
+The catch: your end moves **farther**. With an MA of 5, you push 5 times less hard, but your hand travels 5 times as far.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Crowbar',
               prompt: 'You use a crowbar to lift a heavy rock. To push with the least effort, where should you hold the bar?',
               choices: [
@@ -50,15 +58,6 @@ export default {
                 { t: 'It makes no difference', why: 'It makes a big difference: the distance from the pivot multiplies your force.' },
               ],
               explain: r`A lever balances when effort × effort-distance = load × load-distance. Pushing far from the pivot (the **fulcrum**) lets a small force balance a big load.`,
-            },
-            {
-              type: 'explain',
-              title: 'Mechanical advantage',
-              body: r`The **mechanical advantage** (MA) of a machine is how much it multiplies your force:
-$$\text{MA} = \frac{\text{load force}}{\text{effort force}}$$
-For a lever, $\text{MA} = \dfrac{\text{effort arm}}{\text{load arm}}$ (the distances from the pivot).
-
-The catch: your end moves **farther**. With an MA of 5, you push 5 times less hard, but your hand travels 5 times as far.`,
             },
             {
               type: 'numeric',
@@ -166,22 +165,12 @@ The catch: your end moves **farther**. With an MA of 5, you push 5 times less ha
           icon: 'up',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'One fixed pulley',
-              prompt: 'A single pulley fixed to the ceiling lifts a bucket as you pull down on the rope. What does it do for you?',
-              choices: [
-                { t: 'It changes the direction of your pull, but not its size', ok: true },
-                { t: 'It halves the force you need', why: 'A single fixed pulley has MA = 1. It just lets you pull down instead of lifting up.' },
-                { t: 'It doubles the force you need', why: 'With an ideal pulley, you pull with the same force as the load’s weight.' },
-              ],
-              explain: r`A fixed pulley only redirects the force: pulling down is easier than lifting, since you can use your body weight. To reduce the force, you need a **movable** pulley.`,
-            },
-            {
               type: 'explain',
               kicker: 'Explore',
               title: 'Block and tackle',
-              body: r`In a **block and tackle**, the load hangs from several rope segments. The tension in the rope is the same everywhere, so each supporting segment holds up an equal share.
+              body: r`A single pulley fixed to the ceiling only **changes the direction** of your pull: one rope segment holds the load, so you still pull with the full weight. Pulling down is just easier than lifting, because you can use your body weight.
+
+To actually reduce the force, use more segments. In a **block and tackle**, the load hangs from several rope segments. The tension in the rope is the same everywhere, so each supporting segment holds up an equal share.
 $$\text{MA} = \text{number of rope segments supporting the load}$$`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 10, ymin: 0, ymax: 7, grid: false, axes: false, height: 300,
@@ -199,6 +188,17 @@ $$\text{MA} = \text{number of rope segments supporting the load}$$`,
                 },
                 readout: (p) => r`MA $= ${p.n}$: pull with $\frac{600}{${p.n}} = ${f2(600 / p.n)}$ N, but pull $${p.n}$ m of rope for every 1 m the load rises`,
               },
+            },
+            {
+              type: 'mcq',
+              title: 'One fixed pulley',
+              prompt: 'A single pulley fixed to the ceiling lifts a bucket as you pull down on the rope. What does it do for you?',
+              choices: [
+                { t: 'It changes the direction of your pull, but not its size', ok: true },
+                { t: 'It halves the force you need', why: 'A single fixed pulley has MA = 1. It just lets you pull down instead of lifting up.' },
+                { t: 'It doubles the force you need', why: 'With an ideal pulley, you pull with the same force as the load’s weight.' },
+              ],
+              explain: r`A fixed pulley only redirects the force: pulling down is easier than lifting, since you can use your body weight. To reduce the force, you need a **movable** pulley.`,
             },
             {
               type: 'numeric',
@@ -266,8 +266,16 @@ $$\text{MA} = \text{number of rope segments supporting the load}$$`,
           icon: 'pencil',
           steps: [
             {
+              type: 'explain',
+              title: 'Inclined planes',
+              body: r`For a frictionless ramp, the force needed is
+$$F = W\,\frac{h}{L}, \qquad \text{MA} = \frac{L}{h}$$
+A ramp twice as long (for the same height) halves the push. Ancient builders probably raised the stones of the pyramids with ramps.
+
+A **screw** is a ramp wrapped around a cylinder: each turn advances it a small distance (the **pitch**), so turning it with a modest force drives it in with great force. A **wedge** (like an axe) is a pair of ramps back to back.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Loading a truck',
               prompt: 'Why do movers push heavy things up a ramp instead of lifting them straight up?',
               choices: [
@@ -276,15 +284,6 @@ $$\text{MA} = \text{number of rope segments supporting the load}$$`,
                 { t: 'The ramp makes the object lighter', why: 'The weight is unchanged. Only the force needed to push it changes.' },
               ],
               explain: r`Lifting straight up takes the full weight over the height $h$. On a ramp of length $L$, you push with less force over the longer distance. The work, $mgh$, is the same.`,
-            },
-            {
-              type: 'explain',
-              title: 'Inclined planes',
-              body: r`For a frictionless ramp, the force needed is
-$$F = W\,\frac{h}{L}, \qquad \text{MA} = \frac{L}{h}$$
-A ramp twice as long (for the same height) halves the push. Ancient builders probably raised the stones of the pyramids with ramps.
-
-A **screw** is a ramp wrapped around a cylinder: each turn advances it a small distance (the **pitch**), so turning it with a modest force drives it in with great force. A **wedge** (like an axe) is a pair of ramps back to back.`,
             },
             {
               type: 'numeric',
@@ -451,17 +450,6 @@ A **screw** is a ramp wrapped around a cylinder: each turn advances it a small d
           icon: 'bolt',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Perpetual motion',
-              prompt: 'An inventor claims a machine of pulleys and levers that outputs more work than you put in. What should you say?',
-              choices: [
-                { t: 'Impossible: it would create energy from nothing', ok: true },
-                { t: 'Possible, with enough pulleys', why: 'Every simple machine conserves work at best: force goes up exactly as distance goes down.' },
-              ],
-              explain: r`An ideal machine gives out exactly the work you put in. Real machines give less, because of friction. Machines that create energy (perpetual motion machines) would break energy conservation, and patent offices routinely refuse them.`,
-            },
-            {
               type: 'explain',
               title: 'Efficiency',
               body: r`For any machine:
@@ -469,6 +457,16 @@ $$\text{efficiency} = \frac{\text{work out}}{\text{work in}} \times 100\%$$
 Friction turns some input work into heat, so the efficiency is always below 100%. Good bicycle chains reach about 98%. A simple pulley system might manage 70–90%.
 
 Because of friction, the **actual** mechanical advantage (load ÷ effort) is a bit less than the **ideal** one (effort distance ÷ load distance).`,
+            },
+            {
+              type: 'mcq',
+              title: 'Perpetual motion',
+              prompt: 'An inventor claims a machine of pulleys and levers that outputs more work than you put in. What should you say?',
+              choices: [
+                { t: 'Impossible: it would create energy from nothing', ok: true },
+                { t: 'Possible, with enough pulleys', why: 'Every simple machine conserves work at best: force goes up exactly as distance goes down.' },
+              ],
+              explain: r`An ideal machine gives out exactly the work you put in. Real machines give less, because of friction. Machines that create energy (perpetual motion machines) would break energy conservation, and patent offices routinely refuse them.`,
             },
             {
               type: 'numeric',

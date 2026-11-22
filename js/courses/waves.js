@@ -196,18 +196,6 @@ Check with energy: $\tfrac12 kA^2 = \tfrac12 (50)(0.01) = 0.25$ J, and $\tfrac12
           icon: 'clock',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Heavier bob',
-              prompt: 'Two pendulums have the same length. One bob is twice as heavy. Which swings back and forth faster?',
-              choices: [
-                { t: 'They swing at the same rate', ok: true },
-                { t: 'The heavier one', why: 'Gravity pulls it harder, but it’s also harder to accelerate. The effects cancel, just like in free fall.' },
-                { t: 'The lighter one', why: 'Mass doesn’t affect a pendulum’s swing rate.' },
-              ],
-              explain: r`It's the same reason heavy and light objects fall together: the extra pull of gravity is exactly matched by the extra inertia. A pendulum's period doesn't depend on its mass.`,
-            },
-            {
               type: 'explain',
               kicker: 'Explore',
               title: 'Swing',
@@ -241,6 +229,17 @@ $$T = 2\pi\sqrt{\frac{L}{g}}$$
 Only the length matters (and $g$). The mass and the size of the swing don't appear.
 
 Legend has it that a young Galileo noticed this in 1583 by timing a swinging cathedral lamp against his pulse. Pendulum clocks, invented by Christiaan Huygens in 1656, were the world's most accurate timekeepers for nearly 300 years.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Heavier bob',
+              prompt: 'Two pendulums have the same length. One bob is twice as heavy. Which swings back and forth faster?',
+              choices: [
+                { t: 'They swing at the same rate', ok: true },
+                { t: 'The heavier one', why: 'Gravity pulls it harder, but it’s also harder to accelerate. The effects cancel, just like in free fall.' },
+                { t: 'The lighter one', why: 'Mass doesn’t affect a pendulum’s swing rate.' },
+              ],
+              explain: r`It's the same reason heavy and light objects fall together: the extra pull of gravity is exactly matched by the extra inertia. A pendulum's period doesn't depend on its mass.`,
             },
             {
               type: 'numeric',
@@ -311,18 +310,6 @@ Legend has it that a young Galileo noticed this in 1583 by timing a swinging cat
           icon: 'play',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Cork on a pond',
-              prompt: 'Ripples spread across a pond and pass under a floating cork. What does the cork do?',
-              choices: [
-                { t: 'It bobs up and down, staying in roughly the same place', ok: true },
-                { t: 'It gets carried along with the waves', why: 'The wave moves across the pond, but the water itself mostly just moves up and down.' },
-                { t: 'It stays completely still', why: 'The passing wave does lift and lower it.' },
-              ],
-              explain: r`A wave carries **energy** from place to place, not matter. Each bit of water just moves up and down as the wave passes. Watch the orange dot on the next screen.`,
-            },
-            {
               type: 'explain',
               kicker: 'Explore',
               title: 'A wave on a string',
@@ -348,6 +335,17 @@ Legend has it that a young Galileo noticed this in 1583 by timing a swinging cat
                 },
                 readout: (p) => r`$v = f\lambda = ${fix(p.f, 2)} \times ${fix(p.lam, 1)} = ${f2(p.f * p.lam)}$ m/s`,
               },
+            },
+            {
+              type: 'mcq',
+              title: 'Cork on a pond',
+              prompt: 'Ripples spread across a pond and pass under a floating cork. What does the cork do?',
+              choices: [
+                { t: 'It bobs up and down, staying in roughly the same place', ok: true },
+                { t: 'It gets carried along with the waves', why: 'The wave moves across the pond, but the water itself mostly just moves up and down.' },
+                { t: 'It stays completely still', why: 'The passing wave does lift and lower it.' },
+              ],
+              explain: r`A wave carries **energy** from place to place, not matter. Each bit of water just moves up and down as the wave passes, like the orange dot on the string.`,
             },
             {
               type: 'explain',

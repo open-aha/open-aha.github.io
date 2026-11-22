@@ -49,8 +49,22 @@ export default {
           icon: 'target',
           steps: [
             {
+              type: 'explain',
+              title: 'Distance vs. displacement',
+              body: r`Physicists track position with a number line: pick an origin ($x = 0$) and a positive direction.
+
+- **Distance** is how much ground you cover. It's never negative.
+- **Displacement** is the change in position, final minus initial:
+$$\Delta x = x_\text{final} - x_\text{initial}$$
+
+Displacement has a **sign** that tells you the direction. A toy that rolls from $x = 1$ m to $x = 6$ m has $\Delta x = 6 - 1 = +5$ m. If it then rolls back to $x = 1$, its displacement for the whole trip is $1 - 1 = 0$, even though it covered 10 m of distance.
+
+::: key
+Distance asks "how far did you travel?" Displacement asks "how far are you from where you started, and in which direction?"
+:::`,
+            },
+            {
               type: 'numeric',
-              kicker: 'Warm-up',
               title: 'A ball on a track',
               body: r`Press **Play** and watch the ball. The numbers on the track are positions in metres.`,
               widget: {
@@ -80,21 +94,6 @@ export default {
                 { t: 'Back at the start', why: 'It went 5 m back, which is more than the 3 m it went out.' },
               ],
               explain: r`It started at $x = 0$ and finished at $x = -2$ m: 2 m to the left.`,
-            },
-            {
-              type: 'explain',
-              title: 'Distance vs. displacement',
-              body: r`Physicists track position with a number line: pick an origin ($x = 0$) and a positive direction.
-
-- **Distance** is how much ground you cover. It's never negative.
-- **Displacement** is the change in position, final minus initial:
-$$\Delta x = x_\text{final} - x_\text{initial}$$
-
-Displacement has a **sign** that tells you the direction. For the ball, $\Delta x = -2 - 0 = -2$ m: two metres in the negative direction.
-
-::: key
-Distance asks "how far did you travel?" Displacement asks "how far are you from where you started, and in which direction?"
-:::`,
             },
             {
               type: 'numeric',
@@ -154,8 +153,19 @@ Its displacement is only $+2$ floors $= +6$ m (upwards), because it ends 2 floor
           icon: 'play',
           steps: [
             {
+              type: 'explain',
+              title: 'Velocity is a slope',
+              body: r`**Velocity** is how quickly position changes:
+$$v = \frac{\Delta x}{\Delta t}$$
+
+Press **Play**. The graph plots the car's position against time. Steady velocity gives a **straight line**, and the velocity is its **slope**: each second the line rises by 2 m.`,
+              widget: {
+                kind: 'track', xmin: 0, xmax: 12, T: 5, tickStep: 2, strobe: 1, graphs: ['x'], xg: { ymin: 0, ymax: 12, step: 2 },
+                x: (t) => 2 * t, v: () => 2,
+              },
+            },
+            {
               type: 'numeric',
-              kicker: 'Warm-up',
               title: 'A strobe photo',
               body: r`A camera flashed once every second as this car drove past, leaving a faint mark each time.`,
               widget: {
@@ -171,18 +181,6 @@ Its displacement is only $+2$ floors $= +6$ m (upwards), because it ends 2 floor
                 { v: 0.5, why: 'That’s seconds per metre. Speed is metres per second.' },
               ],
               explain: r`The marks are 2 m apart and 1 s apart: the car covers 2 m every second, so its speed is 2 m/s.`,
-            },
-            {
-              type: 'explain',
-              title: 'Velocity is a slope',
-              body: r`**Velocity** is how quickly position changes:
-$$v = \frac{\Delta x}{\Delta t}$$
-
-Press **Play**. The graph plots the car's position against time. Steady velocity gives a **straight line**, and the velocity is its **slope**: each second the line rises by 2 m.`,
-              widget: {
-                kind: 'track', xmin: 0, xmax: 12, T: 5, tickStep: 2, strobe: 1, graphs: ['x'], xg: { ymin: 0, ymax: 12, step: 2 },
-                x: (t) => 2 * t, v: () => 2,
-              },
             },
             {
               type: 'interactive',
@@ -281,8 +279,21 @@ The average is pulled toward 30 because you spent twice as long at that speed.`,
           icon: 'bolt',
           steps: [
             {
+              type: 'explain',
+              title: 'Acceleration',
+              body: r`**Acceleration** is how quickly velocity changes:
+$$a = \frac{\Delta v}{\Delta t}$$
+Its unit is metres per second **per second**, written m/s².
+
+Press **Play**. This car's velocity grows by 2 m/s every second, so $a = 2$ m/s². The velocity graph is a straight line with slope 2. The position graph **curves** upward, because the car covers more ground each second.`,
+              widget: {
+                kind: 'track', xmin: 0, xmax: 25, T: 5, tickStep: 5, strobe: 1, graphs: ['x', 'v'], showVector: true, vecScale: 10,
+                xg: { ymin: 0, ymax: 25, step: 5 }, vg: { ymin: 0, ymax: 10, step: 2 },
+                x: (t) => t * t, v: (t) => 2 * t,
+              },
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Spreading out',
               body: r`Another strobe photo, with one mark every second. The car starts from rest.`,
               widget: {
@@ -296,20 +307,6 @@ The average is pulled toward 30 because you spent twice as long at that speed.`,
                 { t: 'Slowing down', why: 'The gaps get *bigger*, so it covers more ground each second.' },
               ],
               explain: r`The gaps grow: 1 m, then 3 m, 5 m, 7 m, 9 m. The car covers more ground each second, so it's speeding up.`,
-            },
-            {
-              type: 'explain',
-              title: 'Acceleration',
-              body: r`**Acceleration** is how quickly velocity changes:
-$$a = \frac{\Delta v}{\Delta t}$$
-Its unit is metres per second **per second**, written m/s².
-
-Press **Play**. This car's velocity grows by 2 m/s every second, so $a = 2$ m/s². The velocity graph is a straight line with slope 2. The position graph **curves** upward, because the car covers more ground each second.`,
-              widget: {
-                kind: 'track', xmin: 0, xmax: 25, T: 5, tickStep: 5, strobe: 1, graphs: ['x', 'v'], showVector: true, vecScale: 10,
-                xg: { ymin: 0, ymax: 25, step: 5 }, vg: { ymin: 0, ymax: 10, step: 2 },
-                x: (t) => t * t, v: (t) => 2 * t,
-              },
             },
             {
               type: 'numeric',
@@ -383,7 +380,7 @@ For constant velocity it's a rectangle: velocity × time. For the car accelerati
                 ],
                 readout: (p) => r`$\text{area} = \tfrac12 \times ${fix(p.T, 1)} \times ${2 * p.T} = ${fix(p.T * p.T, 2)}$ m`,
               },
-              after: r`Check it against the strobe photo at the start of this lesson. After 3 s the car was at 9 m, and the area is $\tfrac12 \times 3 \times 6 = 9$. ✓`,
+              after: r`Check it against the strobe photo earlier in this lesson. After 3 s the car was at 9 m, and the area is $\tfrac12 \times 3 \times 6 = 9$. ✓`,
             },
             {
               type: 'numeric',
@@ -425,25 +422,6 @@ For constant velocity it's a rectangle: velocity × time. For the car accelerati
           icon: 'sigma',
           steps: [
             {
-              type: 'numeric',
-              kicker: 'Warm-up',
-              title: 'From rest',
-              body: r`A car starts from rest and accelerates at 2 m/s² for 5 s.`,
-              widget: {
-                kind: 'graph', xmin: 0, xmax: 6, ymin: 0, ymax: 12, grid: 1, gridY: 2, height: 280,
-                axes: { xlabel: 't (s)', ylabel: 'v (m/s)' },
-                curves: [{ f: (t) => 2 * t, color: 'blue', to: () => 5 }],
-              },
-              prompt: 'How far does it travel?',
-              unit: 'm',
-              answer: 25,
-              wrong: [
-                { v: 50, why: 'The car only reaches 10 m/s at the very end. The area under the graph is a triangle, so remember the ½.' },
-                { v: 10, why: 'That’s the final velocity, in m/s.' },
-              ],
-              explain: r`The area under the velocity graph is a triangle with base 5 s and height 10 m/s: $\tfrac12 \times 5 \times 10 = 25$ m.`,
-            },
-            {
               type: 'explain',
               title: 'Two equations from one graph',
               body: r`Start at velocity $v_0$ and accelerate at a constant $a$ for time $t$.
@@ -466,6 +444,24 @@ $$\Delta x = v_0 t + \tfrac12 a t^2$$`,
                 ],
                 readout: (p) => r`$v_0 = 3,\ a = 2:\quad \Delta x = 3(${fix(p.T, 1)}) + \tfrac12(2)(${fix(p.T, 1)})^2 = ${fix(3 * p.T + p.T * p.T, 2)}$`,
               },
+            },
+            {
+              type: 'numeric',
+              title: 'From rest',
+              body: r`A car starts from rest and accelerates at 2 m/s² for 5 s.`,
+              widget: {
+                kind: 'graph', xmin: 0, xmax: 6, ymin: 0, ymax: 12, grid: 1, gridY: 2, height: 280,
+                axes: { xlabel: 't (s)', ylabel: 'v (m/s)' },
+                curves: [{ f: (t) => 2 * t, color: 'blue', to: () => 5 }],
+              },
+              prompt: 'How far does it travel?',
+              unit: 'm',
+              answer: 25,
+              wrong: [
+                { v: 50, why: 'The car only reaches 10 m/s at the very end. The area under the graph is a triangle, so remember the ½.' },
+                { v: 10, why: 'That’s the final velocity, in m/s.' },
+              ],
+              explain: r`The area under the velocity graph is a triangle with base 5 s and height 10 m/s: $\tfrac12 \times 5 \times 10 = 25$ m.`,
             },
             {
               type: 'explain',
@@ -549,26 +545,13 @@ Check with the displacement equation: $\tfrac12 (4)(20)^2 = 800$ m. ✓`,
           icon: 'down',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Heavy vs. light',
-              body: r`You drop a bowling ball and a tennis ball from the same height at the same moment. Ignore air resistance.`,
-              prompt: 'Which one hits the ground first?',
-              choices: [
-                { t: 'They land at the same time', ok: true },
-                { t: 'The bowling ball', why: r`The bowling ball is pulled harder, but it's also harder to get moving. The two effects cancel exactly.` },
-                { t: 'The tennis ball', why: 'Lighter objects don’t fall faster.' },
-              ],
-              explain: r`Without air resistance, all objects fall with the same acceleration. Gravity pulls harder on heavier objects, but they need more force to accelerate by the same amount.
-
-In 1971, astronaut David Scott tested this on the Moon, where there's no air. A hammer and a feather, dropped together, hit the ground at the same moment.`,
-            },
-            {
               type: 'explain',
               title: 'g = 9.8 m/s²',
               body: r`Near Earth's surface, a freely falling object accelerates downward at
 $$g \approx 9.8\text{ m/s}^2$$
-Every second, it falls 9.8 m/s faster. Here is a falling ball photographed every 0.2 s:`,
+Every second, it falls 9.8 m/s faster. **Every** object, heavy or light, falls with this same acceleration, as long as air resistance is small. (A heavier object is pulled harder, but it is also harder to speed up, and the two effects cancel exactly.)
+
+Here is a falling ball photographed every 0.2 s:`,
               widget: {
                 kind: 'figure', w: 600, h: 330, label: 'Strobe image of a falling ball',
                 draw: ({ s }) => {
@@ -595,6 +578,20 @@ Every second, it falls 9.8 m/s faster. Here is a falling ball photographed every
                 },
               },
               after: r`The velocity grows by $9.8 \times 0.2 = 1.96$ m/s in each 0.2 s gap, and the gaps get longer and longer.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Heavy vs. light',
+              body: r`You drop a bowling ball and a tennis ball from the same height at the same moment. Ignore air resistance.`,
+              prompt: 'Which one hits the ground first?',
+              choices: [
+                { t: 'They land at the same time', ok: true },
+                { t: 'The bowling ball', why: r`The bowling ball is pulled harder, but it's also harder to get moving. The two effects cancel exactly.` },
+                { t: 'The tennis ball', why: 'Lighter objects don’t fall faster.' },
+              ],
+              explain: r`Without air resistance, all objects fall with the same acceleration. Gravity pulls harder on heavier objects, but they need more force to accelerate by the same amount.
+
+In 1971, astronaut David Scott tested this on the Moon, where there's no air. A hammer and a feather, dropped together, hit the ground at the same moment.`,
             },
             {
               type: 'numeric',
@@ -724,19 +721,6 @@ It takes $19.6 / 9.8 = 2$ s to get there, and at an average speed of 9.8 m/s tha
           icon: 'target',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Rolled vs. dropped',
-              body: r`One ball rolls off the edge of a table. At the same instant, a second ball is dropped from the same height.`,
-              prompt: 'Which ball hits the floor first? (Ignore air resistance.)',
-              choices: [
-                { t: 'They land at the same time', ok: true },
-                { t: 'The dropped ball', why: r`The rolling ball has further to go *sideways*, but it falls the same height with the same acceleration.` },
-                { t: 'The rolling ball', why: 'Moving sideways doesn’t make it fall any faster.' },
-              ],
-              explain: r`Gravity only acts vertically. The sideways motion doesn't affect how quickly a ball falls, so both balls drop the same height in the same time.`,
-            },
-            {
               type: 'explain',
               title: 'See for yourself',
               body: r`Press **Launch**. The {coral:orange ball} is fired horizontally at 10 m/s from a 20 m ledge. The {violet:purple ball} is dropped at the same moment. Compare the strobe marks.`,
@@ -750,6 +734,18 @@ It takes $19.6 / 9.8 = 2$ s to get there, and at an average speed of 9.8 m/s tha
 ::: key
 Horizontal and vertical motion are independent. Horizontally: constant velocity. Vertically: free fall with acceleration $g$.
 :::`,
+            },
+            {
+              type: 'mcq',
+              title: 'Rolled vs. dropped',
+              body: r`One ball rolls off the edge of a table. At the same instant, a second ball is dropped from the same height.`,
+              prompt: 'Which ball hits the floor first? (Ignore air resistance.)',
+              choices: [
+                { t: 'They land at the same time', ok: true },
+                { t: 'The dropped ball', why: r`The rolling ball has further to go *sideways*, but it falls the same height with the same acceleration.` },
+                { t: 'The rolling ball', why: 'Moving sideways doesn’t make it fall any faster.' },
+              ],
+              explain: r`Gravity only acts vertically. The sideways motion doesn't affect how quickly a ball falls, so both balls drop the same height in the same time.`,
             },
             {
               type: 'numeric',
@@ -860,6 +856,7 @@ Too low, and the ball hits the ground before it gets far. Too high, and it spend
                 { t: '45°', why: '45° gives the maximum range, which is farther than 28.6 m.' },
                 { t: '90°', why: 'Fired straight up, the ball comes straight back down, with a range of zero.' },
               ],
+              hint: 'Launch at a few angles on the previous slide. Angles the same distance either side of 45° land in the same place.',
               explain: r`The range depends on $\sin 2\theta$, and $\sin 60° = \sin 120°$. So $\theta = 30°$ and $\theta = 60°$ land in the same place. In general, **complementary** angles (adding to 90°) give equal ranges. The 60° shot just flies higher and takes longer.`,
             },
             {

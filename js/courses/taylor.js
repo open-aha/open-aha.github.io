@@ -488,6 +488,7 @@ That's **Euler's formula**, $e^{i\theta} = \cos\theta + i\sin\theta$, falling st
                 { t: 'Logarithms have no derivatives', why: r`They do: $\frac{d}{dx}\ln x = \frac1x$. The trouble is at $x = 0$ itself.` },
                 { t: 'It can; the series is 1 + x + x² + …', why: r`That's $\frac{1}{1 - x}$. At $x = 0$, $\ln x$ has no value to match.` },
               ],
+              hint: r`A Taylor series centred at 0 is built from the function's value and its derivatives at $x = 0$. What is $\ln 0$?`,
               explain: r`There's nothing to match at 0. So expand somewhere else: around $x = 1$, where $\ln 1 = 0$, we get $\ln x = (x - 1) - \frac{(x-1)^2}{2} + \frac{(x-1)^3}{3} - \cdots$, the series for $\ln(1 + u)$ with $u = x - 1$.`,
             },
             {

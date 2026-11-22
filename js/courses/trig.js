@@ -91,19 +91,6 @@ export default {
           icon: 'target',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Big and small',
-              body: r`Two right triangles both have a 30° angle. One is twice as large as the other.`,
-              prompt: r`How do the ratios $\dfrac{\text{side opposite the 30° angle}}{\text{hypotenuse}}$ compare?`,
-              choices: [
-                { t: 'They are equal', ok: true },
-                { t: 'The bigger triangle has a bigger ratio', why: 'Both sides double, so their ratio doesn’t change.' },
-                { t: 'The bigger triangle has a smaller ratio', why: 'Scaling multiplies every side by the same number, so ratios stay the same.' },
-              ],
-              explain: r`The triangles are **similar** (same angles), so all their sides scale by the same factor. Ratios of sides don't change. They depend **only on the angle**. That's the key idea of trigonometry.`,
-            },
-            {
               type: 'explain',
               title: 'Ratios depend only on the angle',
               body: r`Change the angle $\theta$ and the size. The size changes the side lengths, but not their ratios.`,
@@ -129,6 +116,18 @@ export default {
                 },
                 readout: (p) => r`$\dfrac{\coral{\text{opp}}}{\blue{\text{hyp}}} = ${f3(Math.sin(p.th * D))} \quad \dfrac{\teal{\text{adj}}}{\blue{\text{hyp}}} = ${f3(Math.cos(p.th * D))} \quad \dfrac{\coral{\text{opp}}}{\teal{\text{adj}}} = ${f3(Math.tan(p.th * D))}$`,
               },
+            },
+            {
+              type: 'mcq',
+              title: 'Big and small',
+              body: r`Two right triangles both have a 30° angle. One is twice as large as the other.`,
+              prompt: r`How do the ratios $\dfrac{\text{side opposite the 30° angle}}{\text{hypotenuse}}$ compare?`,
+              choices: [
+                { t: 'They are equal', ok: true },
+                { t: 'The bigger triangle has a bigger ratio', why: 'Both sides double, so their ratio doesn’t change.' },
+                { t: 'The bigger triangle has a smaller ratio', why: 'Scaling multiplies every side by the same number, so ratios stay the same.' },
+              ],
+              explain: r`The triangles are **similar** (same angles), so all their sides scale by the same factor. Ratios of sides don't change. They depend **only on the angle**. That's the key idea of trigonometry.`,
             },
             {
               type: 'explain',
@@ -425,6 +424,7 @@ For angles between 0° and 90°, this agrees with the triangle definitions. Beyo
                 { v: Math.PI, tol: 0.02, why: r`$\pi$ diameters fit around the circle. A radius is half a diameter, so twice as many radii fit.` },
                 { v: 6, why: 'A bit more than 6.' },
               ],
+              hint: r`A circle of radius $r$ has circumference $2\pi r$. How many lengths of $r$ is that?`,
               explain: r`The circumference is $2\pi r$, so exactly $2\pi \approx 6.283$ radius-lengths fit around the edge.`,
             },
             {
@@ -736,6 +736,7 @@ When $C = 90°$, $\cos C = 0$ and it becomes Pythagoras. For angles under 90°, 
                 { t: 'The angle opposite the side of length 5', why: 'That’s the smallest. Longer sides sit opposite larger angles.' },
                 { t: 'They’re all equal', why: 'Only an equilateral triangle has equal angles.' },
               ],
+              hint: 'Picture two sides joined by a hinge. The wider you open the angle between them, the longer the side across from it has to be.',
               explain: r`In any triangle, the longest side faces the largest angle and the shortest side faces the smallest. The law of sines makes this precise.`,
             },
             {

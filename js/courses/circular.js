@@ -122,8 +122,15 @@ export default {
           icon: 'reset',
           steps: [
             {
+              type: 'explain',
+              kicker: 'Explore',
+              title: 'Which way is the acceleration?',
+              body: r`The $\blue{\text{blue}}$ arrow is the velocity, always **tangent** to the circle. The $\coral{\text{coral}}$ arrow is the acceleration. Change the speed and radius, then try cutting the string.`,
+              widget: whirl,
+              after: r`The acceleration points straight at the **centre**: it's called **centripetal** ("centre-seeking") acceleration. When the string is cut, nothing pulls the ball inward any more, so by Newton's first law it continues in a **straight line** along the tangent.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Predict',
               title: 'Is it accelerating?',
               prompt: r`A ball whirls around on a string at a **constant speed**. Is it accelerating?`,
               choices: [
@@ -132,14 +139,6 @@ export default {
                 { t: 'Only when it speeds up', why: 'Changing direction is also a change in velocity, so it counts as acceleration.' },
               ],
               explain: r`Velocity is a vector: it has a size (speed) **and** a direction. Going round a circle, the direction changes constantly, so the velocity changes, so the ball **is** accelerating, even at constant speed.`,
-            },
-            {
-              type: 'explain',
-              kicker: 'Explore',
-              title: 'Which way is the acceleration?',
-              body: r`The $\blue{\text{blue}}$ arrow is the velocity, always **tangent** to the circle. The $\coral{\text{coral}}$ arrow is the acceleration. Change the speed and radius, then try cutting the string.`,
-              widget: whirl,
-              after: r`The acceleration points straight at the **centre**: it's called **centripetal** ("centre-seeking") acceleration. When the string is cut, nothing pulls the ball inward any more, so by Newton's first law it continues in a **straight line** along the tangent.`,
             },
             {
               type: 'mcq',

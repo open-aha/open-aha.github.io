@@ -29,15 +29,6 @@ export default {
           icon: 'layers',
           steps: [
             {
-              type: 'numeric',
-              kicker: 'Warm-up',
-              title: 'Outfits',
-              prompt: 'You have 3 shirts, 4 pairs of trousers and 2 pairs of shoes. How many different outfits can you make?',
-              answer: 24,
-              wrong: [{ v: 9, why: r`Adding counts the items, not the combinations. Every shirt goes with every pair of trousers: multiply.` }],
-              explain: r`Each of the 3 shirts pairs with each of the 4 trousers (12 combinations), and each of those with each of the 2 shoes: $3 \times 4 \times 2 = 24$.`,
-            },
-            {
               type: 'explain',
               title: 'The multiplication principle',
               body: r`::: key
@@ -45,6 +36,14 @@ If one choice can be made in $a$ ways and, for each of those, a second choice ca
 :::
 
 Picture a tree: 3 branches, each splitting into 4, each splitting into 2, gives 24 leaves.`,
+            },
+            {
+              type: 'numeric',
+              title: 'Outfits',
+              prompt: 'You have 3 shirts, 4 pairs of trousers and 2 pairs of shoes. How many different outfits can you make?',
+              answer: 24,
+              wrong: [{ v: 9, why: r`Adding counts the items, not the combinations. Every shirt goes with every pair of trousers: multiply.` }],
+              explain: r`Each of the 3 shirts pairs with each of the 4 trousers (12 combinations), and each of those with each of the 2 shoes: $3 \times 4 \times 2 = 24$.`,
             },
             {
               type: 'numeric',
@@ -114,15 +113,6 @@ Picture a tree: 3 branches, each splitting into 4, each splitting into 2, gives 
           icon: 'reset',
           steps: [
             {
-              type: 'numeric',
-              kicker: 'Warm-up',
-              title: 'Line them up',
-              prompt: 'In how many different orders can 4 friends stand in a line for a photo?',
-              answer: 24,
-              wrong: [{ v: 16, why: r`It's not $4 \times 4$: once someone is placed, they can't be chosen again. $4 \times 3 \times 2 \times 1$.` }, { v: 4, why: 'Each position has a choice of the remaining people.' }],
-              explain: r`4 choices for the first spot, then 3, then 2, then 1: $4 \times 3 \times 2 \times 1 = 24$.`,
-            },
-            {
               type: 'explain',
               title: 'Factorials',
               body: r`The number of ways to arrange $n$ distinct things in a row is
@@ -130,6 +120,14 @@ $$n! = n \times (n-1) \times \cdots \times 2 \times 1$$
 (read "$n$ factorial"). By convention, $0! = 1$.
 
 Factorials grow astonishingly fast: $10! = 3{,}628{,}800$, and a shuffled deck of cards has $52! \approx 8 \times 10^{67}$ possible orders. Almost certainly, no two well-shuffled decks in history have ever been in the same order.`,
+            },
+            {
+              type: 'numeric',
+              title: 'Line them up',
+              prompt: 'In how many different orders can 4 friends stand in a line for a photo?',
+              answer: 24,
+              wrong: [{ v: 16, why: r`It's not $4 \times 4$: once someone is placed, they can't be chosen again. $4 \times 3 \times 2 \times 1$.` }, { v: 4, why: 'Each position has a choice of the remaining people.' }],
+              explain: r`4 choices for the first spot, then 3, then 2, then 1: $4 \times 3 \times 2 \times 1 = 24$.`,
             },
             {
               type: 'numeric',
@@ -200,8 +198,14 @@ Factorials grow astonishingly fast: $10! = 3{,}628{,}800$, and a shuffled deck o
           icon: 'target',
           steps: [
             {
+              type: 'explain',
+              title: 'n choose k',
+              body: r`The number of ways to choose $k$ items from $n$, when order doesn't matter, is
+$$\binom{n}{k} = \frac{n!}{k!\,(n-k)!}$$
+read "$n$ choose $k$". It's the ordered count divided by the $k!$ orderings of each group.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Order or not?',
               prompt: 'Choosing a 3-person committee from 8 people. Does picking (Ana, Ben, Cy) differ from picking (Cy, Ana, Ben)?',
               cols: 2,
@@ -210,13 +214,6 @@ Factorials grow astonishingly fast: $10! = 3{,}628{,}800$, and a shuffled deck o
                 { t: 'Yes', why: 'A committee is just a group: the order you picked them in doesn’t matter.' },
               ],
               explain: r`It's the same group. Counting ordered picks ($8 \times 7 \times 6 = 336$) counts each committee $3! = 6$ times, once for each ordering. So there are $336 / 6 = 56$ committees.`,
-            },
-            {
-              type: 'explain',
-              title: 'n choose k',
-              body: r`The number of ways to choose $k$ items from $n$, when order doesn't matter, is
-$$\binom{n}{k} = \frac{n!}{k!\,(n-k)!}$$
-read "$n$ choose $k$". It's the ordered count divided by the $k!$ orderings of each group.`,
             },
             {
               type: 'numeric',
@@ -388,21 +385,20 @@ For example, $(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$, using row 3: 1, 3, 3, 1. E
           icon: 'star',
           steps: [
             {
+              type: 'explain',
+              title: 'Stars and bars',
+              body: r`To split $n$ identical items among $k$ people (any number each, including zero), arrange $n$ stars and $k - 1$ bars in a row:
+$$\binom{n + k - 1}{k - 1}$$
+If everyone must get at least one, hand out one each first, then share out the remaining $n - k$.`,
+            },
+            {
               type: 'numeric',
-              kicker: 'Warm-up',
               title: 'Sweets',
               prompt: 'In how many ways can you give 5 identical sweets to 3 children (some children may get none)?',
               answer: 21,
               wrong: [{ v: 243, why: r`$3^5$ treats the sweets as different. They're identical: only how many each child gets matters.` }, { v: 10, why: r`Try the stars and bars idea on the next screen. The answer is $\binom{7}{2}$.` }],
               hint: 'Line up the 5 sweets and place 2 dividers to split them into 3 groups.',
               explain: r`Line up 5 stars (sweets) and 2 bars (dividers): for example ★★|★|★★ means 2, 1, 2. Every arrangement of 5 stars and 2 bars is one way to share them out. Choose positions for the 2 bars among 7 spots: $\binom{7}{2} = 21$.`,
-            },
-            {
-              type: 'explain',
-              title: 'Stars and bars',
-              body: r`To split $n$ identical items among $k$ people (any number each, including zero), arrange $n$ stars and $k - 1$ bars in a row:
-$$\binom{n + k - 1}{k - 1}$$
-If everyone must get at least one, hand out one each first, then share out the remaining $n - k$.`,
             },
             {
               type: 'numeric',

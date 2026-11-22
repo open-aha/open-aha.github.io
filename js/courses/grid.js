@@ -496,6 +496,7 @@ Operators watch the frequency constantly and adjust generation to hold it steady
                 { t: 'It rises', why: 'Less power is coming in, so the spinning generators lose energy and slow down.' },
                 { t: 'Nothing, until the operators notice', why: 'Physics responds instantly: the missing power is taken from the generators’ spinning energy, so they slow.' },
               ],
+              hint: 'All the big generators spin in step with the grid frequency. If demand suddenly exceeds supply, the missing energy has to come from somewhere at once: from the energy of their spin. What happens to something that loses spinning energy?',
               explain: r`For a moment, demand exceeds supply, and the shortfall is drawn from the kinetic energy of every spinning generator on the grid. They all slow together, and the frequency falls. How fast it falls depends on how much spinning mass there is: the grid's **inertia**.`,
             },
             {

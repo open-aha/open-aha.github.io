@@ -40,22 +40,9 @@ export default {
           icon: 'bolt',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Knocking out electrons',
-              body: r`Shining light on certain metals can knock electrons out of them. Physicists in the early 1900s found something puzzling: dim **blue** light ejects electrons, but even blindingly bright **red** light ejects none at all.`,
-              prompt: 'Which idea explains this?',
-              choices: [
-                { t: 'Light comes in packets whose energy depends on colour, and one packet frees one electron', ok: true },
-                { t: 'Red light is too weak to push electrons', why: 'Very bright red light carries plenty of total energy, yet still ejects no electrons. The energy must come in packets.' },
-                { t: 'Blue light heats the metal more', why: 'Heating would work for any colour, given enough brightness. It doesn’t.' },
-              ],
-              explain: r`In 1905, Einstein proposed that light comes in packets called **photons**. Each photon's energy depends on its frequency (its colour). An electron absorbs one photon at a time. If that photon doesn't carry enough energy, brightness (more photons) doesn't help.`,
-            },
-            {
               type: 'explain',
               title: 'Photon energy',
-              body: r`A photon of frequency $f$ carries energy
+              body: r`In 1905, Einstein proposed that light comes in tiny packets of energy called **photons**, and that an electron absorbs one photon at a time. A photon of frequency $f$ carries energy
 $$E = hf = \frac{hc}{\lambda}$$
 where $h = 6.63 \times 10^{-34}$ J·s is **Planck's constant**. Photon energies are tiny, so physicists use the **electronvolt**: $1 \text{ eV} = 1.6 \times 10^{-19}$ J. A handy shortcut: $E\,[\text{eV}] \approx \dfrac{1240}{\lambda\,[\text{nm}]}$.`,
               widget: {
@@ -73,6 +60,19 @@ where $h = 6.63 \times 10^{-34}$ J·s is **Planck's constant**. Photon energies 
                 points: [{ x: (p) => p.L, y: (p) => HC / p.L, color: 'teal' }],
                 readout: (p) => r`$\lambda = ${p.L}$ nm: $\;E = \frac{1240}{${p.L}} = ${f2(HC / p.L)}$ eV`,
               },
+            },
+            {
+              type: 'mcq',
+              title: 'Knocking out electrons',
+              body: r`Shining light on certain metals can knock electrons out of them. Physicists in the early 1900s found something puzzling: dim **blue** light ejects electrons, but even blindingly bright **red** light ejects none at all.`,
+              prompt: 'Which idea explains this?',
+              choices: [
+                { t: 'Light comes in packets whose energy depends on colour, and one packet frees one electron', ok: true },
+                { t: 'Red light is too weak to push electrons', why: 'Very bright red light carries plenty of total energy, yet still ejects no electrons. The energy must come in packets.' },
+                { t: 'Blue light heats the metal more', why: 'Heating would work for any colour, given enough brightness. It doesn’t.' },
+              ],
+              hint: 'Each electron absorbs one photon at a time. Blue light has a higher frequency than red light. Which colour’s photons carry more energy each?',
+              explain: r`This is Einstein's photon idea. Each photon's energy depends on its frequency (its colour), and an electron absorbs one photon at a time. A blue photon carries enough energy to free an electron; a red one doesn't, and making the light brighter only sends more red photons, none of which is enough on its own.`,
             },
             {
               type: 'numeric',
@@ -305,27 +305,6 @@ Because $h$ is so tiny, only very light, slow particles have wavelengths big eno
           summary: 'Limits and loopholes',
           icon: 'question',
           steps: [
-            {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Pinning down a wave',
-              prompt: 'A wave that is squeezed into a very short pulse (so you know where it is)…',
-              choices: [
-                { t: 'must be made of a wide mix of wavelengths, so its momentum is uncertain', ok: true },
-                { t: 'has a single, exact wavelength', why: 'A single pure wavelength goes on forever. A short pulse needs many wavelengths added together.' },
-                { t: 'stops being a wave', why: 'It’s still a wave, just a combination of many wavelengths.' },
-              ],
-              explain: r`A pure single-wavelength wave stretches on forever, so its position is completely uncertain. To build a short, localized pulse, you must add many wavelengths, which makes the momentum ($p = h/\lambda$) uncertain. Position and momentum trade off.`,
-            },
-            {
-              type: 'explain',
-              title: 'Heisenberg’s uncertainty principle',
-              body: r`In 1927, Werner Heisenberg showed that the uncertainties in position and momentum obey
-$$\Delta x \, \Delta p \ge \frac{\hbar}{2}, \qquad \hbar = \frac{h}{2\pi}$$
-This isn't a flaw in our instruments. It's built into nature, because particles are waves. The more precisely you pin down where something is, the less precisely its momentum can be defined.
-
-It's also why atoms don't collapse: squeezing an electron into the nucleus would give it a huge momentum, and so a huge energy.`,
-            },
             { /*anim2:quantum*/
               type: 'explain',
               kicker: 'Explore',
@@ -354,6 +333,26 @@ It's also why atoms don't collapse: squeezing an electron into the nucleus would
                 readout: (p) => { const sg = packetSigma(p.t); return `spread of wavelengths (momentum) ${fix(sg, 2)} · width of the lump about ${fix(1 / sg, 1)}`; },
               },
               after: r`A narrow spread of wavelengths gives a long, spread-out wave; a wide spread gives a short, sharp lump. The waves agree only near the middle and cancel everywhere else, and the more different they are, the sooner they fall out of step. Width in position times width in momentum stays about the same: you can't make both small. That's Heisenberg's principle, as a fact about waves.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Pinning down a wave',
+              prompt: 'A wave that is squeezed into a very short pulse (so you know where it is)…',
+              choices: [
+                { t: 'must be made of a wide mix of wavelengths, so its momentum is uncertain', ok: true },
+                { t: 'has a single, exact wavelength', why: 'A single pure wavelength goes on forever. A short pulse needs many wavelengths added together.' },
+                { t: 'stops being a wave', why: 'It’s still a wave, just a combination of many wavelengths.' },
+              ],
+              explain: r`A pure single-wavelength wave stretches on forever, so its position is completely uncertain. To build a short, localized pulse, you must add many wavelengths, which makes the momentum ($p = h/\lambda$) uncertain. Position and momentum trade off.`,
+            },
+            {
+              type: 'explain',
+              title: 'Heisenberg’s uncertainty principle',
+              body: r`In 1927, Werner Heisenberg showed that the uncertainties in position and momentum obey
+$$\Delta x \, \Delta p \ge \frac{\hbar}{2}, \qquad \hbar = \frac{h}{2\pi}$$
+This isn't a flaw in our instruments. It's built into nature, because particles are waves. The more precisely you pin down where something is, the less precisely its momentum can be defined.
+
+It's also why atoms don't collapse: squeezing an electron into the nucleus would give it a huge momentum, and so a huge energy.`,
             },
             {
               type: 'mcq',
@@ -540,9 +539,20 @@ Confinement **forces** quantisation.`,
           icon: 'atom',
           steps: [
             {
+              type: 'explain',
+              title: 'A tug of war inside the atom',
+              body: r`The proton pulls the electron in. The closer the electron gets, the lower its **potential energy**: $-\dfrac{ke^2}{r}$ at distance $r$.
+
+But quantum mechanics fights back. By the uncertainty principle, an electron confined to a region of size $r$ must have momentum of at least about $\dfrac{\hbar}{r}$, and so a **kinetic energy** of about $\dfrac{\hbar^2}{2mr^2}$. Squeeze it into half the space and that kinetic energy goes up **four** times, while the attraction only doubles.
+
+So the total energy
+$$E(r) \approx \frac{\hbar^2}{2mr^2} - \frac{ke^2}{r}$$
+is large when $r$ is very small (the kinetic term wins) and close to zero when $r$ is large. In between there is a lowest point. The electron settles there, and that sets the size of the atom.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'A classical disaster',
+              hint: 'Think back to the uncertainty principle: what happens to an electron’s momentum, and so its energy, if it is squeezed into a smaller and smaller space?',
               prompt: r`In classical physics, an electron orbiting a nucleus is accelerating, so it should radiate light, lose energy and spiral inward. Calculations put the collapse at about $10^{-11}$ seconds. Why doesn't it happen?`,
               choices: [
                 { t: 'Squeezing the electron closer would raise its kinetic energy more than it lowers its potential energy', ok: true },

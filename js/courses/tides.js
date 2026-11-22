@@ -151,6 +151,7 @@ Gravity falls off as $\frac{1}{d^2}$, but tidal forces fall off **faster**, as $
                 { t: 'They cancel, because the Sun and Moon pull in opposite directions at full moon', why: 'Each body raises bulges on **both** sides of the Earth, so at full moon the bulges still line up.' },
                 { t: 'Nothing: the Sun has no tidal effect', why: 'The Sun’s tidal effect is about 46% of the Moon’s.' },
               ],
+              hint: 'From the last lesson: the Sun and the Moon each stretch the Earth along the line pointing at them. When all three are in a line, do the two stretches point the same way or different ways?',
               explain: r`Because each body stretches the Earth along its line (in both directions), it doesn't matter whether the Sun and Moon are on the same side or opposite sides. Twice a month the effects add, giving **spring tides** (nothing to do with the season: they "spring up"). At first and last quarter, the Sun's stretch is at right angles to the Moon's and partly cancels it: **neap tides**.`,
             },
             {
@@ -161,6 +162,7 @@ Gravity falls off as $\frac{1}{d^2}$, but tidal forces fall off **faster**, as $
               answer: 1.46 / 0.54,
               tol: 0.06,
               wrong: [{ v: 1.46, tol: 0.03, why: 'That’s the spring tide alone. A neap tide is 1 − 0.46 = 0.54. Divide the two.' }],
+              hint: 'Take the Moon’s effect as 1. At spring tide the Sun’s effect adds to it; at neap tide it works against it. Work out both, then divide.',
               explain: r`Spring: $1 + 0.46 = 1.46$. Neap: $1 - 0.46 = 0.54$. Ratio $\approx 2.7$. In practice, local coastlines and ocean basins make real tides much more complicated (the Bay of Fundy's resonance gives tides of over 15 m), but this rhythm shows up everywhere.`,
             },
             {

@@ -42,6 +42,19 @@ export default {
           icon: 'layers',
           steps: [
             {
+              type: 'explain',
+              title: 'Each fold doubles',
+              body: r`Fold a sheet of paper in half and the stack is **2** sheets thick. Fold again: **4**. Again: **8**. Every fold doubles the thickness, so after $n$ folds there are $2^n$ layers:
+$$\text{thickness} = (\text{one sheet}) \times 2^n$$
+
+Doubling starts slowly and then explodes. A handy shortcut: $2^{10} = 1024 \approx 1000$. So every 10 folds multiply the thickness by about a thousand.
+
+With paper 0.1 mm thick:
+- 10 folds: about $0.1 \times 1000 = 100$ mm, the height of a mug.
+- 20 folds: about 100 m, a tall building.
+- 30 folds: about 100 km, the edge of space.`,
+            },
+            {
               type: 'numeric',
               title: 'To the Moon',
               prompt: r`A sheet of paper is 0.1 mm thick. Each fold doubles the thickness. How thick would it be after 42 folds? Give the answer in thousands of kilometres.`,

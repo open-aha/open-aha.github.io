@@ -500,6 +500,7 @@ Conservation of energy isn't an extra rule bolted on. It follows from the fact t
                 { t: 'Only 1 and 6', why: 'Try 3 on a 7-hour clock: 0, 3, 6, 2, 5, 1, 4. Every hour!' },
                 { t: 'None except 1', why: 'With a prime number of hours, every nonzero step shares no factor with it.' },
               ],
+              hint: 'On the 12-hour clock, the step sizes that got stuck in a smaller loop (like 2, 3, 4 or 6) all share a factor with 12. Which of the step sizes 1 to 6 share a factor with 7?',
               explain: r`A prime $p$ shares no factor with any of $1, 2, \ldots, p - 1$, so every nonzero step generates the whole group. That's also why a group of prime size has no subgroups except itself and the trivial one, and why prime moduli are popular in cryptography.`,
             },
             {

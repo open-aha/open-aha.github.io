@@ -37,17 +37,16 @@ export default {
           icon: 'layers',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Which is bigger?',
-              prompt: r`Which is bigger: $\tfrac{3}{8}$ or $\tfrac{2}{5}$?`,
-              cols: 2,
-              choices: [
-                { t: r`$\tfrac25$`, ok: true },
-                { t: r`$\tfrac38$`, why: r`It has bigger numbers, but compare properly: $\tfrac38 = 0.375$ and $\tfrac25 = 0.4$.` },
-                { t: 'They’re equal', why: r`$\tfrac38 = \tfrac{15}{40}$ and $\tfrac25 = \tfrac{16}{40}$: not quite equal.` },
-              ],
-              explain: r`Rewrite both with the same denominator: $\tfrac38 = \tfrac{15}{40}$ and $\tfrac25 = \tfrac{16}{40}$. So $\tfrac25$ is slightly bigger.`,
+              type: 'explain',
+              title: 'What a fraction means',
+              body: r`A fraction like $\tfrac38$ describes part of a whole.
+
+- The **bottom** number (the *denominator*) says how many **equal pieces** the whole is cut into: here, 8.
+- The **top** number (the *numerator*) says how many of those pieces you **have**: here, 3.
+
+So $\tfrac38$ of a pizza is 3 slices of a pizza cut into 8 equal slices.
+
+A bigger bottom number means the whole is cut into more pieces, so each piece is **smaller**: $\tfrac18$ of a pizza is less than $\tfrac14$ of it.`,
             },
             {
               type: 'explain',
@@ -61,6 +60,31 @@ export default {
                 readout: (p) => r`$\dfrac{2}{3} = \dfrac{2 \times ${p.k}}{3 \times ${p.k}} = \dfrac{${2 * p.k}}{${3 * p.k}}$`,
               },
               after: r`Multiplying (or dividing) the top and bottom by the same number gives an **equivalent fraction**. Simplifying means dividing both by a common factor: $\tfrac{12}{18} = \tfrac{2}{3}$.`,
+            },
+            {
+              type: 'explain',
+              title: 'Comparing fractions',
+              body: r`**Same bottom number?** Then the pieces are the same size, so just compare the tops: $\tfrac58$ is bigger than $\tfrac38$.
+
+**Different bottom numbers?** Rename both fractions so their bottoms match, using equivalent fractions. Pick a number that both bottoms go into. Multiplying the two bottoms together always works.
+
+Example: which is bigger, $\tfrac23$ or $\tfrac34$? Both 3 and 4 go into 12, so use twelfths:
+- $\tfrac23 = \tfrac{8}{12}$ (top and bottom times 4)
+- $\tfrac34 = \tfrac{9}{12}$ (top and bottom times 3)
+
+Now the pieces match: 9 twelfths beats 8 twelfths, so $\tfrac34$ is bigger.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Which is bigger?',
+              prompt: r`Which is bigger: $\tfrac{3}{8}$ or $\tfrac{2}{5}$?`,
+              cols: 2,
+              choices: [
+                { t: r`$\tfrac25$`, ok: true },
+                { t: r`$\tfrac38$`, why: r`It has bigger numbers, but compare properly: $\tfrac38 = 0.375$ and $\tfrac25 = 0.4$.` },
+                { t: 'They’re equal', why: r`$\tfrac38 = \tfrac{15}{40}$ and $\tfrac25 = \tfrac{16}{40}$: not quite equal.` },
+              ],
+              explain: r`Rewrite both with the same denominator: $\tfrac38 = \tfrac{15}{40}$ and $\tfrac25 = \tfrac{16}{40}$. So $\tfrac25$ is slightly bigger.`,
             },
             {
               type: 'interactive',
@@ -89,6 +113,20 @@ export default {
               explain: r`$\tfrac58 = 0.625$: one eighth past $\tfrac12 = \tfrac48$. Seeing fractions as positions makes comparisons obvious: whichever is further right is bigger.`,
             },
             {
+              type: 'explain',
+              title: 'Adding and subtracting',
+              body: r`You can only add pieces **of the same size**.
+
+**Same bottom number:** add the tops and keep the bottom. One fifth plus two fifths is three fifths: $\tfrac15 + \tfrac25 = \tfrac35$.
+
+**Different bottom numbers:** first rename both into same-size pieces, exactly as when comparing. For $\tfrac14 + \tfrac16$, both 4 and 6 go into 12:
+$$\tfrac14 + \tfrac16 = \tfrac{3}{12} + \tfrac{2}{12} = \tfrac{5}{12}$$
+
+Never add the bottoms. Putting pieces together doesn't change how big each piece is, so the bottom number stays the same.
+
+Subtracting works the same way: $\tfrac34 - \tfrac14 = \tfrac24 = \tfrac12$.`,
+            },
+            {
               type: 'numeric',
               title: 'Add fractions',
               prompt: r`What is $\tfrac12 + \tfrac13$? (Type a fraction like 3/4.)`,
@@ -104,7 +142,9 @@ export default {
 
 Dividing asks "how many of these fit into that?". To divide by a fraction, multiply by its reciprocal (flip it upside down):
 $$6 \div \tfrac34 = 6 \times \tfrac43 = 8$$
-Eight three-quarter-cup scoops fit into 6 cups.`,
+Eight three-quarter-cup scoops fit into 6 cups.
+
+A **mixed number** like $2\tfrac13$ means $2 + \tfrac13$. Before multiplying or dividing, turn it into one fraction: 2 wholes are $\tfrac63$, so $2\tfrac13 = \tfrac63 + \tfrac13 = \tfrac73$.`,
             },
             {
               type: 'numeric',
@@ -139,21 +179,20 @@ Eight three-quarter-cup scoops fit into 6 cups.`,
           icon: 'target',
           steps: [
             {
+              type: 'explain',
+              title: 'Ratios and unit rates',
+              body: r`A **ratio** compares quantities: a 2 : 3 mix of juice to water means 2 parts juice for every 3 parts water. That's $\tfrac25$ juice overall: a ratio compares part to part, while a fraction compares part to whole.
+
+A **unit rate** tells you how much per one unit: price per gram, km per hour, people per square km. Unit rates make comparisons easy.`,
+            },
+            {
               type: 'numeric',
-              kicker: 'Warm-up',
               title: 'Pancakes',
               prompt: 'A recipe for 4 people uses 300 g of flour. How much flour do you need for 10 people?',
               unit: 'g',
               answer: 750,
               wrong: [{ v: 306, why: r`Scale proportionally: 10 people is $\tfrac{10}{4} = 2.5$ times the recipe.` }, { v: 1200, why: 'That’s for 16 people. Each person needs 300 ÷ 4 = 75 g.' }],
               explain: r`Per person: $300 / 4 = 75$ g. For 10: $75 \times 10 = 750$ g. Or scale by $\tfrac{10}{4} = 2.5$.`,
-            },
-            {
-              type: 'explain',
-              title: 'Ratios and unit rates',
-              body: r`A **ratio** compares quantities: a 2 : 3 mix of juice to water means 2 parts juice for every 3 parts water. That's $\tfrac25$ juice overall: a ratio compares part to part, while a fraction compares part to whole.
-
-A **unit rate** tells you how much per one unit: price per gram, km per hour, people per square km. Unit rates make comparisons easy.`,
             },
             {
               type: 'interactive',
@@ -204,6 +243,7 @@ A **unit rate** tells you how much per one unit: price per gram, km per hour, pe
               unit: 'L',
               answer: 6,
               wrong: [{ v: 8.4, why: r`The parts add to $2 + 5 = 7$. Blue is $\tfrac27$ of the total.` }, { v: 15, why: 'That’s the yellow paint.' }],
+              hint: 'Count the parts: 2 parts blue and 5 parts yellow make 7 parts, and those 7 parts are 21 litres. How much is one part?',
               explain: r`$2 + 5 = 7$ parts. Each part is $21 / 7 = 3$ L, so blue is $2 \times 3 = 6$ L and yellow is $15$ L.`,
             },
           ],
@@ -451,16 +491,6 @@ The number that multiplies every length is the **scale factor**.`,
           icon: 'sigma',
           steps: [
             {
-              type: 'numeric',
-              kicker: 'Warm-up',
-              title: 'A tip',
-              prompt: r`What is 15% of \$60?`,
-              unit: 'dollars',
-              answer: 9,
-              wrong: [{ v: 4, why: r`15% means $\tfrac{15}{100}$: $0.15 \times 60$.` }, { v: 900, why: 'Divide by 100: 15% is 0.15.' }],
-              explain: r`$15\% = 0.15$, and $0.15 \times 60 = 9$. Mental shortcut: 10% is \$6, 5% is \$3, so 15% is \$9.`,
-            },
-            {
               type: 'explain',
               title: 'Percent means per hundred',
               body: r`"Per cent" means "out of 100": $35\% = \tfrac{35}{100} = 0.35$.
@@ -469,6 +499,15 @@ The number that multiplies every length is the **scale factor**.`,
 - To find what percent $a$ is of $b$: compute $\frac{a}{b} \times 100\%$.
 
 Handy fact: $x\%$ of $y$ = $y\%$ of $x$. So 8% of 25 is the same as 25% of 8, which is 2.`,
+            },
+            {
+              type: 'numeric',
+              title: 'A tip',
+              prompt: r`What is 15% of \$60?`,
+              unit: 'dollars',
+              answer: 9,
+              wrong: [{ v: 4, why: r`15% means $\tfrac{15}{100}$: $0.15 \times 60$.` }, { v: 900, why: 'Divide by 100: 15% is 0.15.' }],
+              explain: r`$15\% = 0.15$, and $0.15 \times 60 = 9$. Mental shortcut: 10% is \$6, 5% is \$3, so 15% is \$9.`,
             },
             {
               type: 'interactive',
@@ -537,18 +576,6 @@ Handy fact: $x\%$ of $y$ = $y\%$ of $x$. So 8% of 25 is the same as 25% of 8, wh
           icon: 'bolt',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Up then down',
-              prompt: 'A stock rises 50%, then falls 50%. Overall, compared with where it started, it is…',
-              choices: [
-                { t: '25% lower', ok: true },
-                { t: 'Back where it started', why: r`The 50% fall applies to the bigger, risen value. $\$100 \to \$150 \to \$75$.` },
-                { t: '25% higher', why: r`$100 \times 1.5 \times 0.5 = 75$, which is lower.` },
-              ],
-              explain: r`$\$100 \to \$150$ (up 50%) $\to \$75$ (down 50% **of 150**). Percentage changes multiply: $1.5 \times 0.5 = 0.75$, a 25% loss.`,
-            },
-            {
               type: 'explain',
               title: 'Multipliers',
               body: r`A percentage change is easiest as a **multiplier**:
@@ -557,6 +584,17 @@ Handy fact: $x\%$ of $y$ = $y\%$ of $x$. So 8% of 25 is the same as 25% of 8, wh
 
 Successive changes multiply together. And the **percent change** from an old value to a new one is
 $$\frac{\text{new} - \text{old}}{\text{old}} \times 100\%.$$`,
+            },
+            {
+              type: 'mcq',
+              title: 'Up then down',
+              prompt: 'A stock rises 50%, then falls 50%. Overall, compared with where it started, it is…',
+              choices: [
+                { t: '25% lower', ok: true },
+                { t: 'Back where it started', why: r`The 50% fall applies to the bigger, risen value. $\$100 \to \$150 \to \$75$.` },
+                { t: '25% higher', why: r`$100 \times 1.5 \times 0.5 = 75$, which is lower.` },
+              ],
+              explain: r`$\$100 \to \$150$ (up 50%) $\to \$75$ (down 50% **of 150**). Percentage changes multiply: $1.5 \times 0.5 = 0.75$, a 25% loss.`,
             },
             {
               type: 'numeric',
@@ -736,8 +774,21 @@ $$\text{balance after } n \text{ years} = 1000 \times 1.05^n$$`,
           icon: 'eye',
           steps: [
             {
+              type: 'explain',
+              title: 'Two ways to describe a change',
+              body: r`A club grows from 20 members to 30. You can describe that in two ways:
+
+- **Absolute change:** how much was added. It went up by **10 members**.
+- **Relative change:** the change compared with where it started. $\frac{10}{20} = 50\%$, so it grew by **50%**.
+
+Both are true, but they can feel very different. A tiny thing that doubles has a relative change of +100%, even if the absolute change is tiny.
+
+When the quantity is *already* a percentage, like an interest rate, the absolute gap has its own name: **percentage points**. A rate going from 4% to 6% rose by **2 percentage points**, but by $\frac{2}{4} = 50\%$ in relative terms.
+
+Most percentage traps come from mixing these up, or from forgetting what the percentage is taken **of**.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Doubled risk',
               body: r`A headline reads: "New study: drinking X **doubles** your risk of a rare disease!" The risk goes from 1 in 100,000 to 2 in 100,000.`,
               prompt: 'How much has the actual risk increased?',

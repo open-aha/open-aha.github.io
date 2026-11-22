@@ -34,16 +34,6 @@ export default {
           icon: 'bolt',
           steps: [
             {
-              type: 'numeric',
-              kicker: 'Warm-up',
-              title: 'Multiply powers',
-              prompt: r`What is $2^3 \times 2^4$, written as a power of 2? Enter the exponent.`,
-              lhs: r`$2^{?}$, $\; ? =$`,
-              answer: 7,
-              wrong: [{ v: 12, why: r`Write it out: $(2 \cdot 2 \cdot 2) \times (2 \cdot 2 \cdot 2 \cdot 2)$. That's seven 2s multiplied together, so the exponents add.` }],
-              explain: r`$2^3 \times 2^4 = (2 \cdot 2 \cdot 2)(2 \cdot 2 \cdot 2 \cdot 2) = 2^7$. Count the 2s: the exponents **add**.`,
-            },
-            {
               type: 'explain',
               title: 'The rules',
               body: r`$a^n$ means $n$ copies of $a$ multiplied together. Counting copies gives every rule:
@@ -56,6 +46,15 @@ export default {
 | $(ab)^n = a^n b^n$ | $(2 \cdot 5)^3 = 2^3 \cdot 5^3$ | rearrange the copies |
 | $a^0 = 1$ | $7^0 = 1$ | $\dfrac{a^n}{a^n} = 1$ |
 | $a^{-n} = \dfrac{1}{a^n}$ | $2^{-3} = \dfrac18$ | keep dividing by $a$ |`,
+            },
+            {
+              type: 'numeric',
+              title: 'Multiply powers',
+              prompt: r`What is $2^3 \times 2^4$, written as a power of 2? Enter the exponent.`,
+              lhs: r`$2^{?}$, $\; ? =$`,
+              answer: 7,
+              wrong: [{ v: 12, why: r`Write it out: $(2 \cdot 2 \cdot 2) \times (2 \cdot 2 \cdot 2 \cdot 2)$. That's seven 2s multiplied together, so the exponents add.` }],
+              explain: r`$2^3 \times 2^4 = (2 \cdot 2 \cdot 2)(2 \cdot 2 \cdot 2 \cdot 2) = 2^7$. Count the 2s: the exponents **add**.`,
             },
             {
               type: 'explain',
@@ -249,16 +248,6 @@ The king laughed and agreed. Square $n$ gets $2^{n-1}$ grains. The first row is 
           icon: 'reset',
           steps: [
             {
-              type: 'numeric',
-              kicker: 'Warm-up',
-              title: 'Side of a square',
-              prompt: 'A square has an area of 49 m². How long is each side?',
-              unit: 'm',
-              answer: 7,
-              wrong: [{ v: 24.5, why: 'Area = side × side, not 2 × side. What number times itself gives 49?' }, { v: 12.25, why: 'That’s 49 ÷ 4. You need the number that, squared, gives 49.' }],
-              explain: r`$\sqrt{49} = 7$, because $7 \times 7 = 49$. The square root undoes squaring.`,
-            },
-            {
               type: 'explain',
               title: 'Roots as fractional powers',
               body: r`The **square root** $\sqrt{a}$ is the non-negative number whose square is $a$. The **cube root** $\sqrt[3]{a}$ cubes to $a$.
@@ -267,7 +256,18 @@ Roots fit into the exponent rules as fractional powers:
 $$\sqrt{a} = a^{1/2}, \qquad \sqrt[3]{a} = a^{1/3}$$
 Why? Because $(a^{1/2})^2 = a^{1/2 \cdot 2} = a^1 = a$.
 
-Useful rule: $\sqrt{ab} = \sqrt a \sqrt b$, so $\sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt2$.`,
+A power like $a^{2/3}$ combines both: the bottom of the fraction is the root, the top is the power. Take the cube root, then square: $27^{2/3} = \left(\sqrt[3]{27}\right)^2 = 3^2 = 9$.
+
+Useful rule: $\sqrt{ab} = \sqrt a \sqrt b$, so $\sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt2$. To simplify a root, look for the biggest **square number** (4, 9, 16, 25, 36, …) that divides into it.`,
+            },
+            {
+              type: 'numeric',
+              title: 'Side of a square',
+              prompt: 'A square has an area of 49 m². How long is each side?',
+              unit: 'm',
+              answer: 7,
+              wrong: [{ v: 24.5, why: 'Area = side × side, not 2 × side. What number times itself gives 49?' }, { v: 12.25, why: 'That’s 49 ÷ 4. You need the number that, squared, gives 49.' }],
+              explain: r`$\sqrt{49} = 7$, because $7 \times 7 = 49$. The square root undoes squaring.`,
             },
             {
               type: 'numeric',
@@ -428,6 +428,7 @@ So we estimate. Since $7^2 = 49$ and $8^2 = 64$, $\sqrt{50}$ lies between 7 and 
                 { t: r`$\sqrt{10} + \sqrt{11}$`, why: r`Square both: $(\sqrt{10} + \sqrt{11})^2 = 21 + 2\sqrt{110}$, while $(2\sqrt{10.5})^2 = 42 = 21 + 2\sqrt{110.25}$.` },
                 { t: 'They’re equal', why: 'Extremely close, but not equal: compare squares.' },
               ],
+              hint: r`Both numbers are positive, so whichever has the bigger square is bigger. Square each one: $(\sqrt{10} + \sqrt{11})^2 = 10 + 11 + 2\sqrt{10}\sqrt{11}$, and $(2\sqrt{10.5})^2 = 4 \times 10.5$.`,
               explain: r`Squaring: $(\sqrt{10} + \sqrt{11})^2 = 21 + 2\sqrt{110}$ and $(2\sqrt{10.5})^2 = 21 + 2\sqrt{110.25}$. The second is bigger, by a whisker (6.4807 vs 6.4789). The square root curve bends downwards, so the root of an average beats the average of roots.`,
             },
           ],
@@ -450,8 +451,18 @@ So we estimate. Since $7^2 = 49$ and $8^2 = 64$, $\sqrt{50}$ lies between 7 and 
           icon: 'sparkle',
           steps: [
             {
+              type: 'explain',
+              title: 'Powers of ten',
+              body: r`Scientific notation writes any number as $a \times 10^n$ with $1 \le a < 10$:
+- Earth's mass: $5.97 \times 10^{24}$ kg
+- A red blood cell: $8 \times 10^{-6}$ m across
+- A hydrogen atom: about $10^{-10}$ m
+
+Multiplying is easy: multiply the front numbers and add the exponents.
+$$(3 \times 10^4)(2 \times 10^5) = 6 \times 10^9$$`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Count the zeros',
               prompt: 'The Sun is about 150,000,000 km away. How is that written in scientific notation?',
               cols: 2,
@@ -462,17 +473,6 @@ So we estimate. Since $7^2 = 49$ and $8^2 = 64$, $\sqrt{50}$ lies between 7 and 
                 { t: r`$1.5 \times 10^9$ km`, why: r`That would be 1.5 billion km, ten times too far.` },
               ],
               explain: r`$150{,}000{,}000 = 1.5 \times 100{,}000{,}000 = 1.5 \times 10^8$. Scientific notation is a number from 1 to 10 times a power of ten.`,
-            },
-            {
-              type: 'explain',
-              title: 'Powers of ten',
-              body: r`Scientific notation writes any number as $a \times 10^n$ with $1 \le a < 10$:
-- Earth's mass: $5.97 \times 10^{24}$ kg
-- A red blood cell: $8 \times 10^{-6}$ m across
-- A hydrogen atom: about $10^{-10}$ m
-
-Multiplying is easy: multiply the front numbers and add the exponents.
-$$(3 \times 10^4)(2 \times 10^5) = 6 \times 10^9$$`,
             },
             {
               type: 'interactive',
@@ -632,19 +632,6 @@ $$(3 \times 10^4)(2 \times 10^5) = 6 \times 10^9$$`,
           icon: 'target',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Heartbeats',
-              prompt: 'Roughly how many times does a human heart beat in an 80-year lifetime?',
-              cols: 2,
-              choices: [
-                { t: 'About 3 billion', ok: true },
-                { t: 'About 3 million', why: r`At about 70 beats a minute, that's over 100,000 a day: $10^5 \times 365 \times 80 \approx 3 \times 10^9$.` },
-                { t: 'About 3 trillion', why: 'That’s about a thousand times too many.' },
-              ],
-              explain: r`About 70 beats/min × 60 × 24 ≈ 100,000 beats a day. Times 365 days × 80 years ≈ $3 \times 10^9$. That's about 3 billion heartbeats, worked out from things you already know.`,
-            },
-            {
               type: 'explain',
               title: 'The Fermi method',
               body: r`Physicist Enrico Fermi was famous for quick, surprisingly accurate estimates. (He estimated the energy of the first atomic bomb test by watching how far scraps of paper blew.)
@@ -654,6 +641,18 @@ $$(3 \times 10^4)(2 \times 10^5) = 6 \times 10^9$$`,
 3. Multiply, keeping track of powers of ten.
 
 Errors tend to cancel out: some guesses are too high, others too low. The answer usually lands within a factor of 10 of the truth.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Heartbeats',
+              prompt: 'Roughly how many times does a human heart beat in an 80-year lifetime?',
+              cols: 2,
+              choices: [
+                { t: 'About 3 billion', ok: true },
+                { t: 'About 3 million', why: r`At about 70 beats a minute, that's over 100,000 a day: $10^5 \times 365 \times 80 \approx 3 \times 10^9$.` },
+                { t: 'About 3 trillion', why: 'That’s about a thousand times too many.' },
+              ],
+              explain: r`About 70 beats/min × 60 × 24 ≈ 100,000 beats a day. Times 365 days × 80 years ≈ $3 \times 10^9$. That's about 3 billion heartbeats, worked out from things you already know.`,
             },
             {
               type: 'mcq',

@@ -315,6 +315,7 @@ The Greek astronomer Hipparchus noticed the effect around 130 BC, by comparing h
                 { t: 'It makes the projectile travel faster', why: 'Spin doesn’t add forward speed. It stabilises the orientation.' },
                 { t: 'It cancels gravity', why: 'Spinning projectiles still fall under gravity. The spin keeps them from tumbling.' },
               ],
+              hint: 'A fast-spinning top resists being tipped over. What would spin do for a bullet or ball that starts to wobble in flight?',
               explain: r`Small aerodynamic torques would make a non-spinning bullet or ball tumble. With large angular momentum, the same torques only make the axis precess gently, keeping it pointed nose-first. Spacecraft use the same principle: spinning wheels inside them (reaction wheels and control moment gyroscopes) hold or turn the craft without fuel.`,
             },
             {
@@ -391,8 +392,18 @@ In 1985, cosmonaut Vladimir Dzhanibekov saw a wing nut spinning off a bolt in ze
           icon: 'target',
           steps: [
             {
+              type: 'explain',
+              title: 'What it takes to turn',
+              body: r`To move in a circle of radius $r$ at speed $v$, something must push you towards the centre with a force $\dfrac{mv^2}{r}$. On a bike, that push is the road gripping the tyres sideways.
+
+That grip acts at the ground, far below the rider's body. On its own it would tip the bike **outwards**, the way a rug pulled from under your feet tips you over. Leaning **into** the turn fixes this: gravity then tries to tip the bike inwards, and at the right angle the two tipping effects cancel. That balance angle $\theta$, measured from vertical, satisfies
+$$\tan\theta = \frac{v^2}{gr}$$
+Faster or tighter turns need a bigger lean.
+
+Leaning and steering go together. A bike that starts to fall to one side stays up by steering that way, bringing its wheels back underneath, and a rider who wants to lean has to steer the wheels out from under the bike for a moment.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Why lean?',
               prompt: 'A cyclist going round a corner leans into the turn. Why?',
               choices: [
@@ -400,6 +411,7 @@ In 1985, cosmonaut Vladimir Dzhanibekov saw a wing nut spinning off a bolt in ze
                 { t: 'To reduce air resistance', why: 'The lean is about balance in the turn, not drag.' },
                 { t: 'It doesn’t matter: cyclists lean out of habit', why: 'Try turning without leaning: you’d topple outwards.' },
               ],
+              hint: 'To turn, the road must push the tyres sideways, towards the centre of the turn. That push acts at the ground, below the rider’s body. If the rider stayed upright, which way would that push tip them?',
               explain: r`Turning needs a sideways (centripetal) force from the ground. That force acts at the tyres, below the rider's centre of mass, so it would tip the rider outwards, unless they lean in so that gravity's torque balances it. The right lean angle satisfies $\tan\theta = \frac{v^2}{gr}$.`,
             },
             {
@@ -434,6 +446,7 @@ In 1985, cosmonaut Vladimir Dzhanibekov saw a wing nut spinning off a bolt in ze
                 { t: 'It fell over at once, proving gyroscopes do all the work', why: 'The surprise was that it stayed upright. Gyroscopic effects help, but aren’t essential.' },
                 { t: 'It went faster', why: 'Speed wasn’t the point; the experiment tested what makes a bike self-stable.' },
               ],
+              hint: 'A bike stays up by steering its wheels back under itself whenever it starts to fall. Could the shape of the frame and where its weight sits make the front wheel turn into a lean, even with no spinning-wheel effect?',
               explain: r`Jim Papadopoulos, Arend Schwab and colleagues showed that a bike's self-stability comes from the way it automatically **steers into a fall**: lean left and the front wheel turns left, bringing the wheels back under the rider. Gyroscopic precession of the front wheel contributes, as does the trail of the front fork, but neither alone is essential.`,
             },
             {
@@ -445,6 +458,7 @@ In 1985, cosmonaut Vladimir Dzhanibekov saw a wing nut spinning off a bolt in ze
                 { t: 'It doesn’t: the bike turns right', why: 'Only for a moment. The wheels move right, the bike leans left, and then it carves left.' },
                 { t: 'The engine pulls it left', why: 'It’s a steering-and-lean effect, not the engine.' },
               ],
+              hint: 'If the front wheel is suddenly steered right, the tyres move right, out from under the rider. Which way does the bike then start to fall? And which way does a leaning bike turn?',
               explain: r`Steering right for an instant moves the tyres right, under the bike, so the bike leans left (gyroscopic precession of the front wheel helps tip it too). Once leaning, the rider steers left into the turn. Riders do this unconsciously on bicycles; on fast motorcycles it's taught deliberately.`,
             },
             {
@@ -482,8 +496,16 @@ In 1985, cosmonaut Vladimir Dzhanibekov saw a wing nut spinning off a bolt in ze
           icon: 'atom',
           steps: [
             {
+              type: 'explain',
+              title: 'Spin as a tool',
+              body: r`Three ideas turn spinning (and other tricks) into useful machines:
+
+- **Angular momentum is conserved.** A spinning object has angular momentum $L = I\omega$. With no outside twist, the total stays the same. So if one part of a spacecraft starts spinning one way, the rest must turn the other way, with $I_1\omega_1 = I_2\omega_2$.
+- **Tilting a spinning rotor takes a big torque.** From the precession lesson: to change the direction of a large angular momentum you have to twist hard, and the rotor twists back just as hard on whatever holds it.
+- **Rotation shows up in moving things.** Seen from something that rotates, an object moving in a straight line seems to be pushed sideways: the **Coriolis effect**. And light sent both ways round a rotating loop takes slightly different times to get back to the start. Either effect can measure rotation with no spinning wheel at all.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Turning without thrusters',
               prompt: 'A space telescope must turn to point at a new star, but it has no air to push against and wants to save fuel. How can it turn?',
               choices: [
@@ -491,6 +513,7 @@ In 1985, cosmonaut Vladimir Dzhanibekov saw a wing nut spinning off a bolt in ze
                 { t: 'It can’t turn without firing rockets', why: 'Angular momentum can be shuffled between parts of the craft without any outside push.' },
                 { t: 'Use the Sun’s gravity', why: 'Gravity gives no useful torque for aiming. Internal wheels do the job.' },
               ],
+              hint: 'With nothing outside to push on, the telescope’s total angular momentum must stay zero. If a heavy wheel inside it starts spinning one way, what must the rest of the telescope do?',
               explain: r`With no outside torque, total angular momentum stays zero. Spin a heavy **reaction wheel** one way and the telescope rotates the other way; stop the wheel and the telescope stops. The Hubble Space Telescope aims with reaction wheels, slewing about as fast as a minute hand.`,
             },
             {
@@ -537,6 +560,7 @@ In 1985, cosmonaut Vladimir Dzhanibekov saw a wing nut spinning off a bolt in ze
                 { t: 'It measures the Earth’s magnetic field', why: 'That’s the magnetometer (compass). The gyroscope senses rotation itself.' },
                 { t: 'It detects gravity tilting', why: 'That’s the accelerometer. The gyroscope responds to rotation, even with no change in tilt.' },
               ],
+              hint: 'Seen from something that is rotating, an object moving in a straight line seems to get pushed sideways: the Coriolis effect, the same effect that turns winds on the spinning Earth. What would it do to a mass vibrating back and forth while the phone turns?',
               explain: r`A mass vibrating in a rotating frame feels a Coriolis force at right angles to its motion, proportional to the rotation rate. The sideways jiggle, a few nanometres, is sensed electrically. These chips, smaller than a grain of rice, stabilise camera images, steer drones and help navigation when GPS drops out.`,
             },
             {
@@ -548,6 +572,7 @@ In 1985, cosmonaut Vladimir Dzhanibekov saw a wing nut spinning off a bolt in ze
                 { t: r`They measure the Earth’s magnetic field`, why: r`That’s a compass, not a gyroscope.` },
                 { t: r`A tiny wheel spins inside the fibre`, why: r`There are no moving parts at all, which is why they are so reliable.` },
               ],
+              hint: 'Send light both ways round a loop of fibre. If the loop turns while the light travels, one beam has to chase its finishing point and the other meets it early. What would be different about the two beams when they arrive?',
               explain: r`When the loop turns, the beam travelling with the rotation has slightly farther to go. Interference between the two beams reveals the rotation rate with extraordinary precision, enough to detect Earth’s own rotation.`,
             },
             {

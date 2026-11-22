@@ -66,6 +66,7 @@ export default {
                 { t: 'Photos from space', why: 'That was over 2,000 years too early!' },
                 { t: 'The Sun rises at the same time everywhere', why: 'It doesn’t: sunrise times vary with longitude, which is itself a sign of a round Earth.' },
               ],
+              hint: 'During an eclipse of the Moon, the Moon passes through the Earth’s shadow. What shape is the edge of that shadow, every time?',
               explain: r`Whatever the Moon's position, the edge of the Earth's shadow is always an arc of a circle, and only a sphere casts a round shadow from every direction. Aristotle also noted that travellers going south see new stars rise above the horizon. The question for Eratosthenes was not whether the Earth was round, but how big it was.`,
             },
             {

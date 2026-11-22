@@ -365,15 +365,6 @@ often called the most beautiful equation in mathematics. It links five fundament
           icon: 'layers',
           steps: [
             {
-              type: 'numeric',
-              kicker: 'Warm-up',
-              title: 'How many cube roots?',
-              prompt: r`How many complex numbers $z$ satisfy $z^3 = 1$?`,
-              answer: 3,
-              wrong: [{ v: 1, why: r`$z = 1$ is one. Think about rotations: which angles, tripled, make a whole number of full turns?` }],
-              explain: r`Three: angles $0°$, $120°$ and $240°$ on the unit circle, because tripling each gives $0°$, $360°$ or $720°$, all full turns.`,
-            },
-            {
               type: 'explain',
               kicker: 'Explore',
               title: 'The nth roots of 1',
@@ -391,6 +382,14 @@ often called the most beautiful equation in mathematics. It links five fundament
                 },
                 readout: (p) => r`$z^{${p.n}} = 1$ has ${p.n} solutions, at multiples of $${f2(360 / p.n)}°$`,
               },
+            },
+            {
+              type: 'numeric',
+              title: 'How many cube roots?',
+              prompt: r`How many complex numbers $z$ satisfy $z^3 = 1$?`,
+              answer: 3,
+              wrong: [{ v: 1, why: r`$z = 1$ is one. Think about rotations: which angles, tripled, make a whole number of full turns?` }],
+              explain: r`Three: angles $0°$, $120°$ and $240°$ on the unit circle, because tripling each gives $0°$, $360°$ or $720°$, all full turns.`,
             },
             {
               type: 'mcq',
@@ -460,6 +459,7 @@ often called the most beautiful equation in mathematics. It links five fundament
                 { t: 'Infinitely many', why: 'A nonzero polynomial of degree 3 can be zero at only 3 points.' },
                 { t: 'None, sometimes', why: 'Over the complex numbers, every polynomial of degree 1 or more has at least one root.' },
               ],
+              hint: r`Over the real numbers a cubic can have as few as 1 root. Allow complex numbers and every polynomial of degree $n$ splits completely into $n$ brackets like $(z - r)$, one per root.`,
               explain: r`Over the complex numbers, every polynomial of degree $n$ has exactly $n$ roots (counting repeats). This **fundamental theorem of algebra**, first proved convincingly by Gauss in 1799, is why complex numbers are "enough": you never need to invent new numbers to solve polynomial equations. Here's a beautiful way to see why it's true.`,
             },
             {

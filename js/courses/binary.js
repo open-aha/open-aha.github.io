@@ -112,18 +112,11 @@ Each binary digit is called a **bit**. Computers use binary because a switch, a 
           icon: 'book',
           steps: [
             {
-              type: 'numeric',
-              kicker: 'Warm-up',
-              title: 'How many patterns?',
-              prompt: r`How many different patterns can 5 bits make?`,
-              answer: 32,
-              wrong: [{ v: 10, why: r`Each bit doubles the number of patterns: $2 \times 2 \times 2 \times 2 \times 2$.` }, { v: 25, why: r`That's $5^2$. You need $2^5$: two choices for each of five bits.` }, { v: 31, why: 'That’s the largest value. Including 0, there are 32 patterns.' }],
-              explain: r`Each bit has 2 choices, so 5 bits give $2^5 = 32$ patterns. With $n$ bits: $2^n$.`,
-            },
-            {
               type: 'explain',
               title: 'Text as numbers',
-              body: r`To store text, computers give every character a number. The classic **ASCII** code (1963) uses 7 bits, enough for $2^7 = 128$ characters: letters, digits, punctuation and control codes.
+              body: r`First, how many different patterns can a row of bits make? Each extra bit **doubles** the count: 1 bit gives 2 patterns (0, 1), 2 bits give 4 (00, 01, 10, 11), 3 bits give 8, and $n$ bits give $2^n$.
+
+To store text, computers give every character a number. The classic **ASCII** code (1963) uses 7 bits, enough for $2^7 = 128$ characters: letters, digits, punctuation and control codes.
 
 | Character | Decimal | Binary |
 |---|---|---|
@@ -133,6 +126,14 @@ Each binary digit is called a **bit**. Computers use binary because a switch, a 
 | 0 | 48 | 0110000 |
 
 Today, **Unicode** extends this to well over 100,000 characters, covering the world's writing systems and emoji. Bits are grouped in eights, called **bytes**.`,
+            },
+            {
+              type: 'numeric',
+              title: 'How many patterns?',
+              prompt: r`How many different patterns can 5 bits make?`,
+              answer: 32,
+              wrong: [{ v: 10, why: r`Each bit doubles the number of patterns: $2 \times 2 \times 2 \times 2 \times 2$.` }, { v: 25, why: r`That's $5^2$. You need $2^5$: two choices for each of five bits.` }, { v: 31, why: 'That’s the largest value. Including 0, there are 32 patterns.' }],
+              explain: r`Each bit has 2 choices, so 5 bits give $2^5 = 32$ patterns. With $n$ bits: $2^n$.`,
             },
             {
               type: 'interactive',
@@ -271,6 +272,7 @@ $$\underbrace{1101}_{\text{D}}\ \underbrace{0110}_{6}{}_2 = \text{D6}_{16} = 13 
               prompt: r`I'm thinking of a whole number from 1 to 1,000,000. You may ask yes/no questions. With the best strategy, how many questions guarantee you find it?`,
               answer: 20,
               wrong: [{ v: 1000000, why: 'You can do far better than guessing one number at a time: halve the range with each question.' }, { v: 19, why: r`$2^{19} = 524{,}288$: not enough to separate a million possibilities.` }, { v: 500000, why: 'Ask questions that split the possibilities in half, like “Is it more than 500,000?”' }],
+              hint: r`The best question splits the numbers still possible into two equal halves ("Is it more than 500,000?"). How many halvings bring a million down to one? Use $2^{10} \approx 1000$.`,
               explain: r`Each answer can at best **halve** the possibilities. After $q$ questions you can tell apart $2^q$ numbers, and $2^{20} = 1{,}048{,}576 \geq 1{,}000{,}000$. So 20 questions suffice (and 19 can't).`,
             },
             {

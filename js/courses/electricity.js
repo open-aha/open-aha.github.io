@@ -29,19 +29,6 @@ export default {
           summary: 'What flows in a wire',
           icon: 'bolt',
           steps: [
-            {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Flip the switch',
-              body: r`You flip a light switch and the bulb, several metres of wire away, lights up almost instantly.`,
-              prompt: 'How fast do the electrons in the wire actually move?',
-              choices: [
-                { t: 'Very slowly: about a millimetre per second or less', ok: true },
-                { t: 'Close to the speed of light', why: 'The *signal* travels at close to light speed, but each electron only creeps along.' },
-                { t: 'About the speed of sound', why: 'Much slower than that. Electrons drift through a wire at less than a millimetre per second.' },
-              ],
-              explain: r`The wire is already full of electrons. Closing the switch makes them all start drifting at once, like water in a full hose: turn the tap and water comes out the far end immediately, even though no single drop travelled the whole way. Each electron's **drift speed** is typically well under 1 mm/s.`,
-            },
             { /*anim:electricity*/
               type: 'explain',
               kicker: 'Explore',
@@ -72,6 +59,18 @@ export default {
                 readout: (p) => (p.t < 3 ? 'switch open: the electrons only jiggle on the spot' : `switch closed: the bulb lit at once · the marked electron has crept ${(0.25 * (p.t - 3) * 3.3).toFixed(1)} cm (scaled up: really about ${((p.t - 3) * 0.1).toFixed(1)} mm)`),
               },
               after: r`Closing the switch sets up an electric field all round the circuit almost instantly (close to the speed of light), so **every** electron, including those already inside the bulb's filament, starts drifting at the same moment. The bulb lights straight away, even though each electron creeps along at only about a tenth of a millimetre per second, far slower than a snail. It's like a hosepipe that's already full of water: turn on the tap and water comes out the far end at once.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Flip the switch',
+              body: r`You flip a light switch and the bulb, several metres of wire away, lights up almost instantly.`,
+              prompt: 'How fast do the electrons in the wire actually move?',
+              choices: [
+                { t: 'Very slowly: about a millimetre per second or less', ok: true },
+                { t: 'Close to the speed of light', why: 'The *signal* travels at close to light speed, but each electron only creeps along.' },
+                { t: 'About the speed of sound', why: 'Much slower than that. Electrons drift through a wire at less than a millimetre per second.' },
+              ],
+              explain: r`The wire is already full of electrons. Closing the switch makes them all start drifting at once, like water in a full hose: turn the tap and water comes out the far end immediately, even though no single drop travelled the whole way. Each electron's **drift speed** is typically well under 1 mm/s.`,
             },
             {
               type: 'explain',
@@ -232,19 +231,6 @@ Double the voltage and you double the current. Double the resistance and you hal
           icon: 'layers',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Add a bulb',
-              body: r`One bulb is lit by a battery. You add a second identical bulb **in series**, in the same loop, one after the other.`,
-              prompt: 'How bright are the bulbs now, compared with the single bulb?',
-              choices: [
-                { t: 'Both are dimmer', ok: true },
-                { t: 'Both are just as bright', why: 'Two bulbs in a row make it harder for current to flow, so the current drops.' },
-                { t: 'The first is bright, the second dim', why: 'The current is the same all the way around the loop, so identical bulbs glow equally.' },
-              ],
-              explain: r`Two bulbs in series double the total resistance, so the current halves. Each bulb also gets only half the battery's voltage. Both glow more dimly, and equally.`,
-            },
-            {
               type: 'explain',
               kicker: 'Explore',
               title: 'Two in a row',
@@ -265,6 +251,18 @@ Double the voltage and you double the current. Double the resistance and you hal
 - The **resistances** add: $R_\text{total} = R_1 + R_2$.
 
 The bigger resistor takes the bigger share of the voltage: $V_1 = IR_1$.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Add a bulb',
+              body: r`One bulb is lit by a battery. You add a second identical bulb **in series**, in the same loop, one after the other.`,
+              prompt: 'How bright are the bulbs now, compared with the single bulb?',
+              choices: [
+                { t: 'Both are dimmer', ok: true },
+                { t: 'Both are just as bright', why: 'Two bulbs in a row make it harder for current to flow, so the current drops.' },
+                { t: 'The first is bright, the second dim', why: 'The current is the same all the way around the loop, so identical bulbs glow equally.' },
+              ],
+              explain: r`Two bulbs in series double the total resistance, so the current halves. Each bulb also gets only half the battery's voltage. Both glow more dimly, and equally.`,
             },
             {
               type: 'numeric',
@@ -317,19 +315,6 @@ The bigger resistor takes the bigger share of the voltage: $V_1 = IR_1$.`,
           icon: 'layers',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Side by side',
-              body: r`Now the second identical bulb goes **in parallel**, on its own branch connected directly across the battery.`,
-              prompt: 'How bright is each bulb, compared with a single bulb on its own?',
-              choices: [
-                { t: 'Just as bright', ok: true },
-                { t: 'Dimmer', why: 'Each branch is connected straight across the battery, so each bulb gets the full voltage.' },
-                { t: 'Brighter', why: 'Each bulb gets the same voltage as before, so the same current, and the same brightness.' },
-              ],
-              explain: r`Each bulb gets the full battery voltage, so each draws the same current as it would alone. Both are fully bright. The battery supplies twice the total current, so it runs down twice as fast.`,
-            },
-            {
               type: 'explain',
               kicker: 'Explore',
               title: 'Branches',
@@ -350,6 +335,18 @@ The bigger resistor takes the bigger share of the voltage: $V_1 = IR_1$.`,
 - The total resistance is **less** than any single branch:
 $$\frac{1}{R_\text{total}} = \frac{1}{R_1} + \frac{1}{R_2}$$
 Adding a branch gives the current another path, so the total resistance goes **down**.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Side by side',
+              body: r`A battery lights one bulb. Now a second identical bulb is added **in parallel**, on its own branch connected directly across the battery.`,
+              prompt: 'How bright is each bulb, compared with a single bulb on its own?',
+              choices: [
+                { t: 'Just as bright', ok: true },
+                { t: 'Dimmer', why: 'Each branch is connected straight across the battery, so each bulb gets the full voltage.' },
+                { t: 'Brighter', why: 'Each bulb gets the same voltage as before, so the same current, and the same brightness.' },
+              ],
+              explain: r`Each bulb gets the full battery voltage, so each draws the same current as it would alone. Both are fully bright. The battery supplies twice the total current, so it runs down twice as fast.`,
             },
             {
               type: 'numeric',

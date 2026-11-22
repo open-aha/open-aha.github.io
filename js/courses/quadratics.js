@@ -123,8 +123,17 @@ export default {
           icon: 'target',
           steps: [
             {
+              type: 'explain',
+              title: 'Why it’s called that',
+              body: r`Picture $x^2 + 6x$ as an $x \times x$ square plus a $6 \times x$ strip. Split the strip into two halves and put one on each side of the square. That leaves a missing $3 \times 3$ corner. Adding 9 **completes the square**:
+$$x^2 + 6x + 9 = (x + 3)^2$$
+
+To rewrite any quadratic, add and subtract the missing corner:
+$$x^2 + 6x + 5 = (x + 3)^2 - 9 + 5 = (x + 3)^2 - 4$$
+This **vertex form** shows the lowest point at once: $(-3, -4)$.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'A perfect square',
               prompt: r`What number completes the square: $x^2 + 6x + \square = (x + ?)^2$?`,
               cols: 2,
@@ -135,16 +144,6 @@ export default {
                 { t: '3', why: r`$x + 3$ is inside the bracket, but the constant you add is $3^2 = 9$.` },
               ],
               explain: r`$(x + 3)^2 = x^2 + 6x + 9$. In general, $x^2 + bx$ needs $\left(\tfrac b2\right)^2$ added to become a perfect square.`,
-            },
-            {
-              type: 'explain',
-              title: 'Why it’s called that',
-              body: r`Picture $x^2 + 6x$ as an $x \times x$ square plus a $6 \times x$ strip. Split the strip into two halves and put one on each side of the square. That leaves a missing $3 \times 3$ corner. Adding 9 **completes the square**:
-$$x^2 + 6x + 9 = (x + 3)^2$$
-
-To rewrite any quadratic, add and subtract the missing corner:
-$$x^2 + 6x + 5 = (x + 3)^2 - 9 + 5 = (x + 3)^2 - 4$$
-This **vertex form** shows the lowest point at once: $(-3, -4)$.`,
             },
             { /*anim:quadratics*/
               type: 'explain',
@@ -216,6 +215,7 @@ This **vertex form** shows the lowest point at once: $(-3, -4)$.`,
               unit: 'm',
               answer: 21,
               wrong: [{ v: 1, why: 'That’s the starting height. The peak comes at t = 2.' }, { v: 20, why: r`Check: $h(2) = -20 + 40 + 1$.` }],
+              hint: r`Take $-5$ out of the first two terms: $-5t^2 + 20t = -5(t^2 - 4t)$. Complete the square inside the bracket ($t^2 - 4t = (t - 2)^2 - 4$), multiply back by $-5$, then add the 1.`,
               explain: r`$-5t^2 + 20t = -5(t^2 - 4t) = -5[(t - 2)^2 - 4] = -5(t - 2)^2 + 20$, so $h = -5(t - 2)^2 + 21$. The peak is 21 m, at $t = 2$ s.`,
             },
             {
@@ -389,6 +389,7 @@ The expression under the root, $\Delta = b^2 - 4ac$, is the **discriminant**. It
               lhs: r`$k =$`,
               answer: -2,
               wrong: [{ v: 2, why: r`Set $p(2) = 0$: $8 + 2k - 4 = 0$, so $2k = -4$.` }],
+              hint: r`If $(x - 2)$ is a factor, the polynomial is $(x - 2) \times (\text{something})$. Putting $x = 2$ makes that first factor zero, so the whole polynomial must be zero at $x = 2$. Solve $2^3 + 2k - 4 = 0$.`,
               explain: r`$(x - 2)$ is a factor exactly when $p(2) = 0$: $8 + 2k - 4 = 0$, so $k = -2$. Then $x^3 - 2x - 4 = (x - 2)(x^2 + 2x + 2)$.`,
             },
             {

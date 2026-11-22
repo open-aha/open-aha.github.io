@@ -74,6 +74,7 @@ export default {
               title: 'Bullets and tissue paper',
               body: r`Around 1909, Ernest Rutherford's team fired alpha particles (small, fast, positively charged) at a very thin sheet of gold foil. Most passed straight through, but about 1 in 8,000 bounced back sharply.`,
               prompt: 'What did this reveal?',
+              hint: 'Most alpha particles passed straight through, so the atom must be mostly empty space. But a few bounced right back, so something inside must be very small, very dense and positively charged.',
               choices: [
                 { t: 'An atom’s positive charge and mass are packed into a tiny, dense nucleus', ok: true },
                 { t: 'Gold atoms are completely solid', why: 'Then almost every alpha particle would have bounced. Most went straight through: atoms are mostly empty space.' },
@@ -153,6 +154,7 @@ If an atom were the size of a football stadium, its nucleus would be a pea at th
               type: 'mcq',
               kicker: 'Warm-up',
               title: 'Stopping radiation',
+              body: r`Radioactive atoms give off three main kinds of radiation. **Alpha** particles are heavy (two protons and two neutrons) with charge +2. **Beta** particles are electrons: about 7,000 times lighter, with charge −1. **Gamma** rays are light itself (high-energy photons), with no mass and no charge. The heavier and more charged the radiation, the harder it crashes into the atoms in its way, and the sooner it stops.`,
               prompt: 'Which kind of radiation is stopped by a single sheet of paper?',
               cols: 2,
               choices: [
@@ -344,6 +346,7 @@ $$N = N_0 \left(\tfrac12\right)^{t/T_{1/2}}$$`,
               title: 'Missing mass',
               body: r`A helium-4 nucleus contains 2 protons and 2 neutrons. Weigh the nucleus, then weigh 2 separate protons and 2 separate neutrons.`,
               prompt: 'How do the masses compare?',
+              hint: r`Pulling a nucleus apart takes energy, so energy was given out when it formed. Einstein's $E = mc^2$ says energy carries mass. If energy left the nucleus, what happened to its mass?`,
               choices: [
                 { t: 'The nucleus weighs slightly less than its separate parts', ok: true },
                 { t: 'They are exactly equal', why: 'Surprisingly not. Binding the nucleons together releases energy, and that energy carries away mass.' },

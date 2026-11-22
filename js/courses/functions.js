@@ -31,8 +31,18 @@ export default {
           icon: 'layers',
           steps: [
             {
+              type: 'explain',
+              title: 'Function notation',
+              body: r`A **function** is a rule that turns each input into exactly one output. We give it a name, like $f$, and write the rule as
+$$f(x) = 2x + 1$$
+Read $f(x)$ as "$f$ of $x$": the output when the input is $x$. So $f(3) = 2 \cdot 3 + 1 = 7$. Think of $f$ as a machine: a number goes in, the rule acts on it (here: double it, then add 1), and one number comes out.
+
+::: callout
+$f(x)$ does **not** mean $f$ times $x$. The brackets hold the input.
+:::`,
+            },
+            {
               type: 'numeric',
-              kicker: 'Warm-up',
               title: 'Feed the machine',
               widget: machine(['×2', '+1'], { input: '5', output: '?' }),
               prompt: 'You feed 5 into this machine. What comes out?',
@@ -42,17 +52,6 @@ export default {
                 { v: 15, why: r`It multiplies by 2, not by 3.` },
               ],
               explain: r`$5 \times 2 = 10$, then $10 + 1 = 11$.`,
-            },
-            {
-              type: 'explain',
-              title: 'Function notation',
-              body: r`A **function** is a rule that turns each input into exactly one output. We give it a name, like $f$, and write the rule as
-$$f(x) = 2x + 1$$
-Read $f(x)$ as "$f$ of $x$": the output when the input is $x$. So $f(5) = 2 \cdot 5 + 1 = 11$.
-
-::: callout
-$f(x)$ does **not** mean $f$ times $x$. The brackets hold the input.
-:::`,
             },
             {
               type: 'numeric',
@@ -331,18 +330,6 @@ Or picture it: walk 2 steps left from $(2, 5)$ to reach $x = 0$. Each step drops
               after: r`Adding $\coral{k}$ to the output moves every point up by $k$ (or down, if $k$ is negative).`,
             },
             {
-              type: 'mcq',
-              title: 'Predict',
-              prompt: r`Compared with $y = x^2$, what does the graph of $y = (x - 3)^2$ look like?`,
-              choices: [
-                { t: 'Shifted 3 units right', ok: true },
-                { t: 'Shifted 3 units left', why: r`That's the natural guess, because of the minus sign. Try $x = 3$: $y = (3 - 3)^2 = 0$, so the lowest point is at $x = +3$.` },
-                { t: 'Shifted 3 units up', why: r`Shifting up would be $x^2 + 3$, which changes the output. Here the 3 is inside, with the input.` },
-                { t: 'Shifted 3 units down', why: r`That would be $x^2 - 3$, which changes the output. Here the 3 is inside, with the input.` },
-              ],
-              explain: r`The lowest point of $y = x^2$ is where the input is 0. For $y = (x - 3)^2$, the squared part is 0 when $x = 3$, so the lowest point moves to $x = 3$: three units **right**.`,
-            },
-            {
               type: 'explain',
               title: 'Inside moves sideways',
               body: r`Replacing $x$ with $x - \teal{h}$ shifts the graph **right** by $\teal{h}$. Everything the old graph did at $x$, the new graph now does at $x + h$: it happens later.`,
@@ -356,6 +343,18 @@ Or picture it: walk 2 steps left from $(2, 5)$ to reach $x = 0$. Each step drops
               after: r`::: key
 $f(x) + k$ shifts **up** by $k$. $\;f(x - h)$ shifts **right** by $h$.
 :::`,
+            },
+            {
+              type: 'mcq',
+              title: 'Which way?',
+              prompt: r`Compared with $y = x^2$, what does the graph of $y = (x - 3)^2$ look like?`,
+              choices: [
+                { t: 'Shifted 3 units right', ok: true },
+                { t: 'Shifted 3 units left', why: r`That's the natural guess, because of the minus sign. Try $x = 3$: $y = (3 - 3)^2 = 0$, so the lowest point is at $x = +3$.` },
+                { t: 'Shifted 3 units up', why: r`Shifting up would be $x^2 + 3$, which changes the output. Here the 3 is inside, with the input.` },
+                { t: 'Shifted 3 units down', why: r`That would be $x^2 - 3$, which changes the output. Here the 3 is inside, with the input.` },
+              ],
+              explain: r`The lowest point of $y = x^2$ is where the input is 0. For $y = (x - 3)^2$, the squared part is 0 when $x = 3$, so the lowest point moves to $x = 3$: three units **right**.`,
             },
             {
               type: 'interactive',
@@ -580,6 +579,7 @@ Its graph is a V shape.`,
               prompt: r`How many solutions does $|x - 3| = 5$ have? Enter the **sum** of all solutions.`,
               answer: 6,
               wrong: [{ v: 8, why: r`$x - 3 = 5$ gives 8, but $x - 3 = -5$ gives another solution, $-2$.` }, { v: 2, why: 'That’s the number of solutions. The question asks for their sum.' }],
+              hint: r`$|x - 3|$ is the distance between $x$ and 3 on the number line. Which numbers are exactly 5 away from 3? (Look both ways.)`,
               explain: r`$|x - 3| = 5$ means $x$ is 5 away from 3: $x = 8$ or $x = -2$. Their sum is 6 (twice the centre, 3). Absolute value equations usually have two solutions, one on each arm of the V.`,
             },
           ],
@@ -641,6 +641,7 @@ The vertex of a parabola is halfway between its roots.
                 { t: r`$x = 2$ and $x = 4$`, why: r`Try $x = 4$: $(2)(8) = 16 \ne 0$.` },
                 { t: r`$x = -8$ only`, why: r`$-8$ is the $y$-intercept, the value when $x = 0$.` },
               ],
+              hint: r`The curve crosses the $x$-axis where $y = 0$. A product is zero only when one of its factors is zero: when is $x - 2 = 0$? When is $x + 4 = 0$?`,
               explain: r`A product is zero exactly when one of its factors is zero. $x - 2 = 0$ gives $x = 2$, and $x + 4 = 0$ gives $x = -4$.`,
             },
             {
@@ -728,22 +729,6 @@ Check: $-\frac{2}{2 \cdot 1} = -1$. ✓ (This comes from the halfway-between-the
           icon: 'bolt',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Take the deal?',
-              body: r`Which prize would you rather have?
-
-- **A:** \$1,000 every day for 30 days.
-- **B:** 1 cent on day 1, then double the previous day's amount every day. You keep only the day 30 payment.`,
-              prompt: 'Which is worth more?',
-              choices: [
-                { t: 'B, the doubling pennies', ok: true },
-                { t: r`A, \$1,000 a day`, why: r`Option A totals \$30,000. Doubling 29 times turns 1 cent into $2^{29}$ cents. Work out what that is!` },
-                { t: 'They are about equal', why: 'One is about 180 times the other.' },
-              ],
-              explain: r`Option A totals \$30,000. In option B, the day-30 payment is $0.01 \times 2^{29} = \$5{,}368{,}709.12$. Doubling starts slowly, then explodes.`,
-            },
-            {
               type: 'explain',
               title: 'Adding vs. multiplying',
               body: r`**Linear** growth adds the same amount each step. **Exponential** growth multiplies by the same factor each step:
@@ -760,6 +745,21 @@ where $a$ is the starting value and $b$ is the growth factor. Stretch the window
                 readout: (p) => r`$10x = ${f2(10 * p.X, 0)}$ $\quad 2^x = ${f2(2 ** p.X)}$`,
               },
               after: r`The line starts ahead, but $2^x$ overtakes it a little before $x = 6$ and never looks back. **Any** exponential with $b > 1$ eventually beats any line.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Take the deal?',
+              body: r`Which prize would you rather have?
+
+- **A:** \$1,000 every day for 30 days.
+- **B:** 1 cent on day 1, then double the previous day's amount every day. You keep only the day 30 payment.`,
+              prompt: 'Which is worth more?',
+              choices: [
+                { t: 'B, the doubling pennies', ok: true },
+                { t: r`A, \$1,000 a day`, why: r`Option A totals \$30,000. Doubling 29 times turns 1 cent into $2^{29}$ cents. Work out what that is!` },
+                { t: 'They are about equal', why: 'One is about 180 times the other.' },
+              ],
+              explain: r`Option A totals \$30,000. In option B, the day-30 payment is $0.01 \times 2^{29} = \$5{,}368{,}709.12$. Doubling starts slowly, then explodes.`,
             },
             {
               type: 'numeric',

@@ -55,8 +55,15 @@ export default {
           icon: 'down',
           steps: [
             {
+              type: 'explain',
+              title: 'Pressure',
+              body: r`$$P = \frac{F}{A}$$
+Pressure is measured in **pascals**: 1 Pa = 1 N/m². That's tiny, so you'll often see kilopascals (kPa).
+
+A sharp knife concentrates force on a tiny edge, so the pressure is huge. A bed of nails spreads your weight over hundreds of points, so no single nail presses hard enough to pierce skin.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Snowshoes',
               prompt: 'Why do snowshoes stop you sinking into deep snow?',
               choices: [
@@ -65,14 +72,6 @@ export default {
                 { t: 'They’re slippery', why: 'Slipperiness doesn’t stop sinking. Spreading the force over a bigger area does.' },
               ],
               explain: r`The same force on a bigger area means less push on each square centimetre of snow. That push per area is **pressure**.`,
-            },
-            {
-              type: 'explain',
-              title: 'Pressure',
-              body: r`$$P = \frac{F}{A}$$
-Pressure is measured in **pascals**: 1 Pa = 1 N/m². That's tiny, so you'll often see kilopascals (kPa).
-
-A sharp knife concentrates force on a tiny edge, so the pressure is huge. A bed of nails spreads your weight over hundreds of points, so no single nail presses hard enough to pierce skin.`,
             },
             {
               type: 'numeric',
@@ -136,8 +135,16 @@ A sharp knife concentrates force on a tiny edge, so the pressure is huge. A bed 
           icon: 'layers',
           steps: [
             {
+              type: 'explain',
+              title: 'Pressure grows with depth',
+              body: r`A column of fluid of height $h$ and density $\rho$ weighs $\rho g h$ per unit area, so the pressure at depth $h$ is
+$$P = P_\text{surface} + \rho g h$$
+For water ($\rho = 1000$ kg/m³), every 10 m of depth adds about 98 kPa, roughly **one extra atmosphere**.
+
+Pressure depends only on depth, not on the shape or width of the container. That's why dams are thicker at the bottom.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Ears popping',
               prompt: 'Diving to the bottom of a deep pool makes your ears hurt. Why?',
               choices: [
@@ -146,15 +153,6 @@ A sharp knife concentrates force on a tiny edge, so the pressure is huge. A bed 
                 { t: 'There’s less oxygen down there', why: 'Your ears respond to pressure, not oxygen.' },
               ],
               explain: r`The deeper you go, the more water sits above you, pressing down. Your eardrum feels the pressure difference between the water outside and the air inside your ear.`,
-            },
-            {
-              type: 'explain',
-              title: 'Pressure grows with depth',
-              body: r`A column of fluid of height $h$ and density $\rho$ weighs $\rho g h$ per unit area, so the pressure at depth $h$ is
-$$P = P_\text{surface} + \rho g h$$
-For water ($\rho = 1000$ kg/m³), every 10 m of depth adds about 98 kPa, roughly **one extra atmosphere**.
-
-Pressure depends only on depth, not on the shape or width of the container. That's why dams are thicker at the bottom.`,
             },
             {
               type: 'numeric',
@@ -226,18 +224,6 @@ Pressure depends only on depth, not on the shape or width of the container. That
           icon: 'target',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Steel ships',
-              prompt: 'A steel bolt sinks in water, but a steel ship weighing thousands of tonnes floats. Why?',
-              choices: [
-                { t: 'The ship’s hollow shape displaces a huge volume of water, and the water’s push balances its weight', ok: true },
-                { t: 'Ship steel is a special lighter alloy', why: 'It’s ordinary steel. The shape is what matters.' },
-                { t: 'Engines keep it up', why: 'Ships float even with their engines off.' },
-              ],
-              explain: r`What matters is the **average** density of the whole ship, including all the air inside its hull. Shaped into a hollow hull, the steel pushes aside enough water to support its weight.`,
-            },
-            {
               type: 'explain',
               title: 'Archimedes’ principle',
               body: r`An object in a fluid feels an upward **buoyant force** equal to the **weight of the fluid it displaces**:
@@ -247,6 +233,17 @@ This comes from pressure: the bottom of an object is deeper than its top, so the
 A floating object sinks until it has displaced its own weight of fluid. So the fraction underwater equals the density ratio:
 $$\frac{V_\text{under}}{V} = \frac{\rho_\text{object}}{\rho_\text{fluid}}$$`,
               widget: tank({ value: 600 }),
+            },
+            {
+              type: 'mcq',
+              title: 'Steel ships',
+              prompt: 'A steel bolt sinks in water, but a steel ship weighing thousands of tonnes floats. Why?',
+              choices: [
+                { t: 'The ship’s hollow shape displaces a huge volume of water, and the water’s push balances its weight', ok: true },
+                { t: 'Ship steel is a special lighter alloy', why: 'It’s ordinary steel. The shape is what matters.' },
+                { t: 'Engines keep it up', why: 'Ships float even with their engines off.' },
+              ],
+              explain: r`What matters is the **average** density of the whole ship, including all the air inside its hull. Shaped into a hollow hull, the steel pushes aside enough water to support its weight.`,
             },
             {
               type: 'numeric',
@@ -299,18 +296,6 @@ $$\frac{V_\text{under}}{V} = \frac{\rho_\text{object}}{\rho_\text{fluid}}$$`,
           icon: 'play',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Thumb on the hose',
-              prompt: 'Why does covering part of a garden hose’s opening with your thumb make the water spray faster?',
-              choices: [
-                { t: 'The same volume of water per second must squeeze through a smaller opening', ok: true },
-                { t: 'Your thumb adds pressure to the water', why: 'The tap supplies the flow. The narrower gap forces the same flow to speed up.' },
-                { t: 'It heats the water', why: 'Temperature doesn’t change noticeably. This is about the flow rate.' },
-              ],
-              explain: r`Water doesn't compress, so the volume flowing per second is the same everywhere along the hose. Through a smaller area, it must move faster.`,
-            },
-            {
               type: 'explain',
               title: 'The continuity equation',
               body: r`For an incompressible fluid flowing through a pipe, the volume flow rate stays constant:
@@ -342,6 +327,17 @@ Halve the area and the speed doubles. Rivers speed up through narrow gorges, for
                 },
                 readout: (p) => r`width ratio $1.6 : ${p.w.toFixed(1)}$ $\Rightarrow$ the water moves $${f2(1.6 / p.w)}\times$ faster in the narrow section`,
               },
+            },
+            {
+              type: 'mcq',
+              title: 'Thumb on the hose',
+              prompt: 'Why does covering part of a garden hose’s opening with your thumb make the water spray faster?',
+              choices: [
+                { t: 'The same volume of water per second must squeeze through a smaller opening', ok: true },
+                { t: 'Your thumb adds pressure to the water', why: 'The tap supplies the flow. The narrower gap forces the same flow to speed up.' },
+                { t: 'It heats the water', why: 'Temperature doesn’t change noticeably. This is about the flow rate.' },
+              ],
+              explain: r`Water doesn't compress, so the volume flowing per second is the same everywhere along the hose. Through a smaller area, it must move faster.`,
             },
             {
               type: 'explain',

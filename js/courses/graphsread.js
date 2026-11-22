@@ -132,6 +132,19 @@ export default {
           icon: 'grip',
           steps: [
             {
+              type: 'explain',
+              title: 'Eyes judge area',
+              body: r`When a chart uses **pictures** or **circles** for amounts, our eyes judge their **area**, not their height.
+
+Scale a picture by a factor $k$ in both directions and its area grows by $k^2$:
+- draw it **2 times** as tall (and wide) and it covers $2^2 = 4$ times the area,
+- draw it **3 times** as tall and it covers $3^2 = 9$ times the area.
+
+So a picture drawn 3 times as tall *looks* 9 times as big, even if the number behind it is only 3 times as big.
+
+To show an amount $n$ times bigger honestly, make the **area** $n$ times bigger. That means scaling the height and width by $\sqrt n$, or simply drawing $n$ copies of the same small icon.`,
+            },
+            {
               type: 'mcq',
               title: 'The bigger bag of money',
               prompt: r`A chart shows one country's spending as a picture of a money bag, and another country's (twice as much) as the same bag drawn twice as tall **and** twice as wide. How much bigger does the second bag look?`,
@@ -256,6 +269,7 @@ export default {
               answer: Math.round(10 ** 2.5),
               tol: 1,
               wrong: [{ v: 550, why: r`Halfway on a log scale isn't the average. It's $10^{2.5}$.` }, { v: 500, why: r`On a log axis, the midpoint between 100 and 1000 is $\sqrt{100 \times 1000}$, not 500.` }],
+              hint: r`On a log axis, equal distances mean equal **multiplications**. Going from 100 to 1000 multiplies by 10. Halfway multiplies by the same factor twice: $100 \times k \times k = 1000$, so $k = \sqrt{10} \approx 3.16$.`,
               explain: r`Halfway in log terms is $10^{2.5} = \sqrt{100 \times 1000} \approx 316$. On a log scale, midpoints are **geometric** means. Misreading log axes as linear is a common mistake in news coverage.`,
             },
             {
@@ -281,6 +295,7 @@ export default {
               answer: 10 * Math.log10(2),
               tol: 0.02,
               wrong: [{ v: 5, why: 'Doubling isn’t half of ×10. A doubling is 0.301 of a decade.' }, { v: 1, why: 'That would be ×1024 in 10 days.' }],
+              hint: r`Multiplying by 2 covers $\log_{10} 2 \approx 0.301$ of the distance that multiplying by 10 covers. If a whole ×10 step takes 10 days, how long does 0.301 of that step take?`,
               explain: r`A doubling is $\log_{10} 2 \approx 0.301$ of a decade, so it takes $0.301 \times 10 \approx 3.0$ days. Reading slopes off log charts was how epidemiologists tracked doubling times during the COVID-19 pandemic.`,
             },
             {
@@ -315,6 +330,15 @@ export default {
           summary: 'Cherry-picking and risk',
           icon: 'question',
           steps: [
+            {
+              type: 'explain',
+              title: 'Same data, different stories',
+              body: r`A true number can still tell a misleading story. One common trick is choosing **when to start and stop counting**.
+
+Example: a town's rainfall over 10 years went up and down with no overall trend. But compare the driest year with the wettest year that came after it, and you can claim "rainfall up 60%!". Compare a wet year with a later dry one and you get "rainfall down 40%!". Same data, opposite headlines.
+
+Choosing the start and end points to support the conclusion you want is called **cherry-picking**. Whenever a chart or a claim uses a time window, ask: *why this window? What happens over a longer one?*`,
+            },
             {
               type: 'mcq',
               title: 'Choose your window',
@@ -401,7 +425,9 @@ Both numbers are true. The relative number sounds alarming; the absolute one tel
               title: 'Two variables at once',
               body: r`A **scatter plot** puts one variable across and another up, one dot per case: hours studied and exam score, height and weight, temperature and ice-cream sales. Clouds of dots that slope upward suggest a **positive correlation**; downward, a negative one.
 
-A **trend line** summarises the cloud. The usual choice, the **least-squares** line, makes the total of the squared vertical gaps (residuals) as small as possible.`,
+A **trend line** summarises the cloud. The usual choice, the **least-squares** line, makes the total of the squared vertical gaps (residuals) as small as possible.
+
+The **correlation coefficient** $r$ measures how close the dots are to a straight line. It runs from $-1$ to $1$: $r = 1$ means every dot sits exactly on a rising line, $r = -1$ exactly on a falling line, and $r = 0$ means no straight-line pattern at all.`,
             },
             {
               type: 'interactive',

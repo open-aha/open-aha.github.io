@@ -133,6 +133,15 @@ The **scale height** $H$ is about 8 km for Earth's atmosphere.`,
           icon: 'down',
           steps: [
             {
+              type: 'explain',
+              title: 'The lapse rate',
+              body: r`The air is warmed mainly from **below**, by the sunlit ground, not directly by sunlight. And air that rises moves into lower pressure, so it **expands**. Pushing the surrounding air aside uses up some of its own energy, so it **cools**, even though no heat leaves it.
+
+For dry air, the cooling rate works out as $\frac{g}{c_p}$, where $c_p \approx 1005$ J/(kg·K) is the specific heat of air:
+$$\frac{9.8 \text{ m/s}^2}{1005 \text{ J/(kg·K)}} \approx 9.8 \text{ °C per km}$$
+This is the **dry adiabatic lapse rate**. Sinking air warms up at the same rate. The real atmosphere averages about **6.5 °C per km**, because moisture and mixing complicate things.`,
+            },
+            {
               type: 'mcq',
               title: 'Closer to the Sun?',
               prompt: r`Mountaintops are closer to the Sun, yet colder than the valleys. What's the main reason?`,
@@ -142,13 +151,6 @@ The **scale height** $H$ is about 8 km for Earth's atmosphere.`,
                 { t: 'Cold air rises', why: 'It’s warm air that rises. As it rises, it expands and cools.' },
               ],
               explain: r`The air is heated mainly from below, by the ground. When a pocket of air rises, the surrounding pressure falls, so the air expands, pushing its surroundings away. That takes energy, which comes from the air's own thermal energy, so it cools. A process with no heat exchange like this is called **adiabatic**.`,
-            },
-            {
-              type: 'explain',
-              title: 'The lapse rate',
-              body: r`For dry air, the cooling rate works out as $\frac{g}{c_p}$, where $c_p \approx 1005$ J/(kg·K) is the specific heat of air:
-$$\frac{9.8 \text{ m/s}^2}{1005 \text{ J/(kg·K)}} \approx 9.8 \text{ °C per km}$$
-This is the **dry adiabatic lapse rate**. Sinking air warms up at the same rate. The real atmosphere averages about **6.5 °C per km**, because moisture and mixing complicate things.`,
             },
             {
               type: 'numeric',
@@ -304,6 +306,7 @@ This is the **dry adiabatic lapse rate**. Sinking air warms up at the same rate.
                 { t: 'The sea heats up faster and pushes air inland', why: 'Water has a high specific heat and mixes heat downwards, so it warms slowly. The land heats faster.' },
                 { t: 'Tides push the air', why: 'Tides move water, not air. The breeze is driven by uneven heating.' },
               ],
+              hint: 'Warm air is less dense, so it rises. The land heats up faster than the sea. Where does air rise, and what flows in, near the ground, to replace it?',
               explain: r`Rising warm air over the land lowers the pressure near the ground; the higher-pressure air over the cool sea flows in. At night the land cools faster and the breeze often reverses: a **land breeze**. All wind comes from uneven heating producing pressure differences.`,
             },
             {
@@ -315,17 +318,6 @@ This is the **dry adiabatic lapse rate**. Sinking air warms up at the same rate.
               tol: 0.05,
               wrong: [{ v: 100 / (1.2 * 1e5), relTol: 0.05, why: 'That’s the acceleration in m/s². Multiply by the 3600 seconds in an hour.' }],
               explain: r`$a = \frac{100}{1.2 \times 10^5} \approx 8.3 \times 10^{-4}$ m/s², and after 3600 s the speed is $\approx 3$ m/s. A tiny pressure gradient, acting for hours, makes a real wind. But on large scales something else soon takes over…`,
-            },
-            {
-              type: 'mcq',
-              title: 'Along the isobars',
-              prompt: r`On weather maps, large-scale winds blow almost **along** the lines of equal pressure (isobars), not straight from high to low pressure. Why?`,
-              choices: [
-                { t: 'The Coriolis effect deflects moving air until it balances the pressure force, so the wind flows parallel to the isobars', ok: true },
-                { t: 'Mountains steer all winds', why: 'Mountains matter locally, but the pattern holds over open oceans too. It’s the Earth’s rotation.' },
-                { t: 'Weather maps are drawn incorrectly', why: 'The maps are right: above the ground, winds really do follow the isobars.' },
-              ],
-              explain: r`Air starts flowing towards low pressure, but the Coriolis effect deflects it (to the right in the northern hemisphere) until the two forces balance. The result, called the **geostrophic wind**, flows along the isobars. That's Buys Ballot's law (1857): in the northern hemisphere, stand with your back to the wind and low pressure is on your **left**. Near the ground, friction lets the wind cross the isobars slightly towards the low.`,
             },
             { /*anim:weather*/
               type: 'explain',
@@ -356,6 +348,17 @@ This is the **dry adiabatic lapse rate**. Sinking air warms up at the same rate.
                 readout: (p) => { const k = Math.min(GEO.length - 1, Math.round(p.t / 0.01)), [, , u, w] = GEO[k], ang = (Math.atan2(w, u) * 180) / Math.PI; return `{blue:pressure push} · {coral:Coriolis push} · wind direction: ${fix(Math.abs(ang), 0)}° ${ang >= 0 ? 'towards' : 'away from'} the low, measured from the isobars`; },
               },
               after: r`The parcel sets off towards the low, but as it picks up speed the Coriolis push grows and swings it to the right, until the two pushes balance: pressure pulling north, Coriolis pushing south. Then the wind blows **along** the isobars, with low pressure on its left: the **geostrophic** wind. (Left alone it would keep looping around that balance for ever; here the loops are allowed to fade away.) That's Buys Ballot's law: in the northern hemisphere, stand with your back to the wind and low pressure is on your left.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Along the isobars',
+              prompt: r`On weather maps, large-scale winds blow almost **along** the lines of equal pressure (isobars), not straight from high to low pressure. Why?`,
+              choices: [
+                { t: 'The Coriolis effect deflects moving air until it balances the pressure force, so the wind flows parallel to the isobars', ok: true },
+                { t: 'Mountains steer all winds', why: 'Mountains matter locally, but the pattern holds over open oceans too. It’s the Earth’s rotation.' },
+                { t: 'Weather maps are drawn incorrectly', why: 'The maps are right: above the ground, winds really do follow the isobars.' },
+              ],
+              explain: r`Air starts flowing towards low pressure, but the Coriolis effect deflects it (to the right in the northern hemisphere) until the two forces balance. The result, called the **geostrophic wind**, flows along the isobars. That's Buys Ballot's law (1857): in the northern hemisphere, stand with your back to the wind and low pressure is on your **left**. Near the ground, friction lets the wind cross the isobars slightly towards the low.`,
             },
             {
               type: 'numeric',

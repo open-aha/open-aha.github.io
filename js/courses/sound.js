@@ -235,6 +235,7 @@ $$v = f\lambda$$`,
                 { t: 'Water', why: 'Water carries sound at about 1,500 m/s, but steel is much faster.' },
                 { t: 'Air', why: 'Air is the slowest of the three: about 343 m/s.' },
               ],
+              hint: 'Sound travels by each particle pushing on its neighbours. The more stiffly the particles are tied to each other, the faster a push is passed along. Which material is the stiffest?',
               explain: r`Roughly: **air** 343 m/s, **water** 1,500 m/s, **steel** 5,900 m/s. Speed depends on how **stiff** the material is (how hard it pushes back when squeezed) compared with how **dense** it is. Steel is dense, but it is enormously stiff.`,
             },
             {

@@ -274,6 +274,16 @@ Three cells have $2^3 = 8$ possible patterns, and the rule gives an output for e
           icon: 'sparkle',
           steps: [
             {
+              type: 'explain',
+              title: 'Order, chaos and computation',
+              body: r`In the last lesson, Rule 30 looked random and Rule 110 built structures that move and collide. A few ideas help describe what such rules can do:
+
+- **Deterministic** means no chance is involved: the same starting row always produces exactly the same pattern. A deterministic rule can still *look* random, passing statistical tests that real coin flips pass.
+- **A speed limit.** Each cell only looks at its immediate neighbours, so in one step any change can spread at most one cell to the left and one to the right.
+- **Computing.** A system is **Turing complete** if, set up in the right way, it can carry out any calculation an ordinary computer can (perhaps extremely slowly). Moving structures that carry information and collide can play the part of signals and logic gates.
+- **Four classes.** Stephen Wolfram sorted the rules by behaviour: (1) everything dies out or becomes uniform, (2) simple repeating patterns, (3) chaotic, random-looking patterns, (4) complex structures that move and interact.`,
+            },
+            {
               type: 'mcq',
               title: 'Randomness from a rule',
               prompt: r`The centre column of Rule 30 looks so random that it was used as a random number generator in the software Mathematica. Is it truly random?`,
@@ -282,6 +292,7 @@ Three cells have $2^3 = 8$ possible patterns, and the rule gives an output for e
                 { t: 'Yes: the rule contains randomness', why: 'The rule is fixed and deterministic: run it again and you get exactly the same pattern.' },
                 { t: 'No: it repeats with a short period', why: 'No short repetition has ever been found in the centre column.' },
               ],
+              hint: 'Run Rule 30 twice from the same single black cell. Do you get the same pattern both times? Something truly random would come out differently each time.',
               explain: r`Rule 30 is perfectly **deterministic**, yet its output looks patternless. Like chaos in physics, simple deterministic rules can produce behaviour that's practically unpredictable without running every step. Whether its centre column ever becomes periodic is still an open question.`,
             },
             {
@@ -293,6 +304,7 @@ Three cells have $2^3 = 8$ possible patterns, and the rule gives an output for e
                 { t: 'It always dies out', why: 'Rule 110 is known for long-lived, interacting structures, not for dying out.' },
                 { t: 'It is identical to Rule 30', why: 'They’re different rules with very different behaviour.' },
               ],
+              hint: 'From the last lesson: Rule 110 builds structures that move along and collide. In a computer, signals travel along wires and meet in logic gates. Could moving structures play that part?',
               explain: r`Rule 110's moving structures can be arranged to act like signals and logic gates, so this tiny rule can, in principle, compute anything a computer can (very slowly). Universal computation can emerge from astonishingly simple ingredients.`,
             },
             {

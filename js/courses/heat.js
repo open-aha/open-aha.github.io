@@ -312,6 +312,20 @@ Insulating materials trap still air in tiny pockets: fibres, foam bubbles or flu
           icon: 'sun',
           steps: [
             {
+              type: 'explain',
+              title: 'Moving air and invisible glow',
+              body: r`**Convection.** Warm air or water expands, so it is less dense than its surroundings and rises; cooler fluid sinks to take its place. The result is a circulating current that carries heat with it.
+
+**Radiation.** Every object glows, mostly in infrared you can't see, and the hotter it is, the more it gives off. Each square metre of a surface at temperature $T$ (in kelvin) radiates about $\sigma T^4$ watts, with $\sigma = 5.67 \times 10^{-8}$ W/(m²K⁴). It also absorbs radiation from its surroundings, so its **net** loss is
+$$P = \sigma\left(T^4 - T_{\text{surroundings}}^4\right)$$
+
+Surfaces differ: dark, matt surfaces absorb and emit well, while white or shiny ones reflect most of the light that hits them.
+
+The **colour** of the glow depends on temperature too. It peaks at the wavelength
+$$\lambda_{\max} = \frac{2898\ \mu\text{m·K}}{T}$$
+(**Wien's law**): hotter objects peak at shorter wavelengths.`,
+            },
+            {
               type: 'mcq',
               title: 'Sea breezes',
               prompt: r`On a sunny day at the beach, the land heats up faster than the sea. Which way does the breeze blow during the afternoon?`,
@@ -320,6 +334,7 @@ Insulating materials trap still air in tiny pockets: fibres, foam bubbles or flu
                 { t: 'From the land toward the sea', why: 'That’s the night-time land breeze, when the land cools faster than the sea.' },
                 { t: 'There’s no breeze', why: 'The temperature difference drives a convection current.' },
               ],
+              hint: 'Warm air is less dense, so it rises. Air over the hot land rises in the afternoon. What has to flow in, near the ground, to take its place?',
               explain: r`Air over the hot land warms and rises, and cooler air from over the sea flows in to replace it: a **sea breeze**. At night the land cools faster, and the circulation reverses. It's a convection cell on the scale of kilometres.`,
             },
             {
@@ -331,6 +346,7 @@ Insulating materials trap still air in tiny pockets: fibres, foam bubbles or flu
                 { t: 'Clouds produce heat', why: 'Clouds don’t generate heat, but they absorb and re-emit infrared back down.' },
                 { t: 'Cold air sinks from space', why: 'The effect is radiative: surfaces lose heat by radiation to a clear, cold sky.' },
               ],
+              hint: 'Everything radiates infrared, including clouds and the sky. Surfaces lose heat upwards all night and get some back from above. Which sends more back down: a cold, clear sky, or a blanket of cloud?',
               explain: r`A car roof or a blade of grass radiates infrared upwards all night. Under a clear sky, very little comes back from the cold upper atmosphere, so surfaces can cool below the air temperature and frost forms. Clouds act like a blanket, sending infrared back down.`,
             },
             {

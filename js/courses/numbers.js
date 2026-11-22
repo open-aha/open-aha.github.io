@@ -80,21 +80,6 @@ export default {
           icon: 'layers',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Rectangles of tiles',
-              body: r`You have 12 square tiles. You can arrange them into rectangles in several ways: $1 \times 12$, $2 \times 6$, $3 \times 4$.`,
-              prompt: 'Which number of tiles can ONLY be arranged as a single row?',
-              cols: 2,
-              choices: [
-                { t: '13', ok: true },
-                { t: '15', why: r`15 tiles make a $3 \times 5$ rectangle.` },
-                { t: '21', why: r`21 tiles make a $3 \times 7$ rectangle.` },
-                { t: '9', why: r`9 tiles make a $3 \times 3$ square.` },
-              ],
-              explain: r`13 can't be split into equal rows (except rows of 1). Numbers like this, with exactly two divisors (1 and themselves), are **prime**.`,
-            },
-            {
               type: 'explain',
               title: 'Primes and composites',
               body: r`A **prime** is a whole number greater than 1 whose only divisors are 1 and itself: 2, 3, 5, 7, 11, 13, …
@@ -107,6 +92,20 @@ The number **1 is not prime**. This isn't arbitrary: it keeps the next fact true
 :::
 
 For example, $60 = 2 \times 2 \times 3 \times 5 = 2^2 \cdot 3 \cdot 5$. If 1 counted as prime, you could write $60 = 1 \times 2^2 \cdot 3 \cdot 5$ too, and factorizations would no longer be unique.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Rectangles of tiles',
+              body: r`You have 12 square tiles. You can arrange them into rectangles in several ways: $1 \times 12$, $2 \times 6$, $3 \times 4$.`,
+              prompt: 'Which number of tiles can ONLY be arranged as a single row?',
+              cols: 2,
+              choices: [
+                { t: '13', ok: true },
+                { t: '15', why: r`15 tiles make a $3 \times 5$ rectangle.` },
+                { t: '21', why: r`21 tiles make a $3 \times 7$ rectangle.` },
+                { t: '9', why: r`9 tiles make a $3 \times 3$ square.` },
+              ],
+              explain: r`13 can't be split into equal rows (except rows of 1). Numbers like this, with exactly two divisors (1 and themselves), are **prime**.`,
             },
             {
               type: 'mcq',
@@ -155,6 +154,7 @@ For example, $60 = 2 \times 2 \times 3 \times 5 = 2^2 \cdot 3 \cdot 5$. If 1 cou
               prompt: r`How many zeros are at the end of $10! = 10 \times 9 \times 8 \times \cdots \times 1 = 3{,}628{,}800$? Explain to yourself why.`,
               answer: 2,
               wrong: [{ v: 1, why: r`Each trailing zero needs a factor of $10 = 2 \times 5$. Count the 5s in $1 \times 2 \times \cdots \times 10$: they come from 5 and 10.` }],
+              hint: r`Each zero at the end comes from a factor $10 = 2 \times 5$. There are plenty of 2s among 1 to 10, so count how many factors of 5 there are.`,
               explain: r`Each trailing zero comes from a factor $10 = 2 \times 5$. There are plenty of 2s, so count the 5s: 5 and 10 each give one. That's 2 zeros. Prime factorization turns a hard counting question into an easy one.`,
             },
           ],
@@ -198,6 +198,7 @@ For example, $60 = 2 \times 2 \times 3 \times 5 = 2^2 \cdot 3 \cdot 5$. If 1 cou
                 { t: r`No: $221 = 13 \times 17$`, ok: true },
                 { t: 'Yes', why: r`Try the primes up to $\sqrt{221} \approx 14.9$: 2, 3, 5, 7, 11, 13. One of them works.` },
               ],
+              hint: r`As on the last slide: if 221 had two factors both bigger than $\sqrt{221} \approx 14.9$, their product would be bigger than 221. So you only need to try the primes 2, 3, 5, 7, 11 and 13.`,
               explain: r`$\sqrt{221} \approx 14.9$, so try 2, 3, 5, 7, 11, 13. And $221 = 13 \times 17$.`,
             },
             {
@@ -248,25 +249,27 @@ Dividing $N$ by any of the primes leaves a remainder of 1. So none of them divid
           icon: 'bolt',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Quick check',
-              prompt: 'Is 7,341 divisible by 3?',
-              cols: 2,
-              choices: [
-                { t: 'Yes', ok: true },
-                { t: 'No', why: r`Add the digits: $7 + 3 + 4 + 1 = 15$, and 15 is divisible by 3.` },
-              ],
-              explain: r`Digit sum: $7 + 3 + 4 + 1 = 15$, which is divisible by 3, so 7,341 is too ($7341 = 3 \times 2447$). Why does this trick work? Read on.`,
-            },
-            {
               type: 'explain',
               title: 'Why digit sums work',
-              body: r`Write the number out by place value: $7341 = 7 \cdot 1000 + 3 \cdot 100 + 4 \cdot 10 + 1$.
+              body: r`**The digit-sum rule:** a whole number is divisible by 3 exactly when the sum of its digits is. The same goes for 9. For example, 7,341 has digit sum $7 + 3 + 4 + 1 = 15$, which is divisible by 3, so 7,341 is too ($7341 = 3 \times 2447$).
+
+Why does such a strange trick work? Write the number out by place value: $7341 = 7 \cdot 1000 + 3 \cdot 100 + 4 \cdot 10 + 1$.
 
 Each power of ten is one more than a multiple of 9: $10 = 9 + 1$, $100 = 99 + 1$, $1000 = 999 + 1$. So
 $$7341 = (7 \cdot 999 + 3 \cdot 99 + 4 \cdot 9) + (7 + 3 + 4 + 1).$$
 The first bracket is a multiple of 9 (and of 3). So the number and its digit sum leave the **same remainder** when divided by 3 or by 9.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Quick check',
+              prompt: 'Is 5,823 divisible by 3?',
+              cols: 2,
+              choices: [
+                { t: 'Yes', ok: true },
+                { t: 'No', why: r`Add the digits: $5 + 8 + 2 + 3 = 18$, and 18 is divisible by 3.` },
+              ],
+              hint: 'Add up the digits and check whether that small number is divisible by 3.',
+              explain: r`Digit sum: $5 + 8 + 2 + 3 = 18$, which is divisible by 3, so 5,823 is too ($5823 = 3 \times 1941$). Since 18 is also divisible by 9, so is 5,823: $5823 = 9 \times 647$.`,
             },
             {
               type: 'multi',
@@ -329,7 +332,8 @@ For 5940: $0 - 4 + 9 - 5 = 0$, and 0 is divisible by 11. So $11 \mid 5940$ (read
               type: 'numeric',
               kicker: 'Warm-up',
               title: 'Biggest tile',
-              body: r`You want to tile a 24 × 36 cm floor exactly with identical square tiles, with no cutting.`,
+              body: r`You want to tile a 24 × 36 cm floor exactly with identical square tiles, with no cutting. A tile of side $s$ fits exactly only if $s$ divides 24 **and** $s$ divides 36. (For example, 4 cm tiles fit: 6 along one side and 9 along the other.)`,
+              hint: 'List the numbers that divide 24: 1, 2, 3, 4, 6, 8, 12, 24. Which is the biggest one that also divides 36?',
               prompt: 'What is the largest tile side length that works?',
               unit: 'cm',
               answer: 12,
@@ -491,6 +495,7 @@ Paying $n$ pence means finding whole numbers $a, b \ge 0$ with $3a + 5b = n$. Eq
               prompt: r`A restaurant once sold chicken nuggets only in boxes of 6, 9 and 20. What is the largest number of nuggets you could **not** buy exactly?`,
               answer: 43,
               wrong: [{ v: 23, why: '23 is impossible, but so are some larger numbers. Check 43.' }, { v: 37, why: '37 is impossible too, but a larger number also is. Check 43.' }],
+              hint: r`With boxes of 6, once you can make six amounts in a row, adding more 6-boxes makes every bigger amount too. Find the last amount that can't be made before such a run of six.`,
               explain: r`43 can't be made (try subtracting 0, 20 or 40 and you get 43, 23, 3, none of which are sums of 6s and 9s). But 44 through 49 can all be made, and adding boxes of 6 covers everything beyond. With three or more box sizes, there's no simple formula: computing Frobenius numbers is a hard problem in general.`,
             },
           ],
@@ -513,15 +518,6 @@ Paying $n$ pence means finding whole numbers $a, b \ge 0$ with $3a + 5b = n$. Eq
           icon: 'clock',
           steps: [
             {
-              type: 'numeric',
-              kicker: 'Warm-up',
-              title: 'What time will it be?',
-              prompt: 'It’s 9 o’clock. What time will it be 50 hours from now (on a 12-hour clock)?',
-              answer: 11,
-              wrong: [{ v: 59, why: 'Clocks wrap around every 12 hours.' }, { v: 2, why: r`$50 = 4 \times 12 + 2$, so add 2 hours to 9.` }],
-              explain: r`50 hours is 4 full turns (48 hours) plus 2 hours. $9 + 2 = 11$ o'clock.`,
-            },
-            {
               type: 'explain',
               title: 'Mod',
               body: r`**Modular arithmetic** keeps only remainders. We write
@@ -529,6 +525,14 @@ $$a \equiv b \pmod n$$
 ("$a$ is congruent to $b$ mod $n$") when $a$ and $b$ leave the same remainder after dividing by $n$. For example, $59 \equiv 11 \pmod{12}$.
 
 You can add, subtract and multiply first and reduce later, or reduce first. You get the same answer either way. That makes huge calculations easy.`,
+            },
+            {
+              type: 'numeric',
+              title: 'What time will it be?',
+              prompt: 'It’s 9 o’clock. What time will it be 50 hours from now (on a 12-hour clock)?',
+              answer: 11,
+              wrong: [{ v: 59, why: 'Clocks wrap around every 12 hours.' }, { v: 2, why: r`$50 = 4 \times 12 + 2$, so add 2 hours to 9.` }],
+              explain: r`50 hours is 4 full turns (48 hours) plus 2 hours. $9 + 2 = 11$ o'clock.`,
             },
             {
               type: 'explain',
@@ -587,6 +591,7 @@ You can add, subtract and multiply first and reduce later, or reduce first. You 
               prompt: r`What is the remainder when $2^{100}$ is divided by 3?`,
               answer: 1,
               wrong: [{ v: 2, why: r`$2 \equiv -1 \pmod 3$, so $2^{100} \equiv (-1)^{100} = +1$.` }],
+              hint: r`2 is one less than 3, so $2 \equiv -1 \pmod 3$. You can swap 2 for $-1$ inside the power. What is $(-1)^{100}$?`,
               explain: r`$2 \equiv -1 \pmod 3$, so $2^{100} \equiv (-1)^{100} = 1 \pmod 3$. No need to compute the 31-digit number $2^{100}$!`,
             },
           ],

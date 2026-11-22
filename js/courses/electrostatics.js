@@ -109,8 +109,17 @@ export default {
           icon: 'bolt',
           steps: [
             {
+              type: 'explain',
+              title: 'Charge',
+              body: r`- Charge comes in two kinds: **positive** (protons) and **negative** (electrons).
+- **Like charges repel, opposite charges attract.**
+- Charge is **conserved**: it's never created or destroyed, only moved around.
+- Charge is measured in coulombs (C). An electron carries $-1.6 \times 10^{-19}$ C.
+
+Objects become charged by gaining or losing electrons. Protons are locked inside nuclei and don't move around.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Balloon and hair',
               body: r`You rub a balloon on your hair. Afterwards, your hair stands up and reaches toward the balloon.`,
               prompt: 'What happened?',
@@ -120,16 +129,6 @@ export default {
                 { t: 'The balloon became magnetic', why: 'It’s electric charge, not magnetism. A magnet wouldn’t lift hair.' },
               ],
               explain: r`Rubbing transfers electrons: the balloon gains a negative charge and your hair is left positive. **Opposite charges attract**, so your hair reaches for the balloon. Each hair also repels the others (like charges repel), which is why they stand apart.`,
-            },
-            {
-              type: 'explain',
-              title: 'Charge',
-              body: r`- Charge comes in two kinds: **positive** (protons) and **negative** (electrons).
-- **Like charges repel, opposite charges attract.**
-- Charge is **conserved**: it's never created or destroyed, only moved around.
-- Charge is measured in coulombs (C). An electron carries $-1.6 \times 10^{-19}$ C.
-
-Objects become charged by gaining or losing electrons. Protons are locked inside nuclei and don't move around.`,
             },
             {
               type: 'mcq',
@@ -359,6 +358,7 @@ measured in newtons per coulomb (N/C). A charge $q$ placed in the field feels a 
                 { t: 'It disappears', why: 'Energy is conserved. Let go and the charge flies away, turning that stored energy into motion.' },
                 { t: 'It becomes heat', why: 'In an ideal situation it’s stored, like lifting a ball against gravity.' },
               ],
+              hint: 'Think of lifting a ball: you do work against gravity, and the ball can give that energy back when it falls. What happens if you let go of the two charges?',
               explain: r`Pushing like charges together is like lifting a weight: the work is stored as potential energy. **Voltage** (potential difference) is the potential energy per coulomb of charge.`,
             },
             {

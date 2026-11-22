@@ -510,8 +510,21 @@ A perfect mirror gets **twice** that push, $2I/c$, because the light bounces bac
           icon: 'bolt',
           steps: [
             {
+              type: 'explain',
+              title: 'Riding on a carrier',
+              body: r`Every electromagnetic wave travels at $c = 3 \times 10^8$ m/s, so its wavelength is
+$$\lambda = \frac{c}{f}$$
+Low frequencies mean very long waves. And an antenna only sends or receives well if it is a sizeable fraction of a wavelength long.
+
+Radio solves this with a **carrier**: each station broadcasts its own high-frequency wave and imprints the sound on it. Changing a wave to carry a message is called **modulation**:
+
+- **AM** (amplitude modulation): the carrier's **strength** rises and falls with the sound.
+- **FM** (frequency modulation): the carrier's strength stays fixed, and its **frequency** wobbles up and down with the sound.
+
+A modulated carrier is no longer a single frequency: it spreads over a narrow band either side. Each station needs its own slot, its **bandwidth**, so neighbouring stations don't overlap.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Why not send sound directly?',
               prompt: r`Sound waves have frequencies of about 20 Hz to 20 kHz. Why don't radio stations simply broadcast electromagnetic waves at those frequencies?`,
               choices: [
@@ -519,6 +532,7 @@ A perfect mirror gets **twice** that push, $2I/c$, because the light bounces bac
                 { t: 'Electromagnetic waves can’t have such low frequencies', why: 'They can, but a 1 kHz wave has a wavelength of 300 km, so antennas would be absurdly large.' },
                 { t: 'Low frequencies travel faster than light', why: 'All electromagnetic waves travel at the speed of light.' },
               ],
+              hint: r`An antenna works well only when it is a sizeable fraction of a wavelength long. How long is a 1 kHz electromagnetic wave? Use $\lambda = \frac{c}{f}$ with $c = 3 \times 10^8$ m/s.`,
               explain: r`A 1 kHz electromagnetic wave is 300 km long, and antennas need to be a decent fraction of a wavelength. And if every station used the audio band, they'd all overlap. So each station uses a high-frequency **carrier** wave of its own, and imprints the sound on it: **modulation**.`,
             },
             {
@@ -562,6 +576,7 @@ A perfect mirror gets **twice** that push, $2I/c$, because the light bounces bac
                 { t: 'FM transmitters are more powerful', why: 'Power isn’t the reason. Electrical noise adds bursts of amplitude, which FM ignores.' },
                 { t: 'FM uses lower frequencies', why: 'FM broadcasting actually uses higher frequencies (around 100 MHz) than AM (around 1 MHz).' },
               ],
+              hint: 'Lightning and sparking motors add sudden spikes to a signal’s strength (its amplitude). AM carries the message in the strength; FM carries it in the frequency. Which one would hear the spikes?',
               explain: r`Lightning and sparking motors add spikes of amplitude. An AM receiver, which listens to amplitude, hears them as crackle; an FM receiver clips the signal to a constant strength and decodes only the timing, so the spikes vanish. Edwin Armstrong invented wideband FM in the 1930s for exactly this reason.`,
             },
             {
@@ -609,6 +624,7 @@ A perfect mirror gets **twice** that push, $2I/c$, because the light bounces bac
                 { t: 'Along the line joining them', why: 'Along that line the paths differ by half a wavelength, so the waves cancel.' },
                 { t: 'Equally in every direction', why: 'Two sources interfere: some directions add, others cancel.' },
               ],
+              hint: 'Waves add up where they arrive in step. In a direction at right angles to the line joining the antennas, both waves travel the same distance. Along that line, one wave has half a wavelength further to go. Which direction gives in-step waves?',
               explain: r`Straight ahead the waves travel equal distances and arrive in step: constructive interference. Along the line joining the antennas, one wave has half a wavelength further to go and cancels the other. Interference shapes where the energy goes, just like the double-slit experiment.`,
             },
             {

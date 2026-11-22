@@ -55,19 +55,6 @@ export default {
           icon: 'target',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Two coins',
-              prompt: 'You flip two fair coins. What is the probability that both land heads?',
-              cols: 2,
-              choices: [
-                { t: r`$\tfrac14$`, ok: true },
-                { t: r`$\tfrac13$`, why: r`It's tempting to list three outcomes: two heads, two tails, one of each. But "one of each" can happen in two ways (HT and TH), so the outcomes aren't equally likely.` },
-                { t: r`$\tfrac12$`, why: r`That's the chance for **one** coin to land heads. Both have to.` },
-              ],
-              explain: r`The four equally likely outcomes are HH, HT, TH, TT. Only one of them is two heads: $\tfrac14$.`,
-            },
-            {
               type: 'explain',
               title: 'Check it by experiment',
               body: r`Flip two coins thousands of times. The dashed lines show the predicted probabilities: $\tfrac14$, $\tfrac12$, $\tfrac14$.`,
@@ -81,6 +68,18 @@ export default {
 ::: key
 When all outcomes are equally likely, $P(\text{event}) = \dfrac{\text{favourable outcomes}}{\text{total outcomes}}$.
 :::`,
+            },
+            {
+              type: 'mcq',
+              title: 'Two coins',
+              prompt: 'You flip two fair coins. What is the probability that both land heads?',
+              cols: 2,
+              choices: [
+                { t: r`$\tfrac14$`, ok: true },
+                { t: r`$\tfrac13$`, why: r`It's tempting to list three outcomes: two heads, two tails, one of each. But "one of each" can happen in two ways (HT and TH), so the outcomes aren't equally likely.` },
+                { t: r`$\tfrac12$`, why: r`That's the chance for **one** coin to land heads. Both have to.` },
+              ],
+              explain: r`The four equally likely outcomes are HH, HT, TH, TT. Only one of them is two heads: $\tfrac14$.`,
             },
             {
               type: 'numeric',
@@ -151,8 +150,20 @@ When all outcomes are equally likely, $P(\text{event}) = \dfrac{\text{favourable
           icon: 'layers',
           steps: [
             {
+              type: 'explain',
+              kicker: 'Explore',
+              title: 'Watch it settle',
+              body: r`Each coin flip is **independent**: the coin can't remember earlier flips, so every flip is a fresh 50–50 chance, whatever came before.
+
+Flip a coin many times. The lower chart tracks the **proportion** of heads so far. Watch how it behaves as the number of flips grows.`,
+              widget: {
+                kind: 'sampler', outcomes: ['heads', 'tails'], probs: [0.5, 0.5], trial: () => (coin() ? 0 : 1),
+                batches: [1, 10, 100, 1000], running: 0, runningLabel: 'heads', oneLabel: 'Flip', ymax: 1, height: 180,
+              },
+              after: r`Early on the proportion swings wildly. Over thousands of flips it settles close to 50%. That's the **law of large numbers**: the long-run proportion approaches the probability.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Due for tails?',
               body: r`A fair coin has just landed heads 5 times in a row.`,
               prompt: 'What is the probability that the next flip is heads?',
@@ -163,17 +174,6 @@ When all outcomes are equally likely, $P(\text{event}) = \dfrac{\text{favourable
                 { t: 'More than 50%: heads is on a streak', why: 'A fair coin has no streaks to keep up. Each flip is a fresh 50–50.' },
               ],
               explain: r`Each flip is independent. The coin doesn't know what happened before. Believing that tails is "due" is the famous **gambler's fallacy**.`,
-            },
-            {
-              type: 'explain',
-              kicker: 'Explore',
-              title: 'Watch it settle',
-              body: r`Flip a coin many times. The lower chart tracks the **proportion** of heads so far. Watch how it behaves as the number of flips grows.`,
-              widget: {
-                kind: 'sampler', outcomes: ['heads', 'tails'], probs: [0.5, 0.5], trial: () => (coin() ? 0 : 1),
-                batches: [1, 10, 100, 1000], running: 0, runningLabel: 'heads', oneLabel: 'Flip', ymax: 1, height: 180,
-              },
-              after: r`Early on the proportion swings wildly. Over thousands of flips it settles close to 50%. That's the **law of large numbers**: the long-run proportion approaches the probability.`,
             },
             {
               type: 'mcq',
@@ -235,8 +235,16 @@ When all outcomes are equally likely, $P(\text{event}) = \dfrac{\text{favourable
           icon: 'sigma',
           steps: [
             {
+              type: 'explain',
+              title: 'Three rules',
+              body: r`- **And (independent events): multiply.** $P(A \text{ and } B) = P(A) \times P(B)$.
+- **Not: subtract from 1.** $P(\text{not } A) = 1 - P(A)$.
+- **Or (events that can't both happen): add.** $P(A \text{ or } B) = P(A) + P(B)$.
+
+"At least one" questions are usually easiest using **not**: work out the chance of *none*, then subtract it from 1.`,
+            },
+            {
               type: 'numeric',
-              kicker: 'Warm-up',
               title: 'Double six',
               prompt: 'You roll two dice. What is the probability that both show a six?',
               answer: 1 / 36,
@@ -246,15 +254,6 @@ When all outcomes are equally likely, $P(\text{event}) = \dfrac{\text{favourable
                 { v: 1 / 12, tol: 0.001, why: r`Multiply the two chances: $\tfrac16 \times \tfrac16$.` },
               ],
               explain: r`The dice are independent: $\tfrac16 \times \tfrac16 = \tfrac{1}{36}$.`,
-            },
-            {
-              type: 'explain',
-              title: 'Three rules',
-              body: r`- **And (independent events): multiply.** $P(A \text{ and } B) = P(A) \times P(B)$.
-- **Not: subtract from 1.** $P(\text{not } A) = 1 - P(A)$.
-- **Or (events that can't both happen): add.** $P(A \text{ or } B) = P(A) + P(B)$.
-
-"At least one" questions are usually easiest using **not**: work out the chance of *none*, then subtract it from 1.`,
             },
             {
               type: 'numeric',
@@ -410,8 +409,14 @@ When all outcomes are equally likely, $P(\text{event}) = \dfrac{\text{favourable
           icon: 'trophy',
           steps: [
             {
+              type: 'explain',
+              title: 'Expected value',
+              body: r`The **expected value** of a random quantity is the average you'd get over many repeats. Multiply each possible value by its probability, then add:
+$$E = \sum (\text{value}) \times (\text{probability})$$
+For a die: $1 \cdot \tfrac16 + 2 \cdot \tfrac16 + \cdots + 6 \cdot \tfrac16 = 3.5$.`,
+            },
+            {
               type: 'numeric',
-              kicker: 'Warm-up',
               title: 'Average roll',
               prompt: 'If you roll a fair die many times, what will the average of the results be?',
               answer: 3.5,
@@ -420,13 +425,6 @@ When all outcomes are equally likely, $P(\text{event}) = \dfrac{\text{favourable
                 { v: 4, why: r`$\frac{1+2+3+4+5+6}{6} = 3.5$.` },
               ],
               explain: r`$\frac{1 + 2 + 3 + 4 + 5 + 6}{6} = \frac{21}{6} = 3.5$. You can never actually roll 3.5, but it's the long-run average.`,
-            },
-            {
-              type: 'explain',
-              title: 'Expected value',
-              body: r`The **expected value** of a random quantity is the average you'd get over many repeats. Multiply each possible value by its probability, then add:
-$$E = \sum (\text{value}) \times (\text{probability})$$
-For a die: $1 \cdot \tfrac16 + 2 \cdot \tfrac16 + \cdots + 6 \cdot \tfrac16 = 3.5$.`,
             },
             {
               type: 'numeric',
@@ -525,6 +523,7 @@ Good decisions weigh both the average **and** the risk.`,
                 { t: 'It doesn’t matter: it’s 50–50 now', why: 'That’s what almost everyone thinks, including many mathematicians! Play the game on the next screen and see what happens.' },
                 { t: 'Stay: your first pick is luckier', why: 'Your first pick has no special luck. Play the game on the next screen and see what happens.' },
               ],
+              hint: 'Your first pick is right only 1 time in 3. The host always opens a goat door, whatever you picked, so that 1 in 3 never changes. Where must the car be the other 2 times in 3?',
               explain: r`Switching wins **2 out of 3** times. Hard to believe? Test it.`,
             },
             {
@@ -619,6 +618,7 @@ You test positive.`,
                 { t: 'About 10%', why: 'Close in size, but it comes from a different calculation. Picture 1000 people and count the positives.' },
                 { t: 'About 2%', why: 'Testing positive does raise the chance above the starting 2%.' },
               ],
+              hint: 'Picture 1000 people. About 20 are sick and 980 are healthy. Roughly how many of the 20 test positive? And how many of the 980? What fraction of all the positives are sick?',
               explain: r`Surprisingly low! Picture 1000 people on the next screen.`,
             },
             {
@@ -731,8 +731,14 @@ Bayes' theorem tells you how to **update** a belief when new evidence arrives. I
           icon: 'star',
           steps: [
             {
+              type: 'explain',
+              title: 'Count the misses',
+              body: r`It's easier to find the chance that **no one** shares (ignoring 29 February and assuming birthdays are spread evenly). Line people up: the second must avoid the first's birthday ($\frac{364}{365}$), the third must avoid both ($\frac{363}{365}$), and so on:
+$$P(\text{all different}) = \frac{365}{365} \times \frac{364}{365} \times \frac{363}{365} \times \cdots \times \frac{365 - n + 1}{365}$$
+Then $P(\text{a shared birthday}) = 1 - P(\text{all different})$.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'A class of 30',
               prompt: r`In a class of 30 people, roughly how likely is it that at least two share a birthday?`,
               cols: 2,
@@ -742,14 +748,8 @@ Bayes' theorem tells you how to **update** a belief when new evidence arrives. I
                 { t: 'About 50%', why: 'Closer, but it’s higher: the 50% point is reached at just 23 people.' },
                 { t: 'Under 1%', why: 'Far too low: shared birthdays are surprisingly common.' },
               ],
-              explain: r`About 71%. Most people guess far lower. Let's see why.`,
-            },
-            {
-              type: 'explain',
-              title: 'Count the misses',
-              body: r`It's easier to find the chance that **no one** shares (ignoring 29 February and assuming birthdays are spread evenly). Line people up: the second must avoid the first's birthday ($\frac{364}{365}$), the third must avoid both ($\frac{363}{365}$), and so on:
-$$P(\text{all different}) = \frac{365}{365} \times \frac{364}{365} \times \frac{363}{365} \times \cdots \times \frac{365 - n + 1}{365}$$
-Then $P(\text{a shared birthday}) = 1 - P(\text{all different})$.`,
+              hint: 'Use the method from the last slide: multiply the chances that each new person misses everyone before them, then take that from 1. With 30 people the chance of no shared birthday is only about 0.29.',
+              explain: r`About 71%: the chance that all 30 birthdays differ is $\frac{365}{365} \cdot \frac{364}{365} \cdots \frac{336}{365} \approx 0.29$, and $1 - 0.29 = 0.71$. Most people guess far lower, because they think about matches with themselves rather than all the possible pairs.`,
             },
             {
               type: 'numeric',
@@ -860,6 +860,7 @@ Then $P(\text{a shared birthday}) = 1 - P(\text{all different})$.`,
                 { t: 'B', ok: true },
                 { t: 'A', why: 'A never has more than two in a row. Real coins produce longer streaks far more often than that.' },
               ],
+              hint: 'People who invent “random” flips switch between H and T too often and avoid long runs. A real coin often makes runs of 4 or 5. Which sequence has the longer runs?',
               explain: r`B is real. People faking randomness alternate too often and avoid long runs. A real coin flipped 20 times usually produces a run of 4 or more of the same face. Teachers use this trick to spot students who faked their homework.`,
             },
             {

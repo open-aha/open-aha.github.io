@@ -535,6 +535,7 @@ For example, $c = -1$: $0 \to -1 \to 0 \to -1 \to \cdots$ stays bounded, so it's
                 { t: 'Yes', ok: true },
                 { t: 'No', why: r`Compute: $0 \to i \to -1 + i \to (-1 + i)^2 + i = -i \to (-i)^2 + i = -1 + i \to \cdots$ It cycles forever without escaping.` },
               ],
+              hint: r`Use $i^2 = -1$. The first steps are $0 \to 0^2 + i = i \to i^2 + i = -1 + i$. Square $-1 + i$ (you get $-2i$) and add $i$. Do the numbers keep growing, or repeat?`,
               explain: r`$0 \to i \to -1 + i \to -i \to -1 + i \to -i \to \cdots$ It falls into a repeating cycle and stays bounded, so $c = i$ is in the set.`,
             },
             {
@@ -793,6 +794,7 @@ This is an **iterated function system**. Each move maps the whole fern onto one 
               prompt: r`For $z \to z^2$, the starting points that stay bounded form a disc. What is its radius?`,
               answer: 1,
               wrong: [{ v: 2, why: r`Squaring a number bigger than 1 makes it bigger, so starting points with $|z| > 1$ escape.` }],
+              hint: r`Squaring a number smaller than 1 in size makes it smaller ($0.5^2 = 0.25$); squaring one bigger than 1 makes it bigger ($2^2 = 4$). Where is the boundary?`,
               explain: r`Points with $|z| < 1$ shrink towards 0, points with $|z| > 1$ escape, and points with $|z| = 1$ stay on the unit circle forever. That circle is the **Julia set** of $z^2$: the boundary between staying and escaping. For other values of $c$ the boundary becomes a fractal.`,
             },
             {
@@ -812,6 +814,7 @@ This is an **iterated function system**. Each move maps the whole fern onto one 
                 { t: 'The Mandelbrot set is the Julia set for c = 0', why: 'The Julia set for c = 0 is just a circle. The Mandelbrot set lives in the space of c values, not z values.' },
                 { t: 'They are unrelated: one varies c, the other z', why: 'They are deeply related. Testing whether 0 stays bounded decides whether the Julia set is connected.' },
               ],
+              hint: 'Think back to the last task. Where on the Mandelbrot map did you have to put c to get dust: inside the black set or outside it? What did the Julia sets look like when c was inside?',
               explain: r`Pierre Fatou and Gaston Julia proved around 1919 that the Julia set of $z^2 + c$ is connected exactly when the orbit of $0$ stays bounded, which is the definition of the Mandelbrot set. They worked this out by hand, sixty years before computers could draw the pictures.`,
             },
             {

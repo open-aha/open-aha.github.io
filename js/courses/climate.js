@@ -308,6 +308,7 @@ with $T$ in kelvin. Hotter objects radiate **much** more: doubling $T$ means 16�
                 { t: 'About 680 W/m² (a half)', why: 'Half the planet is in darkness, but the sunlit half is also hit at a slant. Together that gives a factor of 4.' },
                 { t: '1,361 W/m²', why: 'Only a surface facing the Sun directly gets this. Most of the globe faces away or at an angle.' },
               ],
+              hint: r`The Earth catches sunlight with its shadow, a disc of area $\pi R^2$. But that energy is shared over the whole spinning sphere, area $4\pi R^2$. How many times bigger is the sphere's area?`,
               explain: r`Earth intercepts sunlight over a **disc** of area $\pi R^2$ (its shadow), but spreads it over a **sphere** of area $4\pi R^2$. So the average is $\tfrac{1361}{4} \approx 340$ W/m².`,
             },
             {

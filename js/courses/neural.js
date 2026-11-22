@@ -718,6 +718,7 @@ Choose the output weights to build the dashed tent shape exactly.`,
               prompt: r`A one-input network with a single hidden layer of ReLU neurons produces a curve made of straight pieces. If it needs to follow a wiggly curve using 50 straight pieces, at least how many hidden neurons does it need?`,
               answer: 49,
               wrong: [{ v: 50, why: r`Each neuron adds one kink. 50 pieces need $50 - 1$ kinks.` }, { v: 100, why: 'One kink per neuron is enough: each neuron changes the slope at one point.' }],
+              hint: 'As on the last slide, each hidden ReLU neuron adds one kink. How many kinks does it take to join 50 straight pieces end to end?',
               explain: r`50 straight pieces are joined at 49 kinks, and each ReLU neuron supplies one kink. More neurons, more pieces, finer approximations. Deep networks do this far more efficiently: each layer can fold the pieces of the previous one, so the number of pieces can grow **exponentially** with depth.`,
             },
             {

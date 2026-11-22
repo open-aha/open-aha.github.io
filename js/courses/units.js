@@ -34,18 +34,6 @@ export default {
           icon: 'book',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'A costly mix-up',
-              prompt: r`In 1999, NASA's Mars Climate Orbiter flew too close to Mars and was lost. What caused it?`,
-              choices: [
-                { t: 'One team’s software used US customary units, and another team expected metric', ok: true },
-                { t: 'A meteoroid strike', why: 'Nothing hit it. The cause was a bookkeeping error back on Earth.' },
-                { t: 'The engine ran out of fuel', why: 'The engine worked as commanded. The commands themselves were based on the wrong numbers.' },
-              ],
-              explain: r`One piece of ground software reported thruster impulse in **pound-force seconds**, while the navigation software expected **newton-seconds**: a factor of about 4.45. The small errors added up over months, and the probe hit the atmosphere. A number without a clear unit is an accident waiting to happen.`,
-            },
-            {
               type: 'explain',
               title: 'Seven base units',
               body: r`Science uses the **International System of Units (SI)**. Every unit is built from seven base units:
@@ -61,6 +49,17 @@ export default {
 | luminous intensity | candela | cd |
 
 Since 2019, all seven are defined by fixing exact values of constants of nature. The metre, for example, is the distance light travels in $\tfrac{1}{299\,792\,458}$ of a second. Other units are combinations: a newton is $\text{kg·m/s}^2$, and a joule is $\text{N·m}$.`,
+            },
+            {
+              type: 'mcq',
+              title: 'A costly mix-up',
+              prompt: r`In 1999, NASA's Mars Climate Orbiter flew too close to Mars and was lost. What caused it?`,
+              choices: [
+                { t: 'One team’s software used US customary units, and another team expected metric', ok: true },
+                { t: 'A meteoroid strike', why: 'Nothing hit it. The cause was a bookkeeping error back on Earth.' },
+                { t: 'The engine ran out of fuel', why: 'The engine worked as commanded. The commands themselves were based on the wrong numbers.' },
+              ],
+              explain: r`One piece of ground software reported thruster impulse in **pound-force seconds**, while the navigation software expected **newton-seconds**: a factor of about 4.45. The small errors added up over months, and the probe hit the atmosphere. A number without a clear unit is an accident waiting to happen.`,
             },
             {
               type: 'explain',
@@ -414,16 +413,6 @@ Converting: $F = \tfrac95 C + 32$ and $K = C + 273.15$.`,
           icon: 'layers',
           steps: [
             {
-              type: 'numeric',
-              kicker: 'Predict',
-              title: 'Double the cube',
-              prompt: r`A cube's sides are doubled. By what factor does its **volume** grow?`,
-              unit: '×',
-              answer: 8,
-              wrong: [{ v: 2, why: 'Every one of the three dimensions doubles.' }, { v: 4, why: r`That's the factor for each face's **area** ($2^2$). Volume has three dimensions: $2^3$.` }],
-              explain: r`$2 \times 2 \times 2 = 8$. Each face's area grows by $2^2 = 4$.`,
-            },
-            {
               type: 'explain',
               kicker: 'Explore',
               title: 'Areas lag behind volumes',
@@ -436,6 +425,15 @@ Converting: $F = \tfrac95 C + 32$ and $K = C + 273.15$.`,
                 readout: (p) => r`$k = ${fix(p.k, 1)}$: area $\blue{\times ${fix(p.k ** 2, 2)}}$, weight $\coral{\times ${fix(p.k ** 3, 2)}}$, weight per unit area $\times ${fix(p.k, 1)}$`,
               },
               after: r`The strength of a bone or a beam depends on its **cross-sectional area** ($k^2$), but the load it carries is the weight ($k^3$). So the stress on it grows like $k^3 / k^2 = k$. Scale something up, and it gets relatively **weaker**.`,
+            },
+            {
+              type: 'numeric',
+              title: 'Double the cube',
+              prompt: r`A cube's sides are doubled. By what factor does its **volume** grow?`,
+              unit: '×',
+              answer: 8,
+              wrong: [{ v: 2, why: 'Every one of the three dimensions doubles.' }, { v: 4, why: r`That's the factor for each face's **area** ($2^2$). Volume has three dimensions: $2^3$.` }],
+              explain: r`$2 \times 2 \times 2 = 8$. Each face's area grows by $2^2 = 4$.`,
             },
             {
               type: 'numeric',
@@ -618,8 +616,19 @@ These are rules of thumb. Proper uncertainty analysis (next lesson) is more exac
           icon: 'target',
           steps: [
             {
+              type: 'explain',
+              title: 'Accuracy and precision',
+              body: r`No measurement is perfect. Two different words describe how good one is:
+
+- **Precise:** repeated readings **agree with each other**. They're tightly bunched.
+- **Accurate:** the readings are **close to the true value**.
+
+Think of throwing darts. Darts in a tight cluster far from the bullseye are precise but not accurate. Darts scattered all round the bullseye are accurate on average but not precise.
+
+A measuring tool that is precise but not accurate usually has a **systematic error**: it is off by the same amount every time, like a scale that wasn't zeroed. Random scatter, the opposite problem, makes readings disagree with each other.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Accuracy vs precision',
               prompt: r`A scale reads 51.2 kg, 51.3 kg and 51.2 kg for a 50.0 kg weight. How would you describe it?`,
               choices: [
@@ -636,7 +645,9 @@ These are rules of thumb. Proper uncertainty analysis (next lesson) is more exac
 
 Two simple rules for combining (worst-case) uncertainties:
 - **Adding or subtracting:** add the **absolute** uncertainties.
-- **Multiplying or dividing:** add the **percentage** uncertainties.`,
+- **Multiplying or dividing:** add the **percentage** uncertainties.
+
+The **percentage uncertainty** is the uncertainty as a percentage of the value: $\pm 0.5$ on a value of 20 is $\frac{0.5}{20} = 2.5\%$.`,
             },
             {
               type: 'explain',

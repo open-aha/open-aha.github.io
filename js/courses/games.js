@@ -83,6 +83,7 @@ ${PD_TABLE}`,
                 { t: 'Stay silent: you both get only 1 year', why: 'That’s best for the two of you together. But if they stay silent, you’d do even better by confessing (0 years), and if they confess, confessing cuts your sentence from 10 to 5.' },
                 { t: 'It depends on what they do', why: 'Check both cases: whatever they do, confessing gives you a shorter sentence.' },
               ],
+              hint: 'Take your partner’s two possible choices one at a time. If they stay silent, which choice gives YOU fewer years? If they confess, which gives you fewer? Is it the same answer both times?',
               explain: r`If they stay silent, confessing gives you 0 years instead of 1. If they confess, it gives you 5 instead of 10. Either way, confessing is better for you: it's a **dominant strategy**. But if both of you reason this way, you each get 5 years, far worse than the 1 year each you'd get by both staying silent.`,
             },
             {
@@ -163,6 +164,7 @@ The same structure appears everywhere: arms races, overfishing, price wars, dopi
                 { t: 'Only both right', why: 'Both left is just as stable. That’s why different countries drive on different sides.' },
                 { t: 'None', why: 'If both keep right, neither wants to switch (switching causes a crash). The same goes for both left.' },
               ],
+              hint: 'Go through the four outcomes. For each one, ask: would either driver, changing only their own choice, end up better off? If not, that outcome is stable.',
               explain: r`Both "left–left" and "right–right" are stable: neither driver gains by switching alone. These are **Nash equilibria**. Games can have several, and which one a society settles on can come down to history and convention.`,
             },
             {

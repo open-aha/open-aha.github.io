@@ -254,6 +254,17 @@ Now push it repeatedly with a **driving frequency** of your choice. How big do t
           icon: 'bolt',
           steps: [
             {
+              type: 'explain',
+              title: 'Pushes in time',
+              body: r`A bridge is a giant oscillator. Like a swing, it has **natural frequencies**: one for bouncing up and down, one for swaying sideways, one for twisting.
+
+- **Pushes in time add up.** Small pushes that repeat at a natural frequency build a big motion, cycle after cycle: resonance, exactly as on the swing.
+- **Pushes out of step cancel.** A crowd walking at random paces pushes at all sorts of moments, and the pushes mostly cancel out. A crowd that falls into step pushes together.
+- **Some structures shake themselves.** Even a steady wind has no rhythm to match, yet a badly shaped deck can twist so that its own motion changes the airflow, and the wind then pushes harder on every swing. Engineers call this self-feeding motion **flutter**.
+
+Keep these three ideas in mind for the famous bridges in this lesson.`,
+            },
+            {
               type: 'mcq',
               title: 'The Millennium Bridge',
               prompt: r`London's Millennium Footbridge opened in June 2000 and started swaying sideways under crowds of walkers within days. What caused it?`,
@@ -262,6 +273,7 @@ Now push it repeatedly with a **driving frequency** of your choice. How big do t
                 { t: 'Strong winds', why: 'The wind that day was moderate. The cause was the people themselves.' },
                 { t: 'The bridge was too heavy', why: 'Weight wasn’t the issue. A sideways resonance near walking frequency was.' },
               ],
+              hint: 'Think back to pushing a swing: small pushes at the natural frequency add up. When you walk, your body sways slightly from side to side with each step.',
               explain: r`When we walk, we push slightly sideways with each step, about once per second. The bridge had a sideways natural frequency close to that. As it began to sway, people instinctively matched their steps to the motion, pushing in time and making it worse: **synchronous lateral excitation**. Engineers fixed it by adding dampers, and it reopened in 2002.`,
             },
             {

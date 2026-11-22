@@ -155,18 +155,6 @@ Looking far away means looking back in time: we see Andromeda as it was 2.5 mill
           icon: 'reset',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Why phases?',
-              prompt: 'Why does the Moon show phases (crescent, half, full…)?',
-              choices: [
-                { t: 'We see different amounts of its sunlit half as it orbits Earth', ok: true },
-                { t: 'Earth’s shadow covers part of it', why: 'That only happens during a lunar eclipse. Ordinary phases come from viewing angle.' },
-                { t: 'Clouds on the Moon', why: 'The Moon has no atmosphere and no clouds.' },
-              ],
-              explain: r`The Sun always lights half of the Moon. As the Moon orbits Earth, we see that lit half from different angles.`,
-            },
-            {
               type: 'explain',
               kicker: 'Explore',
               title: 'Orbit the Moon',
@@ -197,6 +185,17 @@ Looking far away means looking back in time: we see Andromeda as it was 2.5 mill
                 },
               },
               after: r`When the Moon is between Earth and the Sun, we face its dark side: **new moon**. On the far side of Earth from the Sun, we see the whole lit face: **full moon**. A full cycle takes about 29.5 days.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Why phases?',
+              prompt: 'Why does the Moon show phases (crescent, half, full…)?',
+              choices: [
+                { t: 'We see different amounts of its sunlit half as it orbits Earth', ok: true },
+                { t: 'Earth’s shadow covers part of it', why: 'That only happens during a lunar eclipse. Ordinary phases come from viewing angle.' },
+                { t: 'Clouds on the Moon', why: 'The Moon has no atmosphere and no clouds.' },
+              ],
+              explain: r`The Sun always lights half of the Moon. As the Moon orbits Earth, we see that lit half from different angles.`,
             },
             { /*anim2:astronomy*/
               type: 'explain',
@@ -309,19 +308,6 @@ Looking far away means looking back in time: we see Andromeda as it was 2.5 mill
           icon: 'sparkle',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Red and blue stars',
-              body: r`The star Betelgeuse glows orange-red, while Rigel, nearby in the same constellation (Orion), glows blue-white.`,
-              prompt: 'Which star has the hotter surface?',
-              cols: 2,
-              choices: [
-                { t: 'Rigel (blue-white)', ok: true },
-                { t: 'Betelgeuse (red)', why: 'For hot glowing objects, red means cooler and blue means hotter. Think of a stove ring: dull red, then orange, then white as it heats up.' },
-              ],
-              explain: r`Hotter objects glow at shorter wavelengths. Betelgeuse's surface is around 3,500 K, Rigel's around 12,000 K. The Sun, at about 5,800 K, is in between.`,
-            },
-            {
               type: 'explain',
               kicker: 'Explore',
               title: 'Colour and temperature',
@@ -348,6 +334,18 @@ Change the temperature.`,
                 readout: (p) => r`peak at $\frac{2.9 \times 10^{-3}}{${p.T}} = ${Math.round(2.898e6 / p.T)}$ nm`,
               },
               after: 'The rainbow strip marks visible light. The Sun peaks right in the middle of the visible band. Cool stars peak in the infrared, and hot stars in the ultraviolet.',
+            },
+            {
+              type: 'mcq',
+              title: 'Red and blue stars',
+              body: r`The star Betelgeuse glows orange-red, while Rigel, nearby in the same constellation (Orion), glows blue-white.`,
+              prompt: 'Which star has the hotter surface?',
+              cols: 2,
+              choices: [
+                { t: 'Rigel (blue-white)', ok: true },
+                { t: 'Betelgeuse (red)', why: 'For hot glowing objects, red means cooler and blue means hotter. Think of a stove ring: dull red, then orange, then white as it heats up.' },
+              ],
+              explain: r`Hotter objects glow at shorter wavelengths. Betelgeuse's surface is around 3,500 K, Rigel's around 12,000 K. The Sun, at about 5,800 K, is in between.`,
             },
             {
               type: 'numeric',
@@ -411,6 +409,7 @@ Sirius is magnitude $-1.5$, the full Moon $-12.7$, the Sun $-26.7$. The Hubble S
                 { t: 'About 10 times longer', why: 'More fuel, but a massive star’s crushing gravity makes its core hotter, and it burns enormously faster.' },
                 { t: 'The same', why: 'Massive stars live much faster lives.' },
               ],
+              hint: r`A heavier star squeezes its core harder, so it burns much faster: its power grows roughly like mass$^{3.5}$. Lifetime is fuel ÷ burn rate, so compare $10$ with $10^{3.5} \approx 3000$.`,
               explain: r`A star's power grows roughly as mass$^{3.5}$. Ten times the mass means about $10^{3.5} \approx 3000$ times the power, from only 10 times the fuel. So its lifetime is about $\frac{10}{3000}$ of the Sun's: tens of millions of years instead of 10 billion.`,
             },
             {
@@ -599,8 +598,16 @@ Friedrich Bessel made the first measurement in 1838, finding $0.3''$ for the sta
           icon: 'sparkle',
           steps: [
             {
+              type: 'explain',
+              title: 'Luminosity, size and temperature',
+              body: r`A star's **luminosity** (total power) is its surface area times the power from each square metre, $\sigma T^4$ (the Stefan–Boltzmann law from the Heat course):
+$$L = 4\pi R^2 \sigma T^4.$$
+Measuring in units of the Sun ($R_\odot$, $L_\odot$, and $T_\odot = 5772$ K) removes the constants:
+$$\frac{L}{L_\odot} = \left(\frac{R}{R_\odot}\right)^2 \left(\frac{T}{5772\text{ K}}\right)^4.$$
+Around 1910, Ejnar Hertzsprung and Henry Norris Russell plotted stars' luminosities against their temperatures. The pattern they found, the **H–R diagram**, is astronomy's most important chart.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Same colour, brighter',
               prompt: 'Two stars have exactly the same surface temperature, but one gives out 100 times as much light. What must be different?',
               choices: [
@@ -609,15 +616,6 @@ Friedrich Bessel made the first measurement in 1838, finding $0.3''$ for the sta
                 { t: 'The brighter star is closer', why: 'This is about the light each star actually gives out (its luminosity), not how bright it looks from here.' },
               ],
               explain: r`Each square metre of a star's surface emits an amount set only by its temperature. So 100 times the light needs 100 times the surface area, and area grows as radius squared: 10 times the radius.`,
-            },
-            {
-              type: 'explain',
-              title: 'Luminosity, size and temperature',
-              body: r`A star's **luminosity** (total power) is its surface area times the power from each square metre, $\sigma T^4$ (the Stefan–Boltzmann law from the Heat course):
-$$L = 4\pi R^2 \sigma T^4.$$
-Measuring in units of the Sun ($R_\odot$, $L_\odot$, and $T_\odot = 5772$ K) removes the constants:
-$$\frac{L}{L_\odot} = \left(\frac{R}{R_\odot}\right)^2 \left(\frac{T}{5772\text{ K}}\right)^4.$$
-Around 1910, Ejnar Hertzsprung and Henry Norris Russell plotted stars' luminosities against their temperatures. The pattern they found, the **H–R diagram**, is astronomy's most important chart.`,
             },
             {
               type: 'interactive',
@@ -711,18 +709,6 @@ Around 1910, Ejnar Hertzsprung and Henry Norris Russell plotted stars' luminosit
           icon: 'sparkle',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Galaxies flying apart',
-              body: r`In 1929, Edwin Hubble found that almost all galaxies are moving away from us, and that the farther away a galaxy is, the faster it recedes.`,
-              prompt: 'Does that mean we are at the centre of the universe?',
-              choices: [
-                { t: 'No: from any galaxy, all the others would appear to recede', ok: true },
-                { t: 'Yes', why: 'Picture raisins in rising bread dough: from any raisin, all the others move away, faster if they’re farther. No raisin is special.' },
-              ],
-              explain: r`Space itself is stretching. Like raisins in rising dough, every galaxy sees every other galaxy moving away, with farther ones moving faster. There's no centre: the expansion happens everywhere at once.`,
-            },
-            {
               type: 'explain',
               title: 'Hubble’s law',
               body: r`$$v = H_0\, d$$
@@ -756,6 +742,17 @@ The speeds are measured from **redshift**: light from receding galaxies is stret
                 readout: (p) => { const k = Math.floor(p.t / 5) % 3, u = Math.min(1, Math.max(0, ((p.t % 5) - 0.6) / 3.4)), a = 1 + 0.35 * u * u * (3 - 2 * u); return `seen from galaxy {coral:${'ABC'[k]}} · every distance has grown by ${fix(100 * (a - 1), 0)}%`; },
               },
               after: r`Whichever galaxy you watch from, the picture is the same: every other galaxy moves straight away from **you**, and one twice as far away moves twice as far in the same time. That is Hubble's law, $v = H_0 d$, seen from everywhere at once. So finding that all galaxies recede from us doesn't put us at the centre. A uniform stretch has no centre: every galaxy sees itself in the middle, like raisins in a rising loaf of bread.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Galaxies flying apart',
+              body: r`In 1929, Edwin Hubble found that almost all galaxies are moving away from us, and that the farther away a galaxy is, the faster it recedes.`,
+              prompt: 'Does that mean we are at the centre of the universe?',
+              choices: [
+                { t: 'No: from any galaxy, all the others would appear to recede', ok: true },
+                { t: 'Yes', why: 'Picture raisins in rising bread dough: from any raisin, all the others move away, faster if they’re farther. No raisin is special.' },
+              ],
+              explain: r`Space itself is stretching. Like raisins in rising dough, every galaxy sees every other galaxy moving away, with farther ones moving faster. There's no centre: the expansion happens everywhere at once.`,
             },
             {
               type: 'numeric',

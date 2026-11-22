@@ -305,6 +305,7 @@ $$H \propto d^{-1/4}$$
                 { t: 'The wind always blows straight at the beach', why: 'Swells can come from storms far away, at any angle. The turning happens near the shore.' },
                 { t: 'Waves reflect off the sea floor', why: 'It’s refraction, not reflection: different parts of the crest move at different speeds.' },
               ],
+              hint: 'Recall from earlier lessons: waves slow down in shallower water. A crest that arrives at an angle has one end in shallower water than the other. What does that slower end do?',
               explain: r`Since speed depends on depth, the end of a crest in shallow water lags while the end in deeper water keeps going, so the crest pivots, just like light bending as it enters glass. This is **refraction**.`,
             },
             {

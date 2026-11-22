@@ -437,6 +437,7 @@ Exoplanet surveys have pinned down the first factors: most stars have planets. T
               answer: 5.97e24 / ((4 / 3) * Math.PI * 6.37e6 ** 3) / 1000,
               tol: 0.05,
               wrong: [{ v: 5.97e24 / ((4 / 3) * Math.PI * 6.37e6 ** 3), relTol: 0.02, why: 'That’s in kg/m³. Divide by 1000 for g/cm³.' }, { v: 5.97e24 / (6.37e6 ** 3) / 1000, tol: 0.2, why: r`Volume of a sphere is $\frac43\pi r^3$, not $r^3$.` }],
+              hint: r`Density is mass ÷ volume, and a sphere's volume is $\frac43 \pi R^3$. That gives kg/m³; divide by 1000 to get g/cm³.`,
               explain: r`Volume $= \frac43 \pi (6.37 \times 10^6)^3 = 1.08 \times 10^{21}$ m³, so density $= 5510$ kg/m³ $= 5.5$ g/cm³. Surface rocks are only about 3 g/cm³, so Earth's interior must be much denser: its iron core.`,
             },
             {

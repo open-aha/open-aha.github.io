@@ -41,8 +41,21 @@ export default {
           icon: 'target',
           steps: [
             {
+              type: 'explain',
+              title: 'The range of a throw',
+              body: r`A thrown ball (ignoring air) does two things at once: it moves **sideways** at a steady speed, and it rises and falls under gravity. How far it goes is
+$$\text{range} = (\text{sideways speed}) \times (\text{time in the air})$$
+
+The launch angle trades one against the other:
+- Throw **flat**, and nearly all the speed goes sideways, but the ball lands almost at once.
+- Throw **steeply**, and it stays up a long time, but barely moves sideways.
+
+From ground level the best balance turns out to be exactly **halfway** between flat (0°) and straight up (90°). The Motion course derived this from the range formula, range $= \dfrac{v^2 \sin 2\theta}{g}$.
+
+Real athletes rarely use 45°, though. This lesson is about why.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Predict',
               title: 'The textbook answer',
               prompt: r`Ignoring air resistance, a ball launched from **ground level** goes farthest at which angle?`,
               cols: 2,
@@ -290,6 +303,17 @@ $e = 1$ is a perfect bounce, and $e = 0$ is a dead thud. Since the bounce height
           summary: 'How fast can humans run?',
           icon: 'bolt',
           steps: [
+            {
+              type: 'explain',
+              title: 'Three tools for a race',
+              body: r`A 100 m sprint can be understood with three ideas you have met before:
+
+- **Average speed** $= \dfrac{\text{total distance}}{\text{total time}}$. It tells you nothing about how the speed changed along the way.
+- **Kinetic energy** $= \tfrac12 m v^2$: the energy a runner of mass $m$ has at speed $v$.
+- **Power** $= \dfrac{\text{energy}}{\text{time}}$, in watts: how fast that energy has to be supplied.
+
+For example, a 60 kg runner at 8 m/s has $\tfrac12 \times 60 \times 8^2 = 1920$ J of kinetic energy. Reaching that speed in 2 s takes an average power of $1920 \div 2 = 960$ W.`,
+            },
             {
               type: 'numeric',
               title: 'Average speed',

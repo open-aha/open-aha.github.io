@@ -301,6 +301,7 @@ The repeated tugs keep Io's orbit slightly elliptical, so Jupiter's tides flex i
               answer: (0.5 * 1.6e15 * (2e4) ** 2) / 1e23,
               tol: 0.06,
               wrong: [{ v: (0.5 * 1.6e15 * 2e4) / 1e23, relTol: 0.1, why: r`Square the speed: $v^2 = (2 \times 10^4)^2 = 4 \times 10^8$.` }, { v: (1.6e15 * (2e4) ** 2) / 1e23, tol: 0.06, why: r`Don't forget the $\frac12$ in $\frac12 mv^2$.` }],
+              hint: r`Kinetic energy is $\frac12 m v^2$. Write the speed in metres per second ($2 \times 10^4$ m/s), square it, then multiply by half the mass.`,
               explain: r`$\frac12 \times 1.6 \times 10^{15} \times (2 \times 10^4)^2 = 3.2 \times 10^{23}$ J, about 75 million megatons of TNT, more than a million times the energy of the largest nuclear bomb ever tested. It left the Chicxulub crater, about 180 km across, and triggered the mass extinction that ended the age of the dinosaurs.`,
             },
             {

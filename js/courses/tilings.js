@@ -546,6 +546,7 @@ Every repeating wallpaper pattern has one of exactly **17** combinations of thes
                 { t: 'Only equilateral and right-angled triangles', why: 'Turn any triangle a half-turn about the midpoint of one side: the two copies form a parallelogram.' },
                 { t: 'No triangle except the equilateral one', why: 'Any triangle plus its half-turned copy makes a parallelogram, and rows of parallelograms cover the plane.' },
               ],
+              hint: 'Take two copies and turn one upside down (a half-turn about the middle of one side). Fit them together: what shape do they make, and can that shape tile?',
               explain: r`Rotate a triangle by $180°$ about the midpoint of one side: together the two copies form a parallelogram, and parallelograms stack into rows that fill the plane. At every corner, each of the triangle's three angles appears twice: $2(a + b + c) = 360°$.`,
             },
             {
@@ -594,6 +595,7 @@ Every repeating wallpaper pattern has one of exactly **17** combinations of thes
               unit: '°',
               answer: 95,
               wrong: [{ v: 175, why: r`The four angles of a quadrilateral add up to $360°$, not $180°$ plus something.` }, { v: 265, why: 'That’s the sum of the three given angles.' }],
+              hint: 'Draw a diagonal: it splits the quadrilateral into two triangles. Each triangle’s angles add up to 180°, so what do all four angles add up to?',
               explain: r`A quadrilateral splits into two triangles along a diagonal, so its angles add up to $2 \times 180° = 360°$, leaving $95°$. Because the four angles make exactly a full turn, one copy of each fits around every corner of the tiling, which is why **every** quadrilateral works.`,
             },
             {
@@ -756,6 +758,7 @@ The German mathematician Heinrich Heesch classified the 28 ways a single asymmet
                 { t: 'Yes: 62 is even', why: 'Even is necessary but not enough. Think about the colours of the squares.' },
                 { t: 'Only if dominoes may overlap the edge', why: 'Even then the colour count rules it out: count black and white squares.' },
               ],
+              hint: 'Colour the board like a chessboard. Every domino covers one dark and one light square. What colour are the two removed corners?',
               explain: r`Opposite corners have the same colour, so the board now has 32 squares of one colour and 30 of the other. Each domino covers one black and one white square, so 31 dominoes cover 31 of each. Impossible! Colouring arguments like this settle many tiling puzzles in a line.`,
             },
             {

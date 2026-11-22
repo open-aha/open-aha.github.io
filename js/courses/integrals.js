@@ -714,6 +714,7 @@ Archimedes used slicing arguments 2000 years before calculus. Integration made t
               answer: 0.5,
               tol: 0.001,
               wrong: [{ v: 1, why: r`An antiderivative of $x^{-3}$ is $-\frac{1}{2x^2}$, not $-\frac{1}{x^2}$.` }, { v: 1 / 3, tol: 0.005, why: r`Antiderivative: $\frac{x^{-2}}{-2}$. Evaluate from 1 to ∞.` }],
+              hint: r`Use the reverse power rule: an antiderivative of $x^{-3}$ is $-\frac{1}{2x^2}$. Work out $\int_1^b$, then see what happens as $b$ gets bigger and bigger.`,
               explain: r`$\int_1^b x^{-3}\,dx = \left[-\frac{1}{2x^2}\right]_1^b = \frac12 - \frac{1}{2b^2} \to \frac12$. Integrals over infinite ranges, defined as limits like this, are called **improper integrals**.`,
             },
             {

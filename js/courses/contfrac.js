@@ -553,6 +553,7 @@ and that $\sqrt5$ cannot be replaced by anything bigger. The number that stops a
                 { t: r`$\frac{1}{\sqrt2} + 1$`, why: r`Reciprocals don't split over subtraction like that. Multiply top and bottom by $\sqrt2 + 1$.` },
                 { t: r`$2\sqrt2$`, why: r`$2\sqrt2 \approx 2.83$, but $\frac{1}{0.414} \approx 2.414$.` },
               ],
+              hint: r`Get rid of the root on the bottom: multiply top and bottom by $\sqrt2 + 1$. The bottom becomes $(\sqrt2 - 1)(\sqrt2 + 1) = 2 - 1 = 1$.`,
               explain: r`$\dfrac{1}{\sqrt2 - 1} = \dfrac{\sqrt2 + 1}{(\sqrt2 - 1)(\sqrt2 + 1)} = \sqrt2 + 1 = 2.414\ldots$ Its whole part is 2 and its remainder is $\sqrt2 - 1$ **again**. So the process repeats forever: $\sqrt2 = [1; 2, 2, 2, \dots]$.`,
             },
             {
@@ -648,6 +649,7 @@ The equation $x^2 - n y^2 = 1$ is called **Pell's equation**. Its whole-number s
               prompt: r`Which fraction with the **smallest possible denominator** lies strictly between $\frac13$ and $\frac12$? Enter its denominator.`,
               answer: 5,
               wrong: [{ v: 6, why: r`$\frac26 = \frac13$ and $\frac36 = \frac12$ sit on the ends, not between them. Try smaller denominators.` }, { v: 4, why: r`Quarters jump from $\frac14$ (too small) straight to $\frac24 = \frac12$.` }, { v: 12, why: r`$\frac{5}{12}$ works, but a smaller denominator does too.` }],
+              hint: r`$\frac13 \approx 0.333$ and $\frac12 = 0.5$. Try each denominator in turn: is there a fraction with bottom 2 between them? With bottom 3? 4? 5?`,
               explain: r`$\frac25 = 0.4$. No fraction with denominator 2, 3 or 4 fits between $0.333\ldots$ and $0.5$. Notice that $\frac25 = \frac{1 + 1}{3 + 2}$: add the tops and add the bottoms. This "wrong" way of adding fractions turns out to be exactly right here.`,
             },
             {

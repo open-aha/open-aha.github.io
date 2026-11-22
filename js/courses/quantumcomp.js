@@ -335,6 +335,7 @@ Measure either qubit and you get 0 or 1 with equal probability, but the two resu
             {
               type: 'mcq',
               title: 'A common myth',
+              hint: 'Remember the first lesson: what do you get when you measure a qubit in a superposition? Do you see all the answers, or just one?',
               prompt: r`A popular claim: "A quantum computer tries every answer at once, so it's exponentially faster at everything." What's wrong with it?`,
               choices: [
                 { t: 'Measuring gives just one random outcome; speed-ups only come when interference can be arranged to favour the right answer, which works only for special problems', ok: true },

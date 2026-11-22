@@ -234,17 +234,6 @@ Cantor's trick: arrange the positive fractions $\frac{p}{q}$ in a grid (numerato
           icon: 'sparkle',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'List all decimals?',
-              prompt: 'Since even the fractions can be listed, could every real number between 0 and 1 (every infinite decimal) be put into one infinite list?',
-              choices: [
-                { t: 'No: any list must miss some', ok: true },
-                { t: 'Yes, with a clever enough ordering', why: 'Cantor proved in 1891 that no list, however clever, can contain them all.' },
-              ],
-              explain: r`Cantor's **diagonal argument** shows that any proposed list of real numbers misses at least one. Let's see how.`,
-            },
-            {
               type: 'explain',
               title: 'Build a missing number',
               body: r`Suppose someone claims to have a complete list:
@@ -269,6 +258,16 @@ Here $x = 0.6555\ldots$ It differs from the $n$th number in the $n$th digit, so 
               answer: 6,
               wrong: [{ v: 5, why: 'The 5th number’s 5th digit is 5, so x must use 6 there to differ.' }],
               explain: r`The 5th number's 5th digit is 5, so the rule gives 6. Now $x$ differs from the 5th number too.`,
+            },
+            {
+              type: 'mcq',
+              title: 'List all decimals?',
+              prompt: 'Since even the fractions can be listed, could every real number between 0 and 1 (every infinite decimal) be put into one infinite list?',
+              choices: [
+                { t: 'No: any list must miss some', ok: true },
+                { t: 'Yes, with a clever enough ordering', why: 'Cantor proved in 1891 that no list, however clever, can contain them all.' },
+              ],
+              explain: r`Whatever list anyone proposes, the diagonal recipe builds a number that is missing from it. This is Cantor's **diagonal argument** (1891): no list of real numbers can ever be complete.`,
             },
             {
               type: 'interactive',
@@ -337,10 +336,22 @@ Cantor went further. For **any** set, the set of all its subsets is strictly big
           icon: 'question',
           steps: [
             {
+              type: 'explain',
+              title: 'Adding forever',
+              body: r`A sum that goes on forever is called a **series**. To make sense of one, add the terms one at a time and watch the running totals, the **partial sums**:
+
+- If the partial sums settle down towards one number, that number **is** the sum, and the series **converges**. For example $1 + \frac12 + \frac14 + \frac18 + \cdots$ has partial sums $1, 1.5, 1.75, 1.875, \ldots$, closing in on 2. (A geometric series $a + ar + ar^2 + \cdots$ with $|r| < 1$ always adds up to $\frac{a}{1 - r}$.)
+- If they never settle, the series **diverges** and has no sum at all.
+
+Shrinking terms are not enough to converge: $1 + \frac12 + \frac13 + \frac14 + \cdots$ grows past any number you name, just very slowly.
+
+Infinite sums break everyday rules in surprising ways. Each puzzle in this lesson is a "paradox" that disappears once you ask carefully what the partial sums do.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Grandi’s series',
               prompt: r`What is $1 - 1 + 1 - 1 + 1 - 1 + \cdots$ (forever)?`,
+              hint: 'Write down the running totals: after one term, after two terms, after three, and so on. Do they settle on one number?',
               choices: [
                 { t: 'It has no sum: the partial sums keep jumping between 1 and 0', ok: true },
                 { t: '0, because (1 − 1) + (1 − 1) + … = 0', why: r`Grouping as $1 + (-1 + 1) + (-1 + 1) + \cdots$ would give 1 instead. Regrouping terms is only safe for sums that converge.` },

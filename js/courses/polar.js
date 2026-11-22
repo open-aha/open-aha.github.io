@@ -536,6 +536,7 @@ $$r = \sqrt{x^2 + y^2}, \qquad \tan\theta = \frac{y}{x}$$`,
               prompt: r`The graph of $r = 4\cos\theta$ is a circle. What is its radius?`,
               answer: 2,
               wrong: [{ v: 4, why: r`The farthest point is 4 from the pole, but the pole is on the circle: 4 is the diameter.` }],
+              hint: r`Switch to $x$ and $y$. Multiply both sides by $r$ to get $r^2 = 4r\cos\theta$, then use $r^2 = x^2 + y^2$ and $r\cos\theta = x$. Completing the square in $x$ shows the centre and radius.`,
               explain: r`Multiply by $r$: $r^2 = 4r\cos\theta$, which in Cartesian form is $x^2 + y^2 = 4x$, or $(x - 2)^2 + y^2 = 4$. A circle of radius 2 centred at $(2, 0)$, passing through the pole. In polar form, circles through the pole have this especially simple equation.`,
             },
             {

@@ -35,8 +35,22 @@ export default {
           icon: 'reset',
           steps: [
             {
+              type: 'explain',
+              title: 'Start at the end',
+              body: r`Some puzzles tell you how things **end** and ask how they **began**. Thinking forwards means guessing. Thinking **backwards**, one step at a time, often makes them easy.
+
+Example: *A baker sells half of her loaves, then sells 3 more, and has 5 left. How many did she start with?*
+
+Start from the end and undo each step in reverse order:
+1. She has 5 left. Before she sold the last 3, she had $5 + 3 = 8$.
+2. Those 8 were the half she kept. Before selling half, she had $8 \times 2 = 16$.
+
+So she started with **16** loaves. Check forwards: half of 16 is 8, minus 3 leaves 5. ✓
+
+Each puzzle in this lesson gives you the end. Ask: *what must things have looked like one step before?*`,
+            },
+            {
               type: 'numeric',
-              kicker: 'Puzzle',
               title: 'Lily pads',
               prompt: r`A patch of lily pads doubles in size every day. After 30 days it covers the whole pond. On which day did it cover **half** the pond?`,
               unit: 'day',
@@ -153,6 +167,7 @@ export default {
                 { t: 'No', ok: true },
                 { t: 'Yes', why: 'Add up everyone’s handshake counts. Each handshake contributes 2, so the total is even, and an even total can’t have an odd number of odd terms.' },
               ],
+              hint: 'Add up everyone’s handshake counts. Each handshake adds 2 to that total (one for each person in it), so the total is always even. Can five odd numbers plus some even numbers add up to an even total?',
               explain: r`Each handshake involves two people, so the sum of everyone's counts is **even** (twice the number of handshakes). A sum of numbers is even only if it contains an **even** number of odd terms. So the number of people with an odd count is always even: never 5. This is the **handshake lemma** from graph theory.`,
             },
             {
@@ -256,6 +271,7 @@ A pattern that fits the first few cases is a **guess**, not a proof. To be sure,
               prompt: r`At a meeting of 10 people, everyone shakes hands with everyone else exactly once. How many handshakes are there?`,
               answer: 45,
               wrong: [{ v: 90, why: r`Each person shakes 9 hands: $10 \times 9 = 90$, but that counts every handshake twice.` }, { v: 100, why: 'Nobody shakes their own hand, and each handshake involves two people.' }, { v: 55, why: r`$1 + 2 + \dots + 10 = 55$ counts one too many: the last person has already shaken everyone's hand.` }],
+              hint: 'Each of the 10 people shakes hands with the 9 others. But a handshake between Ann and Bob is counted once for Ann and once for Bob.',
               explain: r`Each of the 10 people shakes 9 hands, giving $10 \times 9 = 90$. Every handshake is counted twice (once by each person), so there are $90 / 2 = 45$. In general, $\dfrac{n(n - 1)}{2}$. Unlike the circle pattern, here we have a **reason**, so the formula is guaranteed.`,
             },
             {
@@ -291,8 +307,19 @@ A pattern that fits the first few cases is a **guess**, not a proof. To be sure,
           icon: 'pencil',
           steps: [
             {
+              type: 'explain',
+              title: 'Make it concrete',
+              body: r`When a puzzle feels slippery, make it concrete. Two tricks help:
+
+- **Pick convenient numbers.** If a distance isn't given, choose one that makes the sums easy. The answer won't depend on your choice.
+- **Draw a picture** of what happens, or a chart of where everything is over time.
+
+Example: *a cyclist rides up a hill at 10 km/h and back down at 30 km/h. What is the average speed?* The hill's length isn't given, so choose 30 km. Up takes 3 hours, down takes 1 hour. That's 60 km in 4 hours: **15 km/h**.
+
+Notice it is **not** the average of 10 and 30, which is 20. Average speed is always **total distance ÷ total time**, and the slow part of the trip lasts longer.`,
+            },
+            {
               type: 'numeric',
-              kicker: 'Puzzle',
               title: 'Average speed',
               prompt: r`You drive to a town at 30 km/h and come straight back along the same road at 60 km/h. What's your average speed for the whole trip?`,
               unit: 'km/h',

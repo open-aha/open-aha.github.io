@@ -42,6 +42,14 @@ export default {
               explain: r`Velocities add: $30 + 10 = 40$ m/s. That's everyday experience, and it works perfectly at everyday speeds.`,
             },
             {
+              type: 'explain',
+              title: 'Einstein’s two postulates (1905)',
+              body: r`1. The laws of physics are the same for everyone moving at a constant velocity. No experiment can tell whether you're "really" moving.
+2. The speed of light in a vacuum, $c$, is the same for all such observers.
+
+Both sound harmless. But together they force space and time themselves to behave in strange ways. If everyone must agree on the speed of light, they must **disagree** about distances and durations.`,
+            },
+            {
               type: 'mcq',
               title: 'Headlights',
               prompt: 'Now the train is moving at half the speed of light and switches on its headlight. How fast does the light travel, as measured by someone on the ground?',
@@ -51,14 +59,6 @@ export default {
                 { t: '0.5c', why: 'The light doesn’t lose speed. Everyone measures it moving at exactly c.' },
               ],
               explain: r`Every observer measures light at exactly $c \approx 3 \times 10^8$ m/s, however fast they or the source are moving. In 1887, Michelson and Morley searched for changes in light's speed as Earth moves around the Sun, and found none.`,
-            },
-            {
-              type: 'explain',
-              title: 'Einstein’s two postulates (1905)',
-              body: r`1. The laws of physics are the same for everyone moving at a constant velocity. No experiment can tell whether you're "really" moving.
-2. The speed of light in a vacuum, $c$, is the same for all such observers.
-
-Both sound harmless. But together they force space and time themselves to behave in strange ways. If everyone must agree on the speed of light, they must **disagree** about distances and durations.`,
             },
             {
               type: 'mcq',
@@ -221,19 +221,6 @@ The **Lorentz factor** $\gamma = \frac{1}{\sqrt{1 - v^2/c^2}}$ is always at leas
           icon: 'pencil',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'The muon’s view',
-              body: r`From the muon's own point of view it's at rest, and it lives only 2.2 μs. Yet it still reaches the ground.`,
-              prompt: 'How does the muon explain the trip?',
-              choices: [
-                { t: 'From its view the atmosphere is moving and is squashed to about 1/22 of its thickness', ok: true },
-                { t: 'From its view it lives longer', why: 'In its own frame its clock ticks normally: 2.2 μs. Something else must change.' },
-                { t: 'It can’t explain it', why: 'Both views must agree that the muon reaches the ground. In the muon’s frame, the distance shrinks.' },
-              ],
-              explain: r`In the muon's frame, the atmosphere rushes past at $0.999c$, and moving lengths **contract** by $\gamma$. Fifteen kilometres of air becomes less than 700 m, short enough to cross in 2.2 μs. Both views agree on what happens.`,
-            },
-            {
               type: 'explain',
               title: 'Length contraction',
               body: r`An object moving at speed $v$ is shorter in its direction of motion, by the Lorentz factor:
@@ -253,6 +240,18 @@ where $L_0$ is its length measured at rest (its **proper length**). Only the len
                 },
                 readout: (p) => r`length $= \dfrac{L_0}{${f3(gamma(p.b))}} = ${f3(1 / gamma(p.b))}\,L_0$`,
               },
+            },
+            {
+              type: 'mcq',
+              title: 'The muon’s view',
+              body: r`From the muon's own point of view it's at rest, and it lives only 2.2 μs. Yet it still reaches the ground.`,
+              prompt: 'How does the muon explain the trip?',
+              choices: [
+                { t: 'From its view the atmosphere is moving and is squashed to about 1/22 of its thickness', ok: true },
+                { t: 'From its view it lives longer', why: 'In its own frame its clock ticks normally: 2.2 μs. Something else must change.' },
+                { t: 'It can’t explain it', why: 'Both views must agree that the muon reaches the ground. In the muon’s frame, the distance shrinks.' },
+              ],
+              explain: r`In the muon's frame, the atmosphere rushes past at $0.999c$, and moving lengths **contract** by $\gamma$. Fifteen kilometres of air becomes less than 700 m, short enough to cross in 2.2 μs. Both views agree on what happens.`,
             },
             {
               type: 'numeric',
@@ -323,6 +322,7 @@ where $L_0$ is its length measured at rest (its **proper length**). Only the len
 
 Ben sits in the middle of the train, which is moving toward the front strike.`,
               prompt: 'Which flash reaches Ben first?',
+              hint: 'While the light is travelling, the train carries Ben forward: towards the front strike and away from the back one. Which flash has less distance to cover to reach him?',
               choices: [
                 { t: 'The flash from the front of the train', ok: true },
                 { t: 'The flash from the back', why: 'Ben is moving toward the front flash and away from the back one, so the front light reaches him sooner.' },
@@ -442,6 +442,7 @@ This **relativity of simultaneity** is the key to all the "paradoxes" of relativ
                 { t: 'It’s lost as heat', why: 'In empty space, nothing takes it away as heat. The ship’s energy keeps growing.' },
                 { t: 'Nowhere: the push stops working', why: 'The force still does work. The energy goes in, but the speed hardly changes.' },
               ],
+              hint: 'Energy never just vanishes. In empty space nothing carries it away as heat, and the force is still pushing the ship along, so it is still doing work on it. Where must that energy end up?',
               explain: r`The ship's energy is $E = \gamma m c^2$, which grows without limit as $v \to c$. Even an infinite amount of energy can't quite reach $c$. And when $v = 0$, the energy doesn't vanish: $E = mc^2$.`,
             },
             {

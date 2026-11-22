@@ -119,6 +119,7 @@ export default {
                 { t: 'A separate N pole and a separate S pole', why: 'It’s a natural guess, but magnetic poles always come in pairs. Nobody has ever found a lone north or south pole.' },
                 { t: 'Two non-magnetic pieces', why: 'Each piece is still a full magnet.' },
               ],
+              hint: 'Think of a bar magnet as a long line of countless tiny magnets, all pointing the same way. Snap the line in two: what does each half look like?',
               explain: r`Every piece, however small, has both a north and a south pole. A magnet is made of countless tiny atomic magnets lined up, so cutting it just makes smaller lined-up groups. Isolated magnetic poles ("monopoles") have never been observed.`,
             },
             {
@@ -305,18 +306,6 @@ Coil the wire into a **solenoid** and the circles add up into a strong, uniform 
           icon: 'reset',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Sideways push',
-              prompt: 'A charged particle moves through a magnetic field, perpendicular to it. Which way does the magnetic force push it?',
-              choices: [
-                { t: 'Sideways: perpendicular to both its motion and the field', ok: true },
-                { t: 'Along the field lines', why: 'Magnetic forces are never along the field. They push sideways.' },
-                { t: 'Straight ahead, speeding it up', why: 'A magnetic force is always perpendicular to the velocity, so it can’t change the speed, only the direction.' },
-              ],
-              explain: r`The magnetic force on a moving charge is $F = qvB$ (for motion perpendicular to the field), and it points perpendicular to **both** $v$ and $B$. Because it's always sideways, it bends the path without changing the speed.`,
-            },
-            {
               type: 'explain',
               kicker: 'Explore',
               title: 'Circling charges',
@@ -342,6 +331,17 @@ Change the field strength and the speed.`,
                 readout: (p) => r`radius $r = \dfrac{mv}{qB} = ${f2(p.v / p.B)}$ $\quad$ (dots: field pointing out of the screen)`,
               },
               after: r`A stronger field or a slower particle gives a tighter circle. Particle accelerators, mass spectrometers and old TV tubes all steer charges this way.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Sideways push',
+              prompt: 'A charged particle moves through a magnetic field, perpendicular to it. Which way does the magnetic force push it?',
+              choices: [
+                { t: 'Sideways: perpendicular to both its motion and the field', ok: true },
+                { t: 'Along the field lines', why: 'Magnetic forces are never along the field. They push sideways.' },
+                { t: 'Straight ahead, speeding it up', why: 'A magnetic force is always perpendicular to the velocity, so it can’t change the speed, only the direction.' },
+              ],
+              explain: r`The magnetic force on a moving charge is $F = qvB$ (for motion perpendicular to the field), and it points perpendicular to **both** $v$ and $B$. Because it's always sideways, it bends the path without changing the speed.`,
             },
             {
               type: 'mcq',
@@ -400,19 +400,6 @@ $$F = B I L$$
           icon: 'sparkle',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'A still magnet',
-              body: r`A coil of wire is connected to a sensitive current meter. A strong magnet sits motionless inside the coil.`,
-              prompt: 'Does current flow?',
-              cols: 2,
-              choices: [
-                { t: 'No', ok: true },
-                { t: 'Yes, steadily', why: 'A stationary magnet produces no current. Something has to change.' },
-              ],
-              explain: r`No current flows while nothing changes. In 1831, Michael Faraday discovered that current flows only while the magnetic field through the coil is **changing**: when the magnet moves in or out.`,
-            },
-            {
               type: 'explain',
               kicker: 'Explore',
               title: 'Push the magnet through',
@@ -458,6 +445,18 @@ $$F = B I L$$
                 },
               },
               after: r`The voltage spikes when the flux is changing fastest, and it's zero for an instant when the magnet turns around (no change). Move faster and you get bigger spikes.`,
+            },
+            {
+              type: 'mcq',
+              title: 'A still magnet',
+              body: r`A coil of wire is connected to a sensitive current meter. A strong magnet sits motionless inside the coil.`,
+              prompt: 'Does current flow?',
+              cols: 2,
+              choices: [
+                { t: 'No', ok: true },
+                { t: 'Yes, steadily', why: 'A stationary magnet produces no current. Something has to change.' },
+              ],
+              explain: r`No current flows while nothing changes. In 1831, Michael Faraday discovered that current flows only while the magnetic field through the coil is **changing**: when the magnet moves in or out.`,
             },
             {
               type: 'explain',
@@ -553,6 +552,7 @@ The minus sign is **Lenz's law**: the induced current flows in the direction tha
                 { t: 'Chemical reactions, like in a battery', why: 'Batteries work that way, but power stations use generators: spinning magnets and coils.' },
                 { t: 'They capture lightning', why: 'Most power stations spin a turbine connected to a generator.' },
               ],
+              hint: 'Recall Faraday’s law: moving a magnet near a coil of wire makes a voltage. What do the steam, water and wind in a power station all end up spinning?',
               explain: r`Almost all of the world's electricity comes from **generators**: a turbine (pushed by steam, water or wind) spins a coil in a magnetic field, or a magnet inside coils. Faraday's law does the rest. (Solar panels are the main exception.)`,
             },
             {
@@ -671,6 +671,7 @@ More turns on the secondary coil steps the voltage **up**. Fewer steps it **down
                 { t: 'The proton, because it is heavier', why: r`A heavier particle is harder to turn: $r = \frac{mv}{qB}$ grows with mass.` },
                 { t: 'They circle with the same radius', why: r`Same charge and speed, but $r = \frac{mv}{qB}$ depends on the mass too.` },
               ],
+              hint: r`From the lesson on circling charges: the radius is $r = \frac{mv}{qB}$. Everything is the same for both particles except one thing. Which particle has the bigger mass?`,
               explain: r`$r = \frac{mv}{qB}$, so with everything else equal the radius is proportional to mass: the electron's circle is about 1800 times smaller (and it curls the opposite way, having the opposite charge). Sorting particles by how sharply they bend is the basis of every machine in this lesson.`,
             },
             {
@@ -766,6 +767,7 @@ In 1932 Ernest Lawrence used this to build the **cyclotron**: particles circle i
                 { t: 'The foil is too light', why: 'The foil is lighter than the paperclip, yet it isn’t attracted at all. It’s about the material.' },
                 { t: 'Aluminium repels magnets strongly', why: 'Aluminium responds only extremely weakly to a steady magnet.' },
               ],
+              hint: 'Every atom with unpaired electrons is a tiny magnet. In a few metals (iron, nickel, cobalt) neighbouring atomic magnets line up together, so a magnet can grab them. In most materials, aluminium included, they don’t.',
               explain: r`Every atom with unpaired electrons is a tiny magnet. In most materials these point randomly and respond only weakly to a magnet. In **ferromagnetic** metals (iron, nickel, cobalt and some alloys), neighbouring atomic magnets lock together in step, so a whole region can be magnetised at once.`,
             },
             {

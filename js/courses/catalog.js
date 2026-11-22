@@ -19,8 +19,8 @@ export const courses = [
       "title": "Fractions",
       "summary": "Parts of a whole",
       "icon": "layers",
-      "nSteps": 7,
-      "minutes": 6
+      "nSteps": 10,
+      "minutes": 9
      },
      {
       "id": "ratios",
@@ -89,8 +89,8 @@ export const courses = [
       "title": "Percentage Traps",
       "summary": "Read the numbers carefully",
       "icon": "eye",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    }
@@ -248,8 +248,8 @@ export const courses = [
       "title": "Measurement & Uncertainty",
       "summary": "How sure are you?",
       "icon": "target",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    }
@@ -648,8 +648,8 @@ export const courses = [
       "title": "Coordinate Geometry",
       "summary": "Geometry with numbers",
       "icon": "target",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    }
@@ -1149,8 +1149,8 @@ export const courses = [
       "title": "Work Backwards",
       "summary": "Start from the end",
       "icon": "reset",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "invariants",
@@ -1179,8 +1179,8 @@ export const courses = [
       "title": "Draw a Picture",
       "summary": "Turn words into diagrams",
       "icon": "pencil",
-      "nSteps": 7,
-      "minutes": 6
+      "nSteps": 8,
+      "minutes": 7
      }
     ]
    },
@@ -1242,8 +1242,8 @@ export const courses = [
       "title": "Misleading Pictures",
       "summary": "When areas lie",
       "icon": "grip",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    },
@@ -1264,8 +1264,8 @@ export const courses = [
       "title": "Context Matters",
       "summary": "Cherry-picking and risk",
       "icon": "question",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    },
@@ -1836,8 +1836,8 @@ export const courses = [
       "title": "Fold It in Half",
       "summary": "Exponential thickness",
       "icon": "layers",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "flat",
@@ -2262,8 +2262,8 @@ export const courses = [
       "title": "The Best Throwing Angle",
       "summary": "Why not always 45°?",
       "icon": "target",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "spin",
@@ -2292,8 +2292,8 @@ export const courses = [
       "title": "Sprinting",
       "summary": "How fast can humans run?",
       "icon": "bolt",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    },
@@ -3821,8 +3821,8 @@ export const courses = [
       "title": "Wobbly Bridges",
       "summary": "When resonance goes wrong",
       "icon": "bolt",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "tuning",
@@ -4258,8 +4258,8 @@ export const courses = [
       "title": "Hard Problems",
       "summary": "The travelling salesperson and P vs NP",
       "icon": "question",
-      "nSteps": 7,
-      "minutes": 6
+      "nSteps": 8,
+      "minutes": 7
      }
     ]
    },
@@ -4494,8 +4494,8 @@ export const courses = [
       "title": "Chaos from Order",
       "summary": "Rule 30 and Rule 110",
       "icon": "sparkle",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    },
@@ -4780,8 +4780,8 @@ export const courses = [
       "title": "Capacitors at Work",
       "summary": "Smoothing, sensing and storing",
       "icon": "hand",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    },
@@ -7762,8 +7762,8 @@ export const courses = [
       "title": "Convection & Radiation",
       "summary": "Breezes, frost and colour",
       "icon": "sun",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    },
@@ -8049,8 +8049,8 @@ export const courses = [
       "title": "Planar Graphs",
       "summary": "Drawing without crossings",
       "icon": "pencil",
-      "nSteps": 7,
-      "minutes": 6
+      "nSteps": 10,
+      "minutes": 9
      },
      {
       "id": "smallworld",
@@ -10105,8 +10105,8 @@ export const courses = [
       "title": "AM and FM Radio",
       "summary": "Riding a message on a carrier",
       "icon": "bolt",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "arrays",
@@ -10191,16 +10191,16 @@ export const courses = [
       "title": "Solar Cells",
       "summary": "Finding the maximum power point",
       "icon": "sun",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "moore",
       "title": "Moore’s Law",
       "summary": "Fifty years of doubling",
       "icon": "bolt",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    }
@@ -10355,16 +10355,16 @@ export const courses = [
       "title": "Leaning into Turns",
       "summary": "Bicycles, balance and countersteering",
       "icon": "target",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "gyrotech",
       "title": "Gyroscopes at Work",
       "summary": "Turning spacecraft and sensing motion",
       "icon": "atom",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "spin-limit",
@@ -10721,8 +10721,8 @@ export const courses = [
       "title": "Testing for Primes",
       "summary": "Liars, Carmichael numbers and Miller–Rabin",
       "icon": "check",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    }
@@ -11733,8 +11733,8 @@ export const courses = [
       "title": "Infinite Paradoxes",
       "summary": "Where intuition breaks",
       "icon": "question",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    },
@@ -11841,8 +11841,8 @@ export const courses = [
       "title": "Why Atoms Are Stable",
       "summary": "The uncertainty principle sets the size of atoms",
       "icon": "atom",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "spin",

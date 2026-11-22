@@ -56,6 +56,7 @@ export default {
                 { t: 'Gravity doesn’t reach that far', why: 'Gravity gets weaker with distance, but it never switches off. It’s what keeps the Moon in orbit.' },
                 { t: 'The Moon is too heavy to be pulled', why: 'Heavier objects are pulled harder, not less.' },
               ],
+              hint: 'Gravity does pull the Moon towards Earth. But the Moon is also moving very fast sideways. Think of a ball thrown sideways: it falls, but it also travels along.',
               explain: r`The Moon is falling toward Earth all the time. But it's also moving sideways at about 1 km/s, so as it falls, Earth's surface curves away beneath it. That's what an orbit is: falling forever and always missing.`,
             },
             {
@@ -323,6 +324,7 @@ Notice that the satellite's mass cancels out. A tennis ball and a space station 
                 { t: 'Perfect circles', why: 'Most are close to circles, but not exactly. Johannes Kepler showed in 1609 that Mars moves on an ellipse.' },
                 { t: 'Spirals', why: 'Planets come back to the same path every orbit.' },
               ],
+              hint: 'Careful measurements show that each planet is a little closer to the Sun at some times of its year than at others. Which shape fits that?',
               explain: r`Kepler's **first law** (1609): planets move in ellipses, with the Sun at one **focus** (not at the centre). Earth's orbit is nearly circular, but Mars's is noticeably stretched.`,
             },
             {
@@ -654,6 +656,7 @@ His result gives $G \approx 6.67 \times 10^{-11}$ N m²/kg².`,
               answer: (4 * Math.PI ** 2 * 1.5e11 ** 3) / (GN * 3.16e7 ** 2) / 1e30,
               tol: 0.02,
               wrong: [{ v: (4 * Math.PI ** 2 * 1.5e11 ** 2) / (GN * 3.16e7 ** 2) / 1e30, tol: 0.02, why: 'Cube the radius.' }],
+              hint: r`Gravity supplies the centripetal force: $\frac{GM}{r^2} = \frac{v^2}{r}$, with speed $v = \frac{2\pi r}{T}$. Substitute and solve for $M$: you get $M = \frac{4\pi^2 r^3}{G T^2}$.`,
               explain: r`$M = \frac{4\pi^2 (1.5 \times 10^{11})^3}{6.67 \times 10^{-11} \times (3.16 \times 10^7)^2} \approx 2.0 \times 10^{30}$ kg, about 330,000 Earths. The Sun holds over 99.8% of the Solar System's mass.`,
             },
           ],

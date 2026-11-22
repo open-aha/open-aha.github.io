@@ -163,8 +163,16 @@ Check: $4(4) + 2 = 18$ and $4 + 14 = 18$. ✓`,
           icon: 'reset',
           steps: [
             {
+              type: 'explain',
+              title: 'Every operation has an undo button',
+              body: r`Here's a puzzle: *I think of a number, multiply it by 3, then add 5.* Think of it as a machine. Your number goes in, gets multiplied by 3, then has 5 added.
+
+To run it **backwards**, use the opposite (the *inverse*) of each operation, starting with the **last** one.`,
+              widget: machine(['×3', '+5'], { input: 'x', output: '26', back: true, mids: ['21'], backMids: ['7', '21'] }),
+              after: r`It's like getting dressed: socks first, then shoes. Getting undressed, the shoes come off first. Addition and subtraction undo each other, and so do multiplication and division.`,
+            },
+            {
               type: 'numeric',
-              kicker: 'Warm-up',
               title: 'Think of a number',
               body: r`I think of a number. I multiply it by 3, then add 5. I get **26**.`,
               prompt: 'What was my number?',
@@ -176,15 +184,6 @@ Check: $4(4) + 2 = 18$ and $4 + 14 = 18$. ✓`,
               ],
               hint: 'Work backwards from 26. What was the number just before I added 5?',
               explain: r`Work backwards: before adding 5 the number was $26 - 5 = 21$. Before multiplying by 3 it was $21 \div 3 = 7$.`,
-            },
-            {
-              type: 'explain',
-              title: 'Every operation has an undo button',
-              body: r`Think of the puzzle as a machine. Your number goes in, gets multiplied by 3, then has 5 added.
-
-To run it **backwards**, use the opposite (the *inverse*) of each operation, starting with the **last** one.`,
-              widget: machine(['×3', '+5'], { input: 'x', output: '26', back: true, mids: ['21'], backMids: ['7', '21'] }),
-              after: r`It's like getting dressed: socks first, then shoes. Getting undressed, the shoes come off first. Addition and subtraction undo each other, and so do multiplication and division.`,
             },
             {
               type: 'mcq',
@@ -477,6 +476,7 @@ $$v = \frac{d}{t} \;\xrightarrow{\;\times t\;}\; vt = d \;\xrightarrow{\;\div v\
               answer: Math.sqrt(50 / Math.PI),
               tol: 0.006,
               wrong: [{ v: 50 / Math.PI, tol: 0.01, why: r`That's $r^2$. Take the square root as the last step.` }, { v: Math.sqrt(50) / Math.PI, tol: 0.01, why: r`Divide by $\pi$ **before** taking the square root: $r = \sqrt{A / \pi}$.` }],
+              hint: r`Undo in reverse order. $r$ was squared, then multiplied by $\pi$. So divide both sides by $\pi$ first, then take the square root.`,
               explain: r`$r = \sqrt{\dfrac{A}{\pi}} = \sqrt{\dfrac{50}{3.1416}} = \sqrt{15.92} \approx 3.99$ m.`,
             },
             {
@@ -519,8 +519,17 @@ $$v = \frac{d}{t} \;\xrightarrow{\;\times t\;}\; vt = d \;\xrightarrow{\;\div v\
           icon: 'question',
           steps: [
             {
+              type: 'explain',
+              title: 'When the unknowns vanish',
+              body: r`Sometimes the balance moves make $x$ disappear completely. What's left tells you the story:
+
+- **A false statement** (like $3 = 5$): no value of $x$ works. The equation has **no solution**.
+- **A true statement** (like $5 = 5$): every value of $x$ works. The equation is true for **all** $x$ and is called an **identity**.
+
+For example, $2(x + 1) = 2x + 2$ becomes $2x + 2 = 2x + 2$, and then $2 = 2$. That's always true: both sides are the same expression written two ways.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Something’s off',
               prompt: r`Try to solve $2x + 3 = 2x + 5$. What happens?`,
               choices: [
@@ -530,16 +539,6 @@ $$v = \frac{d}{t} \;\xrightarrow{\;\times t\;}\; vt = d \;\xrightarrow{\;\div v\
                 { t: 'Every number is a solution', why: r`Try any number: the right side always comes out 2 bigger than the left.` },
               ],
               explain: r`Remove $2x$ from both sides and you're left with $3 = 5$, which is never true. Whatever $x$ is, the right side is always 2 more than the left. There is **no solution**.`,
-            },
-            {
-              type: 'explain',
-              title: 'When the unknowns vanish',
-              body: r`Sometimes the balance moves make $x$ disappear completely. What's left tells you the story:
-
-- **A false statement** (like $3 = 5$): no value of $x$ works. The equation has **no solution**.
-- **A true statement** (like $5 = 5$): every value of $x$ works. The equation is true for **all** $x$ and is called an **identity**.
-
-For example, $2(x + 1) = 2x + 2$ becomes $2x + 2 = 2x + 2$, and then $2 = 2$. That's always true: both sides are the same expression written two ways.`,
             },
             {
               type: 'mcq',
@@ -666,8 +665,18 @@ Never divide both sides by something that might be zero.
           icon: 'layers',
           steps: [
             {
+              type: 'explain',
+              title: 'Substitution',
+              body: r`Here's the key move for two scales at once. It's called **substitution**. If two things weigh the same, you can swap one for the other on any scale without breaking the balance.
+
+$$\begin{aligned} \blue{x} &= 2\teal{y} \\ \blue{x} + \teal{y} &= 6 \end{aligned} \quad\longrightarrow\quad 2\teal{y} + \teal{y} = 6$$
+
+The swap removes one unknown completely, leaving a one-unknown equation you already know how to solve.`,
+              widget: { kind: 'balance', left: { y: 3 }, right: { c: 6 }, x: 4, y: 2, showEq: true, label: 'x', labelY: 'y' },
+              after: 'After the swap, scale 2 shows three balls balancing 6 coins.',
+            },
+            {
               type: 'numeric',
-              kicker: 'Warm-up',
               title: 'Boxes and balls',
               body: r`Both scales are level. Every {blue:box} weighs the same, and every {teal:ball} weighs the same.
 
@@ -686,17 +695,6 @@ $$\blue{x} + \teal{y} = 6$$`,
               ],
               hint: 'On scale 2, swap the box for two balls. That keeps it balanced, because they weigh the same.',
               explain: r`Scale 1 says $\blue{x} = 2\teal{y}$. On scale 2, swap the box for two balls: $2\teal{y} + \teal{y} = 6$, so $3\teal{y} = 6$ and $\teal{y} = 2$. Then the box weighs $\blue{x} = 4$.`,
-            },
-            {
-              type: 'explain',
-              title: 'Substitution',
-              body: r`What you just did has a name: **substitution**. If two things weigh the same, you can swap one for the other on any scale without breaking the balance.
-
-$$\begin{aligned} \blue{x} &= 2\teal{y} \\ \blue{x} + \teal{y} &= 6 \end{aligned} \quad\longrightarrow\quad 2\teal{y} + \teal{y} = 6$$
-
-The swap removes one unknown completely, leaving a one-unknown equation you already know how to solve.`,
-              widget: { kind: 'balance', left: { y: 3 }, right: { c: 6 }, x: 4, y: 2, showEq: true, label: 'x', labelY: 'y' },
-              after: 'After the swap, scale 2 shows three balls balancing 6 coins.',
             },
             {
               type: 'numeric',
@@ -848,6 +846,7 @@ A system of two equations asks for a pair $(x, y)$ that satisfies **both**. On a
               unit: 'km',
               answer: 20,
               wrong: [{ v: 15, why: 'That’s how far the cyclist is when the car starts. The car still needs time to close the gap.' }, { v: 60, why: r`Set the distances equal: $15t = 60(t - 1)$, where $t$ is hours after 9:00.` }],
+              hint: r`Let $t$ be the hours after 9:00. The cyclist has gone $15t$ km. The car left an hour later, so it has driven for only $t - 1$ hours: $60(t - 1)$ km. Set the two distances equal.`,
               explain: r`Hours after 9:00: cyclist $15t$, car $60(t - 1)$. Equal when $15t = 60t - 60$, so $t = \tfrac43$ h (10:20), at $15 \times \tfrac43 = 20$ km. Plotting distance against time, it's where the two lines cross.`,
             },
           ],

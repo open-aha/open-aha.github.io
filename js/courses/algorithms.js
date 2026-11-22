@@ -391,6 +391,17 @@ Splitting in half repeatedly takes $\log_2 n$ levels, and each level does about 
           icon: 'question',
           steps: [
             {
+              type: 'explain',
+              title: 'Counting round trips',
+              body: r`A salesperson starts at home, visits every other city once, and comes back home. How many different round trips are there?
+
+Take **5 cities**, one of which is home. Leaving home, there are 4 choices for the first stop, then 3, then 2, then 1: that's $4! = 24$ orders.
+
+But each round trip has been counted **twice**: home → A → B → C → D → home is the same loop as home → D → C → B → A → home, just driven the other way. So there are $\frac{24}{2} = 12$ different round trips.
+
+With $n$ cities in total (home included), the count is $\frac{(n - 1)!}{2}$. It grows terrifyingly fast, and that is what this lesson is about.`,
+            },
+            {
               type: 'numeric',
               title: 'Route planning',
               prompt: r`A salesperson must visit 10 cities once each and return home, by the shortest route. Starting from home, how many different round trips are there? (A route and its reverse count as the same.)`,

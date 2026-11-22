@@ -137,6 +137,7 @@ $$S_n = \frac{n\,(a_1 + a_n)}{2}$$`,
                 { t: 'About 1 million', why: 'Far fewer! Each fold doubles the whole stack.' },
                 { t: 'About 100', why: r`$2^{100} \times 0.1$ mm is far, far beyond the observable universe.` },
               ],
+              hint: r`After $n$ folds the stack is $0.1 \text{ mm} \times 2^n$. The Moon is $3.84 \times 10^{11}$ mm away, so you need $2^n$ to reach about $4 \times 10^{12}$. Use $2^{10} \approx 1000$: $2^{40} \approx 10^{12}$.`,
               explain: r`$0.1 \text{ mm} \times 2^{42} \approx 0.1 \times 4.4 \times 10^{12}$ mm $= 440{,}000$ km. That's past the Moon after just 42 folds.`,
             },
             {
@@ -215,19 +216,6 @@ Here's why: $S - rS$ cancels every term except the first and the last.`,
           icon: 'target',
           steps: [
             {
-              type: 'mcq',
-              kicker: 'Warm-up',
-              title: 'Can you reach the wall?',
-              body: r`The ancient Greek philosopher Zeno argued: to walk to a wall, you must first cover half the distance, then half of what remains, then half of that, and so on forever. Infinitely many steps can never be finished, so you can never reach the wall!`,
-              prompt: 'What’s wrong with the argument?',
-              choices: [
-                { t: 'Infinitely many shrinking steps can add up to a finite distance, covered in a finite time', ok: true },
-                { t: 'Nothing: motion is an illusion', why: 'You do reach walls! The flaw is assuming that infinitely many pieces must add up to an infinite total.' },
-                { t: 'You can’t really divide a distance in half forever', why: 'Mathematically you can. The point is that the halves add up to a finite total.' },
-              ],
-              explain: r`The pieces $\tfrac12 + \tfrac14 + \tfrac18 + \cdots$ get smaller fast enough that their sum is exactly 1. Each step also takes proportionally less time, so the total time is finite too.`,
-            },
-            {
               type: 'explain',
               kicker: 'Explore',
               title: 'Filling a square',
@@ -250,6 +238,18 @@ Here's why: $S - rS$ cancels every term except the first and the last.`,
                 readout: (p) => r`$\tfrac12 + \tfrac14 + \cdots + \tfrac{1}{2^{${p.n}}} = ${f4(1 - 2 ** -p.n)}$`,
               },
               after: r`The shaded area gets as close to the whole square as you like, but never goes over. The infinite sum **equals 1**.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Can you reach the wall?',
+              body: r`The ancient Greek philosopher Zeno argued: to walk to a wall, you must first cover half the distance, then half of what remains, then half of that, and so on forever. Infinitely many steps can never be finished, so you can never reach the wall!`,
+              prompt: 'What’s wrong with the argument?',
+              choices: [
+                { t: 'Infinitely many shrinking steps can add up to a finite distance, covered in a finite time', ok: true },
+                { t: 'Nothing: motion is an illusion', why: 'You do reach walls! The flaw is assuming that infinitely many pieces must add up to an infinite total.' },
+                { t: 'You can’t really divide a distance in half forever', why: 'Mathematically you can. The point is that the halves add up to a finite total.' },
+              ],
+              explain: r`The pieces $\tfrac12 + \tfrac14 + \tfrac18 + \cdots$ get smaller fast enough that their sum is exactly 1. Each step also takes proportionally less time, so the total time is finite too.`,
             },
             {
               type: 'explain',
@@ -321,8 +321,14 @@ When $|r| \ge 1$ the terms don't shrink, and the sum blows up. It **diverges**.`
           icon: 'clock',
           steps: [
             {
+              type: 'explain',
+              title: 'Oresme’s proof',
+              body: r`Around 1350, Nicole Oresme grouped the terms:
+$$1 + \tfrac12 + \underbrace{\tfrac13 + \tfrac14}_{> \frac12} + \underbrace{\tfrac15 + \cdots + \tfrac18}_{> \frac12} + \underbrace{\tfrac19 + \cdots + \tfrac{1}{16}}_{> \frac12} + \cdots$$
+Each group has twice as many terms as the last, and each adds up to more than $\tfrac12$. There are infinitely many groups, so infinitely many halves: the sum is unbounded.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Shrinking terms',
               prompt: r`The terms of $1 + \tfrac12 + \tfrac13 + \tfrac14 + \cdots$ shrink toward zero. Does the sum settle on a finite value?`,
               cols: 2,
@@ -332,13 +338,6 @@ When $|r| \ge 1$ the terms don't shrink, and the sum blows up. It **diverges**.`
                 { t: 'Yes, around 10', why: 'It passes 10 after about 12,000 terms, and keeps going.' },
               ],
               explain: r`Surprisingly, this **harmonic series** grows without limit, though incredibly slowly. Terms shrinking to zero is **necessary** for a sum to converge, but it isn't enough.`,
-            },
-            {
-              type: 'explain',
-              title: 'Oresme’s proof',
-              body: r`Around 1350, Nicole Oresme grouped the terms:
-$$1 + \tfrac12 + \underbrace{\tfrac13 + \tfrac14}_{> \frac12} + \underbrace{\tfrac15 + \cdots + \tfrac18}_{> \frac12} + \underbrace{\tfrac19 + \cdots + \tfrac{1}{16}}_{> \frac12} + \cdots$$
-Each group has twice as many terms as the last, and each adds up to more than $\tfrac12$. There are infinitely many groups, so infinitely many halves: the sum is unbounded.`,
             },
             {
               type: 'explain',
@@ -521,6 +520,7 @@ That's $\varphi$. Fibonacci numbers show up in nature: count the spirals in a su
                 { t: 'It grows without limit', why: 'More frequent compounding helps less and less. The total approaches a ceiling.' },
                 { t: r`It stays at \$2.25`, why: r`Monthly gives $(1 + \tfrac{1}{12})^{12} \approx 2.613$, which is more.` },
               ],
+              hint: r`Compounding $n$ times a year at $\frac{100\%}{n}$ each time gives $\left(1 + \frac1n\right)^n$. Try a few: twice a year gives $1.5^2 = 2.25$, four times about 2.44, twelve times about 2.61. Is it shooting up, or levelling off?`,
               explain: r`$\left(1 + \tfrac1n\right)^n$ approaches $2.71828\ldots$, a number called $e$.`,
             },
             {

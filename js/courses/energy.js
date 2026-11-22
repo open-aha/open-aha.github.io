@@ -49,8 +49,18 @@ export default {
           icon: 'hand',
           steps: [
             {
+              type: 'explain',
+              title: 'What work means',
+              body: r`When a force $F$ pushes something a distance $d$ in the direction of the force, it does **work**
+$$W = F\,d$$
+Work is measured in **joules**: $1\text{ J} = 1\text{ N} \times 1\text{ m}$. Lifting an apple (about 1 N) up by 1 m takes about 1 J.
+
+Work is how energy gets transferred: the work you do on something is the energy you give it.
+
+Only the part of the force **along the motion** counts. A force at right angles to the motion does **no work** at all, however hard it pushes.`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Tired arms',
               body: r`You carry a heavy box across a room at a steady speed, holding it at the same height the whole time.`,
               prompt: 'In physics terms, how much work does your upward holding force do on the box?',
@@ -60,15 +70,6 @@ export default {
                 { t: 'It depends on how far you walk', why: 'Your force points up, but the box moves sideways. Force perpendicular to the motion does no work.' },
               ],
               explain: r`In physics, **work** is done only when a force acts *along* the direction of motion. Your force points up, but the box moves horizontally, so your holding force does no work on it. The box's energy doesn't change: same height, same speed.`,
-            },
-            {
-              type: 'explain',
-              title: 'What work means',
-              body: r`When a force $F$ pushes something a distance $d$ in the direction of the force, it does **work**
-$$W = F\,d$$
-Work is measured in **joules**: $1\text{ J} = 1\text{ N} \times 1\text{ m}$. Lifting an apple (about 1 N) up by 1 m takes about 1 J.
-
-Work is how energy gets transferred: the work you do on something is the energy you give it.`,
             },
             {
               type: 'numeric',
@@ -164,8 +165,16 @@ Work is how energy gets transferred: the work you do on something is the energy 
           icon: 'play',
           steps: [
             {
+              type: 'explain',
+              title: 'Kinetic energy',
+              body: r`The energy something has because it's moving is its **kinetic energy**:
+$$KE = \tfrac12 m v^2$$
+
+Where does that come from? Push a mass $m$ from rest with a force $F$ over a distance $d$. It speeds up with $a = F/m$, and from the Motion course $v^2 = 2ad$. So the work done is
+$$W = Fd = (ma)\,d = m \cdot \frac{v^2}{2} = \tfrac12 m v^2.$$`,
+            },
+            {
               type: 'mcq',
-              kicker: 'Warm-up',
               title: 'Faster costs more',
               body: r`In the Motion course you found that doubling a car's speed makes its braking distance **4 times** longer. The brakes push with the same force either way.`,
               prompt: 'So how much more energy must the brakes remove when the car goes twice as fast?',
@@ -176,15 +185,6 @@ Work is how energy gets transferred: the work you do on something is the energy 
                 { t: 'The same', why: 'A faster car is harder to stop. The brakes have to work over a longer distance.' },
               ],
               explain: r`Work $= F \times d$. Same braking force, four times the distance: four times the work. So a car going twice as fast carries **four times** the energy of motion.`,
-            },
-            {
-              type: 'explain',
-              title: 'Kinetic energy',
-              body: r`The energy something has because it's moving is its **kinetic energy**:
-$$KE = \tfrac12 m v^2$$
-
-Where does that come from? Push a mass $m$ from rest with a force $F$ over a distance $d$. It speeds up with $a = F/m$, and from the Motion course $v^2 = 2ad$. So the work done is
-$$W = Fd = (ma)\,d = m \cdot \frac{v^2}{2} = \tfrac12 m v^2.$$`,
             },
             {
               type: 'numeric',
@@ -273,8 +273,14 @@ Positive net work speeds it up. Negative net work (like friction or brakes) slow
           icon: 'layers',
           steps: [
             {
+              type: 'explain',
+              title: 'Gravitational potential energy',
+              body: r`Lifting a mass $m$ slowly takes a force equal to its weight, $mg$. Over a height $h$, that force does work $mg \times h$. The energy isn't lost: it's stored as **gravitational potential energy**:
+$$PE = mgh$$
+where $h$ is the height above a level that **you choose** as zero. When the object falls, this stored energy turns into kinetic energy.`,
+            },
+            {
               type: 'numeric',
-              kicker: 'Warm-up',
               title: 'Lifting',
               prompt: r`How much work does it take to lift a 3 kg bag up 2 m?`,
               unit: 'J',
@@ -282,13 +288,6 @@ Positive net work speeds it up. Negative net work (like friction or brakes) slow
               tol: 0.05,
               wrong: [{ v: 6, why: r`Use the weight $mg$ as the force: $3 \times 9.8 \times 2$.` }],
               explain: r`$W = mgh = 3 \times 9.8 \times 2 = 58.8$ J. That energy hasn't vanished. It's stored, ready to come back if you drop the bag.`,
-            },
-            {
-              type: 'explain',
-              title: 'Gravitational potential energy',
-              body: r`Energy stored because of height is **gravitational potential energy**:
-$$PE = mgh$$
-where $h$ is the height above a level that **you choose** as zero. When the object falls, this stored energy turns into kinetic energy.`,
             },
             {
               type: 'mcq',
