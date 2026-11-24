@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const RX = [3, 2]; // true receiver position
@@ -65,6 +66,7 @@ Navigators looked up $\delta$ for each day in printed tables, the *nautical alma
               type: 'numeric',
               title: 'Midsummer noon',
               prompt: r`On the June solstice ($\delta = +23.4°$), the noon Sun stands $61.4°$ above the southern horizon. What's your latitude?`,
+              hint: r`Rearrange $\text{noon altitude} = 90° - \varphi + \delta$ to get $\varphi$ on its own: $\varphi = 90° - \text{altitude} + \delta$.`,
               unit: '°N',
               answer: 52,
               tol: 0.05,
@@ -243,6 +245,15 @@ Longitude therefore needs an accurate clock that keeps home time through months 
             {
               type: 'numeric',
               title: 'Across a current',
+              widget: {
+                kind: 'figure', h: 240, label: 'Boat velocity 12 km/h north plus current 5 km/h east', maxWidth: 480,
+                draw: () => {
+                  const k = 13, S = [230, 215], Nn = [230, 215 - 12 * k], E = [230 + 5 * k, 215 - 12 * k];
+                  return [Dw.pointer(S[0], S[1], Nn[0], Nn[1] + 2, 'blue', 4), Dw.pointer(Nn[0], Nn[1], E[0] - 2, E[1], 'teal', 4), Dw.pointer(S[0], S[1], E[0], E[1] + 3, 'coral', 3), Dw.rightAngle(Nn, S, E, 12),
+                    Dw.label(220, 140, '12 km/h north (steering)', { size: 14, anchor: 'end', color: 'blue' }), Dw.label(E[0] + 10, E[1] + 5, '5 km/h east (current)', { size: 14, anchor: 'start', color: 'teal' }),
+                    Dw.label(275, 150, 'over the ground: ?', { size: 14, anchor: 'start', color: 'coral' })];
+                },
+              },
               prompt: r`A boat steers due north at 12 km/h through the water, while a current carries the water east at 5 km/h. What is the boat's speed over the ground?`,
               unit: 'km/h',
               answer: 13,
@@ -366,6 +377,16 @@ One line isn't enough. Two bearings on two different landmarks give two lines, a
             {
               type: 'numeric',
               title: 'Distance off a lighthouse',
+              widget: {
+                kind: 'figure', h: 200, label: 'Measuring the angle up to a lighthouse light 50 m above the sea', maxWidth: 500,
+                draw: () => {
+                  const sea = 160, L = [110, sea - 110], boat = [500, sea];
+                  return [Dw.box(40, sea, 520, 30, 'blue', { soft: true, rx: 0 }), Dw.poly([[95, sea], [101, L[1]], [119, L[1]], [125, sea]], { fill: 'surface-2', stroke: 'ink', width: 2 }), Dw.circle(L, 9, { fill: 'amber', stroke: 'amber', soft: false }),
+                    Dw.seg(boat, L, { color: 'coral', width: 2, dash: '7 5' }), Dw.seg(boat, [110, sea], { color: 'ink-3', width: 1.5, dash: '4 5' }), ...Dw.angle(boat, [110, sea], L, { r: 90, text: '1.5°', color: 'coral', lr: 112 }),
+                    Dw.poly([[boat[0] - 24, sea - 12], [boat[0] + 24, sea - 12], [boat[0] + 16, sea], [boat[0] - 16, sea]], { fill: 'ink-3', stroke: 'ink', width: 2 }),
+                    Dw.label(138, 105, '50 m', { size: 14, anchor: 'start' }), Dw.label(300, sea + 22, 'distance = ?', { size: 14 }), Dw.label(300, 24, '(angle drawn larger than 1.5° so you can see it)', { size: 12, color: 'ink-3', weight: 600 })];
+                },
+              },
               prompt: r`A lighthouse's light is 50 m above the sea. With a sextant, you measure the angle from its base to the light as $1.5°$. How far away is it, in km? (2 decimal places.)`,
               unit: 'km',
               answer: 0.05 / Math.tan(1.5 * D),
@@ -388,7 +409,20 @@ One line isn't enough. Two bearings on two different landmarks give two lines, a
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Over the horizon',
+              widget: {
+                kind: 'figure', h: 250, label: 'Your line of sight grazing the curved sea on its way to the light', maxWidth: 500,
+                draw: () => {
+                  const O = [300, 650], R = 500, sea = (x) => O[1] - Math.sqrt(R * R - (x - O[0]) ** 2), line = (x) => 152.5 - 0.1005 * (x - 250);
+                  const arc = [...Array(49)].map((_, i) => [60 + i * 10, sea(60 + i * 10)]), eye = [100, line(100)], light = [500, line(500)], H = [250, line(250)];
+                  return [Dw.poly([...arc, [540, 240], [60, 240]], { fill: 'blue', stroke: null }), Dw.curve(arc, { color: 'blue', width: 2.5 }),
+                    Dw.seg([100, sea(100)], eye, { width: 3 }), Dw.poly([[78, sea(100) - 10], [122, sea(100) - 10], [114, sea(100) + 2], [86, sea(100) + 2]], { fill: 'ink-3', stroke: 'ink', width: 2 }),
+                    Dw.poly([[490, sea(500)], [495, light[1]], [505, light[1]], [510, sea(500)]], { fill: 'surface-2', stroke: 'ink', width: 2 }), Dw.circle(light, 8, { fill: 'amber', stroke: 'amber', soft: false }),
+                    Dw.seg(eye, light, { color: 'coral', width: 2, dash: '7 5' }), ...Dw.point(H, 'horizon point', { dy: 26, color: 'coral' }),
+                    Dw.label(90, eye[1] - 12, 'deck 4 m', { size: 13, anchor: 'start' }), Dw.label(520, light[1] - 10, 'light 50 m', { size: 13, anchor: 'end' }), Dw.label(300, 236, '(heights exaggerated)', { size: 12, color: 'ink-3', weight: 600 })];
+                },
+              },
               prompt: r`On a round Earth, the distance to the horizon from height $h$ metres is about $3.57\sqrt{h}$ km. From a deck 4 m above the sea, how far away can you first see the top of a light 50 m high? (Nearest km.)`,
+              hint: 'Your line of sight just grazes the sea at one point. You can see that far (your horizon distance), and the light can be seen from that point too (its own horizon distance). Add the two.',
               unit: 'km',
               answer: Math.round(3.57 * (Math.sqrt(50) + Math.sqrt(4))),
               tol: 1,

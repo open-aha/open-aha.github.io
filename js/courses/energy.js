@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const G = 9.8;
@@ -97,10 +98,37 @@ Only the part of the force **along the motion** counts. A force at right angles 
               explain: r`Lifting slowly takes a force equal to the weight, $mg = 19.6$ N. Then $W = 19.6 \times 1.5 = 29.4$ J. In general, lifting takes $W = mgh$.`,
             },
             {
+              type: 'interactive',
+              title: 'Pulling at an angle',
+              body: r`You drag a crate 10 m with a 100 N force. Only the part of the force along the motion does work: $W = Fd\cos\theta$. Find the angle at which you do **half** the work of a horizontal pull.`,
+              widget: {
+                kind: 'graph', equal: true, xmin: -1, xmax: 9, ymin: -0.5, ymax: 4.5, grid: false, axes: false, maxWidth: 460,
+                params: { th: { min: 0, max: 85, step: 1, value: 30, label: 'angle', color: 'coral', format: (v) => `${v}°` } },
+                extra: ({ plot, p, s, arrow }) => { const t = (p.th * Math.PI) / 180; return [s('line', { x1: plot.X(-1), x2: plot.X(9), y1: plot.Y(0), y2: plot.Y(0), stroke: 'var(--ink-3)', 'stroke-width': 2 }), s('rect', { x: plot.X(1), y: plot.Y(1.5), width: plot.X(2) - plot.X(0), height: plot.Y(0) - plot.Y(1.5), rx: 4, class: 'fl-amber-soft', stroke: 'var(--amber)' }), arrow(plot.X(3), plot.Y(0.75), plot.X(3 + 4 * Math.cos(t)), plot.Y(0.75 + 4 * Math.sin(t)), { color: 'var(--coral)', width: 4 }), arrow(plot.X(3), plot.Y(0.75), plot.X(3 + 4 * Math.cos(t)), plot.Y(0.75), { color: 'var(--blue)', width: 3 })]; },
+                readout: (p) => `useful (blue) part: ${(100 * Math.cos((p.th * Math.PI) / 180)).toFixed(1)} N · work **${(1000 * Math.cos((p.th * Math.PI) / 180)).toFixed(0)} J**`,
+                goal: (p) => p.th === 60,
+                hint: 'You need cos θ = ½.',
+                solution: { th: 60 },
+              },
+              explain: r`At $60°$, $\cos\theta = \frac12$: 500 J instead of 1000 J. The upward part of your pull does no work on the crate (though it does lighten the friction, which is why pulling slightly upward can still help).`,
+            },
+            {
               type: 'numeric',
               title: 'At an angle',
               body: r`You push a shopping trolley 15 m across a flat car park. Your push is 40 N, directed along the handle at 30° **below** the horizontal. Only the horizontal part of the push, $F\cos\theta$, acts along the motion.`,
+              widget: {
+                kind: 'figure', h: 255, label: 'Pushing a trolley along the handle at 30° below the horizontal', maxWidth: 480,
+                draw: () => {
+                  const g = 212, d = [Math.cos(Math.PI / 6), Math.sin(Math.PI / 6)], T = [340, 140], E = [T[0] - 130 * d[0], T[1] - 130 * d[1]];
+                  const S = [E[0] + 13 - 50 * d[0], E[1] - 22.5 - 50 * d[1]], F = [S[0] + 100 * d[0], S[1] + 100 * d[1]];
+                  return [...Dw.ground(40, 570, g), Dw.box(340, 140, 150, 56, 'teal', { soft: true, stroke: 'ink', rx: 4 }), Dw.circle([365, 201], 10, { fill: 'ink-3' }), Dw.circle([465, 201], 10, { fill: 'ink-3' }),
+                    Dw.seg(E, T, { width: 5 }), Dw.pointer(S[0], S[1], F[0], F[1], 'coral', 4), Dw.label(S[0] - 8, S[1] + 5, 'push 40 N', { size: 14, color: 'coral', anchor: 'end' }),
+                    Dw.seg(S, [S[0] + 110, S[1]], { color: 'ink-3', width: 1.5, dash: '5 5' }), ...Dw.angle(S, [S[0] + 110, S[1]], F, { r: 62, text: '30°', color: 'amber', lr: 84 }),
+                    Dw.pointer(340, 240, 540, 240, 'blue', 3), Dw.label(440, 234, 'moves 15 m', { size: 14, color: 'blue' })];
+                },
+              },
               prompt: 'How much work does your push do on the trolley? (Nearest joule.)',
+              hint: r`Only the horizontal part of the push does work: $W = F d\cos 30°$.`,
               unit: 'J',
               answer: 40 * 15 * Math.cos(Math.PI / 6),
               tol: 1,
@@ -121,21 +149,6 @@ Only the part of the force **along the motion** counts. A force at right angles 
                 { t: 'No work', why: 'Friction acts along the line of motion (backwards), so it does do work.' },
               ],
               explain: r`When a force points **against** the motion, it does **negative** work: it removes energy. That's why the puck slows down.`,
-            },
-            {
-              type: 'interactive',
-              title: 'Pulling at an angle',
-              body: r`You drag a crate 10 m with a 100 N force. Only the part of the force along the motion does work: $W = Fd\cos\theta$. Find the angle at which you do **half** the work of a horizontal pull.`,
-              widget: {
-                kind: 'graph', equal: true, xmin: -1, xmax: 9, ymin: -0.5, ymax: 4.5, grid: false, axes: false, maxWidth: 460,
-                params: { th: { min: 0, max: 85, step: 1, value: 30, label: 'angle', color: 'coral', format: (v) => `${v}°` } },
-                extra: ({ plot, p, s, arrow }) => { const t = (p.th * Math.PI) / 180; return [s('line', { x1: plot.X(-1), x2: plot.X(9), y1: plot.Y(0), y2: plot.Y(0), stroke: 'var(--ink-3)', 'stroke-width': 2 }), s('rect', { x: plot.X(1), y: plot.Y(1.5), width: plot.X(2) - plot.X(0), height: plot.Y(0) - plot.Y(1.5), rx: 4, class: 'fl-amber-soft', stroke: 'var(--amber)' }), arrow(plot.X(3), plot.Y(0.75), plot.X(3 + 4 * Math.cos(t)), plot.Y(0.75 + 4 * Math.sin(t)), { color: 'var(--coral)', width: 4 }), arrow(plot.X(3), plot.Y(0.75), plot.X(3 + 4 * Math.cos(t)), plot.Y(0.75), { color: 'var(--blue)', width: 3 })]; },
-                readout: (p) => `useful (blue) part: ${(100 * Math.cos((p.th * Math.PI) / 180)).toFixed(1)} N · work **${(1000 * Math.cos((p.th * Math.PI) / 180)).toFixed(0)} J**`,
-                goal: (p) => p.th === 60,
-                hint: 'You need cos θ = ½.',
-                solution: { th: 60 },
-              },
-              explain: r`At $60°$, $\cos\theta = \frac12$: 500 J instead of 1000 J. The upward part of your pull does no work on the crate (though it does lighten the friction, which is why pulling slightly upward can still help).`,
             },
             {
               type: 'numeric',

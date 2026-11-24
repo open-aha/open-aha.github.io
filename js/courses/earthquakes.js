@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const VP = 6, VS = 3.5; // km/s in the crust
@@ -232,6 +233,16 @@ $$d = \frac{\Delta t}{1/v_S - 1/v_P} \approx 8.4\ \text{km per second of lag}$$
               type: 'numeric',
               kicker: 'Challenge',
               title: 'A deep quake',
+              widget: {
+                kind: 'figure', h: 250, label: 'Earthquake focus 30 km underground, a seismometer 40 km from the epicentre', maxWidth: 460,
+                draw: () => {
+                  const k = 4.6, Ep = [140, 50], F = [140, 50 + 30 * k], St = [140 + 40 * k, 50];
+                  return [Dw.box(40, 50, 520, 200, 'amber', { soft: true, rx: 0 }), ...Dw.ground(40, 560, 50), Dw.seg(Ep, F, { color: 'ink-2', width: 2, dash: '5 5' }), Dw.seg(Ep, St, { width: 2 }), Dw.rightAngle(Ep, F, St, 12),
+                    Dw.seg(F, St, { color: 'coral', width: 3, dash: '8 5' }), Dw.circle(F, 10, { fill: 'coral', stroke: 'coral', soft: false }), ...Dw.point(Ep, 'epicentre', { dy: -16 }),
+                    Dw.box(St[0] - 10, 26, 20, 22, 'teal', { soft: false, rx: 3 }), Dw.label(St[0], 18, 'station', { size: 13 }),
+                    Dw.label(128, 130, '30 km', { size: 14, anchor: 'end' }), Dw.label((Ep[0] + St[0]) / 2, 72, '40 km', { size: 14 }), Dw.label(F[0] + 16, F[1] + 26, 'focus', { size: 14, anchor: 'start', color: 'coral' }), Dw.sideLabel(F, St, '?', { off: -18, size: 18, color: 'coral' })];
+                },
+              },
               prompt: r`An earthquake's focus is 30 km underground, and a seismometer stands 40 km from the epicentre. How far do the waves actually travel from focus to station?`,
               unit: 'km',
               answer: 50,
@@ -398,6 +409,16 @@ $$d = \frac{\Delta t}{1/v_S - 1/v_P} \approx 8.4\ \text{km per second of lag}$$
               type: 'numeric',
               kicker: 'Challenge',
               title: 'How big is the core?',
+              widget: {
+                kind: 'figure', h: 305, label: 'A straight ray from the epicentre grazing the core and reaching the surface 104° away', maxWidth: 460,
+                draw: () => {
+                  const O = [300, 165], R = 125, Ep = Dw.onCircle(O, R, 90), S = Dw.onCircle(O, R, -14), m = Dw.mid(Ep, S), rc = R * Math.cos((52 * Math.PI) / 180);
+                  return [Dw.circle(O, R, { fill: 'amber', stroke: 'ink', width: 2.5 }), Dw.circle(O, rc, { fill: 'coral', stroke: 'coral', width: 2 }), Dw.seg(Ep, S, { color: 'blue', width: 3 }),
+                    Dw.seg(O, Ep, { width: 1.5, color: 'ink-2' }), Dw.seg(O, S, { width: 1.5, color: 'ink-2' }), Dw.seg(O, m, { width: 2, color: 'coral', dash: '5 4' }),
+                    ...Dw.angle(O, Ep, S, { r: 26, text: '104°', color: 'violet', lr: 46 }), ...Dw.point(Ep, 'epicentre', { dy: -12 }), ...Dw.point(S, 'shadow starts', { dx: 10, dy: 6, anchor: 'start' }),
+                    Dw.label(O[0] - 92, O[1] + 116, 'liquid outer core', { size: 13, color: 'coral', anchor: 'end' }), Dw.label(O[0] + 4, O[1] + 26, 'radius ?', { size: 13, anchor: 'middle' })];
+                },
+              },
               prompt: r`A rough estimate: if waves travelled in straight lines, the S-wave shadow starting at 104° from the epicentre would mean the core's radius equals the closest approach of a straight chord spanning 104°, which is $R\cos 52°$. Estimate the core's radius ($R = 6371$ km; nearest 10 km).`,
               unit: 'km',
               answer: Math.round((6371 * Math.cos((52 * Math.PI) / 180)) / 10) * 10,

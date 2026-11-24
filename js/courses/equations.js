@@ -1,5 +1,6 @@
 import { machine, scale } from './_figs.js';
 import { fix } from '../lib/svg.js';
+import { label, box, seg, dot, pointer } from '../lib/draw.js';
 
 const r = String.raw;
 
@@ -387,6 +388,22 @@ A shortcut: the middle number of three consecutive numbers is their average, $51
               type: 'numeric',
               title: 'Ages',
               body: r`Maya is 4 times as old as her brother. In 6 years, she'll be only twice as old as him.`,
+              widget: {
+                kind: 'figure', h: 250, label: 'Bar model of the two ages, now and in 6 years',
+                draw: () => {
+                  const u = 56, x0 = 150, row = (y, n, extra) => [...[...Array(n)].map((_, i) => box(x0 + i * u, y, u, 30, 'blue', { soft: true, stroke: 'blue', rx: 3 })), ...[...Array(n)].map((_, i) => label(x0 + i * u + u / 2, y + 21, 'b', { size: 15, italic: true, halo: false })),
+                    extra ? box(x0 + n * u, y, 44, 30, 'coral', { soft: true, stroke: 'coral', rx: 3 }) : null, extra ? label(x0 + n * u + 22, y + 21, '+6', { size: 14, color: 'coral', halo: false }) : null];
+                  return [
+                    label(20, 32, 'now', { size: 15, anchor: 'start', color: 'ink-2' }),
+                    label(135, 66, 'brother', { size: 14, anchor: 'end' }), ...row(45, 1),
+                    label(135, 104, 'Maya', { size: 14, anchor: 'end' }), ...row(83, 4),
+                    label(20, 160, 'in 6 years', { size: 15, anchor: 'start', color: 'ink-2' }),
+                    label(135, 194, 'brother', { size: 14, anchor: 'end' }), ...row(173, 1, true),
+                    label(135, 232, 'Maya', { size: 14, anchor: 'end' }), ...row(211, 4, true),
+                    label(470, 230, '= twice the brother', { size: 14, anchor: 'start', color: 'ink-2' }),
+                  ];
+                },
+              },
               prompt: 'How old is her brother now?',
               unit: 'years',
               answer: 3,
@@ -842,6 +859,18 @@ A system of two equations asks for a pair $(x, y)$ that satisfies **both**. On a
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Catching up',
+              widget: {
+                kind: 'figure', h: 190, label: 'The road at 10:00: cyclist ahead, car just leaving town',
+                draw: () => [
+                  seg([40, 110], [570, 110], { color: 'ink-3', width: 10 }), seg([40, 110], [570, 110], { color: 'surface', width: 2, dash: '10 10' }),
+                  label(40, 150, 'town', { size: 14, anchor: 'start' }), seg([40, 96], [40, 124], { width: 3 }),
+                  label(300, 26, 'the road at 10:00', { size: 15, color: 'ink-2' }),
+                  dot(52, 110, 'coral', 11), pointer(70, 82, 140, 82, 'coral'), label(52, 70, 'car: 60 km/h', { size: 14, anchor: 'start', color: 'coral' }),
+                  dot(230, 110, 'blue', 11), pointer(248, 82, 300, 82, 'blue'), label(230, 70, 'cyclist: 15 km/h', { size: 14, anchor: 'start', color: 'blue' }),
+                  label(230, 150, 'left at 9:00', { size: 13, color: 'blue', weight: 600 }), label(52, 172, 'leaves at 10:00', { size: 13, anchor: 'start', color: 'coral', weight: 600 }),
+                  label(470, 150, 'where do they meet?', { size: 14 }),
+                ],
+              },
               prompt: r`A cyclist leaves town at 9:00 riding at 15 km/h. A car follows the same road from the same place at 10:00, at 60 km/h. How many km from town does the car catch the cyclist?`,
               unit: 'km',
               answer: 20,

@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const f2 = (v) => (Math.round(v * 100) / 100).toString();
@@ -152,7 +153,16 @@ where $c$ is the material's **specific heat**: the energy needed for 1 kg to ris
             {
               type: 'numeric',
               title: 'Mixing',
+              widget: {
+                kind: 'figure', h: 200, label: '2 kg of water at 20 °C mixed with 1 kg at 80 °C', maxWidth: 480,
+                draw: () => {
+                  const cup = (x, w, h, col, t1, t2) => [Dw.poly([[x, 60], [x + 10, 60 + h], [x + w - 10, 60 + h], [x + w, 60]], { fill: col, stroke: 'ink', width: 2.5 }), Dw.label(x + w / 2, 60 + h + 24, t1, { size: 14 }), Dw.label(x + w / 2, 50, t2, { size: 14, color: col === 'coral' ? 'coral' : col === 'blue' ? 'blue' : 'violet' })];
+                  return [...cup(40, 140, 90, 'blue', '2 kg', '20 °C'), ...cup(220, 90, 60, 'coral', '1 kg', '80 °C'), Dw.pointer(330, 100, 380, 100, 'ink-2', 3), ...cup(400, 170, 110, 'violet', '3 kg', '? °C'),
+                    Dw.label(195, 125, '+', { size: 22 })];
+                },
+              },
               prompt: 'You mix 2 kg of water at 20 °C with 1 kg of water at 80 °C. Ignoring any heat loss, what is the final temperature?',
+              hint: r`No heat is lost, so the heat given out by the hot water equals the heat taken in by the cold water: $1 \cdot c \cdot (80 - T) = 2 \cdot c \cdot (T - 20)$. The $c$ cancels.`,
               unit: '°C',
               answer: 40,
               wrong: [{ v: 50, why: 'That would be the answer for equal masses. There’s twice as much cold water.' }, { v: 60, why: 'There’s more cold water than hot, so the result is closer to 20 °C.' }],
@@ -385,6 +395,7 @@ Special cases: at fixed $T$, $PV$ is constant (Boyle). At fixed $P$, $V \propto 
               kicker: 'Challenge',
               title: 'Ice in a drink',
               prompt: 'How many kilograms of ice at 0 °C are needed to cool 1 kg of water from 30 °C down to 0 °C? (The ice melts and ends at 0 °C. c_water = 4186 J/kg·K, L = 334,000 J/kg.)',
+              hint: r`The heat the water gives out cooling to 0 °C ($mc\Delta T$) all goes into melting the ice ($mL$). Set them equal.`,
               unit: 'kg',
               answer: (4186 * 30) / 334000,
               tol: 0.005,

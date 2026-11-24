@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 const r = String.raw;
 const D = Math.PI / 180;
 const P = (deg) => [Math.cos(deg * D), Math.sin(deg * D)];
@@ -72,6 +73,15 @@ $$\angle AOB = 2x + 2y = 2(x + y) = 2\,\angle APB$$`,
             {
               type: 'numeric',
               title: 'Use it',
+              widget: {
+                kind: 'figure', h: 280, label: 'A central angle of 110° and an inscribed angle on the major arc', maxWidth: 460,
+                draw: () => {
+                  const O = [300, 140], R = 110, A = Dw.onCircle(O, R, 215), B = Dw.onCircle(O, R, 325), Pp = Dw.onCircle(O, R, 100);
+                  return [Dw.circle(O, R, { width: 2.5 }), Dw.seg(O, A, { color: 'blue' }), Dw.seg(O, B, { color: 'blue' }), Dw.seg(Pp, A, { color: 'coral' }), Dw.seg(Pp, B, { color: 'coral' }),
+                    ...Dw.angle(O, A, B, { r: 30, text: '110°', color: 'blue', lr: 50 }), ...Dw.angle(Pp, A, B, { r: 44, text: '?', color: 'coral', lr: 66, size: 17 }),
+                    ...Dw.point(O, 'O', { dx: 0, dy: -12 }), ...Dw.point(A, 'A', { dx: -14, dy: 14 }), ...Dw.point(B, 'B', { dx: 14, dy: 14 }), ...Dw.point(Pp, 'P', { dx: 0, dy: -14 })];
+                },
+              },
               prompt: r`A central angle $\angle AOB$ is $110°$. What is the inscribed angle $\angle APB$, with $P$ on the major arc?`,
               unit: '°',
               answer: 55,
@@ -142,6 +152,16 @@ $$\angle AOB = 2x + 2y = 2(x + y) = 2\,\angle APB$$`,
             {
               type: 'numeric',
               title: 'Tangent and chord',
+              widget: {
+                kind: 'figure', h: 290, label: 'A chord with an 80° central angle and the tangent at one end', maxWidth: 460,
+                draw: () => {
+                  const O = [300, 130], R = 100, A = Dw.onCircle(O, R, 230), B = Dw.onCircle(O, R, 310), t = [-0.766, 0.643];
+                  const T1 = [B[0] + 100 * t[0], B[1] + 100 * t[1]], T2 = [B[0] - 110 * t[0], B[1] - 110 * t[1]];
+                  return [Dw.circle(O, R, { width: 2.5 }), Dw.seg(O, A, { color: 'blue', width: 2 }), Dw.seg(O, B, { color: 'blue', width: 2 }), Dw.seg(A, B, { width: 3 }), Dw.seg(T1, T2, { color: 'teal', width: 3 }),
+                    ...Dw.angle(O, A, B, { r: 26, text: '80°', color: 'blue', lr: 44 }), ...Dw.angle(B, A, T1, { r: 40, text: '?', color: 'coral', lr: 58, size: 17 }),
+                    Dw.label(T2[0] + 6, T2[1] - 8, 'tangent', { size: 13, anchor: 'start', color: 'teal' }), ...Dw.point(O, 'O', { dy: -12 })];
+                },
+              },
               prompt: r`A chord subtends $80°$ at the centre. The angle between the chord and the tangent at one of its ends equals the inscribed angle on the chord (the **alternate segment theorem**). How big is it?`,
               unit: '°',
               answer: 40,
@@ -202,6 +222,14 @@ $$\angle AOB = 2x + 2y = 2(x + y) = 2\,\angle APB$$`,
             {
               type: 'numeric',
               title: 'Triangle in a semicircle',
+              widget: {
+                kind: 'figure', h: 260, label: 'A triangle with a diameter as one side and sides 6 cm and 8 cm', maxWidth: 460,
+                draw: () => {
+                  const O = [300, 150], R = 120, A = [O[0] - R, O[1]], B = [O[0] + R, O[1]], Pp = Dw.onCircle(O, R, 106.26);
+                  return [Dw.circle(O, R, { width: 2.5 }), Dw.poly([A, B, Pp], { fill: 'blue' }), Dw.rightAngle(Pp, A, B, 13), ...Dw.point(O, '', {}),
+                    Dw.sideLabel(A, Pp, '6 cm', { off: 20, color: 'ink', size: 15 }), Dw.sideLabel(Pp, B, '8 cm', { off: 20, color: 'ink', size: 15 }), Dw.label(O[0], O[1] + 24, 'diameter', { size: 14, color: 'ink-2' })];
+                },
+              },
               prompt: r`A triangle is drawn with one side as a diameter of a circle and its third corner on the circle. Its other two sides are 6 cm and 8 cm. What is the circle's radius?`,
               unit: 'cm',
               answer: 5,
@@ -227,6 +255,14 @@ $$\angle AOB = 2x + 2y = 2(x + y) = 2\,\angle APB$$`,
             {
               type: 'numeric',
               title: 'A rectangle in a circle',
+              widget: {
+                kind: 'figure', h: 270, label: 'A 5 cm by 12 cm rectangle with its corners on a circle', maxWidth: 460,
+                draw: () => {
+                  const O = [300, 135], R = 117, a = 22.62, Q = [Dw.onCircle(O, R, a), Dw.onCircle(O, R, 180 - a), Dw.onCircle(O, R, 180 + a), Dw.onCircle(O, R, -a)];
+                  return [Dw.circle(O, R, { width: 2.5 }), Dw.poly(Q, { fill: 'teal' }), Dw.seg(Q[0], Q[2], { dash: '6 5', width: 2, color: 'ink-2' }),
+                    Dw.sideLabel(Q[1], Q[0], '12 cm', { off: 16, color: 'ink', size: 15 }), Dw.sideLabel(Q[0], Q[3], '5 cm', { off: 22, color: 'ink', size: 15 })];
+                },
+              },
               prompt: r`A 5 cm × 12 cm rectangle has all four corners on a circle. What is the circle's radius?`,
               unit: 'cm',
               answer: 6.5,
@@ -312,6 +348,16 @@ $$\angle AOB = 2x + 2y = 2(x + y) = 2\,\angle APB$$`,
             {
               type: 'numeric',
               title: 'An exterior angle',
+              widget: {
+                kind: 'figure', h: 290, label: 'Cyclic quadrilateral ABCD with DC extended beyond C', maxWidth: 460,
+                draw: () => {
+                  const O = [270, 140], R = 105, A = Dw.onCircle(O, R, 180), B = Dw.onCircle(O, R, 80), Cc = Dw.onCircle(O, R, 10), Dd = Dw.onCircle(O, R, 300);
+                  const ext = [Cc[0] + (Cc[0] - Dd[0]) * 0.9, Cc[1] + (Cc[1] - Dd[1]) * 0.9];
+                  return [Dw.circle(O, R, { width: 2.5 }), Dw.poly([A, B, Cc, Dd], { fill: 'blue' }), Dw.seg(Cc, ext, { dash: '7 5' }),
+                    ...Dw.angle(A, B, Dd, { r: 32, text: '70°', color: 'amber', lr: 52 }), ...Dw.angle(Cc, ext, B, { r: 30, text: '?', color: 'coral', lr: 50, size: 17 }),
+                    ...Dw.point(A, 'A', { dx: -14, dy: 5 }), ...Dw.point(B, 'B', { dy: -12 }), ...Dw.point(Cc, 'C', { dx: 14, dy: 16 }), ...Dw.point(Dd, 'D', { dy: 22 })];
+                },
+              },
               prompt: r`In cyclic quadrilateral $ABCD$, side $DC$ is extended beyond $C$. If $\angle A = 70°$, what is the exterior angle at $C$?`,
               unit: '°',
               answer: 70,
@@ -321,6 +367,15 @@ $$\angle AOB = 2x + 2y = 2(x + y) = 2\,\angle APB$$`,
             {
               type: 'numeric',
               title: 'Same arc, same angle',
+              widget: {
+                kind: 'figure', h: 280, label: 'Points A, B, C, D on a circle with C and D on the same side of chord AB', maxWidth: 460,
+                draw: () => {
+                  const O = [300, 140], R = 110, A = Dw.onCircle(O, R, 235), B = Dw.onCircle(O, R, 305), Cc = Dw.onCircle(O, R, 45), Dd = Dw.onCircle(O, R, 140);
+                  return [Dw.circle(O, R, { width: 2.5 }), Dw.seg(A, B), Dw.seg(Dd, A, { color: 'blue' }), Dw.seg(Dd, B, { color: 'blue' }), Dw.seg(Cc, A, { color: 'coral' }), Dw.seg(Cc, B, { color: 'coral' }),
+                    ...Dw.angle(Dd, A, B, { r: 46, text: '35°', color: 'blue', lr: 66 }), ...Dw.angle(Cc, A, B, { r: 46, text: '?', color: 'coral', lr: 66, size: 17 }),
+                    ...Dw.point(A, 'A', { dx: -12, dy: 18 }), ...Dw.point(B, 'B', { dx: 12, dy: 18 }), ...Dw.point(Cc, 'C', { dx: 14, dy: -6 }), ...Dw.point(Dd, 'D', { dx: -14, dy: -6 })];
+                },
+              },
               prompt: r`Points $A, B, C, D$ lie on a circle, with $C$ and $D$ on the same side of chord $AB$. If $\angle ADB = 35°$, what is $\angle ACB$?`,
               unit: '°',
               answer: 35,
@@ -371,6 +426,15 @@ Together with Pythagoras, these solve many problems.`,
             {
               type: 'numeric',
               title: 'Tangent length',
+              widget: {
+                kind: 'figure', h: 240, label: 'A tangent from a point 13 cm from the centre of a 5 cm circle', maxWidth: 480,
+                draw: () => {
+                  const k = 14, O = [150, 140], R = 5 * k, Pp = [O[0] + 13 * k, 140], T = Dw.onCircle(O, R, 67.38);
+                  return [Dw.circle(O, R, { fill: 'blue' }), Dw.seg(O, Pp, { dash: '7 5', width: 2 }), Dw.seg(O, T, { width: 2.5 }), Dw.seg(T, Pp, { color: 'coral', width: 3 }), Dw.rightAngle(T, O, Pp, 12),
+                    Dw.sideLabel(O, T, '5 cm', { off: 18, size: 14, color: 'ink' }), Dw.sideLabel(O, Pp, '13 cm', { off: -20, size: 14, color: 'ink' }), Dw.sideLabel(T, Pp, 'tangent ?', { off: 26, size: 14, color: 'coral' }),
+                    ...Dw.point(O, '', {}), ...Dw.point(Pp, 'point', { dx: 10, dy: 5, anchor: 'start' })];
+                },
+              },
               prompt: r`A point is 13 cm from the centre of a circle of radius 5 cm. How long is a tangent from the point to the circle?`,
               unit: 'cm',
               answer: 12,
@@ -387,6 +451,17 @@ The triangles $AEC$ and $DEB$ are **similar** (their angles match, by the inscri
             {
               type: 'numeric',
               title: 'Belt around two tangents',
+              widget: {
+                kind: 'figure', h: 300, label: 'Tangents PA and PB, and a third tangent at C meeting them at X and Y',
+                draw: () => {
+                  const O = [360, 150], R = 85, Pp = [90, 150], a = Math.acos(R / (O[0] - Pp[0])) * 180 / Math.PI, A = Dw.onCircle(O, R, 180 - a), B = Dw.onCircle(O, R, 180 + a), Cc = [O[0] - R, 150];
+                  const at = (Q) => { const t = (Cc[0] - Pp[0]) / (Q[0] - Pp[0]); return [Cc[0], Pp[1] + (Q[1] - Pp[1]) * t]; };
+                  const X = at(A), Y = at(B);
+                  return [Dw.circle(O, R, { width: 2.5 }), Dw.poly([Pp, X, Y], { fill: 'amber', stroke: null }), Dw.seg(Pp, A), Dw.seg(Pp, B), Dw.seg([Cc[0], X[1] - 22], [Cc[0], Y[1] + 22], { color: 'teal' }),
+                    ...Dw.point(Pp, 'P', { dx: -12, dy: 5 }), ...Dw.point(A, 'A', { dy: -12 }), ...Dw.point(B, 'B', { dy: 24 }), ...Dw.point(Cc, 'C', { dx: 14, dy: 5, anchor: 'start' }),
+                    ...Dw.point(X, 'X', { dx: -6, dy: -12 }), ...Dw.point(Y, 'Y', { dx: -6, dy: 26 }), Dw.label(160, 108, 'PA = 10 cm', { size: 14 })];
+                },
+              },
               prompt: r`From an external point $P$, two tangents touch a circle at $A$ and $B$. A third tangent touches the circle at $C$ (between them) and meets $PA$ at $X$ and $PB$ at $Y$. If $PA = 10$ cm, what is the perimeter of triangle $PXY$?`,
               unit: 'cm',
               answer: 20,
@@ -413,6 +488,17 @@ The triangles $AEC$ and $DEB$ are **similar** (their angles match, by the inscri
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Intersecting chords',
+              widget: {
+                kind: 'figure', h: 270, label: 'Two chords crossing: one split into 4 cm and 6 cm, the other into 3 cm and an unknown piece', maxWidth: 460,
+                draw: () => {
+                  const O = [300, 135], R = 115, A = Dw.onCircle(O, R, 165), B = Dw.onCircle(O, R, 345 + 12), Cc = Dw.onCircle(O, R, 245), Dd = Dw.onCircle(O, R, 75);
+                  const x = (P1, P2, P3, P4) => { const d = (P1[0] - P2[0]) * (P3[1] - P4[1]) - (P1[1] - P2[1]) * (P3[0] - P4[0]); const t = ((P1[0] - P3[0]) * (P3[1] - P4[1]) - (P1[1] - P3[1]) * (P3[0] - P4[0])) / d; return [P1[0] + t * (P2[0] - P1[0]), P1[1] + t * (P2[1] - P1[1])]; };
+                  const E = x(A, B, Cc, Dd);
+                  return [Dw.circle(O, R, { width: 2.5 }), Dw.seg(A, B, { color: 'blue' }), Dw.seg(Cc, Dd, { color: 'coral' }), ...Dw.point(E, '', {}),
+                    Dw.sideLabel(A, E, '4 cm', { off: 16, size: 14, color: 'blue' }), Dw.sideLabel(E, B, '6 cm', { off: 16, size: 14, color: 'blue' }),
+                    Dw.sideLabel(Cc, E, '3 cm', { off: -18, size: 14, color: 'coral' }), Dw.sideLabel(E, Dd, '?', { off: -16, size: 17, color: 'coral' })];
+                },
+              },
               prompt: r`Two chords cross. One is split into pieces of 4 cm and 6 cm. The other has one piece of 3 cm. How long is its other piece?`,
               unit: 'cm',
               answer: 8,
@@ -546,6 +632,15 @@ In radians it's even simpler: arc $= r\theta$ and area $= \tfrac12 r^2 \theta$.`
             {
               type: 'numeric',
               title: 'Tangent from secant',
+              widget: {
+                kind: 'figure', h: 250, label: 'A secant from P through A and B, and a tangent from P',
+                draw: () => {
+                  const O = [370, 130], R = 95, Pp = [70, 130], A = [O[0] - R, 130], B = [O[0] + R, 130], a = Math.acos(R / (O[0] - Pp[0])) * 180 / Math.PI, T = Dw.onCircle(O, R, 180 - a);
+                  return [Dw.circle(O, R, { width: 2.5 }), Dw.seg(Pp, B, { color: 'blue' }), Dw.seg(Pp, T, { color: 'coral' }),
+                    ...Dw.point(Pp, 'P', { dx: -12, dy: 5 }), ...Dw.point(A, 'A', { dx: -12, dy: 22 }), ...Dw.point(B, 'B', { dx: 12, dy: 22 }), ...Dw.point(T, 'T', { dy: -12 }),
+                    Dw.label((Pp[0] + A[0]) / 2, 152, 'PA = 4', { size: 14, color: 'blue' }), Dw.seg([Pp[0], 236], [B[0], 236], { color: 'blue', width: 1.5 }), Dw.seg([Pp[0], 229], [Pp[0], 243], { color: 'blue', width: 1.5 }), Dw.seg([B[0], 229], [B[0], 243], { color: 'blue', width: 1.5 }), Dw.label(150, 230, 'PB = 9', { size: 14, color: 'blue' }), Dw.sideLabel(Pp, T, 'PT = ?', { off: 16, size: 14, color: 'coral' })];
+                },
+              },
               prompt: r`From a point $P$, a secant meets a circle at $A$ and $B$ with $PA = 4$ and $PB = 9$. How long is a tangent from $P$?`,
               answer: 6,
               wrong: [{ v: 6.5, why: r`It's the geometric mean, not the average: $PT^2 = 4 \times 9$.` }, { v: 36, why: 'That’s PT². Take the square root.' }],
@@ -554,6 +649,17 @@ In radians it's even simpler: arc $= r\theta$ and area $= \tfrac12 r^2 \theta$.`
             {
               type: 'numeric',
               title: 'Crossing chords',
+              widget: {
+                kind: 'figure', h: 270, label: 'Two chords crossing: pieces 3 and 8, and 4 and x', maxWidth: 460,
+                draw: () => {
+                  const O = [300, 135], R = 115, A = Dw.onCircle(O, R, 160), B = Dw.onCircle(O, R, 352), Cc = Dw.onCircle(O, R, 235), Dd = Dw.onCircle(O, R, 62);
+                  const x = (P1, P2, P3, P4) => { const d = (P1[0] - P2[0]) * (P3[1] - P4[1]) - (P1[1] - P2[1]) * (P3[0] - P4[0]); const t = ((P1[0] - P3[0]) * (P3[1] - P4[1]) - (P1[1] - P3[1]) * (P3[0] - P4[0])) / d; return [P1[0] + t * (P2[0] - P1[0]), P1[1] + t * (P2[1] - P1[1])]; };
+                  const E = x(A, B, Cc, Dd);
+                  return [Dw.circle(O, R, { width: 2.5 }), Dw.seg(A, B, { color: 'blue' }), Dw.seg(Cc, Dd, { color: 'coral' }), ...Dw.point(E, 'P', { dx: 12, dy: 20 }),
+                    Dw.sideLabel(A, E, '3', { off: 16, size: 16, color: 'blue' }), Dw.sideLabel(E, B, '8', { off: 16, size: 16, color: 'blue' }),
+                    Dw.sideLabel(Cc, E, '4', { off: -18, size: 16, color: 'coral' }), Dw.sideLabel(E, Dd, 'x', { off: -16, size: 17, color: 'coral' })];
+                },
+              },
               prompt: r`The same idea works inside the circle. Two chords cross at a point $P$: one is split into pieces of 3 and 8, the other into pieces of 4 and $x$. Since $PA \times PB$ is the same for every chord through $P$, what is $x$?`,
               answer: 6,
               wrong: [{ v: 7, why: r`The **products** are equal, not the sums: $3 \times 8 = 4x$.` }, { v: 32 / 3, tol: 0.01, why: r`Check which pieces pair up: $3 \times 8 = 4 \times x$.` }],

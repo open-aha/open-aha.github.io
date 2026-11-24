@@ -369,6 +369,7 @@ For our coin, $b = 1$: $f^* = 0.6 - 0.4 = 0.2$ ✓. If the edge is zero or negat
               kicker: 'Challenge',
               title: 'Doubling time',
               prompt: r`At the Kelly fraction for the 60% coin, the growth rate is $g \approx 0.0201$ per bet, so your money grows like $e^{0.0201 n}$. About how many bets does it take to double your money? (Nearest whole number.)`,
+              hint: r`Doubling means $e^{0.0201 n} = 2$. Take the natural log of both sides: $0.0201\,n = \ln 2 \approx 0.693$.`,
               unit: 'bets',
               answer: Math.round(Math.log(2) / growth(0.2)),
               tol: 1,

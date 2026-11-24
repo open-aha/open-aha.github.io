@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const D = Math.PI / 180;
@@ -204,6 +205,16 @@ $$\theta_\text{in} = \theta_\text{out}$$`,
             {
               type: 'numeric',
               title: 'Angle to the surface',
+              widget: {
+                kind: 'figure', h: 220, label: 'A ray hitting a mirror at 25° to its surface, with the normal dashed', maxWidth: 480,
+                draw: () => {
+                  const H = [300, 175], a = (25 * Math.PI) / 180, In = [H[0] - 220 * Math.cos(a), H[1] - 220 * Math.sin(a)];
+                  return [Dw.box(90, H[1], 420, 14, 'blue', { soft: true, stroke: 'ink', rx: 0 }), Dw.label(500, H[1] + 34, 'mirror', { size: 13, anchor: 'end', color: 'ink-2' }),
+                    Dw.seg(H, [H[0], 20], { color: 'ink-3', width: 2, dash: '6 5' }), Dw.label(H[0] + 8, 32, 'normal', { size: 13, anchor: 'start', color: 'ink-2' }),
+                    Dw.pointer(In[0], In[1], H[0] - 4, H[1] - 2, 'amber', 3), ...Dw.angle(H, [90, H[1]], In, { r: 80, text: '25°', color: 'amber', lr: 100 }),
+                    ...Dw.angle(H, In, [H[0], 20], { r: 50, text: '?', color: 'coral', lr: 68, size: 17 })];
+                },
+              },
               prompt: 'A ray hits a mirror at 25° to the mirror’s surface (not to the normal). What is its angle of reflection, measured from the normal?',
               unit: '°',
               answer: 65,

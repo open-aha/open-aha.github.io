@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dr from '../lib/draw.js';
 
 const r = String.raw;
 const f1 = (v) => (Math.round(v * 10) / 10).toString();
@@ -528,7 +529,19 @@ $$F_{\text{biceps}} \times 4 = W \times 35$$`,
             {
               type: 'numeric',
               title: 'Standing on tiptoe',
+              widget: {
+                kind: 'figure', h: 268, label: 'The foot as a lever: tendon 5 cm behind the ankle, ball of the foot 15 cm in front', maxWidth: 480,
+                draw: () => {
+                  const y = 150, heel = 130, ankle = 220, ball = 490;
+                  return [Dr.seg([heel, y], [ball, y], { color: 'amber', width: 12 }), Dr.poly([[ankle - 16, y - 40], [ankle + 16, y - 40], [ankle, y - 6]], { fill: 'ink-3', stroke: 'ink', width: 2 }), Dr.label(ankle, y - 50, 'ankle (pivot)', { size: 13, color: 'ink-2' }),
+                    Dr.pointer(heel, y - 10, heel, y - 90, 'coral', 4), Dr.label(heel, y - 100, 'tendon T = ?', { size: 14, color: 'coral' }),
+                    Dr.pointer(ball, y + 80, ball, y + 10, 'blue', 4), Dr.label(ball, y + 100, '700 N (your weight)', { size: 14, color: 'blue' }),
+                    Dr.seg([heel, y + 30], [ankle, y + 30], { width: 1.5 }), Dr.label((heel + ankle) / 2, y + 50, '5 cm', { size: 14 }),
+                    Dr.seg([ankle, y + 30], [ball, y + 30], { width: 1.5 }), Dr.label((ankle + ball) / 2, y + 50, '15 cm', { size: 14 })];
+                },
+              },
               prompt: r`On tiptoe, your weight (700 N) presses down through the ball of the foot, 15 cm in front of the ankle, while the Achilles tendon pulls up 5 cm behind it. Roughly what force must the tendon supply, in newtons?`,
+              hint: 'Balance the turning effects about the ankle: force × distance on one side equals force × distance on the other.',
               unit: 'N',
               answer: 2100,
               explain: r`Torques about the ankle: $T \times 5 = 700 \times 15$, so $T = 2{,}100$ N, three times your weight. Like the biceps, the Achilles tendon trades force for speed and range of movement.`,

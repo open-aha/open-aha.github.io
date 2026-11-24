@@ -142,6 +142,13 @@ Who should win? It depends on the method:
             {
               type: 'mcq',
               title: 'Plurality',
+              body: r`The nine voters' rankings:
+
+| Voters | 1st | 2nd | 3rd |
+|---|---|---|---|
+| 4 | A | B | C |
+| 3 | B | C | A |
+| 2 | C | B | A |`,
               prompt: r`Who wins by plurality?`,
               cols: 3,
               choices: [
@@ -154,6 +161,13 @@ Who should win? It depends on the method:
             {
               type: 'numeric',
               title: 'Borda count',
+              body: r`The same nine voters:
+
+| Voters | 1st | 2nd | 3rd |
+|---|---|---|---|
+| 4 | A | B | C |
+| 3 | B | C | A |
+| 2 | C | B | A |`,
               prompt: r`What is B's Borda score (2 points for 1st, 1 for 2nd, 0 for 3rd)?`,
               answer: 12,
               wrong: [{ v: 6, why: r`Count B's 2nd places too: the 4 A-voters and the 2 C-voters each give B 1 point.` }, { v: 9, why: r`$3 \times 2 + 4 \times 1 + 2 \times 1 = 12$.` }],

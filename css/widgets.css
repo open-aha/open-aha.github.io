@@ -633,3 +633,29 @@
 
 /* an animation's timeline slider (graph animate with a max): no value label, so the track is as long as possible */
 .slider.timeline output { display: none; }
+
+/* walk widget: a worked example shown one line at a time. All lines share one grid cell (only the
+   current one visible), so the caption box keeps the height of the tallest line and the buttons stay put. */
+.wk-lines { list-style: none; margin: 0; padding: 12px 16px 0; display: grid; }
+.wk-line {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  padding: 10px 14px;
+  border-left: 4px solid var(--amber);
+  border-radius: 8px;
+  background: var(--amber-soft);
+  color: var(--ink);
+}
+.wk-line > p { margin: 0; }
+.wk-line > p + p { margin-top: 6px; }
+.wk-line .katex-display { margin: 6px 0; }
+.wk-line.now { visibility: visible; animation: wk-in 0.25s var(--ease); }
+@keyframes wk-in { from { opacity: 0; transform: translateY(4px); } }
+.wk-controls { gap: 10px 14px; }
+.wk-back { padding: 0; width: 42px; justify-content: center; }
+.wk-back span:empty { display: none; }
+.wk-controls .w-btn:last-child { min-width: 10.5em; justify-content: center; }
+.wk-count { font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; min-width: 6.5em; text-align: center; }
+@media (prefers-reduced-motion: reduce) {
+  .wk-line.now { animation: none; }
+}

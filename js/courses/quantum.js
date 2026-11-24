@@ -187,6 +187,7 @@ When an electron drops from a higher level to a lower one, it emits a photon car
               type: 'numeric',
               title: 'Counting lines',
               prompt: r`An electron starts in level $n = 4$ and can drop to any lower level, in one jump or several. How many different photon energies (spectral lines) are possible?`,
+              hint: r`Each spectral line is a jump between two different levels. Count the pairs you can make from the 4 levels.`,
               unit: 'lines',
               answer: 6,
               wrong: [{ v: 3, why: 'It can also jump in stages: 4→3, 3→2 and so on. Count every pair of levels.' }, { v: 4, why: 'Each pair of the 4 levels gives one line: count the pairs.' }],

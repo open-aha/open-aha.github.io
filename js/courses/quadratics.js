@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import { label, box, seg } from '../lib/draw.js';
 
 const r = String.raw;
 // fixed d decimals, so live readouts never change length as a value moves (DESIGN.md, Live numbers)
@@ -527,6 +528,13 @@ These are **Vieta's formulas** (François Viète, 1590s). You can learn about th
             {
               type: 'numeric',
               title: 'Fence against a wall',
+              widget: {
+                kind: 'figure', h: 210, label: 'A rectangle fenced on three sides against a wall', maxWidth: 480,
+                draw: () => [box(60, 26, 480, 20, 'ink-3', { rx: 0 }), label(300, 18, 'wall (no fence needed)', { size: 13, color: 'ink-2' }),
+                  box(150, 46, 300, 120, 'teal', { soft: true }), seg([150, 46], [150, 166], { color: 'amber', width: 5 }), seg([150, 166], [450, 166], { color: 'amber', width: 5 }), seg([450, 166], [450, 46], { color: 'amber', width: 5 }),
+                  label(138, 112, 'x', { size: 18, anchor: 'end', italic: true }), label(462, 112, 'x', { size: 18, anchor: 'start', italic: true }), label(300, 194, '40 − 2x', { size: 17, italic: true }),
+                  label(300, 112, 'area A', { size: 15, color: 'ink-2' })],
+              },
               prompt: r`With 40 m of fence you enclose a rectangle against a long wall (three sides fenced). With side $x$ perpendicular to the wall, the area is $A = x(40 - 2x)$. What's the largest possible area?`,
               unit: 'm²',
               answer: 200,

@@ -1,4 +1,5 @@
-import { fix } from '../lib/svg.js';
+import { fix, s } from '../lib/svg.js';
+import { label, box, poly, seg } from '../lib/draw.js';
 
 const r = String.raw;
 
@@ -11,6 +12,30 @@ const bar = (plot, s, y, a, b, cls) => {
   }
   return els;
 };
+// isometric cube made of n × n × n small cubes, centred on (ox, oy), edge of a small cube u; lit: face to colour amber
+const isoCube = (ox, oy, n, u, lit) => {
+  const c = Math.cos(Math.PI / 6);
+  const P = (x, y, z) => [ox + (x - y) * u * c, oy + (x + y) * u * 0.5 - z * u];
+  const faces = [
+    ['top', [P(0, 0, n), P(n, 0, n), P(n, n, n), P(0, n, n)], 'blue'],
+    ['right', [P(n, 0, 0), P(n, n, 0), P(n, n, n), P(n, 0, n)], 'teal'],
+    ['left', [P(0, n, 0), P(n, n, 0), P(n, n, n), P(0, n, n)], 'violet'],
+  ];
+  const els = faces.map(([k, pts, col]) => poly(pts, { fill: lit === k || lit === 'all' ? 'amber' : col, stroke: 'ink', width: 2.5 }));
+  for (let i = 1; i < n; i++) {
+    els.push(seg(P(i, 0, n), P(i, n, n), { width: 1.5 }), seg(P(0, i, n), P(n, i, n), { width: 1.5 }));
+    els.push(seg(P(n, i, 0), P(n, i, n), { width: 1.5 }), seg(P(n, 0, i), P(n, n, i), { width: 1.5 }));
+    els.push(seg(P(i, n, 0), P(i, n, n), { width: 1.5 }), seg(P(0, n, i), P(n, n, i), { width: 1.5 }));
+  }
+  return els;
+};
+// a pie cut into equal slices; shade: slice index -> palette colour
+const pie = (cx, cy, r, n, shade) => [...Array(n)].map((_, i) => {
+  const a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2;
+  const P = (a) => `${cx + r * Math.cos(a)} ${cy + r * Math.sin(a)}`;
+  return s('path', { d: `M${cx} ${cy} L${P(a0)} A${r} ${r} 0 0 1 ${P(a1)} Z`, fill: `var(--${shade[i] || 'surface-2'})`, stroke: 'var(--ink)', 'stroke-width': 2.5, 'stroke-linejoin': 'round' });
+});
+
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 const simplest = (a, b) => {
   const g = gcd(a, b) || 1;
@@ -159,7 +184,18 @@ A **mixed number** like $2\tfrac13$ means $2 + \tfrac13$. Before multiplying or 
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Pizza share',
+              widget: {
+                kind: 'figure', h: 250, label: 'A pizza with one quarter eaten',
+                draw: () => [
+                  ...pie(300, 125, 105, 4, ['coral-soft', 'amber-soft', 'amber-soft', 'amber-soft']),
+                  label(352, 82, 'you', { size: 15, color: 'coral' }), label(352, 102, '¼', { size: 18, color: 'coral' }),
+                  label(160, 70, 'what’s left: ¾', { size: 15, anchor: 'end' }),
+                  label(160, 92, 'your friend eats', { size: 14, anchor: 'end', weight: 600, color: 'ink-2' }),
+                  label(160, 112, '⅔ of this part', { size: 14, anchor: 'end', weight: 600, color: 'ink-2' }),
+                ],
+              },
               prompt: r`You eat $\tfrac14$ of a pizza, and your friend eats $\tfrac23$ of what's left. What fraction of the whole pizza remains?`,
+              hint: r`"$\tfrac23$ of what's left" means $\tfrac23 \times \tfrac34$. Work out how much your friend eats, then subtract.`,
               answer: 0.25,
               tol: 0.002,
               wrong: [{ v: 1 / 12, tol: 0.002, why: r`Your friend ate $\tfrac23$ of the remaining $\tfrac34$, which is $\tfrac12$ of the pizza. So $\tfrac34 - \tfrac12$ is left.` }],
@@ -239,6 +275,15 @@ A **unit rate** tells you how much per one unit: price per gram, km per hour, pe
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Mixing paint',
+              widget: {
+                kind: 'figure', h: 200, label: 'Bar model of the ratio 2 : 5',
+                draw: () => [
+                  ...[...Array(7)].map((_, i) => box(90 + i * 60, 70, 60, 54, i < 2 ? 'blue' : 'amber', { soft: true, stroke: 'ink', rx: 4 })),
+                  label(150, 56, 'blue: 2 parts', { size: 14, color: 'blue' }), label(360, 56, 'yellow: 5 parts', { size: 14 }),
+                  seg([90, 140], [90, 152], { width: 2 }), seg([510, 140], [510, 152], { width: 2 }), seg([90, 152], [510, 152], { width: 2 }),
+                  label(300, 178, 'all 7 parts together: 21 litres', { size: 15 }),
+                ],
+              },
               prompt: 'Green paint is mixed from blue and yellow in the ratio 2 : 5. How much blue do you need to make 21 litres of green?',
               unit: 'L',
               answer: 6,
@@ -454,9 +499,34 @@ The number that multiplies every length is the **scale factor**.`,
               explain: r`Areas scale by $10^2 = 100$: $0.3 \times 100 = 30$ litres. (If it were filled with water instead, the factor would be $10^3 = 1000$.)`,
             },
             {
+              type: 'explain',
+              title: 'From squares to cubes',
+              body: r`Paint covers **area**. But water fills **volume**, and volume grows even faster. Click **Next step** to see why.`,
+              widget: {
+                kind: 'walk', h: 330, label: 'Scaling a cube',
+                draw: ({ k }) => {
+                  const n = k >= 3 ? 3 : 2, lit = k === 1 ? 'top' : k >= 2 ? 'all' : null;
+                  return [
+                    ...isoCube(150, 280 - 38, 1, 38, lit === 'top' ? 'top' : lit === 'all' ? 'all' : null), label(150, 314, 'edge 1', { size: 14 }),
+                    ...isoCube(390, 280 - 38 * n, n, 38, lit), label(390, 314, `edge ${n}: scale factor ${n}`, { size: 14 }),
+                    k === 1 ? label(390, 30, `top face: ${n} × ${n} = ${n * n} squares`, { size: 15 }) : null,
+                    k >= 2 ? label(390, 30, `${n} × ${n} × ${n} = ${n ** 3} small cubes`, { size: 15 }) : null,
+                  ];
+                },
+                steps: [
+                  r`A small cube with edges of 1, and a copy scaled up by a factor of 2: every edge is now 2.`,
+                  r`**Area.** Each face of the big cube is $2 \times 2 = 4$ small squares. Areas grow by $2^2 = 4$.`,
+                  r`**Volume.** The big cube is 2 layers, each $2 \times 2$: that's $2 \times 2 \times 2 = 8$ small cubes. Volumes grow by $2^3 = 8$.`,
+                  r`Scale by 3 instead: each face holds $3^2 = 9$ squares, and the cube holds $3^3 = 27$ small cubes.`,
+                  r`**The rule for any scale factor $k$:** lengths grow $k$ times, areas $k^2$ times, volumes $k^3$ times. Paint follows area; water, weight and the amount of material follow volume.`,
+                ],
+              },
+            },
+            {
               type: 'numeric',
               title: 'Volumes scale by the cube',
               prompt: r`A 1 : 50 scale model of a water tank holds 1 litre. How many litres does the real tank hold?`,
+              hint: r`Water fills volume, so multiply by $50^3$.`,
               unit: 'L',
               answer: 125000,
               explain: r`Volumes scale by $50^3 = 125{,}000$, so the tank holds 125,000 litres. Lengths scale by 50, areas by 2,500, volumes by 125,000.`,

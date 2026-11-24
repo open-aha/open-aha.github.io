@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 const r = String.raw;
 const D = Math.PI / 180;
 const sectors = (th) => [70, th - 70, 250 - th, 110];
@@ -266,7 +267,18 @@ With paper 0.1 mm thick:
             {
               type: 'numeric',
               title: 'Height of the triangle',
+              widget: {
+                kind: 'figure', h: 270, label: 'Square folded so corner C lands on the centre line at C′', maxWidth: 440,
+                draw: () => {
+                  const s = 220, B = [190, 250], Cc = [B[0] + s, 250], Cp = [B[0] + s / 2, 250 - (Math.sqrt(3) / 2) * s];
+                  return [Dw.poly([B, Cc, [Cc[0], 250 - s], [B[0], 250 - s]], { fill: 'amber', width: 2.5 }), Dw.seg([300, 22], [300, 258], { color: 'ink-3', width: 2, dash: '6 6' }),
+                    Dw.poly([B, Cc, Cp], { fill: 'blue', width: 2.5 }), Dw.curve([...Array(21)].map((_, i) => Dw.onCircle(B, s, (i / 20) * 60)), { color: 'coral', width: 2, dash: '5 5' }),
+                    Dw.seg(Cp, [Cp[0], 250], { color: 'coral', width: 2.5 }), Dw.label(Cp[0] + 10, 170, 'height ?', { size: 14, anchor: 'start', color: 'coral' }),
+                    ...Dw.point(B, 'B', { dx: -12, dy: 18 }), ...Dw.point(Cc, 'C', { dx: 12, dy: 18 }), ...Dw.point(Cp, 'C′', { dx: -16, dy: -6 }), Dw.label(300, 270, 'side 1', { size: 13, color: 'ink-2' })];
+                },
+              },
               prompt: r`The square has side 1. How high above the bottom edge is $C'$? (3 decimal places.)`,
+              hint: r`$BC' = BC = 1$ (folding doesn't change lengths), and $C'$ sits above the middle of $BC$. Use Pythagoras with half of $BC$.`,
               answer: Math.sqrt(3) / 2,
               tol: 0.0006,
               wrong: [{ v: 0.5, why: 'That’s the x-coordinate. Use Pythagoras: √(1 − 0.25).' }],
@@ -576,6 +588,7 @@ A Miura-folded solar array flew on Japan's Space Flyer Unit satellite in 1995. O
               kicker: 'Challenge',
               title: 'Tilted panels',
               prompt: r`In a rigid-foldable pattern like the Miura fold, every panel tilts by the same angle $\phi$ as it folds, so the sheet's footprint shrinks to $\cos\phi$ of its flat area. At what tilt angle has the footprint shrunk to 10% of its original area? (Nearest degree.)`,
+              hint: r`You need $\cos\phi = 0.1$. To get an angle back from its cosine, use the inverse cosine ($\cos^{-1}$ on a calculator).`,
               unit: '°',
               answer: (Math.acos(0.1) * 180) / Math.PI,
               tol: 0.6,

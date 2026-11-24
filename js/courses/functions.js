@@ -1,5 +1,6 @@
 import { machine } from './_figs.js';
 import { fix } from '../lib/svg.js';
+import { label, box, seg } from '../lib/draw.js';
 
 const r = String.raw;
 // f2: number for KaTeX (ASCII minus); t2: number for SVG text (typographic minus). Both show a
@@ -549,6 +550,17 @@ Its graph is a V shape.`,
             {
               type: 'numeric',
               title: 'Income tax',
+              widget: {
+                kind: 'figure', h: 175, label: 'An income of £60,000 split into tax bands',
+                draw: () => {
+                  const X = (k) => 40 + k * 8.6;
+                  return [box(X(0), 60, X(12) - X(0), 50, 'surface-2', { stroke: 'ink', rx: 0 }), box(X(12), 60, X(50) - X(12), 50, 'amber', { soft: true, stroke: 'ink', rx: 0 }), box(X(50), 60, X(60) - X(50), 50, 'coral', { soft: true, stroke: 'ink', rx: 0 }),
+                    label((X(0) + X(12)) / 2, 92, '0%', { size: 15, halo: false }), label((X(12) + X(50)) / 2, 92, '20%', { size: 15, halo: false }), label((X(50) + X(60)) / 2, 92, '40%', { size: 15, halo: false }),
+                    ...[[0, '£0'], [12, '£12,000'], [50, '£50,000']].map(([k, t]) => label(X(k), 134, t, { size: 13 })),
+                    seg([X(0), 44], [X(60), 44], { width: 1.5 }), seg([X(0), 38], [X(0), 50], { width: 1.5 }), seg([X(60), 38], [X(60), 50], { width: 1.5 }), label(X(30), 34, 'income: £60,000', { size: 14 }),
+                    label(X(30), 160, 'each slice is taxed at its own rate', { size: 13, color: 'ink-2' })];
+                },
+              },
               prompt: r`A simplified tax system: no tax on the first £12,000, 20% on income between £12,000 and £50,000, and 40% above £50,000. How much tax does someone earning £60,000 pay?`,
               unit: '£',
               answer: 0.2 * 38000 + 0.4 * 10000,
@@ -558,7 +570,7 @@ Its graph is a V shape.`,
             {
               type: 'mcq',
               title: 'A myth about tax bands',
-              prompt: r`Someone refuses a pay rise from £49,000 to £51,000 because it would "push them into the 40% band". Under the system above, are they right to worry?`,
+              prompt: r`Someone refuses a pay rise from £49,000 to £51,000 because it would "push them into the 40% band". With the same bands as before (0% up to £12,000, 20% up to £50,000, 40% above), are they right to worry?`,
               choices: [
                 { t: 'No: only the £1,000 above £50,000 is taxed at 40%, so they still take home more', ok: true },
                 { t: 'Yes: all their income would be taxed at 40%', why: 'Rates apply band by band. Only income above the threshold pays the higher rate.' },

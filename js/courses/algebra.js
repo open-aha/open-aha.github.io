@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import { label, poly, seg, sideLabel, dot } from '../lib/draw.js';
 
 const r = String.raw;
 const FS = (px) => `font-size:max(calc(${px}px * var(--fs, 1)), var(--fmin, 0px))`;
@@ -414,7 +415,15 @@ An expression has no equals sign. $3n + 2$ is a recipe for a number; $3n + 2 = 1
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Around a triangle',
+              widget: {
+                kind: 'figure', h: 250, label: 'Triangle with sides x + 3, 2x − 1 and 3x', maxWidth: 460,
+                draw: () => {
+                  const A = [130, 215], B = [470, 215], T = [250, 40];
+                  return [poly([A, B, T], { fill: 'blue' }), sideLabel(A, B, '3x', { off: -24, size: 18, color: 'ink' }), sideLabel(B, T, '2x − 1', { off: -34, size: 18, color: 'ink' }), sideLabel(T, A, 'x + 3', { off: -34, size: 18, color: 'ink' })];
+                },
+              },
               prompt: r`A triangle has sides $x + 3$, $2x - 1$ and $3x$. When its perimeter is simplified to the form $ax + b$, what is $a + b$?`,
+              hint: r`The perimeter is all three sides added. Collect the $x$ terms, then the plain numbers.`,
               answer: 8,
               wrong: [{ v: 6, why: r`That's $a$ alone. The numbers $3 - 1$ give $b = 2$ too.` }, { v: 10, why: r`The $-1$ is subtracted: $b = 3 - 1 = 2$.` }],
               explain: r`$(x + 3) + (2x - 1) + 3x = 6x + 2$, so $a = 6$, $b = 2$ and $a + b = 8$. Nice check: when $x = 1$, the perimeter is $4 + 1 + 3 = 8 = a + b$. Substituting 1 for $x$ always gives the sum of the coefficients.`,
@@ -785,6 +794,21 @@ The formula has $n^2$ in it once expanded: patterns whose differences grow stead
               type: 'numeric',
               kicker: 'Challenge',
               title: 'A zigzag of triangles',
+              widget: {
+                kind: 'figure', h: 210, label: 'Rows of 1, 2 and 3 matchstick triangles',
+                draw: () => {
+                  const w = 64, Y0 = 140, Y1 = 140 - 55;
+                  const group = (x0, n) => {
+                    const v = [...Array(n + 2)].map((_, i) => [x0 + (i * w) / 2, i % 2 ? Y1 : Y0]);
+                    const sticks = [];
+                    for (let i = 0; i < n + 1; i++) sticks.push([v[i], v[i + 1]]);
+                    for (let i = 0; i < n; i++) sticks.push([v[i], v[i + 2]]);
+                    return [...sticks.map(([a, b]) => seg(a, b, { color: 'amber', width: 6 })), ...sticks.map(([a]) => dot(a[0], a[1], 'coral', 5)),
+                      label(x0 + ((n + 1) * w) / 4, 180, `${n} triangle${n > 1 ? 's' : ''}: ${2 * n + 1} sticks`, { size: 14 })];
+                  };
+                  return [...group(40, 1), ...group(200, 2), ...group(390, 3), label(570, 120, '…', { size: 22 })];
+                },
+              },
               prompt: r`Triangles in a row, each sharing a side with the next, need $3, 5, 7, 9, \dots$ matchsticks. How many triangles can you make with **101** matchsticks?`,
               unit: 'triangles',
               answer: 50,

@@ -350,6 +350,7 @@ If the new bonds are stronger than the old ones, more energy comes out than went
             {
               type: 'numeric',
               title: 'Hydrogen chloride',
+              widget: bars([['C–H', 413, 'muted'], ['O=O', 498, 'muted'], ['C=O\n(in CO₂)', 799, 'muted'], ['O–H', 463, 'muted'], ['H–H', 436, 'muted'], ['Cl–Cl', 243, 'muted'], ['H–Cl', 432, 'muted']], { ymax: 900, yticks: 300, ylabel: 'bond enthalpy (kJ/mol)', height: 280, labelSize: 12 }),
               prompt: r`Use the chart to estimate $\Delta H$ for $\mathrm{H_2 + Cl_2 \to 2HCl}$.`,
               unit: 'kJ',
               answer: -185,
@@ -481,6 +482,7 @@ $$\Delta H^\circ = \sum \Delta H_f^\circ(\text{products}) - \sum \Delta H_f^\cir
             {
               type: 'numeric',
               title: 'Burning ethanol',
+              widget: bars([['O₂', 0, 'muted'], ['CH₄', -74.8, 'blue'], ['C₂H₅OH(l)', -277.7, 'blue'], ['H₂O(l)', -285.8, 'blue'], ['CO₂', -393.5, 'blue'], ['Fe₂O₃', -824.2, 'coral'], ['Al₂O₃', -1675.7, 'coral']], { ymin: -1800, ymax: 100, yticks: 400, ylabel: 'ΔHf° (kJ/mol)', height: 300, labelSize: 12 }),
               prompt: r`Use the chart: $\Delta H^\circ$ for $\mathrm{C_2H_5OH(l) + 3O_2 \to 2CO_2 + 3H_2O(l)}$?`,
               unit: 'kJ',
               answer: -1366.7,
@@ -502,6 +504,7 @@ $$\Delta H^\circ = \sum \Delta H_f^\circ(\text{products}) - \sum \Delta H_f^\cir
               type: 'mcq',
               kicker: 'Challenge',
               title: 'The most stable oxide',
+              widget: bars([['O₂', 0, 'muted'], ['CH₄', -74.8, 'blue'], ['C₂H₅OH(l)', -277.7, 'blue'], ['H₂O(l)', -285.8, 'blue'], ['CO₂', -393.5, 'blue'], ['Fe₂O₃', -824.2, 'coral'], ['Al₂O₃', -1675.7, 'coral']], { ymin: -1800, ymax: 100, yticks: 400, ylabel: 'ΔHf° (kJ/mol)', height: 300, labelSize: 12 }),
               prompt: 'Using the chart, which metal should be best at pulling oxygen away from the other?',
               choices: [
                 { t: 'Aluminium: its oxide has the more negative ΔHf° (per mole of O as well)', ok: true },

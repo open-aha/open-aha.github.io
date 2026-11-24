@@ -1,5 +1,7 @@
 // Simple DC circuit: battery + loads in 'single' | 'series' | 'parallel' layout.
 // spec: { layout, params:{V, R1, R2}, loads:'bulb'|'resistor', showMeters, goal(p, res), solution, readout }
+// For a question's diagram: tags: { V: '12 V', R1: '2 Ω', R2: '4 Ω' } replaces the live labels with fixed
+// text (a missing key leaves that part unlabelled), mark: 'R2' rings one part, readout: false hides the readout.
 import { h } from '../lib/dom.js';
 import { mdi } from '../lib/md.js';
 import { s, svgRoot, fix, decimals } from '../lib/svg.js';
@@ -69,12 +71,14 @@ export function circuit(box, spec, api) {
       );
     }
     g.append(glow, body);
+    if (spec.mark === name) parts.append(s('rect', { x: cx - (vertical ? 34 : 52), y: cy - (vertical ? 52 : 34), width: vertical ? 68 : 104, height: vertical ? 104 : 68, rx: 14, fill: 'none', stroke: 'var(--amber)', 'stroke-width': 3, 'stroke-dasharray': '7 5' }));
     parts.append(g);
     // a load on the right-hand wire gets its label inside the loop, so it isn't cut off at the edge
     const inside = vertical && cx > W * 0.75;
     // bulbs glow out to a radius of 48, so their labels sit beyond it; a load on the top wire is labelled inside the loop
-    const off = kind === 'bulb' ? 56 : 32;
-    const below = !vertical && kind === 'bulb' && cy < (T + B) / 2;
+    const off = (kind === 'bulb' ? 56 : 32) + (spec.mark === name ? 18 : 0); // clear of the dashed ring
+    // a ringed part on the top wire is labelled inside the loop, so the longer label isn't cut off at the top
+    const below = !vertical && cy < (T + B) / 2 && (kind === 'bulb' || spec.mark === name);
     const under = vertical && layout === 'parallel'; // side by side branches: label under each one
     const txt = under
       ? s('text', { x: cx, y: cy + off + 12, 'text-anchor': 'middle', class: 'lbl', style: 'font-size:max(calc(14px * var(--fs, 1)), var(--fmin, 0px))' })
@@ -103,7 +107,8 @@ export function circuit(box, spec, api) {
   }
 
   const readout = h('div.w-readout');
-  box.append(svg, readout);
+  box.append(svg);
+  if (spec.readout !== false) box.append(readout);
   const sliders = {};
   const row = h('div.w-controls');
   for (const [k, d] of Object.entries(defs)) {
@@ -118,16 +123,17 @@ export function circuit(box, spec, api) {
 
   function draw() {
     const res = solve();
-    vLabel.textContent = `${fix(p.V, dp('V'))} V`;
+    const tags = spec.tags;
+    vLabel.textContent = tags ? tags.V || '' : `${fix(p.V, dp('V'))} V`;
     const maxP = spec.maxPower || 12;
     loads.forEach((ld) => {
       const b = res.branch[ld.name];
       const bright = Math.min(1, b.P / maxP);
       ld.glow.setAttribute('opacity', kind === 'bulb' ? (0.15 + 0.75 * bright) * (b.P > 0.01 ? 1 : 0) : 0);
       ld.glow.setAttribute('r', 22 + 26 * bright);
-      ld.txt.textContent = spec.showMeters === false ? '' : `${fix(p[ld.name], dp(ld.name))} Ω · ${fix(b.I, 2)} A`;
+      ld.txt.textContent = tags ? tags[ld.name] || '' : spec.showMeters === false ? '' : `${fix(p[ld.name], dp(ld.name))} Ω · ${fix(b.I, 2)} A`;
     });
-    readout.innerHTML = mdi(spec.readout ? spec.readout({ ...p, ...res }) : `Total current $I = ${fix(res.I, 2)}$ A`);
+    if (spec.readout !== false) readout.innerHTML = mdi(spec.readout ? spec.readout({ ...p, ...res }) : `Total current $I = ${fix(res.I, 2)}$ A`);
     return res;
   }
 

@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const FS = (px) => `font-size:max(calc(${px}px * var(--fs, 1)), var(--fmin, 0px))`;
@@ -478,6 +479,16 @@ $$r = \sqrt{x^2 + y^2}, \qquad \tan\theta = \frac{y}{x}$$`,
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Two radar blips',
+              widget: {
+                kind: 'figure', h: 220, label: 'Radar screen with blips at 3 km, 0° and 5 km, 60°', maxWidth: 460,
+                draw: () => {
+                  const k = 30, O = [250, 195], A = [O[0] + 3 * k, O[1]], B = Dw.onCircle(O, 5 * k, 60), els = [];
+                  for (let i = 1; i <= 5; i++) els.push(Dw.curve([...Array(31)].map((_, j) => Dw.onCircle(O, i * k, j * 6)), { color: 'teal', width: 1.2 }));
+                  return [...els, Dw.seg([O[0] - 5 * k, O[1]], [O[0] + 5 * k, O[1]], { color: 'teal', width: 1.2 }), Dw.seg(O, A, { color: 'blue', width: 2.5 }), Dw.seg(O, B, { color: 'blue', width: 2.5 }), Dw.seg(A, B, { color: 'coral', width: 3, dash: '7 5' }),
+                    ...Dw.angle(O, A, B, { r: 30, text: '60°', color: 'amber', lr: 50 }), ...Dw.point(A, '3 km', { dx: 6, dy: 22, color: 'blue' }), ...Dw.point(B, '5 km', { dx: 14, dy: -6, color: 'blue', anchor: 'start' }), ...Dw.point(O, 'radar', { dy: 22 }),
+                    Dw.sideLabel(A, B, '?', { off: -16, size: 18, color: 'coral' })];
+                },
+              },
               prompt: r`Radar shows one aircraft at $(r, \theta) = (3\text{ km}, 0°)$ and another at $(5\text{ km}, 60°)$. How far apart are they? (2 decimal places.)`,
               unit: 'km',
               answer: Math.sqrt(19),

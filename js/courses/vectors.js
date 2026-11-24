@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 // live readouts keep a fixed d decimals, so they never change length (DESIGN.md, Live numbers)
@@ -166,6 +167,15 @@ $$\vec v = \begin{pmatrix} v_x \\ v_y \end{pmatrix}$$`,
               type: 'numeric',
               title: 'Crossing a river',
               body: r`A boat points straight across a river at 4 m/s, relative to the water. The current flows downstream at 3 m/s.`,
+              widget: {
+                kind: 'figure', h: 250, label: 'A boat heading across at 4 m/s while the current carries it downstream at 3 m/s', maxWidth: 480,
+                draw: () => {
+                  const k = 40, S = [200, 215], A = [200, 215 - 4 * k], B = [200 + 3 * k, 215 - 4 * k];
+                  return [Dw.box(60, 40, 480, 190, 'blue', { soft: true, rx: 0 }), Dw.seg([60, 40], [540, 40], { width: 3 }), Dw.seg([60, 230], [540, 230], { width: 3 }),
+                    Dw.pointer(S[0], S[1], A[0], A[1] + 2, 'ink', 4), Dw.pointer(A[0], A[1], B[0] - 2, B[1], 'teal', 4), Dw.pointer(S[0], S[1], B[0], B[1] + 3, 'coral', 3), Dw.rightAngle(A, S, B, 12),
+                    Dw.label(190, 140, 'boat: 4 m/s', { size: 14, anchor: 'end' }), Dw.label(B[0] + 10, B[1] + 18, 'current: 3 m/s', { size: 14, anchor: 'start', color: 'teal' }), Dw.label(268, 160, 'actual: ?', { size: 14, anchor: 'start', color: 'coral' })];
+                },
+              },
               prompt: 'What is the boat’s actual speed, relative to the riverbank?',
               unit: 'm/s',
               answer: 5,
@@ -201,6 +211,16 @@ $$\vec v = \begin{pmatrix} v_x \\ v_y \end{pmatrix}$$`,
               kicker: 'Challenge',
               title: 'Pilot’s heading',
               body: r`A plane flies at 200 km/h relative to the air. A wind blows from west to east at 50 km/h. The pilot wants to travel due north, so they point the plane slightly west of north.`,
+              widget: {
+                kind: 'figure', h: 260, label: 'A plane pointing west of north so that, with a west-to-east wind, it travels due north', maxWidth: 520,
+                draw: () => {
+                  const k = 1, S = [300, 235], wind = 50 * k, air = 200 * k, north = Math.sqrt(air ** 2 - wind ** 2);
+                  const P = [S[0] - wind, S[1] - north], G = [S[0], S[1] - north];
+                  return [Dw.pointer(S[0], S[1], P[0] + 1, P[1] + 3, 'blue', 4), Dw.pointer(P[0], P[1], G[0] - 3, G[1], 'teal', 4), Dw.pointer(S[0], S[1], G[0], G[1] + 3, 'coral', 3),
+                    Dw.label(P[0] - 14, (S[1] + P[1]) / 2, 'air speed 200 km/h', { size: 14, anchor: 'end', color: 'blue' }), Dw.label(G[0] + 10, G[1] + 5, 'wind: 50 km/h east', { size: 14, anchor: 'start', color: 'teal' }),
+                    Dw.label(S[0] + 10, (S[1] + G[1]) / 2, 'ground speed north: ?', { size: 14, anchor: 'start', color: 'coral' }), Dw.rightAngle(G, S, P, 12)];
+                },
+              },
               prompt: 'What is the plane’s actual speed northward, relative to the ground? (Give a decimal.)',
               unit: 'km/h',
               answer: Math.sqrt(200 ** 2 - 50 ** 2),

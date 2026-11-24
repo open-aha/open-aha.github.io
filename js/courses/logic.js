@@ -1,4 +1,17 @@
+import { label, circle } from '../lib/draw.js';
+
 const r = String.raw;
+
+// three overlapping circles; counts: how many times each region has been counted so far
+const venn3 = (counts) => {
+  const A = [250, 118], B = [350, 118], Cc = [300, 205], R = 82;
+  const spots = { a: [200, 95], b: [400, 95], c: [300, 262], ab: [300, 84], ac: [246, 188], bc: [354, 188], abc: [300, 148] };
+  const els = [circle(A, R, { fill: 'blue', stroke: 'blue' }), circle(B, R, { fill: 'coral', stroke: 'coral' }), circle(Cc, R, { fill: 'teal', stroke: 'teal' }),
+    circle(A, R, { stroke: 'blue' }), circle(B, R, { stroke: 'coral' }), circle(Cc, R, { stroke: 'teal' }),
+    label(150, 40, 'football', { size: 14, color: 'blue' }), label(450, 40, 'drama', { size: 14, color: 'coral' }), label(420, 285, 'chess', { size: 14, color: 'teal' })];
+  if (counts) for (const [k, v] of Object.entries(counts)) els.push(label(spots[k][0], spots[k][1] + 6, `×${v}`, { size: 16, color: v === 1 ? 'ink' : 'coral' }));
+  return els;
+};
 
 const cardFig = (cards) => ({
   kind: 'figure', w: 600, h: 170, label: 'Four cards on a table',
@@ -370,10 +383,26 @@ John Venn popularised these diagrams in 1880.`,
               explain: r`$|A \cup B| = |A| + |B| - |A \cap B| = 30 + 25 - 10 = 45$. The overlap was counted twice, so subtract it once.`,
             },
             {
+              type: 'explain',
+              title: 'Three circles',
+              body: r`With **three** groups, counting gets trickier. The goal: count every student exactly **once**. The labels show how many times each part has been counted so far. Click **Next step**.`,
+              widget: {
+                kind: 'walk', label: 'Counting three overlapping groups',
+                draw: ({ k }) => venn3([null, { a: 1, b: 1, c: 1, ab: 2, ac: 2, bc: 2, abc: 3 }, { a: 1, b: 1, c: 1, ab: 1, ac: 1, bc: 1, abc: 0 }, { a: 1, b: 1, c: 1, ab: 1, ac: 1, bc: 1, abc: 1 }][k]),
+                steps: [
+                  r`Three overlapping clubs. Some students are in two clubs, and a few are in all three.`,
+                  r`**1. Add the three club sizes.** Students in two clubs are counted twice, and students in all three clubs are counted **three** times.`,
+                  r`**2. Subtract each pair** (football and drama, football and chess, drama and chess). Two-club students are now counted once. But the all-three students belong to all three pairs, so they were subtracted three times: counted $3 - 3 = 0$ times!`,
+                  r`**3. Add the all-three group back once.** Now everyone counts exactly once: $$\text{total} = (\text{clubs}) - (\text{pairs}) + (\text{all three})$$`,
+                ],
+              },
+            },
+            {
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Three clubs',
               prompt: r`In a school, 40 students play football, 30 do drama and 20 play chess. 12 do football and drama, 8 football and chess, 6 drama and chess, and 3 do all three. How many students do at least one activity?`,
+              hint: 'Follow the three steps: add the three clubs, subtract the three pairs, then add the all-three group back once.',
               answer: 67,
               wrong: [{ v: 90, why: 'That counts students in two activities more than once. Subtract the pairwise overlaps.' }, { v: 64, why: 'After subtracting the pairs, the students in all three have been removed completely. Add them back once.' }],
               explain: r`Inclusion–exclusion for three sets: $40 + 30 + 20 - 12 - 8 - 6 + 3 = 67$. Add the singles, subtract the pairs, add back the triple.`,

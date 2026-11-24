@@ -183,7 +183,8 @@ Run it on our example: A applies to X, B to Y, C to X. X prefers A to C, so it r
             {
               type: 'numeric',
               title: 'Count the applications',
-              prompt: r`In the run above, how many applications were made in total?`,
+              body: r`The run from the last slide: A applies to X and B to Y. C applies to X and is rejected, then to Y and is rejected again, then to Z and is held.`,
+              prompt: r`How many applications were made in total, counting the rejected ones?`,
               unit: 'applications',
               answer: 5,
               wrong: [{ v: 3, why: 'Each student applied at least once, but C was rejected twice before Z accepted. Count every application.' }, { v: 9, why: 'That’s the maximum possible for 3 students with 3 choices each. Count the actual applications.' }],
@@ -502,7 +503,9 @@ Each says what the rooms are worth to them (summing to the rent): Alice values t
             {
               type: 'numeric',
               title: 'Bob’s limit',
+              body: r`Bob values the big room at £550 and the small room at £450. Alice takes the big room at price $p$, and Bob pays the rest, $1000 - p$, for the small room.`,
               prompt: r`What's the **lowest** price for the big room at which Bob doesn't envy Alice?`,
+              hint: r`Bob's surplus in the small room, $450 - (1000 - p)$, must be at least what he'd get in the big room, $550 - p$.`,
               unit: '£',
               answer: 550,
               wrong: [{ v: 600, why: 'That’s the highest price Alice will accept for the big room.' }, { v: 500, why: 'At £500 each, Bob would rather have the big room (worth £550 to him) than the small one (£450).' }],
@@ -676,6 +679,13 @@ This is the **assignment problem**. With $n$ workers there are $n!$ possible ass
             {
               type: 'mcq',
               title: 'Grab the best first?',
+              body: r`Hours each worker needs for each job:
+
+| | job A | job B | job C |
+|---|---|---|---|
+| **Ann** | 1 | 4 | 6 |
+| **Bob** | 2 | 9 | 9 |
+| **Cat** | 5 | 3 | 8 |`,
               prompt: r`A greedy approach picks the cheapest entry in the table first (Ann → A, 1 hour), then the cheapest remaining, and so on. What total does it give here?`,
               choices: [
                 { t: '13 hours: worse than the best possible 11', ok: true },
@@ -687,6 +697,13 @@ This is the **assignment problem**. With $n$ workers there are $n!$ possible ass
             {
               type: 'numeric',
               title: 'Shifting a row',
+              body: r`The same table of hours:
+
+| | job A | job B | job C |
+|---|---|---|---|
+| **Ann** | 1 | 4 | 6 |
+| **Bob** | 2 | 9 | 9 |
+| **Cat** | 5 | 3 | 8 |`,
               prompt: r`The Hungarian method relies on a simple fact: if you add the same number to every entry in one worker’s row, the best assignment stays the same. If every one of Bob’s times went up by 5 hours, by how much would the best total change?`,
               unit: 'h',
               answer: 5,

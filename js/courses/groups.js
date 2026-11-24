@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 const r = String.raw;
 
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
@@ -132,6 +133,15 @@ To keep track, we'll **number the corners**. The numbers let us see which symmet
             {
               type: 'mcq',
               title: 'Does order matter?',
+              widget: {
+                kind: 'figure', h: 240, label: 'An equilateral triangle with corners numbered 1 at the top, 2 and 3 going clockwise', maxWidth: 460,
+                draw: () => {
+                  const O = [220, 135], P = [90, -30, 210].map((d) => Dw.onCircle(O, 95, d));
+                  return [Dw.poly(P, { fill: 'blue' }), ...P.map((p, i) => Dw.label(p[0] + (i === 0 ? 0 : i === 1 ? 18 : -18), p[1] + (i === 0 ? -12 : 20), String(i + 1), { size: 18 })),
+                    Dw.seg([O[0], 20], [O[0], 230], { color: 'coral', width: 2, dash: '6 5' }), Dw.label(O[0] + 8, 228, 'F flips across this line', { size: 13, anchor: 'start', color: 'coral' }),
+                    Dw.curve([...Array(21)].map((_, i) => Dw.onCircle(O, 40, 10 + i * 6)), { color: 'teal', width: 2.5 }), Dw.label(430, 90, 'R: turn 120°', { size: 14, color: 'teal' }), Dw.label(430, 112, 'anticlockwise', { size: 14, color: 'teal' })];
+                },
+              },
               prompt: r`Start with corner 1 at the top of the triangle (corners numbered 1, 2, 3 clockwise). Do **R then F**. Which corner ends up on top? (R is a 120° counterclockwise rotation, F a flip across the vertical axis.)`,
               cols: 3,
               choices: [

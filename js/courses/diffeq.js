@@ -273,6 +273,7 @@ The amount **doubles** (or **halves**) in a fixed time, whatever the current siz
               type: 'numeric',
               title: 'Half-life from the rate',
               prompt: r`A substance decays with $k = 0.1$ per year ($y = y_0e^{-0.1t}$). What is its half-life, in years? (2 decimal places.)`,
+              hint: r`At the half-life, $e^{-0.1t} = \frac12$. Take the natural log of both sides: $0.1\,t = \ln 2$.`,
               unit: 'years',
               answer: Math.log(2) / 0.1,
               tol: 0.01,

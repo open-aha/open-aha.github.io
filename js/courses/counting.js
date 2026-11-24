@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 const r = String.raw;
 const C = (n, k) => { if (k < 0 || k > n) return 0; let x = 1; for (let i = 1; i <= k; i++) x = (x * (n - k + i)) / i; return Math.round(x); };
 const fact = (n) => (n <= 1 ? 1 : n * fact(n - 1));
@@ -366,6 +367,17 @@ For example, $(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$, using row 3: 1, 3, 3, 1. E
               kicker: 'Challenge',
               title: 'Grid paths',
               body: r`You walk from the bottom-left corner of a grid to the top-right corner, moving only right or up along the grid lines.`,
+              widget: {
+                kind: 'figure', h: 260, label: 'A 4 by 3 grid with one shortest route from the bottom-left to the top-right corner', maxWidth: 440,
+                draw: () => {
+                  const u = 60, x0 = 180, y0 = 220, P = (i, j) => [x0 + i * u, y0 - j * u], els = [];
+                  for (let i = 0; i <= 4; i++) els.push(Dw.seg(P(i, 0), P(i, 3), { color: 'ink-3', width: 2 }));
+                  for (let j = 0; j <= 3; j++) els.push(Dw.seg(P(0, j), P(4, j), { color: 'ink-3', width: 2 }));
+                  const route = [[0, 0], [1, 0], [1, 1], [2, 1], [3, 1], [3, 2], [4, 2], [4, 3]].map(([i, j]) => P(i, j));
+                  return [...els, Dw.curve(route, { color: 'coral', width: 5 }), ...Dw.point(P(0, 0), 'start', { dx: -10, dy: 20, anchor: 'end' }), ...Dw.point(P(4, 3), 'end', { dx: 10, dy: -8, anchor: 'start' }),
+                    Dw.label(x0 + 2 * u, y0 + 30, 'one route: R U R R U R U', { size: 14, color: 'coral' })];
+                },
+              },
               prompt: 'How many different shortest routes are there across a 4 × 3 grid (4 steps right, 3 steps up)?',
               answer: C(7, 3),
               wrong: [{ v: 12, why: r`Every route is a sequence of 7 moves, 3 of them "up". Choose which 3: $\binom{7}{3}$.` }, { v: 5040, why: r`$7!$ treats every move as different. The right moves are identical to each other, and so are the up moves.` }],
@@ -623,7 +635,16 @@ It sounds obvious, yet this **pigeonhole principle** proves surprising facts, wi
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Points in a square',
+              widget: {
+                kind: 'figure', h: 260, label: 'A unit square split into four smaller squares, with five points', maxWidth: 420,
+                draw: () => {
+                  const s = 200, x0 = 200, y0 = 25, pts = [[0.2, 0.25], [0.8, 0.2], [0.3, 0.8], [0.62, 0.66], [0.88, 0.9]];
+                  return [Dw.box(x0, y0, s, s, 'blue', { soft: true, stroke: 'ink', rx: 0 }), Dw.seg([x0 + s / 2, y0], [x0 + s / 2, y0 + s], { dash: '6 5', width: 2 }), Dw.seg([x0, y0 + s / 2], [x0 + s, y0 + s / 2], { dash: '6 5', width: 2 }),
+                    ...pts.map(([a, b]) => Dw.dot(x0 + a * s, y0 + b * s, 'coral', 7)), Dw.label(x0 + s / 2, y0 + s + 24, '1', { size: 15 }), Dw.label(x0 + s / 4, y0 - 6, '½', { size: 14, color: 'ink-2' })];
+                },
+              },
               prompt: r`Five points are placed anywhere in a $1 \times 1$ square. Split the square into four $\frac12 \times \frac12$ squares: two points must share one. What's the largest distance they could then be apart? (3 decimal places.)`,
+              hint: r`Two points in the same small square can be at most as far apart as that square's diagonal.`,
               answer: Math.SQRT2 / 2,
               tol: 0.001,
               wrong: [{ v: 0.5, why: 'Two points in a small square can be at opposite corners: its diagonal.' }, { v: Math.SQRT2, tol: 0.001, why: 'That’s the diagonal of the whole square. The two points share a small square.' }],

@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const FS = (px) => `font-size:max(calc(${px}px * var(--fs, 1)), var(--fmin, 0px))`;
@@ -628,6 +629,17 @@ A catalyst doesn't change the starting or ending energies, so it doesn't change 
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Going backwards',
+              widget: {
+                kind: 'figure', h: 250, label: 'Energy profile: products 30 kJ/mol above the reactants, hill 90 kJ/mol above the reactants', maxWidth: 500,
+                draw: () => {
+                  const Y = (e) => 200 - e * 1.7, path = [...Array(81)].map((_, i) => { const x = 80 + i * 5.5, t = i / 80; const e = t < 0.5 ? 90 * Math.sin(Math.PI * t) ** 2 : 30 + 60 * Math.sin(Math.PI * t) ** 2; return [x, Y(t < 0.15 ? 0 : t > 0.85 ? 30 : e)]; });
+                  return [Dw.curve(path, { width: 3.5 }), Dw.seg([60, Y(0)], [300, Y(0)], { color: 'ink-3', width: 1.5, dash: '5 5' }), Dw.seg([300, Y(30)], [560, Y(30)], { color: 'ink-3', width: 1.5, dash: '5 5' }), Dw.seg([200, Y(90)], [480, Y(90)], { color: 'ink-3', width: 1.5, dash: '5 5' }),
+                    Dw.label(110, Y(0) + 24, 'reactants', { size: 14 }), Dw.label(495, Y(30) + 24, 'products', { size: 14 }),
+                    Dw.pointer(150, Y(0) - 2, 150, Y(90) + 2, 'coral', 3), Dw.label(142, Y(45), 'forward: 90', { size: 13, anchor: 'end', color: 'coral' }),
+                    Dw.pointer(560, Y(0), 560, Y(30) + 2, 'teal', 3), Dw.label(566, Y(15) + 5, '+30', { size: 13, anchor: 'start', color: 'teal' }), Dw.seg([480, Y(0)], [560, Y(0)], { color: 'ink-3', width: 1.5, dash: '5 5' }),
+                    Dw.pointer(470, Y(30) - 2, 470, Y(90) + 2, 'violet', 3), Dw.label(478, Y(60), 'backward: ?', { size: 13, anchor: 'start', color: 'violet' }), Dw.label(300, 234, 'kJ/mol', { size: 12, color: 'ink-3' })];
+                },
+              },
               prompt: r`A reaction is **endothermic**: its products sit 30 kJ/mol **above** its reactants, and the forward activation energy is 90 kJ/mol. What is the activation energy of the **reverse** reaction (products back to reactants)?`,
               unit: 'kJ/mol',
               answer: 60,

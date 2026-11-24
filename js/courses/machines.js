@@ -1,4 +1,13 @@
 import { fix } from '../lib/svg.js';
+import { label, box, seg, dot, pointer, poly, ground, circle } from '../lib/draw.js';
+
+// gear with n teeth, radius in proportion to n (a static drawing)
+const gearFig = (cx, cy, n, color) => {
+  const r = 1.7 * n, els = [circle([cx, cy], r, { fill: color, stroke: 'ink', width: 2.5 })];
+  for (let i = 0; i < n; i++) { const t = (i / n) * 2 * Math.PI; els.push(seg([cx + r * Math.cos(t), cy + r * Math.sin(t)], [cx + (r + 7) * Math.cos(t), cy + (r + 7) * Math.sin(t)], { width: 3.5, color: 'ink' })); }
+  els.push(dot(cx, cy, 'ink', 4));
+  return els;
+};
 
 const r = String.raw;
 const f2 = (v) => (Math.round(v * 100) / 100).toString();
@@ -62,6 +71,19 @@ The catch: your end moves **farther**. With an MA of 5, you push 5 times less ha
             {
               type: 'numeric',
               title: 'Lift the rock',
+              widget: {
+                kind: 'figure', h: 220, label: 'Crowbar over a pivot: rock 0.2 m from the pivot, hand 1.2 m away',
+                draw: () => {
+                  const k = 300, P = [440, 160], rock = [P[0] + 0.2 * k, P[1] - 6], hand = [P[0] - 1.2 * k, P[1] - 6];
+                  return [...ground(40, 580, 186), poly([[P[0] - 20, 186], [P[0] + 20, 186], [P[0], 160]], { fill: 'ink-3', stroke: 'ink', width: 2 }),
+                    box(rock[0] - 6, 108, 84, 78, 'ink-3', { rx: 26 }), seg(hand, [rock[0] + 6, rock[1]], { color: 'coral', width: 8 }),
+                    pointer(hand[0] + 6, hand[1] - 84, hand[0] + 6, hand[1] - 12, 'blue', 4), label(hand[0] + 18, hand[1] - 64, 'your push = ?', { size: 15, anchor: 'start', color: 'blue' }),
+                    label(rock[0] + 36, 98, 'rock: 600 N', { size: 14 }), label(P[0], 210, 'pivot', { size: 13, color: 'ink-2' }),
+                    seg([hand[0] + 6, 128], [P[0], 128], { width: 1.5 }), seg([P[0], 120], [P[0], 136], { width: 1.5 }), label((hand[0] + P[0]) / 2, 120, '1.2 m', { size: 14 }),
+                    seg([P[0], 40], [rock[0], 40], { width: 1.5 }), seg([P[0], 32], [P[0], 48], { width: 1.5 }), seg([rock[0], 32], [rock[0], 48], { width: 1.5 }), label((P[0] + rock[0]) / 2, 30, '0.2 m', { size: 14 }),
+                    seg([P[0], 48], [P[0], 120], { width: 1, dash: '3 4', color: 'ink-3' })];
+                },
+              },
               prompt: 'A crowbar’s pivot is 0.2 m from the rock and 1.2 m from your hand. The rock’s end needs 600 N. What force must you push with?',
               unit: 'N',
               answer: 100,
@@ -236,7 +258,9 @@ $$\text{MA} = \text{number of rope segments supporting the load}$$`,
             {
               type: 'numeric',
               title: 'Friction in the pulleys',
+              body: r`Real pulleys have friction, so they never do quite as well as the ideal. **Efficiency** compares the two: $$\text{efficiency} = \frac{\text{actual MA}}{\text{ideal MA}}$$ where the actual MA is the load divided by the effort you really need.`,
               prompt: r`A block and tackle with 4 supporting ropes should need 200 N to lift an 800 N load, but in practice it takes 250 N. What is its efficiency? (Percentage.)`,
+              hint: r`Actual MA $= \dfrac{800}{250}$. Ideal MA $= 4$ (the number of supporting ropes). Divide, then turn it into a percentage.`,
               unit: '%',
               answer: 80,
               tol: 0.5,
@@ -387,7 +411,16 @@ A **screw** is a ramp wrapped around a cylinder: each turn advances it a small d
             {
               type: 'numeric',
               title: 'An idler gear',
+              widget: {
+                kind: 'figure', h: 250, label: 'Three meshing gears with 20, 50 and 10 teeth',
+                draw: () => {
+                  const A = [150, 115], B = [150 + 34 + 85 + 7, 115], Cc = [B[0] + 85 + 17 + 7, 115];
+                  return [...gearFig(A[0], A[1], 20, 'blue'), ...gearFig(B[0], B[1], 50, 'amber'), ...gearFig(Cc[0], Cc[1], 10, 'teal'),
+                    label(A[0], 40, '20 teeth: 1 turn', { size: 14, color: 'blue' }), label(B[0], 238, '50 teeth', { size: 14 }), label(Cc[0] + 32, 120, '10 teeth: ? turns', { size: 14, color: 'teal', anchor: 'start' })];
+                },
+              },
               prompt: r`Three gears in a row: 20 teeth, then 50 teeth, then 10 teeth. The first turns once. How many times does the last one turn?`,
+              hint: 'Count teeth: every tooth of the first gear that passes pushes one tooth of the middle gear, and the middle gear passes the same number of teeth to the last one.',
               answer: 2,
               wrong: [{ v: 5, why: r`The middle gear doesn't change the overall ratio: only the first and last tooth counts matter, $20 : 10$.` }, { v: 0.4, tol: 0.01, why: 'That’s the middle gear. Continue to the last one.' }],
               explain: r`First → middle: $\frac{20}{50} = 0.4$ turns. Middle → last: $0.4 \times \frac{50}{10} = 2$ turns. The middle **idler** gear cancels out of the ratio, but it does make the last gear turn the same way as the first.`,
@@ -505,7 +538,7 @@ Because of friction, the **actual** mechanical advantage (load ÷ effort) is a b
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Actual vs ideal',
-              prompt: 'For the real pulley system above (an 800 N load lifted with 250 N of effort), what is the actual mechanical advantage (load ÷ effort)?',
+              prompt: 'The real pulley system from earlier in this lesson lifted an 800 N load with 250 N of effort. What is its actual mechanical advantage (load ÷ effort)?',
               answer: 3.2,
               tol: 0.01,
               wrong: [{ v: 4, why: r`That's the ideal MA (8 m ÷ 2 m). The actual MA uses forces: $800 / 250$.` }],
@@ -535,6 +568,16 @@ $$\text{MA} = \frac{R}{r}$$`,
             {
               type: 'numeric',
               title: 'Winding a well bucket',
+              widget: {
+                kind: 'figure', h: 270, label: 'Well winch: handle radius 40 cm, axle radius 5 cm, bucket 160 N', maxWidth: 480,
+                draw: () => {
+                  const O = [220, 120], R = 100, r = 14, H = [O[0] + R * Math.cos(-0.6), O[1] + R * Math.sin(-0.6)];
+                  return [circle(O, R, { stroke: 'ink-3', width: 2, dash: '6 6' }), circle(O, r, { fill: 'amber', stroke: 'ink', width: 2.5 }),
+                    seg(O, H, { width: 5 }), dot(H[0], H[1], 'blue', 9), pointer(H[0] + 12, H[1] - 6, H[0] + 52, H[1] + 50, 'blue', 4), label(H[0] + 60, H[1] + 50, 'force = ?', { size: 15, anchor: 'start', color: 'blue' }),
+                    seg([O[0] + r, O[1]], [O[0] + r, 220], { width: 2 }), box(O[0] + r - 24, 220, 48, 40, 'teal', { soft: true, stroke: 'ink', rx: 6 }), label(O[0] + r + 34, 246, 'bucket: 160 N', { size: 14, anchor: 'start' }),
+                    label(O[0] - 18, O[1] - 20, 'axle 5 cm', { size: 13, anchor: 'end' }), label(O[0] - 92, O[1] + 92, 'handle 40 cm', { size: 13, anchor: 'end', color: 'ink-2' })];
+                },
+              },
               prompt: r`A well's winch has a handle of radius 40 cm turning an axle of radius 5 cm, which winds the rope. What force at the handle lifts a 160 N bucket (ignoring friction)?`,
               unit: 'N',
               answer: 20,

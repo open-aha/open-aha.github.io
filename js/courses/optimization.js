@@ -439,6 +439,7 @@ In 1947, George Dantzig invented the **simplex method**: start at one corner, th
               type: 'numeric',
               title: 'Too many corners',
               prompt: r`A problem with 10 variables and 20 constraints can have up to $\binom{20}{10}$ corners. How many is that?`,
+              hint: r`$\binom{20}{10}$ ("20 choose 10") counts the ways to choose 10 of the 20 constraints. A calculator's nCr key gives it: 20 nCr 10. By hand it is $\dfrac{20 \times 19 \times \dots \times 11}{10 \times 9 \times \dots \times 1}$.`,
               answer: 184756,
               wrong: [{ v: 200, why: r`$\binom{20}{10}$ is "20 choose 10", the number of ways to choose 10 constraints from 20.` }],
               explain: r`$\binom{20}{10} = 184{,}756$. Real problems with thousands of constraints have more corners than atoms in the universe, yet the simplex method typically visits only a few times as many corners as there are constraints.`,

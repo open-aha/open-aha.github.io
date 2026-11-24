@@ -535,6 +535,7 @@ So the sequence is just this matrix applied over and over. In the long run, the 
               type: 'numeric',
               title: 'Growing populations',
               prompt: r`A Leslie matrix for an animal population has largest eigenvalue 1.1, so in the long run the population grows by 10% a year. How long does it take to double, in years? (1 decimal place.)`,
+              hint: r`Doubling means $1.1^t = 2$. Take logs of both sides: $t = \dfrac{\ln 2}{\ln 1.1}$.`,
               unit: 'years',
               answer: Math.log(2) / Math.log(1.1),
               tol: 0.1,

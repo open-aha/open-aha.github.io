@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 
@@ -645,6 +646,15 @@ $$q = e^{R(q - 1)}$$`,
               type: 'numeric',
               kicker: 'Challenge',
               title: 'The friendship paradox',
+              widget: {
+                kind: 'figure', h: 230, label: 'A star network: one hub joined to four people', maxWidth: 460,
+                draw: () => {
+                  const H = [300, 115], L = [45, 135, 225, 315].map((a) => Dw.onCircle(H, 95, a));
+                  return [...L.map((P) => Dw.seg(H, P, { color: 'ink-3', width: 3 })), Dw.circle(H, 22, { fill: 'coral', stroke: 'coral' }), Dw.label(H[0], H[1] + 6, 'hub', { size: 14, halo: false }),
+                    ...L.map((P) => Dw.circle(P, 16, { fill: 'blue', stroke: 'blue' })), Dw.label(H[0] + 36, H[1] - 4, '4 friends', { size: 13, anchor: 'start', color: 'coral' }),
+                    ...L.map((P) => Dw.label(P[0] + (P[0] > H[0] ? 24 : -24), P[1] + 5, '1 friend', { size: 13, anchor: P[0] > H[0] ? 'start' : 'end', color: 'blue' }))];
+                },
+              },
               prompt: r`In a star-shaped network, one hub has 4 friends, and each of those 4 has only the hub as a friend. Pick a random **friend of a random person**: list each person's friends and average over all friendships. The 4 leaves' friend (the hub) has 4 friends, and the hub's 4 friends have 1 each. What's the average number of friends a "friend" has?`,
               answer: 2.5,
               tol: 0.001,

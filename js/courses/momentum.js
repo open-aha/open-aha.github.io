@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 const r = String.raw;
 const f2 = (v) => (Math.round(v * 100) / 100).toString();
 
@@ -313,6 +314,17 @@ Momentum is conserved. Kinetic energy is **not**: a sticky collision loses the m
               kicker: 'Challenge',
               title: 'Ballistic pendulum',
               body: r`A 0.01 kg bullet hits a 2 kg wooden block hanging on strings and sticks in it. The block (with the bullet inside) swings up 0.05 m. ($g = 9.8$ m/s²)`,
+              widget: {
+                kind: 'figure', h: 240, label: 'A bullet hitting a hanging block, which swings up 0.05 m', maxWidth: 480,
+                draw: () => {
+                  const top = 30, P = [330, top], L = 160, ang = 0.42, B0 = [330, top + L], B1 = [330 + L * Math.sin(ang), top + L * Math.cos(ang)];
+                  return [Dw.box(230, top - 14, 200, 14, 'ink-3', { rx: 2 }), Dw.seg([P[0] - 20, P[1]], [B0[0] - 20, B0[1] - 20], { color: 'ink-3', width: 1.5, dash: '4 5' }), Dw.seg([P[0] + 20, P[1]], [B0[0] + 20, B0[1] - 20], { color: 'ink-3', width: 1.5, dash: '4 5' }),
+                    Dw.box(B0[0] - 30, B0[1] - 20, 60, 40, 'amber', { soft: true, stroke: 'ink-3', rx: 4 }),
+                    Dw.seg([P[0] - 20, P[1]], [B1[0] - 20, B1[1] - 20], { width: 2 }), Dw.seg([P[0] + 20, P[1]], [B1[0] + 20, B1[1] - 20], { width: 2 }), Dw.box(B1[0] - 30, B1[1] - 20, 60, 40, 'amber', { soft: true, stroke: 'ink', rx: 4 }),
+                    Dw.box(100, B0[1] - 4, 26, 8, 'ink', { rx: 3 }), Dw.pointer(132, B0[1], 200, B0[1], 'coral', 3), Dw.label(110, B0[1] - 16, 'bullet 0.01 kg: speed ?', { size: 13, anchor: 'start', color: 'coral' }),
+                    Dw.label(B0[0], B0[1] + 38, 'block 2 kg', { size: 13 }), Dw.seg([B1[0] + 44, B1[1] + 20], [B1[0] + 44, B0[1] + 20], { width: 1.5 }), Dw.label(B1[0] + 52, (B1[1] + B0[1]) / 2 + 24, 'rises 0.05 m', { size: 13, anchor: 'start' })];
+                },
+              },
               prompt: 'How fast was the bullet going?',
               unit: 'm/s',
               answer: 201 * Math.sqrt(2 * 9.8 * 0.05),

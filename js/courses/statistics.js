@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 // live readouts keep a fixed number of decimals, so they never change length (DESIGN.md, Live numbers)
@@ -303,7 +304,19 @@ Drag the dots and watch $\sigma$.`,
               type: 'numeric',
               kicker: 'Challenge',
               title: 'A lopsided range',
+              widget: {
+                kind: 'figure', h: 248, label: 'Normal curve of heights, with 156 cm and 177 cm marked', maxWidth: 500,
+                draw: () => {
+                  const X = (h) => 300 + (h - 170) * 16, Y = (h) => 190 - 150 * Math.exp(-0.5 * ((h - 170) / 7) ** 2);
+                  const pts = [...Array(121)].map((_, i) => { const h = 140 + i / 2; return [X(h), Y(h)]; }), band = pts.filter(([x]) => x >= X(156) && x <= X(177));
+                  return [Dw.poly([[X(156), 190], ...band, [X(177), 190]], { fill: 'teal', stroke: null }), Dw.curve(pts, { color: 'ink', width: 2.5 }), Dw.seg([60, 190], [540, 190], { width: 2 }),
+                    ...[156, 163, 170, 177, 184].map((h) => [Dw.seg([X(h), 190], [X(h), 196], { width: 2 }), Dw.label(X(h), 214, String(h), { size: 12, color: [156, 177].includes(h) ? 'teal' : 'ink-2' })]).flat(),
+                    Dw.label(X(156), 232, 'μ − 2σ', { size: 12, color: 'ink-2', weight: 600 }), Dw.label(X(170), 232, 'μ', { size: 12, color: 'ink-2', weight: 600 }), Dw.label(X(177), 232, 'μ + σ', { size: 12, color: 'ink-2', weight: 600 }),
+                    Dw.label(X(168), 150, '?', { size: 20, color: 'teal' })];
+                },
+              },
               prompt: 'Back to adult heights (mean 170 cm, σ = 7 cm). About what percentage of adults are between 156 cm and 177 cm?',
+              hint: 'Split the range at the mean. From μ − 2σ up to μ is half of the 95%; from μ up to μ + σ is half of the 68%.',
               unit: '%',
               answer: 81.5,
               tol: 0.6,

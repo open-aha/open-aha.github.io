@@ -121,6 +121,7 @@ The first three are **polymers** made by **condensation**: each link joins two p
               kicker: 'Challenge',
               title: 'So many proteins',
               prompt: r`With 20 kinds of amino acid, how many different sequences of length 100 are possible? Give the answer as a power of ten, $10^x$: what is $x$, to the nearest whole number?`,
+              hint: r`Write 20 as a power of ten: $20 = 10^{\log_{10} 20} \approx 10^{1.30}$. Then $20^{100} = (10^{1.30})^{100}$.`,
               answer: 130,
               tol: 0.6,
               wrong: [{ v: 2000, why: 'Not 20 × 100: each position has 20 choices independently, so it’s 20 to the power 100.' }],

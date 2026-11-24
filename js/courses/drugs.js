@@ -277,6 +277,12 @@ and the binding free energy is $\Delta G = RT\ln K_d$ (with $K_d$ in mol/L).`,
             {
               type: 'mcq',
               title: 'Most potent',
+              widget: {
+                kind: 'graph', xmin: -1, xmax: 3, ymin: 0, ymax: 110, height: 300, grid: false,
+                axes: { xticks: 1, yticks: 25, xlabel: 'dose (mg)', ylabel: 'effect (%)', yAt: 0, xAt: -1, xfmt: (v) => sig(10 ** v, 1, true) },
+                curves: [{ f: (x) => hill(10 ** x, 1), color: 'blue' }, { f: (x) => hill(10 ** x, 30), color: 'coral' }, { f: (x) => hill(10 ** x, 3, 1, 55), color: 'teal' }],
+                extra: ({ plot, s }) => [s('text', { x: plot.X(-0.6), y: plot.Y(85), class: 'lbl halo-text', style: `fill:var(--blue);${FS(13)}`, text: 'A' }), s('text', { x: plot.X(2.4), y: plot.Y(75), class: 'lbl halo-text', style: `fill:var(--coral);${FS(13)}`, text: 'B' }), s('text', { x: plot.X(2.4), y: plot.Y(45), class: 'lbl halo-text', style: `fill:var(--teal);${FS(13)}`, text: 'C' })],
+              },
               prompt: 'Which drug in the chart is the most potent?',
               choices: [
                 { t: 'A', ok: true },
@@ -557,6 +563,7 @@ where $K_i$ is the inhibitor's dissociation constant. Statins (cholesterol), ACE
             {
               type: 'numeric',
               title: 'Multiply the odds',
+              widget: bars([['phase I\n→ II', 52, 'blue'], ['phase II\n→ III', 29, 'violet'], ['phase III\n→ filing', 58, 'teal'], ['filing\n→ approval', 91, 'green']], { ymax: 100, yticks: 25, ylabel: 'chance of passing (%)', height: 280, unit: '%', labelSize: 12 }),
               prompt: r`Using the chart, what is the chance that a drug entering phase I is eventually approved? (Percentage, one decimal place.)`,
               unit: '%',
               answer: 8,

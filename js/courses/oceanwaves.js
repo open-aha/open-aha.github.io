@@ -89,6 +89,7 @@ The circles shrink rapidly with depth: about half a wavelength down, the motion 
               type: 'numeric',
               title: 'Riding out a storm',
               prompt: r`Under deep-water waves, the orbits shrink by a factor $e^{-2\pi z/\lambda}$ at depth $z$. A submarine wants the motion from 100 m storm waves to be just **1%** of its surface value. How deep must it go, in metres? (Nearest metre.)`,
+              hint: r`Solve $e^{-2\pi z/\lambda} = 0.01$ by taking the natural log of both sides: $\frac{2\pi z}{\lambda} = \ln 100$.`,
               unit: 'm',
               answer: (100 * Math.log(100)) / (2 * Math.PI),
               tol: 0.6,

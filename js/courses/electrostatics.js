@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 const r = String.raw;
 const K = 8.99e9;
 
@@ -439,7 +440,17 @@ Capacitors power camera flashes, smooth power supplies, and store each bit in so
             {
               type: 'numeric',
               title: 'Between opposites',
+              widget: {
+                kind: 'figure', h: 200, label: 'Charges of +2 µC and −2 µC, 2 m apart, with the midpoint marked', maxWidth: 480,
+                draw: () => {
+                  const A = [140, 100], B = [460, 100], M = [300, 100];
+                  return [Dw.seg(A, B, { color: 'ink-3', width: 1.5, dash: '5 5' }), Dw.circle(A, 20, { fill: 'coral', stroke: 'coral' }), Dw.label(A[0], A[1] + 7, '+2 µC', { size: 13, halo: false }),
+                    Dw.circle(B, 20, { fill: 'blue', stroke: 'blue' }), Dw.label(B[0], B[1] + 7, '−2 µC', { size: 13, halo: false }), ...Dw.point(M, 'midpoint: field = ?', { dy: -18 }),
+                    Dw.seg([A[0], 150], [M[0], 150], { width: 1.5 }), Dw.label((A[0] + M[0]) / 2, 172, '1 m', { size: 14 }), Dw.seg([M[0], 150], [B[0], 150], { width: 1.5 }), Dw.label((M[0] + B[0]) / 2, 172, '1 m', { size: 14 })];
+                },
+              },
               prompt: r`Charges of $+2\ \mu$C and $-2\ \mu$C sit 2 m apart. Each produces a field of $\frac{kQ}{r^2} = \frac{8.99 \times 10^9 \times 2 \times 10^{-6}}{1^2}$ at the midpoint. What's the total field strength there, in kN/C? (1 decimal place.)`,
+              hint: 'A positive test charge at the midpoint is pushed away from the + charge and pulled towards the − charge: both point the same way, so the two fields add.',
               unit: 'kN/C',
               answer: (2 * K * 2e-6) / 1000,
               tol: 0.06,
@@ -491,6 +502,15 @@ Microwave ovens use this: their rapidly flipping field twists water molecules ba
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Beyond the pair',
+              widget: {
+                kind: 'figure', h: 170, label: 'A +4 charge at x = 0 and a −1 charge at x = 3, with the search region beyond x = 3', maxWidth: 500,
+                draw: () => {
+                  const X = (x) => 80 + x * 60, y = 90;
+                  return [Dw.seg([40, y], [570, y], { width: 2 }), ...[0, 1, 2, 3, 4, 5, 6, 7].map((x) => Dw.label(X(x), y + 40, String(x), { size: 13, color: 'ink-2' })),
+                    Dw.circle([X(0), y], 18, { fill: 'coral', stroke: 'coral' }), Dw.label(X(0), y + 6, '+4', { size: 13, halo: false }), Dw.circle([X(3), y], 14, { fill: 'blue', stroke: 'blue' }), Dw.label(X(3), y + 5, '−1', { size: 12, halo: false }),
+                    Dw.box(X(3) + 20, y - 40, X(7.5) - X(3) - 20, 26, 'amber', { soft: true, rx: 6 }), Dw.label((X(3) + X(7.5)) / 2 + 10, y - 22, 'zero field somewhere here?', { size: 13 }), Dw.label(560, y + 28, 'x', { size: 14, italic: true })];
+                },
+              },
               prompt: r`A charge of $+4$ is at $x = 0$ and $-1$ at $x = 3$. At what position $x > 3$ is the total field zero?`,
               answer: 6,
               wrong: [{ v: 1, why: 'That’s for two positive charges. With opposite charges the zero point is outside, beyond the smaller charge.' }, { v: 4.5, why: r`Solve $\frac{4}{x^2} = \frac{1}{(x - 3)^2}$: $2(x - 3) = x$.` }],

@@ -1,4 +1,21 @@
 import { fix } from '../lib/svg.js';
+import { label, box, seg, dot, pointer, poly, ground, circle, angle, curve } from '../lib/draw.js';
+
+// a person on bathroom scales inside a lift; N and a in newtons and m/s² (a > 0 is up)
+const liftFig = ({ N, a, note }) => {
+  const cx = 230, foot = 230, els = [
+    box(130, 30, 200, 230, 'surface-2', { rx: 6, stroke: 'ink-3' }), seg([230, 0], [230, 30], { width: 3 }),
+    box(195, foot, 70, 12, 'ink-3', { rx: 3 }), label(230, 280, 'scale', { size: 13, color: 'ink-2' }),
+    circle([cx, 82], 17, { fill: 'amber', stroke: 'ink', width: 2.5 }), box(cx - 20, 101, 40, 70, 'amber', { soft: true, stroke: 'ink', rx: 10 }),
+    seg([cx - 10, 171], [cx - 12, foot], { width: 6 }), seg([cx + 10, 171], [cx + 12, foot], { width: 6 }),
+    pointer(cx - 46, 150, cx - 46, 150 + 98, 'violet', 4), label(cx - 56, 214, 'weight mg', { size: 14, anchor: 'end', color: 'violet' }),
+  ];
+  if (N) els.push(pointer(cx + 46, 214, cx + 46, 214 - N / 5, 'teal', 4), label(cx + 56, 214 - N / 10 + 5, `N = ${N} N`, { size: 14, anchor: 'start', color: 'teal' }));
+  if (a) els.push(pointer(400, a > 0 ? 190 : 110, 400, a > 0 ? 110 : 190, 'amber', 5), label(412, 155, `a = ${Math.abs(a)} m/s² ${a > 0 ? 'up' : 'down'}`, { size: 14, anchor: 'start' }));
+  else els.push(label(412, 155, 'not accelerating', { size: 14, anchor: 'start', color: 'ink-2' }));
+  if (note) els.push(label(300, 24, note, { size: 15 }));
+  return els;
+};
 
 const r = String.raw;
 const G = 9.8;
@@ -417,9 +434,26 @@ For a box resting on the floor there are two forces: its {violet:weight} pulling
               explain: r`You accelerate upward, so the net force on you points up. The scale's push must be bigger than gravity's pull: $N - mg = ma$, so $N = m(g + a)$. You feel heavier.`,
             },
             {
+              type: 'explain',
+              title: 'Weighing yourself in a lift',
+              body: r`Why does the scale read more when the lift speeds up? Use Newton's second law on **you**. Click **Next step**.`,
+              widget: {
+                kind: 'walk', label: 'Forces on a person in a lift',
+                draw: ({ k }) => liftFig([{}, { N: 490 }, { N: 490, a: 1 }, { N: 540, a: 1 }, { N: 440, a: -1 }][k]),
+                steps: [
+                  r`A 50 kg person stands on a scale in a lift. Two forces act on them: their **weight** $mg$ pulling down, and the scale's **push** $N$ upwards. The scale's reading is $N$.`,
+                  r`**Lift still**, or moving at a steady speed: no acceleration, so the forces balance. $N = mg = 50 \times 9.8 = 490$ N.`,
+                  r`**Lift speeding up, going up**, at $a = 1$ m/s². The person speeds up too, so the net force on them must point **up**: $N$ has to beat the weight. Newton's second law: $N - mg = ma$.`,
+                  r`Move $mg$ to the other side: $N = mg + ma = m(g + a) = 50 \times (9.8 + 1) = 540$ N. The scale reads **more**, and you feel heavier.`,
+                  r`**Speeding up going down** at 1 m/s²: now the net force points down, $mg - N = ma$, so $N = m(g - a) = 50 \times 8.8 = 440$ N. You feel lighter.`,
+                ],
+              },
+            },
+            {
               type: 'numeric',
               title: 'How much heavier?',
               prompt: 'A 60 kg person is in an elevator accelerating upward at 2 m/s². What does the scale read?',
+              hint: r`Like the walk-through: $N = m(g + a)$.`,
               unit: 'N',
               answer: 708,
               tol: 0.5,
@@ -874,7 +908,15 @@ In an **Atwood machine**, two masses hang from either end of a string over a pul
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Pushing two boxes',
+              widget: {
+                kind: 'figure', h: 190, label: 'A 30 N push on a 2 kg box that pushes a 4 kg box', maxWidth: 520,
+                draw: () => [...ground(40, 560, 150), pointer(70, 115, 170, 115, 'coral', 5), label(120, 100, '30 N', { size: 16, color: 'coral' }),
+                  box(178, 80, 80, 70, 'blue', { soft: true, stroke: 'ink' }), label(218, 122, '2 kg', { size: 16, halo: false }),
+                  box(258, 50, 130, 100, 'teal', { soft: true, stroke: 'ink' }), label(323, 107, '4 kg', { size: 16, halo: false }),
+                  label(258, 36, 'push between the boxes = ?', { size: 14 })],
+              },
               prompt: r`You push a 2 kg box with 30 N, and it pushes a 4 kg box in front of it across a frictionless floor. What force does the 2 kg box exert on the 4 kg box?`,
+              hint: 'Both boxes move together. Find their shared acceleration from the whole 6 kg, then ask what force the 4 kg box alone needs.',
               unit: 'N',
               answer: 20,
               wrong: [{ v: 30, why: 'Some of your 30 N goes into accelerating the 2 kg box itself.' }, { v: 10, why: 'That’s the net force on the 2 kg box. The 4 kg box needs 4 × 5 = 20 N.' }],
@@ -958,7 +1000,19 @@ An object is in **equilibrium** when all its forces add to zero: it stays at res
               type: 'numeric',
               kicker: 'Challenge',
               title: 'A traffic light',
+              widget: {
+                kind: 'figure', h: 220, label: 'A traffic light hanging from the middle of a cable, each half at 10° to the horizontal',
+                draw: () => {
+                  const L = [50, 60], R = [550, 60], M = [300, 60 + 250 * Math.tan((10 * Math.PI) / 180)];
+                  return [box(36, 40, 14, 170, 'ink-3', { rx: 2 }), box(550, 40, 14, 170, 'ink-3', { rx: 2 }), seg(L, M, { width: 3 }), seg(M, R, { width: 3 }),
+                    seg([M[0] - 150, M[1]], [M[0] + 150, M[1]], { color: 'ink-3', width: 1.5, dash: '5 5' }),
+                    ...angle(M, [M[0] - 150, M[1]], L, { r: 70, text: '10°', color: 'amber', lr: 92 }), ...angle(M, [M[0] + 150, M[1]], R, { r: 70, text: '10°', color: 'amber', lr: 92 }),
+                    box(M[0] - 16, M[1] + 4, 32, 70, 'night', { rx: 6 }), dot(M[0], M[1] + 20, 'coral', 8), dot(M[0], M[1] + 39, 'amber', 8), dot(M[0], M[1] + 58, 'teal', 8),
+                    pointer(M[0] + 40, M[1] + 30, M[0] + 40, M[1] + 100, 'violet', 4), label(M[0] + 50, M[1] + 80, '300 N', { size: 15, anchor: 'start', color: 'violet' })];
+                },
+              },
               prompt: r`A 300 N traffic light hangs from the middle of a cable, each half making $10°$ with the horizontal. What's the tension in the cable? (Nearest newton.)`,
+              hint: r`Each half of the cable pulls up with $T \sin 10°$. Together they hold the light: $2T\sin 10° = 300$.`,
               unit: 'N',
               answer: Math.round(300 / (2 * Math.sin(rad(10)))),
               tol: 2,

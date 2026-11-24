@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const A = [1, 3], B = [7, 2];
@@ -197,6 +198,15 @@ with equality only when $a = b$ (the chord passes through the centre). Algebraic
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Fencing by a river',
+              widget: {
+                kind: 'figure', h: 220, label: 'A rectangle fenced on three sides along a river', maxWidth: 480,
+                draw: () => {
+                  const wave = [...Array(49)].map((_, i) => [60 + i * 10, 34 + 5 * Math.sin(i * 0.9)]);
+                  return [Dw.box(60, 26, 480, 22, 'blue', { soft: true, rx: 0 }), Dw.curve(wave, { color: 'blue', width: 2 }), Dw.label(300, 18, 'river (no fence)', { size: 13, color: 'blue' }),
+                    Dw.box(150, 48, 300, 120, 'teal', { soft: true, rx: 0 }), Dw.seg([150, 48], [150, 168], { color: 'amber', width: 5 }), Dw.seg([150, 168], [450, 168], { color: 'amber', width: 5 }), Dw.seg([450, 168], [450, 48], { color: 'amber', width: 5 }),
+                    Dw.label(138, 114, 'y', { size: 18, anchor: 'end', italic: true }), Dw.label(462, 114, 'y', { size: 18, anchor: 'start', italic: true }), Dw.label(300, 196, 'x', { size: 18, italic: true }), Dw.label(300, 112, 'fence: x + 2y = 100', { size: 14, color: 'ink-2' })];
+                },
+              },
               prompt: r`A farmer has 100 m of fence to enclose a rectangle along a straight river (no fence needed on the river side). What's the largest possible area?`,
               unit: 'm²',
               answer: 1250,
@@ -365,6 +375,15 @@ A detour through $Q$ is never shorter than going straight. Equality happens only
             {
               type: 'numeric',
               title: 'Via the shore',
+              widget: {
+                kind: 'figure', h: 260, label: 'Walking from (0, 1) to the shore and on to (4, 2), with the reflection (4, −2)', maxWidth: 460,
+                draw: () => {
+                  const X = (x) => 120 + x * 80, Y = (y) => 130 - y * 45, A = [X(0), Y(1)], B = [X(4), Y(2)], Bp = [X(4), Y(-2)], Pp = [X(4 / 3), Y(0)];
+                  return [Dw.box(60, Y(0), 480, 130 - Y(0) + 120, 'blue', { soft: true, rx: 0 }), Dw.seg([60, Y(0)], [540, Y(0)], { color: 'blue', width: 3 }), Dw.label(530, Y(0) + 22, 'shore (x-axis)', { size: 13, anchor: 'end', color: 'blue' }),
+                    Dw.seg(A, Pp, { color: 'coral', width: 3 }), Dw.seg(Pp, B, { color: 'coral', width: 3 }), Dw.seg(Pp, Bp, { color: 'coral', width: 2.5, dash: '7 5' }), Dw.seg(B, Bp, { color: 'ink-3', width: 1.5, dash: '3 5' }),
+                    ...Dw.point(A, '(0, 1)', { dx: -10, dy: -10, anchor: 'end' }), ...Dw.point(B, '(4, 2)', { dx: 12, dy: 5, anchor: 'start' }), ...Dw.point(Bp, '(4, −2)', { dx: 12, dy: 5, anchor: 'start', color: 'ink-2' })];
+                },
+              },
               prompt: r`You walk from $(0, 1)$ to the shore (the $x$-axis) and then to $(4, 2)$. Reflect the second point in the shore to $(4, -2)$: the shortest total route is the straight-line distance to the reflection. How long is it?`,
               answer: 5,
               explain: r`The distance from $(0, 1)$ to $(4, -2)$ is $\sqrt{4^2 + 3^2} = 5$. Any other route to the shore is longer, by the triangle inequality.`,

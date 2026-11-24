@@ -278,6 +278,7 @@ Bigger molecules have bigger, floppier electron clouds and more surface to touch
             {
               type: 'numeric',
               title: 'Read the trend',
+              widget: bars([['CH₄', -162, 'teal'], ['C₂H₆', -89, 'teal'], ['C₃H₈', -42, 'teal'], ['C₄H₁₀', -0.5, 'teal'], ['C₅H₁₂', 36, 'teal'], ['C₆H₁₄', 69, 'teal'], ['C₇H₁₆', 98, 'teal'], ['C₈H₁₈', 126, 'teal']], { ymin: -180, ymax: 150, yticks: 60, ylabel: 'boiling point (°C)', height: 320, labelSize: 12 }),
               prompt: r`From the chart, roughly how much does the boiling point rise for each extra $\mathrm{CH_2}$ between pentane and octane? (°C per carbon)`,
               unit: '°C',
               answer: 30,

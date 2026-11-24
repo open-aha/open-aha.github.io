@@ -76,6 +76,7 @@ The **p-value** is the probability, assuming $H_0$, of a result **at least as ex
               type: 'numeric',
               title: 'Compute a p-value',
               prompt: r`For a fair coin, what is the probability of getting **9 or more** heads in 10 flips? (3 decimal places.)`,
+              hint: r`Count the outcomes: exactly 9 heads can happen in 10 ways, and 10 heads in 1 way, out of $2^{10} = 1024$ equally likely results.`,
               lhs: r`$p =$`,
               answer: 11 / 1024,
               tol: 0.0006,

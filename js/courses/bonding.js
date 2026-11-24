@@ -429,6 +429,7 @@ In the builder, tap a bond to cycle it from single to double to triple. Or tap o
             {
               type: 'numeric',
               title: 'Twice as strong?',
+              widget: bars([['C–C\n154 pm', 348, 'blue'], ['C=C\n134 pm', 614, 'violet'], ['C≡C\n120 pm', 839, 'coral']], { ymax: 1000, yticks: 250, ylabel: 'bond energy (kJ/mol)', height: 280, labelSize: 14 }),
               prompt: r`Using the chart, how many times stronger is a C=C double bond than a C–C single bond? (Two decimal places.)`,
               answer: 1.76,
               tol: 0.02,

@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const D = Math.PI / 180;
@@ -505,6 +506,16 @@ In it, a beautifully simple rule holds with no exceptions: **any two distinct li
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Lamp shadow',
+              widget: {
+                kind: 'figure', h: 260, label: 'A child 2 m from a 6 m street lamp, with the shadow behind', maxWidth: 480,
+                draw: () => {
+                  const g = 230, L = [110, g - 200], kid = 270, head = [kid, g - 60], tip = [kid + 68.6, g];
+                  return [...Dw.ground(40, 560, g), Dw.seg([110, g], L, { width: 5 }), Dw.seg(L, [130, L[1]], { width: 5 }), Dw.circle([136, L[1] + 6], 9, { fill: 'amber', stroke: 'amber', soft: false }),
+                    Dw.poly([[136, L[1] + 6], head, tip], { fill: 'amber', stroke: null }), Dw.seg([136, L[1] + 6], tip, { color: 'amber', width: 2, dash: '6 5' }),
+                    Dw.seg([kid, g], head, { color: 'blue', width: 7 }), Dw.circle([kid, head[1] - 10], 10, { fill: 'blue', stroke: 'blue', soft: false }), Dw.seg([kid, g - 2], tip, { color: 'ink', width: 6 }),
+                    Dw.label(96, 130, '6 m', { size: 14, anchor: 'end' }), Dw.label(kid - 14, g - 28, '1.5 m', { size: 13, anchor: 'end' }), Dw.label((110 + kid) / 2, g + 24, '2 m', { size: 14 }), Dw.label((kid + tip[0]) / 2 + 10, g + 24, 'shadow s = ?', { size: 14, anchor: 'start' })];
+                },
+              },
               prompt: r`A 1.5 m child stands 2 m from a street lamp 6 m tall. How long is the child's shadow? (Similar triangles: $\frac{s}{1.5} = \frac{s + 2}{6}$.)`,
               unit: 'm',
               answer: 2 / 3,
@@ -561,6 +572,7 @@ Street artists use the same trick for 3D pavement drawings, and roads use it for
               type: 'numeric',
               title: 'A driver’s view',
               prompt: r`A driver's eyes are 1.2 m above the road, reading markings 10 m ahead. The viewing angle satisfies $\tan\theta = \frac{1.2}{10}$. By what factor ($\frac{1}{\sin\theta}$) should the markings be stretched? (2 decimal places.)`,
+              hint: r`First find $\theta$ with the inverse tangent ($\tan^{-1} 0.12$ on a calculator), then work out $\frac{1}{\sin\theta}$.`,
               unit: '×',
               answer: 1 / Math.sin(Math.atan(1.2 / 10)),
               tol: 0.02,

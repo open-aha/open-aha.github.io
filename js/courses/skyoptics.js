@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 const r = String.raw;
 const DEG = 180 / Math.PI;
 // angle from the antisolar point for a ray with impact parameter b (0–1) through a drop of index n, after one internal reflection
@@ -120,7 +121,20 @@ To see a rainbow, the Sun must be behind you. Angles are measured from the **ant
             {
               type: 'numeric',
               title: 'How high is the arc?',
+              widget: {
+                kind: 'figure', h: 260, label: 'The rainbow circle of radius 42° around the point opposite the Sun, which is 20° below the horizon', maxWidth: 500,
+                draw: () => {
+                  const k = 3.6, H = 180, O = [300, H + 20 * k], R = 42 * k, top = [300, O[1] - R];
+                  const arc = [...Array(61)].map((_, i) => Dw.onCircle(O, R, 30 + i * 2)).filter(([, y]) => y <= H);
+                  return [Dw.box(40, H, 520, 80, 'teal', { soft: true, rx: 0 }), Dw.seg([40, H], [560, H], { width: 2.5 }), Dw.label(552, H + 22, 'horizon', { size: 13, anchor: 'end', color: 'ink-2' }),
+                    Dw.curve([...Array(91)].map((_, i) => Dw.onCircle(O, R, i * 4)), { color: 'ink-3', width: 1.5, dash: '5 6' }), Dw.curve(arc, { color: 'violet', width: 6 }),
+                    ...Dw.point(O, 'point opposite the Sun', { dx: 10, dy: 5, anchor: 'start' }), Dw.seg(O, [300, H], { color: 'coral', width: 2.5 }), Dw.label(290, H + 40, '20°', { size: 14, anchor: 'end', color: 'coral' }),
+                    Dw.seg(O, top, { color: 'violet', width: 1.5, dash: '4 4' }), Dw.label(310, (H + top[1]) / 2, 'top of the bow: ?', { size: 14, anchor: 'start', color: 'violet' }),
+                    Dw.label(420, 70, '42° from the centre', { size: 13, color: 'ink-2' })];
+                },
+              },
               prompt: r`The rainbow is a circle of radius $42°$ centred on the point directly opposite the Sun. If the Sun is $20°$ above the horizon, how high above the horizon is the top of the bow?`,
+              hint: 'The bow is a circle of radius 42° around the point opposite the Sun. That centre is 20° below the horizon, so the top of the bow is 42° above the centre.',
               unit: '°',
               answer: 22,
               explain: r`The antisolar point is $20°$ **below** the horizon, so the top of the bow is $42° - 20° = 22°$ up. As the Sun climbs, the bow sinks, vanishing when the Sun passes $42°$.`,

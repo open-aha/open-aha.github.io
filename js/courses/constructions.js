@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 const r = String.raw;
 const D = Math.PI / 180;
 const arcPath = (plot, cx, cy, rad, a0, a1) => {
@@ -92,7 +93,17 @@ New points appear only where lines and circles cross. Everything in this course 
             {
               type: 'numeric',
               title: 'How tall is it?',
-              prompt: r`In the construction, $AB = 4$. How high above $AB$ is the point $C$? (2 decimal places.)`,
+              widget: {
+                kind: 'figure', h: 270, label: 'Equilateral triangle ABC built on AB = 4 with two circles', maxWidth: 460,
+                draw: () => {
+                  const k = 40, A = [300 - 2 * k, 200], B = [300 + 2 * k, 200], Cc = [300, 200 - 2 * Math.sqrt(3) * k];
+                  return [Dw.circle(A, 4 * k, { stroke: 'ink-3', width: 1.5, dash: '5 6' }), Dw.circle(B, 4 * k, { stroke: 'ink-3', width: 1.5, dash: '5 6' }), Dw.poly([A, B, Cc], { fill: 'blue' }),
+                    Dw.seg(Cc, [300, 200], { color: 'coral', width: 2.5, dash: '7 5' }), Dw.rightAngle([300, 200], Cc, B, 11), Dw.label(310, 160, 'height ?', { size: 14, anchor: 'start', color: 'coral' }),
+                    ...Dw.point(A, 'A', { dx: -10, dy: 20 }), ...Dw.point(B, 'B', { dx: 10, dy: 20 }), ...Dw.point(Cc, 'C', { dy: -12 }), Dw.sideLabel(A, B, '4', { off: -20, size: 16, color: 'ink' })];
+                },
+              },
+              prompt: r`In Euclid's construction (the equilateral triangle on $AB$, drawn above), $AB = 4$. How high above $AB$ is the point $C$? (2 decimal places.)`,
+              hint: r`The height splits the triangle into two right triangles with hypotenuse 4 and base 2. Use Pythagoras.`,
               answer: 2 * Math.sqrt(3),
               tol: 0.01,
               wrong: [{ v: 4, why: 'That’s the side length. The height is shorter: use Pythagoras on half the triangle.' }, { v: 2, why: r`That's half the base. Height $= \sqrt{4^2 - 2^2}$.` }],
@@ -112,6 +123,15 @@ New points appear only where lines and circles cross. Everything in this course 
             {
               type: 'numeric',
               title: 'Where the circles cross',
+              widget: {
+                kind: 'figure', h: 260, label: 'Two circles of radius 3 with centres 2 apart', maxWidth: 420,
+                draw: () => {
+                  const k = 36, A = [300 - k, 130], B = [300 + k, 130], h = Math.sqrt(8) * k, X = [300, 130 - h], Y = [300, 130 + h];
+                  return [Dw.circle(A, 3 * k, { stroke: 'blue', width: 2.5 }), Dw.circle(B, 3 * k, { stroke: 'coral', width: 2.5 }), Dw.seg(A, B, { width: 2 }), Dw.seg(X, Y, { color: 'teal', width: 3, dash: '7 5' }),
+                    Dw.seg(A, X, { color: 'blue', width: 2 }), Dw.sideLabel(A, X, '3', { off: 14, size: 15, color: 'blue' }), Dw.label(300, 118, '2', { size: 15 }),
+                    ...Dw.point(A, '', {}), ...Dw.point(B, '', {}), ...Dw.point(X, '', {}), ...Dw.point(Y, '', {}), Dw.label(312, 200, '?', { size: 18, anchor: 'start', color: 'teal' })];
+                },
+              },
               prompt: r`Now open the compass wider: two circles of radius 3 have centres 2 apart. How far apart are their two crossing points? (2 decimal places.)`,
               answer: 2 * Math.sqrt(8),
               tol: 0.01,
@@ -415,6 +435,15 @@ From a point $P$ **outside** the circle it's trickier: where does the tangent to
             {
               type: 'numeric',
               title: 'Angle between tangents',
+              widget: {
+                kind: 'figure', h: 250, label: 'Two tangents from a point 10 cm from the centre of a 5 cm circle', maxWidth: 480,
+                draw: () => {
+                  const k = 17, O = [190, 125], R = 5 * k, Pp = [O[0] + 10 * k, 125], a = Math.acos(R / (Pp[0] - O[0])) * 180 / Math.PI, T1 = Dw.onCircle(O, R, a), T2 = Dw.onCircle(O, R, -a);
+                  return [Dw.circle(O, R, { fill: 'blue' }), Dw.seg(Pp, T1, { color: 'teal' }), Dw.seg(Pp, T2, { color: 'teal' }), Dw.seg(O, Pp, { dash: '7 5', width: 2 }), Dw.seg(O, T1, { width: 2 }),
+                    Dw.rightAngle(T1, O, Pp, 10), ...Dw.angle(Pp, T1, T2, { r: 60, text: '?', color: 'coral', lr: 80, size: 17 }), Dw.sideLabel(O, T1, '5', { off: 14, size: 14, color: 'ink' }),
+                    Dw.label((O[0] + Pp[0]) / 2 - 10, 148, '10', { size: 15 }), ...Dw.point(O, '', {})];
+                },
+              },
               prompt: r`From a point 10 cm from the centre of a circle of radius 5 cm, two tangents are drawn. What angle do they make with each other?`,
               unit: '°',
               answer: 60,
@@ -775,7 +804,15 @@ Lay lengths $a$ and $b$ end to end and draw a semicircle on the whole as diamete
             {
               type: 'numeric',
               title: 'Build a root',
-              prompt: r`In the construction above, $a = 4$ and $b = 9$. How tall is the violet segment?`,
+              widget: {
+                kind: 'figure', h: 230, label: 'Semicircle on a segment split into a = 4 and b = 9, with a perpendicular at the split', maxWidth: 460,
+                draw: () => {
+                  const k = 30, L = 300 - 6.5 * k, M = L + 4 * k, Rr = L + 13 * k, O = [(L + Rr) / 2, 200], R = 6.5 * k, top = [M, 200 - 6 * k];
+                  return [Dw.curve([...Array(41)].map((_, i) => Dw.onCircle(O, R, (i / 40) * 180)), { width: 2.5 }), Dw.seg([L, 200], [Rr, 200]), Dw.seg([M, 200], top, { color: 'violet', width: 4 }), Dw.rightAngle([M, 200], top, [Rr, 200], 11),
+                    Dw.label((L + M) / 2, 222, 'a = 4', { size: 15 }), Dw.label((M + Rr) / 2, 222, 'b = 9', { size: 15 }), Dw.label(M - 10, 120, '?', { size: 18, anchor: 'end', color: 'violet' })];
+                },
+              },
+              prompt: r`In the construction from the last slide (a semicircle on a segment of length $a + b$, with a perpendicular at the point where $a$ and $b$ meet), $a = 4$ and $b = 9$. How tall is the violet segment?`,
               answer: 6,
               wrong: [{ v: 6.5, why: 'That’s the radius of the semicircle. The height at the join is √(ab).' }, { v: 36, why: 'That’s ab. The height is its square root.' }],
               explain: r`$\sqrt{4 \times 9} = \sqrt{36} = 6$. The construction computes geometric means.`,

@@ -636,6 +636,7 @@ More turns on the secondary coil steps the voltage **up**. Fewer steps it **down
               kicker: 'Challenge',
               title: 'Power is conserved',
               prompt: 'An ideal transformer steps 11,000 V up to 400,000 V for a power line. If the primary current is 3,600 A, what is the secondary current?',
+              hint: r`An ideal transformer loses no power: $V_p I_p = V_s I_s$. More voltage means less current.`,
               unit: 'A',
               answer: (11000 * 3600) / 400000,
               tol: 0.5,

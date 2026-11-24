@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import { label, box, seg, dot, pointer, poly, ground, curve } from '../lib/draw.js';
 
 const r = String.raw;
 const G = 9.8;
@@ -127,6 +128,17 @@ Distance asks "how far did you travel?" Displacement asks "how far are you from 
               kicker: 'Challenge',
               title: 'The elevator',
               body: r`An elevator goes from floor 2 up to floor 9, then down to floor 4. Each floor is 3 m tall.`,
+              widget: {
+                kind: 'figure', h: 290, label: 'Elevator shaft: up from floor 2 to 9, then down to 4', maxWidth: 420,
+                draw: () => {
+                  const Y = (f) => 270 - (f - 1) * 26, els = [];
+                  for (let f = 1; f <= 10; f++) els.push(seg([150, Y(f)], [330, Y(f)], { color: 'line-2', width: 2 }), label(140, Y(f) - 6, `floor ${f}`, { size: 14, anchor: 'end', color: [2, 9, 4].includes(f) ? 'ink' : 'ink-3', weight: [2, 9, 4].includes(f) ? 700 : 600 }));
+                  els.push(pointer(205, Y(2) - 4, 205, Y(9) + 4, 'coral', 4), label(196, (Y(2) + Y(9)) / 2, 'up', { size: 14, anchor: 'end', color: 'coral' }));
+                  els.push(pointer(265, Y(9) + 4, 265, Y(4) - 4, 'blue', 4), label(274, (Y(9) + Y(4)) / 2, 'down', { size: 14, anchor: 'start', color: 'blue' }));
+                  els.push(seg([350, Y(1)], [350, Y(2)], { width: 2 }), seg([344, Y(1)], [356, Y(1)], { width: 2 }), seg([344, Y(2)], [356, Y(2)], { width: 2 }), label(362, (Y(1) + Y(2)) / 2 + 5, '3 m', { size: 13, anchor: 'start' }));
+                  return els;
+                },
+              },
               prompt: 'What total distance did the elevator travel?',
               unit: 'm',
               answer: 36,
@@ -751,6 +763,20 @@ Horizontal and vertical motion are independent. Horizontally: constant velocity.
               type: 'numeric',
               title: 'Off the cliff',
               body: r`A ball is kicked horizontally at 8 m/s off a cliff that is 19.6 m high.`,
+              widget: {
+                kind: 'figure', h: 280, label: 'Ball kicked sideways off a 19.6 m cliff',
+                draw: () => {
+                  const top = 70, base = 240, edge = 200, land = 440;
+                  const path = [...Array(21)].map((_, i) => { const t = i / 20; return [edge + (land - edge) * t, top + (base - top) * t * t]; });
+                  return [
+                    poly([[90, base], [90, top], [edge, top], [edge, base]], { fill: 'amber', stroke: 'ink', width: 2.5 }), ...ground(30, 580, base),
+                    curve(path, { color: 'coral', width: 2.5, dash: '6 7' }),
+                    dot(edge, top - 9, 'coral', 9), pointer(edge + 14, top - 30, edge + 84, top - 30, 'coral'), label(edge + 92, top - 25, '8 m/s', { size: 15, anchor: 'start', color: 'coral' }),
+                    pointer(70, top + 4, 70, base - 4, 'ink-2', 2), pointer(70, base - 4, 70, top + 4, 'ink-2', 2), label(62, (top + base) / 2 + 5, '19.6 m', { size: 15, anchor: 'end' }),
+                    pointer(edge + 4, base + 34, land - 4, base + 34, 'ink-2', 2), pointer(land - 4, base + 34, edge + 4, base + 34, 'ink-2', 2), label((edge + land) / 2, base + 30, '?', { size: 18 }),
+                  ];
+                },
+              },
               prompt: 'How far from the base of the cliff does it land?',
               unit: 'm',
               answer: 16,
@@ -948,7 +974,22 @@ where $v$ is the speed, $t_r$ the reaction time and $a$ the braking deceleration
               type: 'numeric',
               kicker: 'Challenge',
               title: '20 versus 30',
+              widget: {
+                kind: 'figure', h: 210, label: 'The car at 30 mph: reaction time, then braking, before reaching the child 14 m ahead',
+                draw: () => {
+                  const X = (m) => 50 + m * 34, y = 100;
+                  return [
+                    seg([X(-0.5), y], [X(15.5), y], { color: 'ink-3', width: 12 }),
+                    box(X(0) - 26, y - 34, 46, 24, 'coral', { soft: true, stroke: 'coral', rx: 6 }), label(X(0), y - 50, 'car, 13.4 m/s', { size: 13, color: 'coral' }),
+                    seg([X(14), y - 46], [X(14), y + 8], { color: 'amber', width: 4 }), dot(X(14), y - 52, 'amber', 9), label(X(14), y - 66, 'child', { size: 13, anchor: 'middle' }),
+                    seg([X(0), y + 26], [X(9.4), y + 26], { color: 'blue', width: 4 }), label(X(4.7), y + 48, 'reacting (0.7 s): no braking yet', { size: 13, color: 'blue', weight: 600 }),
+                    seg([X(9.4), y + 26], [X(14), y + 26], { color: 'violet', width: 4 }), label(X(11.7), y + 48, 'braking at 7 m/s²', { size: 13, color: 'violet', weight: 600 }),
+                    seg([X(0), y + 76], [X(14), y + 76], { width: 1.5 }), seg([X(0), y + 70], [X(0), y + 82], { width: 1.5 }), seg([X(14), y + 70], [X(14), y + 82], { width: 1.5 }), label(X(7), y + 100, '14 m from the child', { size: 13 }),
+                  ];
+                },
+              },
               prompt: r`A child runs out 14 m ahead. At 20 mph (8.9 m/s), a car stops in 11.9 m: just in time. At 30 mph (13.4 m/s), with the same reaction time (0.7 s) and braking (7 m/s²), how fast is the car still going when it reaches the child? (1 decimal place, in m/s.)`,
+              hint: r`Two stages. First, how far does the car go at full speed during the 0.7 s reaction time? Then it brakes over the rest of the 14 m: use $v^2 = v_0^2 - 2ad$ with that shorter distance.`,
               unit: 'm/s',
               answer: Math.sqrt(13.4 ** 2 - 2 * 7 * (14 - 0.7 * 13.4)),
               tol: 0.1,

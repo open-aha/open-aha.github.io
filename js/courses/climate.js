@@ -135,6 +135,15 @@ Chemical fuels release energy by rearranging electron bonds. Nuclear fuel releas
             {
               type: 'numeric',
               title: 'Petrol vs battery',
+              body: r`Energy stored per kilogram:
+
+| Store | Energy per kg |
+|---|---|
+| Lithium-ion battery | about 0.9 MJ (0.25 kWh) |
+| Wood | about 16 MJ |
+| Petrol (gasoline) | about 46 MJ |
+| Hydrogen | about 120–140 MJ |
+| Uranium-235 (fully fissioned) | about 80,000,000 MJ |`,
               prompt: r`Using the table, about how many times more energy does a kilogram of petrol hold than a kilogram of lithium-ion battery?`,
               unit: '×',
               answer: 51,

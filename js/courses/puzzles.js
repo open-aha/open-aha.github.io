@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import { label, box, seg, dot, pointer, circle } from '../lib/draw.js';
 const r = String.raw;
 
 // chords between n points on a circle (irregular spacing, so no three chords meet at one point)
@@ -61,7 +62,19 @@ Each puzzle in this lesson gives you the end. Ask: *what must things have looked
             {
               type: 'numeric',
               title: 'The frog in the well',
+              widget: {
+                kind: 'figure', h: 290, label: 'A frog at the bottom of a 10 m well', maxWidth: 440,
+                draw: () => {
+                  const Y = (m) => 260 - m * 23, els = [box(160, Y(10.4), 26, Y(0) - Y(10.4) + 8, 'ink-3', { rx: 2 }), box(294, Y(10.4), 26, Y(0) - Y(10.4) + 8, 'ink-3', { rx: 2 }), box(186, Y(0), 108, 8, 'blue', { soft: true })];
+                  for (let m = 0; m <= 10; m += 2) els.push(seg([186, Y(m)], [196, Y(m)], { color: 'ink-2', width: 2 }), label(150, Y(m) + 5, `${m} m`, { size: 14, anchor: 'end', color: 'ink-2' }));
+                  els.push(seg([140, Y(10)], [340, Y(10)], { color: 'amber', width: 2, dash: '6 5' }), label(350, Y(10) + 5, 'the top: out!', { size: 13, anchor: 'start' }));
+                  els.push(dot(240, Y(0) - 10, 'teal', 11), pointer(225, Y(0) - 28, 225, Y(3) - 4, 'coral', 3), label(338, Y(4) + 5, '+3 m by day', { size: 13, anchor: 'start', color: 'coral' }));
+                  els.push(pointer(262, Y(3) + 4, 262, Y(1) - 2, 'blue', 3), label(338, Y(1.5) + 5, '−2 m at night', { size: 13, anchor: 'start', color: 'blue' }));
+                  return els;
+                },
+              },
               prompt: r`A frog at the bottom of a 10 m well climbs 3 m each day but slips back 2 m each night. On which day does it get out?`,
+              hint: 'Careful with the last day: once the frog reaches the top during the day, it is out and never slips back.',
               unit: 'day',
               answer: 8,
               wrong: [{ v: 10, why: r`Net progress is 1 m per day, but on the last day the frog climbs out before it can slip back.` }, { v: 7, why: r`At the start of day 7 the frog is at 6 m; climbing 3 m reaches 9 m, not 10. It slips back to 7 m.` }],
@@ -277,6 +290,7 @@ A pattern that fits the first few cases is a **guess**, not a proof. To be sure,
             {
               type: 'numeric',
               title: 'The next term',
+              body: r`$\binom{n}{k}$, read "$n$ choose $k$", counts the ways to pick $k$ things out of $n$. Multiply $k$ numbers counting down from $n$, then divide by $k$ numbers counting down from $k$. For example $\binom{6}{2} = \dfrac{6 \times 5}{2 \times 1} = 15$, and $\binom{6}{4} = \dfrac{6 \times 5 \times 4 \times 3}{4 \times 3 \times 2 \times 1} = 15$.`,
               prompt: r`The circle-and-chords sequence goes $1, 2, 4, 8, 16, 31$ for 1 to 6 points. The formula is $\binom{n}{4} + \binom{n}{2} + 1$. How many regions are there for 7 points?`,
               answer: 57,
               explain: r`$\binom74 + \binom72 + 1 = 35 + 21 + 1 = 57$. Nowhere near 64: the doubling pattern was a coincidence of small numbers.`,
@@ -386,7 +400,18 @@ Notice it is **not** the average of 10 and 30, which is 20. Average speed is alw
             {
               type: 'numeric',
               title: 'Overlapping hands',
+              widget: {
+                kind: 'figure', h: 240, label: 'Clock hands about to overlap just after 1 o’clock', maxWidth: 300,
+                draw: () => {
+                  const O = [150, 120], R = 100, hand = (deg, len, w, col) => seg(O, [O[0] + len * Math.sin((deg * Math.PI) / 180), O[1] - len * Math.cos((deg * Math.PI) / 180)], { width: w, color: col });
+                  const els = [circle(O, R, { fill: 'amber', stroke: 'ink', width: 3 })];
+                  for (let h = 1; h <= 12; h++) els.push(label(O[0] + 80 * Math.sin((h * Math.PI) / 6), O[1] - 80 * Math.cos((h * Math.PI) / 6) + 6, String(h), { size: 15, halo: false }));
+                  els.push(hand(32.7, 52, 7, 'blue'), hand(32.7 + 14, 78, 4, 'coral'), dot(O[0], O[1], 'ink', 6));
+                  return els;
+                },
+              },
               prompt: r`Starting at 12:00, how many times do a clock’s hour and minute hands overlap in the next 12 hours (counting 12:00 once)?`,
+              hint: 'In 12 hours the minute hand goes round 12 times and the hour hand once. Every time the faster hand laps the slower one, they overlap once.',
               unit: 'times',
               answer: 11,
               wrong: [{ v: 12, why: r`Between 11:00 and 12:00 the hands meet only at 12:00, which starts the next cycle.` }],

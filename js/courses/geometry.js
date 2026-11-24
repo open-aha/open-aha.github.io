@@ -1,5 +1,17 @@
 import { angleAt, wedge, angleLabel, poly, seg, label, rightMark, lerp, ease, rad } from './_geo.js';
 import { fix } from '../lib/svg.js';
+import * as D from '../lib/draw.js';
+
+// two parallel lines cut by a transversal that crosses the top line at P1 at `tilt` degrees below the horizontal (to the right)
+const parallels = (tilt) => {
+  const y1 = 90, y2 = 205, P1 = [260, y1], P2 = [260 + (y2 - y1) / Math.tan((tilt * Math.PI) / 180), y2];
+  const dx = P2[0] - P1[0], dy = P2[1] - P1[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+  const chev = (x, y) => D.curve([[x - 7, y - 7], [x, y], [x - 7, y + 7]], { color: 'ink-2', width: 2.5 });
+  return { P1, P2, y1, y2, els: [
+    D.seg([60, y1], [560, y1], { width: 3 }), D.seg([60, y2], [560, y2], { width: 3 }), chev(520, y1), chev(520, y2),
+    D.seg([P1[0] - ux * 70, P1[1] - uy * 70], [P2[0] + ux * 70, P2[1] + uy * 70], { color: 'blue', width: 3 }),
+  ] };
+};
 
 const r = String.raw;
 const n0 = (v) => Math.round(v).toString();
@@ -132,6 +144,13 @@ When two lines cross, they make four angles. Drag the point to rotate one line.`
               type: 'numeric',
               title: 'Next door',
               body: r`Two lines cross. One of the four angles is 70°.`,
+              widget: {
+                kind: 'figure', h: 230, label: 'Two crossing lines with a 70° angle and its neighbour marked', maxWidth: 480,
+                draw: () => {
+                  const O = [300, 125], e = D.onCircle(O, 220, 0), w = D.onCircle(O, 220, 180), ne = D.onCircle(O, 130, 70), sw = D.onCircle(O, 130, 250);
+                  return [D.seg(w, e), D.seg(sw, ne), ...D.angle(O, e, ne, { r: 34, text: '70°', color: 'blue', lr: 56 }), ...D.angle(O, ne, w, { r: 28, text: '?', color: 'coral', lr: 50, size: 18 })];
+                },
+              },
               prompt: 'What is the angle right next to it (sharing one of its arms)?',
               unit: '°',
               answer: 110,
@@ -177,6 +196,15 @@ The {coral:coral angle} sits on a straight line with the lower blue angle, so it
               type: 'numeric',
               title: 'Same side',
               body: r`A transversal crosses two parallel lines. Between the parallel lines, on the same side of the transversal, one angle is 65°.`,
+              widget: {
+                kind: 'figure', h: 290, label: 'Two parallel lines and a transversal: 65° and the unknown angle between the lines, on the same side',
+                draw: () => {
+                  const { P1, P2, y1, y2, els } = parallels(65);
+                  return [...els, ...D.angle(P1, [560, y1], P2, { r: 36, text: '65°', color: 'amber', lr: 58 }), ...D.angle(P2, [560, y2], P1, { r: 30, text: '?', color: 'coral', lr: 52, size: 18 }),
+                    D.label(560, y1 - 12, 'parallel', { size: 13, anchor: 'end', color: 'ink-2' }), D.label(560, y2 + 26, 'parallel', { size: 13, anchor: 'end', color: 'ink-2' })];
+                },
+              },
+              hint: r`Find the angle that sits on a straight line with the $65°$ one, then use corresponding angles to carry it down to the bottom line.`,
               prompt: 'What is the other angle between the lines, on the same side?',
               unit: '°',
               answer: 115,
@@ -188,6 +216,14 @@ The {coral:coral angle} sits on a straight line with the lower blue angle, so it
               kicker: 'Challenge',
               title: 'Count them',
               body: r`A transversal crosses two parallel lines, making 8 angles. One of them is 48°.`,
+              widget: {
+                kind: 'figure', h: 290, label: 'Two parallel lines and a transversal, with one 48° angle marked',
+                draw: () => {
+                  const { P1, P2, y1, els } = parallels(48);
+                  const up = [P1[0] - (P2[0] - P1[0]), P1[1] - (P2[1] - P1[1])];
+                  return [...els, ...D.angle(P1, [60, y1], up, { r: 34, text: '48°', color: 'amber', lr: 56 }), D.label(300, 270, '4 angles at each crossing: 8 in all', { size: 14, color: 'ink-2' })];
+                },
+              },
               prompt: 'How many of the 8 angles equal 48°?',
               answer: 4,
               wrong: [
@@ -285,6 +321,15 @@ Drag the corners. The proof works for every triangle.`,
               type: 'numeric',
               title: 'Isosceles',
               body: r`An isosceles triangle has two equal sides, and the two angles opposite them (the *base angles*) are equal too. The angle at the top is 40°.`,
+              widget: {
+                kind: 'figure', h: 250, label: 'Isosceles triangle with a 40° top angle', maxWidth: 460,
+                draw: () => {
+                  const T = [300, 25], A = [300 - 76, 235], B = [300 + 76, 235];
+                  const tick = (P, Q) => { const m = D.mid(P, Q), dx = Q[0] - P[0], dy = Q[1] - P[1], L = Math.hypot(dx, dy); return D.seg([m[0] - (dy / L) * 9, m[1] + (dx / L) * 9], [m[0] + (dy / L) * 9, m[1] - (dx / L) * 9], { width: 2.5 }); };
+                  return [D.poly([A, B, T], { fill: 'blue' }), tick(T, A), tick(T, B),
+                    ...D.angle(T, A, B, { r: 44, text: '40°', color: 'amber', lr: 64 }), ...D.angle(A, B, T, { r: 26, text: '?', color: 'coral', lr: 44, size: 17 }), ...D.angle(B, T, A, { r: 26, text: '?', color: 'coral', lr: 44, size: 17 })];
+                },
+              },
               prompt: 'What is each base angle?',
               unit: '°',
               answer: 70,
@@ -496,6 +541,14 @@ $$A = \tfrac12\, b\, h$$`,
               type: 'numeric',
               title: 'Trapezoid',
               body: r`A trapezoid has parallel sides of length 5 and 9, and a height of 4. Two copies, one flipped upside down, fit together into a parallelogram with base $5 + 9$.`,
+              widget: {
+                kind: 'figure', h: 240, label: 'Trapezoid with parallel sides 5 and 9 and height 4', maxWidth: 480,
+                draw: () => {
+                  const u = 36, A = [300 - 4.5 * u, 200], B = [300 + 4.5 * u, 200], C = [300 + 2.5 * u - 30, 200 - 4 * u], Dd = [300 - 2.5 * u - 30, 200 - 4 * u];
+                  return [D.poly([A, B, C, Dd], { fill: 'teal' }), D.sideLabel(A, B, '9', { off: -22, size: 17, color: 'ink' }), D.sideLabel(Dd, C, '5', { off: 16, size: 17, color: 'ink' }),
+                    D.seg([C[0] - 40, C[1]], [C[0] - 40, 200], { dash: '6 5', width: 2 }), D.rightAngle([C[0] - 40, 200], [C[0] - 40, C[1]], [A[0], 200], 12), D.label(C[0] - 50, 130, '4', { size: 17, anchor: 'end' })];
+                },
+              },
               prompt: 'What is the trapezoid’s area?',
               answer: 28,
               wrong: [
@@ -701,6 +754,17 @@ That's the whole proof. It works for **every** right triangle.`,
               kicker: 'Challenge',
               title: 'Ladder',
               body: r`A 5 m ladder leans against a wall. Its foot is 1.4 m from the wall.`,
+              widget: {
+                kind: 'figure', h: 290, label: 'A 5 m ladder leaning on a wall, foot 1.4 m out', maxWidth: 460,
+                draw: () => {
+                  const k = 48, W = 360, G = 245, foot = [W - 1.4 * k, G], top = [W, G - 4.8 * k];
+                  const rungs = [...Array(9)].map((_, i) => { const p = D.mid(foot, top, (i + 1) / 10); return D.seg([p[0] - 9, p[1]], [p[0] + 9, p[1]], { color: 'amber', width: 3 }); });
+                  return [D.box(W, 10, 40, G - 10, 'surface-2', { rx: 0 }), D.seg([W, 10], [W, G], { width: 3 }), ...D.ground(150, 440, G),
+                    D.seg(foot, top, { color: 'amber', width: 7 }), ...rungs, D.rightAngle([W, G], [W, 100], [200, G], 14),
+                    D.sideLabel(foot, top, '5 m', { off: 26, size: 16, color: 'ink' }), D.label((foot[0] + W) / 2, G + 30, '1.4 m', { size: 15 }),
+                    D.label(W + 54, G - 2.4 * k, 'height ?', { size: 15, anchor: 'start' })];
+                },
+              },
               prompt: 'How high up the wall does it reach?',
               unit: 'm',
               answer: 4.8,
@@ -1121,7 +1185,16 @@ A beautiful example: draw the altitude from the right angle of a right triangle 
             {
               type: 'numeric',
               title: 'The altitude',
+              widget: {
+                kind: 'figure', h: 250, label: 'Right triangle with the altitude to the hypotenuse splitting it into 4 and 9', maxWidth: 500,
+                draw: () => {
+                  const k = 30, A = [100, 220], B = [100 + 13 * k, 220], H = [100 + 4 * k, 220], Cc = [100 + 4 * k, 220 - 6 * k];
+                  return [D.poly([A, B, Cc], { fill: 'blue' }), D.seg(Cc, H, { color: 'coral', width: 3, dash: '7 5' }), D.rightAngle(Cc, A, B, 14), D.rightAngle(H, Cc, B, 12),
+                    D.sideLabel(A, H, '4', { off: -22, size: 17, color: 'ink' }), D.sideLabel(H, B, '9', { off: -22, size: 17, color: 'ink' }), D.label(H[0] + 12, 140, 'h', { size: 19, color: 'coral', anchor: 'start', italic: true })];
+                },
+              },
               prompt: r`In a right triangle, the altitude to the hypotenuse divides it into pieces of length 4 and 9. By similarity, the altitude $h$ satisfies $\frac{h}{4} = \frac{9}{h}$. How long is $h$?`,
+              hint: r`Multiply both sides of $\frac{h}{4} = \frac{9}{h}$ by $4h$: $h^2 = 4 \times 9$.`,
               answer: 6,
               wrong: [{ v: 6.5, why: r`That's the average. Similarity gives $h^2 = 4 \times 9$.` }, { v: 36, why: r`That's $h^2$. Take the square root.` }],
               explain: r`$h^2 = 4 \times 9 = 36$, so $h = 6$: the **geometric mean** of the two pieces. It's the same construction that gives $\sqrt{ab}$ with a semicircle.`,

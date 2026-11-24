@@ -1,4 +1,5 @@
 import { seg, label } from './_geo.js';
+import * as Dw from '../lib/draw.js';
 import { fix } from '../lib/svg.js';
 
 const r = String.raw;
@@ -509,7 +510,18 @@ $$f_\text{beat} = |f_1 - f_2|$$`,
               kicker: 'Challenge',
               title: 'Two speakers',
               body: r`Two speakers play the same 343 Hz tone, perfectly in step. Sound travels at 343 m/s, so the wavelength is 1 m. You stand where you are exactly 0.5 m farther from one speaker than from the other.`,
+              widget: {
+                kind: 'figure', h: 230, label: 'Two speakers playing in step, with a listener 0.5 m farther from one of them', maxWidth: 480,
+                draw: () => {
+                  const S1 = [90, 70], S2 = [90, 170], L = [470, 105];
+                  const spk = (P) => [Dw.box(P[0] - 34, P[1] - 22, 30, 44, 'ink-3', { rx: 4 }), Dw.poly([[P[0] - 4, P[1] - 12], [P[0] + 14, P[1] - 26], [P[0] + 14, P[1] + 26], [P[0] - 4, P[1] + 12]], { fill: 'ink-3', soft: false, stroke: 'ink', width: 2 })];
+                  return [...spk(S1), ...spk(S2), Dw.seg([S1[0] + 16, S1[1]], L, { color: 'blue', width: 2.5, dash: '7 5' }), Dw.seg([S2[0] + 16, S2[1]], L, { color: 'teal', width: 2.5, dash: '7 5' }),
+                    Dw.circle([L[0] + 14, L[1] - 6], 11, { fill: 'amber', stroke: 'ink', width: 2 }), Dw.label(L[0] + 32, L[1] + 32, 'you', { size: 14, anchor: 'start' }),
+                    Dw.label(280, 72, 'd', { size: 16, color: 'blue', italic: true }), Dw.label(280, 160, 'd + 0.5 m', { size: 15, color: 'teal' }), Dw.label(90, 215, 'both play 343 Hz, in step', { size: 13, color: 'ink-2' })];
+                },
+              },
               prompt: 'What do you hear?',
+              hint: 'Sound at 343 Hz in air (343 m/s) has a wavelength of 1 m. How much of a wavelength is the extra 0.5 m?',
               choices: [
                 { t: 'Very little: the waves (nearly) cancel', ok: true },
                 { t: 'A louder tone than either speaker alone', why: 'That happens where the path difference is a whole number of wavelengths: 0, 1 m, 2 m…' },

@@ -1,5 +1,9 @@
 import { wedge, poly, seg, label, rightMark, angleAt } from './_geo.js';
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
+// direction of a compass bearing (degrees clockwise from north) in screen coordinates
+const brg = (P, b, len) => [P[0] + len * Math.sin((b * Math.PI) / 180), P[1] - len * Math.cos((b * Math.PI) / 180)];
+const north = (P, len = 46) => [Dw.pointer(P[0], P[1], P[0], P[1] - len, 'ink-2', 2), Dw.label(P[0], P[1] - len - 8, 'N', { size: 13, color: 'ink-2' })];
 
 const r = String.raw;
 const D = Math.PI / 180;
@@ -151,6 +155,14 @@ Many people remember them as **SOH CAH TOA**: **S**ine is **O**pposite over **H*
             {
               type: 'numeric',
               title: 'Wheelchair ramp',
+              widget: {
+                kind: 'figure', h: 200, label: 'A ramp 4 m long rising at 5°', maxWidth: 520,
+                draw: () => {
+                  const A = [80, 160], B = [520, 160], T = [520, 160 - 440 * Math.tan((12 * Math.PI) / 180)];
+                  return [Dw.poly([A, B, T], { fill: 'amber' }), Dw.rightAngle(B, A, T, 12), ...Dw.angle(A, B, T, { r: 70, text: '5°', color: 'coral', lr: 92 }),
+                    Dw.sideLabel(A, T, '4 m', { off: 18, size: 15, color: 'ink' }), Dw.label(534, 140, 'rise ?', { size: 14, anchor: 'start' }), Dw.label(300, 190, '(angle drawn larger than 5° so you can see it)', { size: 12, color: 'ink-3', weight: 600 })];
+                },
+              },
               prompt: r`A ramp is 4 m long and rises at an angle of 5° to the ground. How high does it rise? ($\sin 5° \approx 0.0872$)`,
               unit: 'm',
               answer: 4 * Math.sin(5 * D),
@@ -162,6 +174,15 @@ Many people remember them as **SOH CAH TOA**: **S**ine is **O**pposite over **H*
               type: 'numeric',
               title: 'How tall is the tree?',
               body: r`You stand 20 m from the base of a tree. Looking up at the top, your line of sight makes a 35° angle with the ground. (Ignore your own height.)`,
+              widget: {
+                kind: 'figure', h: 250, label: 'Looking up 35° to the top of a tree 20 m away', maxWidth: 480,
+                draw: () => {
+                  const g = 215, me = [110, g], base = [370, g], top = [370, g - 260 * 0.7];
+                  return [...Dw.ground(60, 560, g), Dw.seg(base, [370, top[1] + 30], { color: 'amber', width: 8 }), Dw.circle([370, top[1] + 30], 34, { fill: 'teal', stroke: 'teal' }), Dw.circle(top, 5, { fill: 'ink', stroke: 'ink', soft: false }),
+                    Dw.seg(me, top, { color: 'coral', width: 2.5, dash: '7 5' }), ...Dw.angle(me, base, top, { r: 60, text: '35°', color: 'coral', lr: 82 }), Dw.circle([me[0], me[1] - 8], 7, { fill: 'blue', stroke: 'blue', soft: false }),
+                    Dw.label(240, g + 28, '20 m', { size: 15 }), Dw.label(414, (g + top[1]) / 2 + 30, 'height ?', { size: 15, anchor: 'start' })];
+                },
+              },
               prompt: r`How tall is the tree? ($\tan 35° \approx 0.700$)`,
               unit: 'm',
               answer: 20 * Math.tan(35 * D),
@@ -270,6 +291,14 @@ $$\sin^2\theta + \cos^2\theta = 1$$
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Equilateral height',
+              widget: {
+                kind: 'figure', h: 258, label: 'Equilateral triangle with sides 6 and its height', maxWidth: 420,
+                draw: () => {
+                  const k = 32, A = [300 - 3 * k, 215], B = [300 + 3 * k, 215], T = [300, 215 - 3 * Math.sqrt(3) * k];
+                  return [Dw.poly([A, B, T], { fill: 'blue' }), Dw.seg(T, [300, 215], { color: 'coral', dash: '7 5' }), Dw.rightAngle([300, 215], T, B, 11),
+                    Dw.sideLabel(A, T, '6', { off: -18, size: 16, color: 'ink' }), Dw.sideLabel(T, B, '6', { off: -18, size: 16, color: 'ink' }), Dw.sideLabel(A, B, '6', { off: -20, size: 16, color: 'ink' }), Dw.label(306, 172, 'h = ?', { size: 14, anchor: 'start', color: 'coral' })];
+                },
+              },
               prompt: 'What is the height of an equilateral triangle with sides of 6? Give a decimal.',
               answer: 3 * Math.sqrt(3),
               tol: 0.01,
@@ -795,6 +824,15 @@ Use it when you know a side and its opposite angle, plus one more side or angle.
             {
               type: 'numeric',
               title: 'Across the river',
+              widget: {
+                kind: 'figure', h: 260, label: 'Surveyors at A and B, 100 m apart, sighting a tree T across the river', maxWidth: 480,
+                draw: () => {
+                  const A = [200, 225], B = [360, 225], a = (70 * Math.PI) / 180, bb = (60 * Math.PI) / 180, d = 160 * Math.sin(bb) / Math.sin(Math.PI - a - bb), T = [A[0] + d * Math.cos(a), A[1] - d * Math.sin(a)];
+                  return [Dw.box(40, 40, 520, 160, 'blue', { soft: true, rx: 0 }), Dw.label(560, 58, 'river', { size: 13, anchor: 'end', color: 'blue' }), Dw.circle(T, 12, { fill: 'teal', stroke: 'teal' }),
+                    Dw.poly([A, B, T], { stroke: 'ink', width: 2.5 }), ...Dw.angle(A, B, T, { r: 38, text: '70°', color: 'amber', lr: 58 }), ...Dw.angle(B, T, A, { r: 38, text: '60°', color: 'amber', lr: 58 }),
+                    ...Dw.point(A, 'A', { dx: -12, dy: 20 }), ...Dw.point(B, 'B', { dx: 12, dy: 20 }), Dw.label(T[0], T[1] - 18, 'T (tree)', { size: 14 }), Dw.sideLabel(A, B, '100 m', { off: -22, size: 14, color: 'ink' }), Dw.sideLabel(A, T, '?', { off: 16, size: 18, color: 'coral' })];
+                },
+              },
               prompt: r`Two surveyors stand at $A$ and $B$, 100 m apart along a riverbank. A tree $T$ on the far bank makes angle $TAB = 70°$ and angle $TBA = 60°$. How far is the tree from $A$? (Nearest metre.)`,
               unit: 'm',
               answer: Math.round((100 * Math.sin(60 * D)) / Math.sin(50 * D)),
@@ -924,6 +962,13 @@ Change the angle and watch the height.`,
             {
               type: 'numeric',
               title: 'A field',
+              widget: {
+                kind: 'figure', h: 240, label: 'A triangular field with sides 120 m and 150 m meeting at 70°', maxWidth: 420,
+                draw: () => {
+                  const k = 1.5, A = [140, 205], B = [140 + 150 * k, 205], Cc = [A[0] + 120 * k * Math.cos((70 * Math.PI) / 180), 205 - 120 * k * Math.sin((70 * Math.PI) / 180)];
+                  return [Dw.poly([A, B, Cc], { fill: 'teal' }), ...Dw.angle(A, B, Cc, { r: 36, text: '70°', color: 'amber', lr: 56 }), Dw.sideLabel(A, B, '150 m', { off: -20, size: 15, color: 'ink' }), Dw.sideLabel(Cc, A, '120 m', { off: -24, size: 15, color: 'ink' })];
+                },
+              },
               prompt: r`A triangular field has two sides of 120 m and 150 m, with an angle of 70° between them. What's its area? (Nearest 10 m².)`,
               unit: 'm²',
               answer: 8460,
@@ -1011,6 +1056,16 @@ $$\text{height} = \text{distance} \times \tan(\text{elevation})$$`,
             {
               type: 'numeric',
               title: 'From the cliff',
+              widget: {
+                kind: 'figure', h: 262, label: 'Looking down at 12° from the top of an 80 m cliff to a boat', maxWidth: 500,
+                draw: () => {
+                  const top = [130, 60], sea = 200, boat = [520, sea];
+                  return [Dw.box(40, sea, 520, 26, 'blue', { soft: true, rx: 0 }), Dw.poly([[40, sea], [40, top[1]], [top[0], top[1]], [top[0] + 20, sea]], { fill: 'amber', width: 2.5 }),
+                    Dw.seg(top, [380, top[1]], { color: 'ink-3', width: 1.5, dash: '5 5' }), Dw.seg(top, boat, { color: 'coral', width: 2.5, dash: '7 5' }), ...Dw.angle(top, [380, top[1]], boat, { r: 110, text: '12°', color: 'coral', lr: 130 }),
+                    Dw.poly([[boat[0] - 22, sea - 12], [boat[0] + 22, sea - 12], [boat[0] + 14, sea], [boat[0] - 14, sea]], { fill: 'ink-3', stroke: 'ink', width: 2 }),
+                    Dw.label(30, 140, '80 m', { size: 14, anchor: 'start', color: 'ink' }), Dw.label(330, sea + 46, 'distance to the foot of the cliff = ?', { size: 14 })];
+                },
+              },
               prompt: r`From the top of an 80 m cliff, the angle of depression to a boat is 12°. How far is the boat from the foot of the cliff? (Nearest metre.)`,
               unit: 'm',
               answer: Math.round(80 / Math.tan(12 * D)),
@@ -1021,6 +1076,15 @@ $$\text{height} = \text{distance} \times \tan(\text{elevation})$$`,
             {
               type: 'numeric',
               title: 'Shadow of a flagpole',
+              widget: {
+                kind: 'figure', h: 230, label: 'A 12 m flagpole and its 18 m shadow', maxWidth: 460,
+                draw: () => {
+                  const g = 195, base = [180, g], top = [180, g - 120], tip = [180 + 180, g];
+                  return [...Dw.ground(60, 520, g), Dw.seg(base, top, { width: 5 }), Dw.poly([top, [top[0] + 50, top[1] + 12], [top[0], top[1] + 26]], { fill: 'coral', stroke: 'coral', width: 1 }),
+                    Dw.seg(base, tip, { color: 'ink', width: 7 }), Dw.seg(top, tip, { color: 'amber', width: 2.5, dash: '7 5' }), ...Dw.angle(tip, base, top, { r: 50, text: '?', color: 'amber', lr: 70, size: 18 }),
+                    Dw.label(168, g - 60, '12 m', { size: 14, anchor: 'end' }), Dw.label(270, g + 30, 'shadow 18 m', { size: 14 }), Dw.label(440, 70, 'sunlight', { size: 13, color: 'amber' })];
+                },
+              },
               prompt: r`A 12 m flagpole casts an 18 m shadow on flat ground. How high is the Sun above the horizon, in degrees? (Nearest degree.)`,
               unit: '°',
               answer: Math.atan(12 / 18) / D,
@@ -1051,6 +1115,16 @@ $$h = \frac{d}{\cot\alpha - \cot\beta}, \qquad \cot\theta = \frac{1}{\tan\theta}
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Two sightings',
+              widget: {
+                kind: 'figure', h: 250, label: 'A hill seen at 30° from one point and at 45° from a point 100 m closer', maxWidth: 500,
+                draw: () => {
+                  const g = 215, h = 150, peakX = 470, P2 = [peakX - h, g], P1 = [peakX - h * Math.sqrt(3), g], top = [peakX, g - h];
+                  return [...Dw.ground(30, 570, g), Dw.poly([[peakX - 60, g], top, [peakX + 90, g]], { fill: 'teal' }), Dw.seg(top, [peakX, g], { color: 'ink-2', width: 2, dash: '5 5' }),
+                    Dw.seg(P1, top, { color: 'coral', width: 2, dash: '7 5' }), Dw.seg(P2, top, { color: 'blue', width: 2, dash: '7 5' }),
+                    ...Dw.angle(P1, [peakX, g], top, { r: 50, text: '30°', color: 'coral', lr: 70 }), ...Dw.angle(P2, [peakX, g], top, { r: 40, text: '45°', color: 'blue', lr: 60 }),
+                    ...Dw.point(P1, '', {}), ...Dw.point(P2, '', {}), Dw.label((P1[0] + P2[0]) / 2, g + 30, '100 m', { size: 14 }), Dw.label(peakX + 10, g - 60, 'height ?', { size: 14, anchor: 'start' })];
+                },
+              },
               prompt: r`The top of a hill is at an elevation of 30° from one point, and 45° from a point 100 m closer. How high is the hill? (1 decimal place.)`,
               unit: 'm',
               answer: 100 / (Math.sqrt(3) - 1),
@@ -1096,6 +1170,15 @@ $$d\sin\theta \text{ east}, \qquad d\cos\theta \text{ north}$$
             {
               type: 'numeric',
               title: 'Heading east',
+              widget: {
+                kind: 'figure', h: 240, label: 'A ship sailing 20 km on a bearing of 060°', maxWidth: 440,
+                draw: () => {
+                  const S = [170, 200], E = brg(S, 60, 200);
+                  return [...north(S, 120), Dw.seg(S, E, { color: 'blue', width: 3.5 }), ...Dw.angle(S, [S[0], S[1] - 100], E, { r: 50, text: '60°', color: 'amber', lr: 70 }),
+                    Dw.seg(S, [E[0], S[1]], { color: 'coral', width: 2.5, dash: '7 5' }), Dw.seg([E[0], S[1]], E, { color: 'ink-3', width: 1.5, dash: '4 5' }),
+                    Dw.sideLabel(S, E, '20 km', { off: 18, size: 15, color: 'blue' }), Dw.label((S[0] + E[0]) / 2, S[1] + 26, 'east ?', { size: 15, color: 'coral' }), ...Dw.point(S, 'start', { dx: -10, dy: 18, anchor: 'end' })];
+                },
+              },
               prompt: r`A ship sails 20 km on a bearing of 060°. How far east has it travelled? (2 decimal places.)`,
               unit: 'km',
               answer: 20 * Math.sin(60 * D),
@@ -1147,6 +1230,15 @@ $$d\sin\theta \text{ east}, \qquad d\cos\theta \text{ north}$$
             {
               type: 'numeric',
               title: 'A dog-leg',
+              widget: {
+                kind: 'figure', h: 270, label: 'Two legs: 10 km on 050°, then 12 km on 130°', maxWidth: 480,
+                draw: () => {
+                  const k = 16, S = [140, 210], T = brg(S, 50, 10 * k), F = brg(T, 130, 12 * k);
+                  return [...north(S), ...north(T), Dw.seg(S, T, { color: 'blue', width: 3.5 }), Dw.seg(T, F, { color: 'teal', width: 3.5 }), Dw.seg(S, F, { color: 'coral', width: 2.5, dash: '7 5' }),
+                    ...Dw.angle(T, S, F, { r: 30, text: '100°', color: 'amber', lr: 52 }), Dw.sideLabel(S, T, '10 km', { off: 18, size: 14, color: 'blue' }), Dw.sideLabel(T, F, '12 km', { off: 18, size: 14, color: 'teal' }),
+                    Dw.sideLabel(S, F, 'distance ?', { off: -20, size: 14, color: 'coral' }), ...Dw.point(S, 'start', { dx: -10, dy: 18, anchor: 'end' })];
+                },
+              },
               prompt: r`A ship sails 10 km on a bearing of 050°, then turns and sails 12 km on a bearing of 130°. The angle between the two legs at the turn is 100°. How far is it from its start? (2 decimal places.)`,
               unit: 'km',
               answer: Math.sqrt(100 + 144 - 240 * Math.cos(100 * D)),
@@ -1159,6 +1251,16 @@ $$d\sin\theta \text{ east}, \qquad d\cos\theta \text{ north}$$
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Heading home',
+              widget: {
+                kind: 'figure', h: 250, label: 'A walk 8 km east then 6 km south, and the way straight home', maxWidth: 480,
+                draw: () => {
+                  const k = 26, S = [120, 50], E = [120 + 8 * k, 50], F = [120 + 8 * k, 50 + 6 * k];
+                  return [Dw.seg(S, E, { color: 'blue', width: 3.5 }), Dw.seg(E, F, { color: 'blue', width: 3.5 }), Dw.seg(F, S, { color: 'coral', width: 2.5, dash: '7 5' }), ...north(F, 60),
+                    ...Dw.angle(F, [F[0], F[1] - 60], S, { r: 34, text: '?', color: 'coral', lr: 50, size: 18 }), Dw.rightAngle(E, S, F, 12),
+                    Dw.sideLabel(S, E, '8 km east', { off: 16, size: 14, color: 'blue' }), Dw.label(E[0] + 12, (E[1] + F[1]) / 2 - 10, '6 km south', { size: 14, color: 'blue', anchor: 'start' }),
+                    ...Dw.point(S, 'home', { dx: -10, dy: 5, anchor: 'end' }), Dw.label(F[0] + 40, F[1] + 20, 'bearing from here, clockwise from N', { size: 12, color: 'ink-2', anchor: 'middle', weight: 600 })];
+                },
+              },
               prompt: r`A walker goes 8 km east, then 6 km south. On what bearing must they walk to head straight home? (Nearest degree.)`,
               unit: '°',
               answer: 307,

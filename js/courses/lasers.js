@@ -515,7 +515,7 @@ A laser emits only those modes that fall within its gain medium's range of colou
             {
               type: 'numeric',
               title: 'A millimetre of fringes',
-              prompt: r`The mirror moves 1 mm. How many bright fringes pass the detector with 633 nm light? (Nearest whole number.)`,
+              prompt: r`In the Michelson interferometer, one mirror moves 1 mm. How many bright fringes pass the detector with 633 nm light? (Nearest whole number.)`,
               unit: 'fringes',
               answer: Math.round((2 * 1e-3) / 633e-9),
               tol: 2,

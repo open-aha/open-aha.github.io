@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const EI_DOWEL = 10e9 * (Math.PI * 0.006 ** 4) / 64; // wooden dowel, 6 mm diameter
@@ -601,6 +602,16 @@ That's why bridges, cranes, roofs and bicycle frames are built from triangles: *
             {
               type: 'numeric',
               title: 'Forces in the bars',
+              widget: {
+                kind: 'figure', h: 270, label: 'Two bars at 60° meeting at a top joint, with a 1,000 N weight hanging from it', maxWidth: 440,
+                draw: () => {
+                  const g = 240, A = [190, g], B = [410, g], T = [300, g - 110 * Math.tan(Math.PI / 3)];
+                  return [...Dw.ground(120, 480, g + 8), Dw.seg(A, T, { color: 'blue', width: 8 }), Dw.seg(B, T, { color: 'blue', width: 8 }), ...Dw.point(T, '', { r: 7 }),
+                    ...Dw.angle(A, B, T, { r: 34, text: '60°', color: 'amber', lr: 54 }), ...Dw.angle(B, T, A, { r: 34, text: '60°', color: 'amber', lr: 54 }),
+                    Dw.seg(T, [300, 140], { width: 2 }), Dw.box(278, 140, 44, 34, 'ink-3', { rx: 4 }), Dw.label(332, 166, '1,000 N', { size: 14, anchor: 'start' }),
+                    Dw.label(214, 120, 'F', { size: 17, color: 'blue', italic: true }), Dw.label(386, 120, 'F', { size: 17, color: 'blue', italic: true })];
+                },
+              },
               prompt: r`A 1,000 N weight hangs from the top joint of two bars, each sloping steeply at $60°$ above the horizontal. Each bar pushes along its length with force $F$ such that $2F\sin 60° = 1000$ N. What is $F$? (Nearest newton.)`,
               unit: 'N',
               answer: 1000 / (2 * Math.sin(Math.PI / 3)),

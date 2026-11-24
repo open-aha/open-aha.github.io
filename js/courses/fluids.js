@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 // live readouts keep a fixed 2 decimals, so they never change length (DESIGN.md, Live numbers)
@@ -168,6 +169,16 @@ Pressure depends only on depth, not on the shape or width of the container. That
               type: 'mcq',
               title: 'Hydraulics',
               body: r`Pressure applied to a trapped fluid is transmitted equally throughout it (**Pascal's principle**). A hydraulic lift has a small piston (area 1) and a large piston (area 50).`,
+              widget: {
+                kind: 'figure', h: 250, label: 'A hydraulic lift: a small piston of area 1 and a large piston of area 50', maxWidth: 480,
+                draw: () => {
+                  return [Dw.poly([[80, 70], [120, 70], [120, 180], [440, 180], [440, 90], [560, 90], [560, 210], [80, 210]], { fill: 'blue', stroke: 'ink', width: 2.5 }),
+                    Dw.box(80, 60, 40, 14, 'ink-3', { rx: 2 }), Dw.box(440, 78, 120, 16, 'ink-3', { rx: 2 }),
+                    Dw.pointer(100, 10, 100, 54, 'coral', 4), Dw.label(110, 30, 'push 100 N', { size: 14, anchor: 'start', color: 'coral' }), Dw.label(100, 236, 'area 1', { size: 13 }),
+                    Dw.pointer(500, 70, 500, 22, 'teal', 4), Dw.label(490, 40, 'force = ?', { size: 14, anchor: 'end', color: 'teal' }), Dw.label(500, 236, 'area 50', { size: 13 }),
+                    Dw.label(280, 202, 'oil: the same pressure everywhere', { size: 13, color: 'ink-2' })];
+                },
+              },
               prompt: 'Push the small piston with 100 N. What force does the large piston exert?',
               cols: 2,
               choices: [

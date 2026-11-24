@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import { label, wire, resistor, cell, ring, pointer, dot, box, terminal } from '../lib/draw.js';
 
 const r = String.raw;
 // live readouts keep a fixed number of decimals, so they never change length (DESIGN.md, Live numbers)
@@ -8,6 +9,123 @@ const f2 = (v) => fix(v, 2);
 const loadPower = (R) => (144 * R) / (R + 2) ** 2;
 // voltage divider from 5 V with R1 = 10 kΩ
 const vdiv = (R2) => (5 * R2) / (10 + R2);
+
+// ---- drawings for the step-by-step worked examples (walk widget) ----
+// Ohm's law triangle: cover the quantity you want
+const ohmWalk = ({ k }) => {
+  const cx = 190, top = 40, base = 250, half = 130, mid = 165;
+  const want = [null, 'V', 'I', 'R'][k];
+  const cover = { V: [cx - 40, 80, 80, 66], I: [cx - 92, 182, 78, 60], R: [cx + 14, 182, 78, 60] };
+  const res = { V: ['V = I × R', '= 2 × 3 = 6 V'], I: ['I = V ÷ R', '= 6 ÷ 3 = 2 A'], R: ['R = V ÷ I', '= 6 ÷ 2 = 3 Ω'] };
+  const els = [
+    wire(`M${cx} ${top} L${cx + half} ${base} L${cx - half} ${base} Z`, { color: 'ink-2', width: 3 }),
+    wire(`M${cx - 66} ${mid} L${cx + 66} ${mid}`, { color: 'ink-2', width: 3 }),
+    wire(`M${cx} ${mid} L${cx} ${base}`, { color: 'ink-2', width: 3 }),
+    want === 'V' ? null : label(cx, 136, 'V', { size: 34, color: 'amber', halo: false }),
+    want === 'I' ? null : label(cx - 52, 225, 'I', { size: 34, color: 'blue', halo: false }),
+    want === 'R' ? null : label(cx + 52, 225, 'R', { size: 34, color: 'coral', halo: false }),
+  ];
+  if (!want) els.push(label(430, 140, 'V on top,', { size: 18, anchor: 'start', weight: 600 }), label(430, 170, 'I × R underneath', { size: 18, anchor: 'start', weight: 600 }));
+  else {
+    const [x, y, w, h] = cover[want];
+    els.push(box(x, y, w, h, 'card', { rx: 10, stroke: 'ink-3' }), label(x + w / 2, y + h / 2 + 11, '?', { size: 30, color: 'ink-3', halo: false }));
+    els.push(label(400, 140, res[want][0], { size: 22, anchor: 'start' }), label(400, 176, res[want][1], { size: 18, anchor: 'start', weight: 600, color: 'ink-2' }));
+  }
+  return els;
+};
+
+// series loop: 9 V battery, R1 = 1 Ω, R2 = 2 Ω
+const seriesWalk = ({ k }) => {
+  const L = 90, R = 510, T = 100, B = 250, by = 175, x1 = 200, x2 = 400;
+  const els = [
+    wire(`M${L} ${by - 40} L${L} ${T} L${R} ${T} L${R} ${B} L${L} ${B} L${L} ${by + 40}`), cell(L, by), label(L - 40, by + 6, '9 V', { anchor: 'end' }),
+    resistor(x1, T, { color: 'teal', lit: k === 1 || k === 3 }), resistor(x2, T, { color: 'violet', lit: k === 1 || k === 4 }),
+    label(x1, T - 32, 'R₁ = 1 Ω', { color: 'teal' }), label(x2, T - 32, 'R₂ = 2 Ω', { color: 'violet' }),
+  ];
+  if (k === 1) els.push(label((x1 + x2) / 2, T - 66, 'one after the other: 1 Ω + 2 Ω = 3 Ω'));
+  if (k >= 2) els.push(
+    pointer(110, T, 150, T), label(130, T - 14, '3 A', { color: 'blue', size: 14 }),
+    pointer(R, 152, R, 204), label(R + 14, 184, '3 A', { color: 'blue', size: 14, anchor: 'start' }),
+    pointer(330, B, 270, B), label(300, B + 28, '3 A', { color: 'blue', size: 14 }));
+  if (k >= 3) els.push(label(x1, T + 52, 'V₁ = 3 × 1 = 3 V', { color: 'teal', size: 14, weight: k === 3 ? 700 : 600 }));
+  if (k >= 4) els.push(label(x2, T + 52, 'V₂ = 3 × 2 = 6 V', { color: 'violet', size: 14, weight: k === 4 ? 700 : 600 }));
+  if (k >= 5) els.push(box(160, 174, 100, 30, 'teal', { soft: true, stroke: 'teal' }), box(260, 174, 200, 30, 'violet', { soft: true, stroke: 'violet' }),
+    label(210, 195, '3 V', { size: 14 }), label(360, 195, '6 V', { size: 14 }), label(310, 230, '3 V + 6 V = 9 V, the whole battery', { size: 14, weight: 600 }));
+  return els;
+};
+
+// parallel branches: 12 V battery, R1 = 4 Ω, R2 = 12 Ω
+const parallelWalk = ({ k }) => {
+  const L = 90, T = 70, B = 260, by = 165, x1 = 300, x2 = 470;
+  const els = [
+    wire(`M${L} ${by - 40} L${L} ${T} L${x2} ${T} L${x2} ${B} L${L} ${B} L${L} ${by + 40}`), wire(`M${x1} ${T} L${x1} ${B}`),
+    dot(x1, T), dot(x1, B), cell(L, by), label(L - 40, by + 6, '12 V', { anchor: 'end' }),
+    resistor(x1, by, { vertical: true, color: 'teal', lit: k === 1 || k === 2 }), resistor(x2, by, { vertical: true, color: 'violet', lit: k === 1 || k === 2 }),
+    label(x1 + 26, by - 6, 'R₁ = 4 Ω', { color: 'teal', anchor: 'start', size: 14 }), label(x2 + 26, by - 6, 'R₂ = 12 Ω', { color: 'violet', anchor: 'start', size: 14 }),
+  ];
+  if (k >= 1) els.push(label(x1 + 26, by + 18, 'gets 12 V', { anchor: 'start', size: 13, weight: 600, color: 'ink-2' }), label(x2 + 26, by + 18, 'gets 12 V', { anchor: 'start', size: 13, weight: 600, color: 'ink-2' }));
+  if (k >= 2) els.push(
+    pointer(x1, T + 10, x1, T + 52), label(x1 - 12, T + 40, '3 A', { color: 'blue', size: 14, anchor: 'end' }),
+    pointer(x2, T + 10, x2, T + 52), label(x2 - 12, T + 40, '1 A', { color: 'blue', size: 14, anchor: 'end' }));
+  if (k >= 3) els.push(pointer(140, T, 200, T, 'blue', 4), label(170, T - 14, '4 A', { color: 'blue', size: 15 }));
+  if (k === 3) els.push(label(330, 34, '3 A + 1 A = 4 A from the battery', { weight: 600 }));
+  if (k >= 4) els.push(label(195, B + 30, 'the battery sees 12 V ÷ 4 A = 3 Ω', { size: 14, weight: 600 }));
+  return els;
+};
+
+// power: one heater on a battery
+const powerWalk = ({ k }) => {
+  const L = 110, R = 490, T = 80, B = 250, by = 165;
+  const ex = [
+    { V: 'V', I: 'I', R: 'R', P: 'P = V × I' },
+    { V: 'V', I: 'I', R: 'R', P: 'P = I × R × I = I²R' },
+    { V: 'V', I: 'I', R: 'R', P: 'P = V × V ÷ R = V²/R' },
+    { V: '', I: '2 A', R: '6 Ω', P: 'P = I²R = 2² × 6 = 24 W' },
+    { V: '120 V', I: '', R: '240 Ω', P: 'P = V²/R = 120² ÷ 240 = 60 W' },
+    { V: '120 V', I: '', R: 'R = ?', P: '60 W  →  R = 120² ÷ 60 = 240 Ω' },
+  ][k];
+  const els = [wire(`M${L} ${by - 40} L${L} ${T} L${R} ${T} L${R} ${B} L${L} ${B} L${L} ${by + 40}`), cell(L, by), label(L - 40, by + 6, ex.V, { anchor: 'end', color: 'amber' }),
+    resistor(300, T, { lit: k >= 3 }), label(300, T - 34, ex.R, { color: 'coral' })];
+  if (ex.I) els.push(pointer(R, 130, R, 190), label(R + 14, 166, ex.I, { anchor: 'start', color: 'blue' }));
+  els.push(label(300, 180, ex.P, { size: 18 }));
+  return els;
+};
+
+// a real battery: ideal EMF plus internal resistance r, driving a load
+const batteryWalk = ({ k }) => {
+  const L = 110, R = 470, T = 50, B = 270, cy = 112, ry = 205;
+  const I = [0, 4, 4, 4, 8, 24][k], lost = I * 0.5, V = 12 - lost;
+  const els = [];
+  els.push(
+    box(36, 70, 214, 188, 'surface-2', { rx: 16 }),
+    wire(`M${L} ${cy - 40} L${L} ${T} L${R} ${T} L${R} ${k === 5 ? T : B} M${R} ${B} L${L} ${B} L${L} ${ry + 40} M${L} ${cy + 40} L${L} ${ry - 40}`),
+    cell(L, cy), resistor(L, ry, { vertical: true, color: 'coral', lit: k === 2 || k === 5 }),
+    label(160, 92, 'battery case', { size: 12, anchor: 'start', color: 'ink-3', weight: 600, halo: false }),
+    label(L + 30, cy + 16, 'ε = 12 V', { anchor: 'start', size: 14, color: 'amber' }),
+    label(L + 30, ry + 6, 'r = 0.5 Ω', { anchor: 'start', size: 14, color: 'coral' }),
+    dot(250, T, 'ink', 7), dot(250, B, 'ink', 7));
+  if (k === 5) els.push(wire(`M${R} ${T} L${R} ${B}`, { color: 'ink', width: 5 }), label(R + 14, 165, 'bare wire', { anchor: 'start', size: 14 }));
+  else els.push(resistor(R, 160, { vertical: true, color: 'violet' }), label(R + 26, 165, 'load', { anchor: 'start', size: 14, color: 'violet' }));
+  if (k >= 1) els.push(pointer(300, T, 360, T), label(330, T - 14, `${I} A`, { color: 'blue', size: 14 }));
+  if (k >= 2) els.push(label(L - 16, ry + 6, `${lost} V lost`, { anchor: 'end', size: 13, color: 'coral', weight: 700 }));
+  if (k >= 3) els.push(pointer(300, T + 30, 300, B - 30, 'amber', 3), pointer(300, B - 30, 300, T + 30, 'amber', 3), label(314, 166, `V = ${V} V`, { anchor: 'start', color: 'amber', size: 16 }));
+  return els;
+};
+
+// voltage divider: 9 V across R1 = 2 kΩ (top) and R2 = 1 kΩ (bottom), output across R2
+const dividerWalk = ({ k }) => {
+  const L = 90, X = 320, T = 40, B = 280, by = 160, y1 = 100, y2 = 220, mid = 160, out = 470;
+  const els = [
+    wire(`M${L} ${by - 40} L${L} ${T} L${X} ${T} L${X} ${B} L${L} ${B} L${L} ${by + 40}`), cell(L, by), label(L - 40, by + 6, '9 V', { anchor: 'end' }),
+    wire(`M${X} ${mid} L${out} ${mid} M${X} ${B} L${out} ${B}`, { color: 'ink-2', width: 3 }), dot(X, mid), dot(X, B),
+    terminal(out, mid), terminal(out, B),
+    resistor(X, y1, { vertical: true, color: 'teal', lit: k === 1 }), resistor(X, y2, { vertical: true, color: 'violet', lit: k >= 2 }),
+    label(X - 26, y1 + 5, 'R₁ = 2 kΩ', { anchor: 'end', color: 'teal', size: 14 }), label(X - 26, y2 + 5, 'R₂ = 1 kΩ', { anchor: 'end', color: 'violet', size: 14 }),
+    label(out + 14, (mid + B) / 2 + 6, k >= 2 ? 'V out = 3 V' : 'V out', { anchor: 'start', size: 15, color: k >= 2 ? 'violet' : 'ink' }),
+  ];
+  if (k >= 1) els.push(pointer(X + 30, y1 - 26, X + 30, y1 + 14), label(X + 40, y1 + 2, '3 mA', { anchor: 'start', color: 'blue', size: 13 }));
+  return els;
+};
 
 export default {
   id: 'electricity',
@@ -86,6 +204,8 @@ In metals, some electrons are free to wander between atoms. These free electrons
 $$I = \frac{Q}{t}$$
 It's measured in **amperes** (A). One amp is one coulomb per second.
 
+Turned round, it tells you how much charge passes: $Q = I \times t$. For example, 3 A for 5 seconds moves $3 \times 5 = 15$ coulombs.
+
 Watch the moving dots: they represent the current. The bigger the current, the faster they flow.`,
               widget: { kind: 'circuit', layout: 'single', loads: 'bulb', params: { V: { min: 1, max: 12, step: 1, value: 6, label: '$V$' } }, R1: 6, readout: ({ I }) => r`Current $I = ${f2(I)}$ A $= ${f2(I)}$ coulombs every second`, ready: true },
               after: r`By convention, current flows from the battery's **+** terminal around to its **−** terminal. Electrons actually drift the opposite way. This convention was chosen long before electrons were discovered, and it stuck.`,
@@ -94,6 +214,7 @@ Watch the moving dots: they represent the current. The bigger the current, the f
               type: 'numeric',
               title: 'Count the charge',
               prompt: 'A current of 2 A flows for 10 seconds. How much charge passes through the wire?',
+              hint: r`Each second, 2 coulombs go past. Use $Q = I \times t$.`,
               unit: 'C',
               answer: 20,
               wrong: [{ v: 5, why: r`$Q = I \times t$: multiply, don't divide.` }, { v: 0.2, why: r`$Q = It = 2 \times 10$.` }],
@@ -117,6 +238,7 @@ Watch the moving dots: they represent the current. The bigger the current, the f
               title: 'Phone charge',
               body: r`A phone battery is rated 3000 mAh (milliamp-hours): it can deliver 3000 mA for 1 hour.`,
               prompt: 'How much charge is that, in coulombs?',
+              hint: r`Change to amps and seconds first: 3000 mA = 3 A, and 1 hour = 3600 s. Then $Q = I \times t$.`,
               unit: 'C',
               answer: 10800,
               wrong: [
@@ -165,12 +287,24 @@ A helpful picture is water in pipes: voltage is like the **pressure** (or the he
               title: 'Ohm’s law',
               body: r`For many materials, current is proportional to voltage. The constant of proportionality defines the **resistance** $R$, measured in **ohms** (Ω):
 $$V = I R$$
-Double the voltage and you double the current. Double the resistance and you halve it.`,
+Double the voltage and you double the current. Double the resistance and you halve it. The same law answers three different questions. Click **Next step** to see how.`,
+              widget: {
+                kind: 'walk', h: 290, label: 'Ohm’s law triangle',
+                draw: ohmWalk,
+                steps: [
+                  r`Pack $V = I \times R$ into a triangle: $V$ on top, $I$ and $R$ side by side underneath.`,
+                  r`**Want the voltage?** Cover $V$. What's left is $I \times R$. Example: 2 A through 3 Ω needs $V = 2 \times 3 = 6$ V.`,
+                  r`**Want the current?** Cover $I$. What's left is $V$ over $R$, so $I = \dfrac{V}{R}$. Example: 6 V across 3 Ω drives $I = \dfrac{6}{3} = 2$ A.`,
+                  r`**Want the resistance?** Cover $R$: $R = \dfrac{V}{I}$. Example: 6 V pushes 2 A through a lamp, so the lamp has $R = \dfrac{6}{2} = 3$ Ω.`,
+                ],
+              },
             },
             {
               type: 'numeric',
               title: 'Find the current',
               prompt: 'A 12 V battery is connected to a 4 Ω resistor. What current flows?',
+              widget: { kind: 'circuit', layout: 'single', loads: 'resistor', V: 12, R1: 4, tags: { V: '12 V', R1: '4 Ω   I = ?' }, readout: false },
+              hint: r`Cover $I$ in the triangle: $I = \dfrac{V}{R}$.`,
               unit: 'A',
               answer: 3,
               wrong: [{ v: 48, why: r`$I = V/R$, not $V \times R$.` }, { v: 0.33, tol: 0.01, why: r`$I = V/R = 12/4$, not $4/12$.` }],
@@ -194,6 +328,7 @@ Double the voltage and you double the current. Double the resistance and you hal
               type: 'numeric',
               title: 'Find the resistance',
               prompt: 'A torch bulb draws 0.5 A from a 3 V battery. What is its resistance?',
+              hint: r`Cover $R$ in the triangle: $R = \dfrac{V}{I}$.`,
               unit: 'Ω',
               answer: 6,
               wrong: [{ v: 1.5, why: r`$R = V/I = 3/0.5$, not $3 \times 0.5$.` }],
@@ -244,13 +379,24 @@ Double the voltage and you double the current. Double the resistance and you hal
             },
             {
               type: 'explain',
-              title: 'Series rules',
-              body: r`In a series circuit:
-- The **current** is the same through every component.
-- The **voltages** add up to the battery voltage: $V = V_1 + V_2$.
-- The **resistances** add: $R_\text{total} = R_1 + R_2$.
-
-The bigger resistor takes the bigger share of the voltage: $V_1 = IR_1$.`,
+              title: 'Series rules, step by step',
+              body: r`Here's a series circuit with real numbers. Click **Next step** to work out everything about it: the current, and the voltage each resistor gets.`,
+              widget: {
+                kind: 'walk', label: 'Series circuit worked example',
+                draw: seriesWalk,
+                steps: [
+                  r`A 9 V battery drives current through two resistors in a row: $R_1 = 1$ Ω and $R_2 = 2$ Ω.`,
+                  r`**1. Total resistance.** There's only one path, so the current must get through both resistors, one after the other. Their resistances add: $R_\text{total} = 1 + 2 = 3$ Ω.`,
+                  r`**2. The current.** Ohm's law for the whole loop: $I = \dfrac{V}{R_\text{total}} = \dfrac{9}{3} = 3$ A. With only one path, the same 3 A flows through **every** part of the loop.`,
+                  r`**3. Zoom in on $R_1$.** Ohm's law also works for one resistor on its own: its voltage is the current through it times **its own** resistance. $V_1 = I \times R_1 = 3 \times 1 = 3$ V.`,
+                  r`**4. The same for $R_2$.** $V_2 = I \times R_2 = 3 \times 2 = 6$ V. The bigger resistor takes the bigger share.`,
+                  r`**Check.** $3 + 6 = 9$ V: the shares add up to the battery's voltage, because each coulomb hands over all the energy the battery gave it on the way round.`,
+                ],
+              },
+              after: r`**Series rules**
+- The same current flows through every part.
+- Resistances add: $R_\text{total} = R_1 + R_2$.
+- Each resistor's voltage is the current times its own resistance, and these voltages add up to the battery's.`,
             },
             {
               type: 'mcq',
@@ -268,6 +414,8 @@ The bigger resistor takes the bigger share of the voltage: $V_1 = IR_1$.`,
               type: 'numeric',
               title: 'Total current',
               prompt: 'A 12 V battery is connected in series with a 2 Ω and a 4 Ω resistor. What current flows?',
+              widget: { kind: 'circuit', layout: 'series', loads: 'resistor', V: 12, R1: 2, R2: 4, tags: { V: '12 V', R1: '2 Ω', R2: '4 Ω' }, readout: false },
+              hint: r`Steps 1 and 2 of the worked example: add the resistances, then $I = \dfrac{V}{R_\text{total}}$.`,
               unit: 'A',
               answer: 2,
               wrong: [
@@ -279,7 +427,10 @@ The bigger resistor takes the bigger share of the voltage: $V_1 = IR_1$.`,
             {
               type: 'numeric',
               title: 'Voltage share',
-              prompt: 'In that same circuit, what is the voltage across the 4 Ω resistor?',
+              body: r`The same circuit: 12 V across a 2 Ω and a 4 Ω resistor in series. You just found that **2 A** flows, through both of them.`,
+              widget: { kind: 'circuit', layout: 'series', loads: 'resistor', V: 12, R1: 2, R2: 4, tags: { V: '12 V', R1: '2 Ω', R2: '4 Ω:  V = ?' }, mark: 'R2', readout: false },
+              prompt: 'What is the voltage across the 4 Ω resistor (in the dashed box)?',
+              hint: r`Step 3 of the worked example: voltage across one resistor = the current through it × its own resistance.`,
               unit: 'V',
               answer: 8,
               wrong: [
@@ -328,13 +479,24 @@ The bigger resistor takes the bigger share of the voltage: $V_1 = IR_1$.`,
             },
             {
               type: 'explain',
-              title: 'Parallel rules',
-              body: r`In a parallel circuit:
-- Each branch has the **same voltage**: the battery's.
-- The branch **currents add**: $I = I_1 + I_2$.
-- The total resistance is **less** than any single branch:
-$$\frac{1}{R_\text{total}} = \frac{1}{R_1} + \frac{1}{R_2}$$
-Adding a branch gives the current another path, so the total resistance goes **down**.`,
+              title: 'Parallel rules, step by step',
+              body: r`Now the resistors sit side by side, each on its own branch. Click **Next step** to work out the currents.`,
+              widget: {
+                kind: 'walk', label: 'Parallel circuit worked example',
+                draw: parallelWalk,
+                steps: [
+                  r`A 12 V battery with two branches: $R_1 = 4$ Ω and $R_2 = 12$ Ω.`,
+                  r`**1. Same voltage.** Each branch connects straight across the battery, so **each** resistor gets the full 12 V.`,
+                  r`**2. Branch currents.** Use Ohm's law on each branch separately: $I_1 = \dfrac{12}{4} = 3$ A and $I_2 = \dfrac{12}{12} = 1$ A.`,
+                  r`**3. Currents add.** The branches split off the main wire and join again, so the battery supplies $3 + 1 = 4$ A.`,
+                  r`**4. Combined resistance.** The battery pushes 4 A with 12 V, as if it saw a single $R_\text{total} = \dfrac{12}{4} = 3$ Ω. That's **less** than either branch: a second path makes it easier for current to flow.`,
+                  r`**Shortcut.** Add the flipped resistances, then flip the answer: $\dfrac{1}{R_\text{total}} = \dfrac14 + \dfrac1{12} = \dfrac{3}{12} + \dfrac{1}{12} = \dfrac{4}{12} = \dfrac13$, so $R_\text{total} = 3$ Ω. ✓`,
+                ],
+              },
+              after: r`**Parallel rules**
+- Every branch gets the battery's full voltage.
+- Branch currents add: $I = I_1 + I_2$.
+- $\dfrac{1}{R_\text{total}} = \dfrac{1}{R_1} + \dfrac{1}{R_2}$, so the total is always less than the smallest branch.`,
             },
             {
               type: 'mcq',
@@ -352,6 +514,8 @@ Adding a branch gives the current another path, so the total resistance goes **d
               type: 'numeric',
               title: 'Combine',
               prompt: 'What is the total resistance of a 6 Ω and a 3 Ω resistor in parallel?',
+              widget: { kind: 'circuit', layout: 'parallel', loads: 'resistor', V: 12, R1: 6, R2: 3, tags: { R1: '6 Ω', R2: '3 Ω' }, readout: false },
+              hint: r`Use the shortcut: $\dfrac{1}{R} = \dfrac16 + \dfrac13$. Write both with sixths, add, then flip.`,
               unit: 'Ω',
               answer: 2,
               wrong: [
@@ -364,7 +528,10 @@ Adding a branch gives the current another path, so the total resistance goes **d
             {
               type: 'numeric',
               title: 'Total current',
-              prompt: 'Those two resistors (6 Ω and 3 Ω, in parallel) are connected to a 12 V battery. What total current flows?',
+              body: r`The same two resistors, 6 Ω and 3 Ω in parallel, are now connected to a 12 V battery.`,
+              widget: { kind: 'circuit', layout: 'parallel', loads: 'resistor', V: 12, R1: 6, R2: 3, tags: { V: '12 V', R1: '6 Ω', R2: '3 Ω' }, readout: false },
+              prompt: 'What total current does the battery supply?',
+              hint: 'Find the current in each branch (each gets the full 12 V), then add them.',
               unit: 'A',
               answer: 6,
               wrong: [{ v: 1.33, tol: 0.01, why: r`That uses the series resistance of 9 Ω. In parallel, $R = 2$ Ω.` }],
@@ -411,14 +578,26 @@ Adding a branch gives the current another path, so the total resistance goes **d
             {
               type: 'explain',
               title: 'Three forms of the power formula',
-              body: r`Combine $P = VI$ with Ohm's law $V = IR$:
-$$P = VI = I^2 R = \frac{V^2}{R}$$
-Use whichever form fits the quantities you know.`,
+              body: r`Mixing $P = VI$ with Ohm's law gives two more versions of the power formula. Click **Next step** to build them and use them.`,
+              widget: {
+                kind: 'walk', label: 'Power formula worked examples',
+                draw: powerWalk,
+                steps: [
+                  r`Start from $P = V \times I$: joules per coulomb times coulombs per second gives joules per second, which is watts.`,
+                  r`Ohm's law says $V = I \times R$. Put that in place of $V$: $P = (I \times R) \times I = I^2 R$. Handy when you know the **current** and the resistance.`,
+                  r`Or put $I = \dfrac{V}{R}$ in place of $I$: $P = V \times \dfrac{V}{R} = \dfrac{V^2}{R}$. Handy when you know the **voltage** and the resistance.`,
+                  r`**Example.** A 6 Ω heater carries 2 A. You know $I$ and $R$, so use $P = I^2R = 2^2 \times 6 = 24$ W.`,
+                  r`**Example.** A 240 Ω lamp runs on 120 V. You know $V$ and $R$, so use $P = \dfrac{V^2}{R} = \dfrac{120^2}{240} = \dfrac{14{,}400}{240} = 60$ W.`,
+                  r`**Backwards.** Know the power and the voltage, but not $R$? Multiply both sides of $P = \dfrac{V^2}{R}$ by $R$, then divide by $P$: $R = \dfrac{V^2}{P}$. The 60 W, 120 V lamp: $R = \dfrac{14{,}400}{60} = 240$ Ω. ✓`,
+                ],
+              },
+              after: r`$$P = VI = I^2 R = \frac{V^2}{R}$$ Pick the form that uses the two things you know.`,
             },
             {
               type: 'numeric',
               title: 'Kettle current',
               prompt: 'A 2300 W kettle runs on a 230 V supply. What current does it draw?',
+              hint: r`You know $P$ and $V$. Turn $P = V \times I$ round: $I = \dfrac{P}{V}$.`,
               unit: 'A',
               answer: 10,
               wrong: [{ v: 529000, why: r`$I = P/V$: divide, don't multiply.` }, { v: 0.1, why: r`$I = P/V = 2300/230$, not $230/2300$.` }],
@@ -428,23 +607,12 @@ Use whichever form fits the quantities you know.`,
               type: 'numeric',
               title: 'Heater resistance',
               prompt: 'A 1000 W heater runs on 230 V. What is its resistance?',
+              hint: r`Like the last example: $R = \dfrac{V^2}{P}$.`,
               unit: 'Ω',
               answer: (230 * 230) / 1000,
               tol: 0.1,
               wrong: [{ v: 0.23, tol: 0.01, why: r`Use $R = V^2/P = 230^2/1000$.` }],
               explain: r`$R = \frac{V^2}{P} = \frac{230^2}{1000} = \frac{52{,}900}{1000} \approx 52.9$ Ω.`,
-            },
-            {
-              type: 'mcq',
-              title: 'Brighter in parallel',
-              body: r`Two identical bulbs can be wired to the same battery either in series or in parallel.`,
-              prompt: 'Which setup gives more total light?',
-              choices: [
-                { t: 'Parallel, with 4 times the total power of series', ok: true },
-                { t: 'Series', why: r`In series each bulb gets half the voltage, and since $P = V^2/R$, each gives only a quarter of the power.` },
-                { t: 'They give the same', why: r`Compare $P = V^2/R$ for each bulb in each case.` },
-              ],
-              explain: r`Series: each bulb gets $V/2$, so its power is $\frac{(V/2)^2}{R} = \frac{V^2}{4R}$. Total: $\frac{V^2}{2R}$. Parallel: each gets $V$, so the total is $\frac{2V^2}{R}$. That's 4 times as much.`,
             },
             {
               type: 'explain',
@@ -458,6 +626,18 @@ Use whichever form fits the quantities you know.`,
                 readout: (p) => { if (p.par) return `parallel: each bulb gets the full 230 V · total **${(230 ** 2 / 100 + 230 ** 2 / p.R).toFixed(0)} W**`; const I = 230 / (100 + p.R); return `series: same current ${I.toFixed(2)} A through both · total **${(230 * I).toFixed(0)} W**`; },
               },
               after: r`In parallel each bulb gets the full voltage, and the lower-resistance bulb is brighter ($P = V^2/R$). In series they share one current, so the **higher**-resistance bulb gets more power ($P = I^2R$) and the total is far smaller. Household wiring is parallel so each appliance works independently at full voltage.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Brighter in parallel',
+              body: r`Two identical bulbs can be wired to the same battery either in series or in parallel.`,
+              prompt: 'Which setup gives more total light?',
+              choices: [
+                { t: 'Parallel, with 4 times the total power of series', ok: true },
+                { t: 'Series', why: r`In series each bulb gets half the voltage, and since $P = V^2/R$, each gives only a quarter of the power.` },
+                { t: 'They give the same', why: r`Compare $P = V^2/R$ for each bulb in each case.` },
+              ],
+              explain: r`Series: each bulb gets $V/2$, so its power is $\frac{(V/2)^2}{R} = \frac{V^2}{4R}$. Total: $\frac{V^2}{2R}$. Parallel: each gets $V$, so the total is $\frac{2V^2}{R}$. That's 4 times as much.`,
             },
             {
               type: 'mcq',
@@ -494,14 +674,26 @@ Use whichever form fits the quantities you know.`,
             {
               type: 'explain',
               title: 'Not quite ideal',
-              body: r`A real battery has some resistance inside it, its **internal resistance** $r$. Its chemistry provides an **EMF** $\varepsilon$ (the energy given to each coulomb), but some of that is lost inside the battery itself. The voltage at its terminals is
-$$V = \varepsilon - Ir$$
-The more current you draw, the more the terminal voltage sags.`,
+              body: r`A real battery has some resistance inside it, its **internal resistance** $r$. Its chemistry provides an **EMF** $\varepsilon$ (the energy given to each coulomb), but some of that is lost inside the battery itself. Click **Next step** to see where it goes.`,
+              widget: {
+                kind: 'walk', label: 'Internal resistance worked example',
+                draw: batteryWalk,
+                steps: [
+                  r`Picture a real battery as a perfect 12 V "push" (its EMF, $\varepsilon$) plus a small resistance $r = 0.5$ Ω, both inside the case.`,
+                  r`Connect a load and a current flows, say $I = 4$ A. It flows **through $r$ too**: the inside of the battery is part of the loop.`,
+                  r`Ohm's law on $r$ alone: $I \times r = 4 \times 0.5 = 2$ V is used up inside the battery, warming it.`,
+                  r`What's left reaches the terminals (the two dots): $V = \varepsilon - Ir = 12 - 2 = 10$ V.`,
+                  r`Draw more current and more is lost inside. At 8 A: $V = 12 - 8 \times 0.5 = 8$ V. The terminal voltage **sags**.`,
+                  r`The extreme: join the terminals with a bare wire (a **short circuit**). Nothing outside takes any voltage, so the whole 12 V drives current through $r$ alone: $I = \dfrac{\varepsilon}{r} = \dfrac{12}{0.5} = 24$ A.`,
+                ],
+              },
+              after: r`$$V = \varepsilon - Ir$$ The more current you draw, the lower the voltage at the terminals.`,
             },
             {
               type: 'numeric',
               title: 'Terminal voltage',
               prompt: r`A 9 V battery has an internal resistance of 1 Ω and delivers 2 A. What voltage appears across its terminals?`,
+              hint: r`First the voltage lost inside, $I \times r$. Then subtract it from 9 V.`,
               unit: 'V',
               answer: 7,
               wrong: [{ v: 9, why: 'Some voltage is lost inside: Ir = 2 V.' }, { v: 11, why: 'The internal drop subtracts from the EMF.' }],
@@ -539,6 +731,7 @@ The more current you draw, the more the terminal voltage sags.`,
               type: 'numeric',
               title: 'Short circuit',
               prompt: r`An AA battery has an EMF of 1.5 V and an internal resistance of about 0.15 Ω. If its terminals are joined by a thick wire (resistance ≈ 0), what current flows?`,
+              hint: r`The last step of the worked example: with a bare wire, the whole EMF drives current through $r$, so $I = \dfrac{\varepsilon}{r}$.`,
               unit: 'A',
               answer: 10,
               wrong: [{ v: 0.225, tol: 0.01, why: 'Divide the EMF by the internal resistance.' }],
@@ -574,9 +767,27 @@ The more current you draw, the more the terminal voltage sags.`,
               title: 'Kirchhoff’s laws',
               body: r`In 1845, Gustav Kirchhoff summed up circuits in two rules:
 - **Junction rule:** the current flowing into any junction equals the current flowing out. (Charge isn't created or lost.)
-- **Loop rule:** around any closed loop, the voltage rises (batteries) equal the voltage drops (resistors). (Energy is conserved.)
-
-With these two rules, any circuit, however tangled, can be solved.`,
+- **Loop rule:** around any closed loop, the voltage rises (batteries) equal the voltage drops (resistors). (Energy is conserved.)`,
+              widget: {
+                kind: 'figure', h: 270, label: 'A junction and a loop',
+                draw: () => {
+                  const J = [150, 125], L = 360, R = 560, T = 55, B = 205;
+                  return [
+                    label(140, 26, 'Junction rule', { size: 15, color: 'ink-2' }),
+                    pointer(30, J[1], J[0] - 10, J[1], 'blue', 4), label(80, J[1] - 14, '5 A in', { color: 'blue', size: 14 }),
+                    pointer(J[0] + 8, J[1] - 6, 250, 60, 'blue', 4), label(256, 58, '2 A', { color: 'blue', size: 14, anchor: 'start' }),
+                    pointer(J[0] + 8, J[1] + 6, 250, 190, 'blue', 4), label(256, 200, '3 A', { color: 'blue', size: 14, anchor: 'start' }),
+                    dot(J[0], J[1], 'ink', 8), label(140, 250, 'in = out:  5 = 2 + 3', { size: 15 }),
+                    label(460, 26, 'Loop rule', { size: 15, color: 'ink-2' }),
+                    wire(`M${L} ${(T + B) / 2 - 40} L${L} ${T} L${R} ${T} L${R} ${B} L${L} ${B} L${L} ${(T + B) / 2 + 40}`), cell(L, (T + B) / 2),
+                    label(L + 36, (T + B) / 2 + 16, '12 V', { anchor: 'start', size: 14, color: 'amber' }),
+                    resistor(460, T), label(460, T + 40, '7 V', { size: 14, color: 'coral' }),
+                    resistor(R, (T + B) / 2, { vertical: true }), label(R - 28, (T + B) / 2 + 5, '5 V', { size: 14, color: 'coral', anchor: 'end' }),
+                    label(460, 250, 'rises = drops:  12 = 7 + 5', { size: 15 }),
+                  ];
+                },
+              },
+              after: 'With these two rules, any circuit, however tangled, can be solved.',
             },
             {
               type: 'numeric',
@@ -599,9 +810,19 @@ With these two rules, any circuit, however tangled, can be solved.`,
             {
               type: 'explain',
               title: 'The voltage divider',
-              body: r`Two resistors in series share the supply voltage in proportion to their resistances. Taking the output across the second one gives a **voltage divider**:
-$$V_{\text{out}} = V_{\text{in}} \frac{R_2}{R_1 + R_2}$$
-Dividers turn one supply voltage into another, and, with a sensor as one of the resistors, turn light or temperature into a voltage a microcontroller can read.`,
+              body: r`Two resistors in series share the supply voltage. Take the output across just one of them and you get a **voltage divider**. Click **Next step** to find its output.`,
+              widget: {
+                kind: 'walk', label: 'Voltage divider worked example',
+                draw: dividerWalk,
+                steps: [
+                  r`A 9 V supply feeds $R_1 = 2$ kΩ (2,000 Ω) and $R_2 = 1$ kΩ (1,000 Ω) in series. The output is the voltage across $R_2$.`,
+                  r`**1. The current.** In series the resistances add to 3,000 Ω, so $I = \dfrac{9}{3000} = 0.003$ A (3 mA), through both.`,
+                  r`**2. The output.** Ohm's law on $R_2$ alone: $V_\text{out} = I \times R_2 = 0.003 \times 1000 = 3$ V.`,
+                  r`**3. One formula.** Put steps 1 and 2 together: $V_\text{out} = \dfrac{V_\text{in}}{R_1 + R_2} \times R_2$, usually written $$V_\text{out} = V_\text{in}\,\frac{R_2}{R_1 + R_2} = 9 \times \frac{1}{3} = 3 \text{ V}$$`,
+                  r`So the output is the **fraction** $\dfrac{R_2}{R_1 + R_2}$ of the input. $R_2$'s share of the total resistance is its share of the voltage.`,
+                ],
+              },
+              after: r`Dividers turn one supply voltage into another, and, with a sensor as one of the resistors, turn light or temperature into a voltage a microcontroller can read.`,
             },
             {
               type: 'interactive',
@@ -636,6 +857,20 @@ Dividers turn one supply voltage into another, and, with a sensor as one of the 
               kicker: 'Challenge',
               title: 'Loading the divider',
               prompt: r`A divider with $R_1 = R_2 = 10$ kΩ gives 2.5 V from 5 V. A device with 10 kΩ resistance is connected across $R_2$ (in parallel with it). What does $V_{\text{out}}$ become? (2 decimal places.)`,
+              widget: {
+                kind: 'figure', h: 290, label: 'Divider with a device across the lower resistor',
+                draw: () => {
+                  const L = 90, X = 300, D = 460, T = 40, B = 270, mid = 155;
+                  return [
+                    wire(`M${L} ${mid - 40} L${L} ${T} L${X} ${T} L${X} ${B} L${L} ${B} L${L} ${mid + 40}`), cell(L, mid), label(L - 40, mid + 6, '5 V', { anchor: 'end' }),
+                    wire(`M${X} ${mid} L${D} ${mid} L${D} ${B} L${X} ${B}`), dot(X, mid), dot(X, B),
+                    resistor(X, 97, { vertical: true, color: 'teal' }), label(X - 26, 102, 'R₁ 10 kΩ', { anchor: 'end', color: 'teal', size: 14 }),
+                    resistor(X, 212, { vertical: true, color: 'violet' }), label(X - 26, 217, 'R₂ 10 kΩ', { anchor: 'end', color: 'violet', size: 14 }),
+                    resistor(D, 212, { vertical: true, color: 'amber' }), label(D + 26, 210, 'device', { anchor: 'start', color: 'amber', size: 14 }), label(D + 26, 230, '10 kΩ', { anchor: 'start', color: 'amber', size: 14 }),
+                  ];
+                },
+              },
+              hint: r`First combine $R_2$ and the device: two 10 kΩ resistors in parallel. Then use the divider formula with that combined value as the lower resistor.`,
               unit: 'V',
               answer: 5 / 3,
               tol: 0.01,

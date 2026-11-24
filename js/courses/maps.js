@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 const r = String.raw;
 const D = Math.PI / 180;
 const merc = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * D) / 2));
@@ -156,7 +157,17 @@ The Sun is so far away that its rays arrive parallel. So the difference in shado
             {
               type: 'numeric',
               title: 'Shadow to angle',
+              widget: {
+                kind: 'figure', h: 285, label: 'A 1.5 m stick and its 19 cm shadow, with the sunlight', maxWidth: 420,
+                draw: () => {
+                  const g = 255, base = [280, g], top = [280, g - 180], tip = [280 + 23, g];
+                  return [...Dw.ground(120, 480, g), Dw.seg(base, top, { width: 5 }), Dw.seg(base, tip, { width: 7 }), Dw.seg([top[0] - 25, top[1] - 200 * 0.126], tip, { color: 'amber', width: 2.5, dash: '7 5' }),
+                    Dw.seg(top, [280, top[1] - 60], { color: 'ink-3', width: 1.5, dash: '4 5' }), ...Dw.angle(top, [280, top[1] - 60], [top[0] - 25, top[1] - 200 * 0.126], { r: 40, text: '?', color: 'amber', lr: 56, size: 17 }),
+                    Dw.label(268, 175, '1.5 m', { size: 15, anchor: 'end' }), Dw.label(320, g + 28, 'shadow 19 cm', { size: 14, anchor: 'start' }), Dw.label(200, 30, 'sunlight', { size: 13, color: 'amber' })];
+                },
+              },
               prompt: r`A vertical stick 1.5 m tall casts a shadow 19 cm long. What angle do the Sun's rays make with the vertical? (1 decimal place.)`,
+              hint: r`The stick, its shadow and the sun ray make a right triangle. Measured from the vertical, $\tan\theta = \frac{\text{shadow}}{\text{stick}}$ (use the same units for both).`,
               unit: '°',
               answer: Math.atan(0.19 / 1.5) / D,
               tol: 0.05,

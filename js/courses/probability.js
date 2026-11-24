@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 const r = String.raw;
 const die = () => Math.floor(Math.random() * 6);
 const coin = () => Math.random() < 0.5;
@@ -323,6 +324,19 @@ Flip a coin many times. The lower chart tracks the **proportion** of heads so fa
 - If the first was red, the bag now holds 2 red and 2 blue, so the second is red with probability $\frac24$.
 
 **Multiply along a branch** to get the probability of that whole path. **Add across branches** when several paths lead to the outcome you want.`,
+              widget: {
+                kind: 'figure', h: 280, label: 'Tree diagram for drawing two marbles from 3 red and 2 blue',
+                draw: () => {
+                  const root = [70, 148], R1 = [250, 88], B1 = [250, 212], leaf = (P, dy) => [470, P[1] + dy];
+                  const branch = (a, b, t, col) => [Dw.seg(a, b, { color: col, width: 3 }), Dw.label((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 8, t, { size: 15 })];
+                  const end = (P, t, col) => [Dw.circle(P, 15, { fill: col, stroke: col }), Dw.label(P[0] + 24, P[1] + 5, t, { size: 15, anchor: 'start' })];
+                  return [...Dw.point(root, 'start', { dx: -10, dy: 5, anchor: 'end' }),
+                    ...branch(root, R1, '3/5', 'coral'), ...branch(root, B1, '2/5', 'blue'), ...end(R1, '', 'coral'), ...end(B1, '', 'blue'),
+                    ...branch(R1, leaf(R1, -40), '2/4', 'coral'), ...branch(R1, leaf(R1, 30), '2/4', 'blue'), ...branch(B1, leaf(B1, -30), '3/4', 'coral'), ...branch(B1, leaf(B1, 40), '1/4', 'blue'),
+                    ...end(leaf(R1, -40), 'red, red', 'coral'), ...end(leaf(R1, 30), 'red, blue', 'blue'), ...end(leaf(B1, -30), 'blue, red', 'coral'), ...end(leaf(B1, 40), 'blue, blue', 'blue'),
+                    Dw.label(250, 20, '1st draw', { size: 13, color: 'ink-2' }), Dw.label(470, 20, '2nd draw', { size: 13, color: 'ink-2' })];
+                },
+              },
             },
             {
               type: 'numeric',
@@ -829,6 +843,7 @@ Then $P(\text{a shared birthday}) = 1 - P(\text{all different})$.`,
               kicker: 'Challenge',
               title: 'Your birthday',
               prompt: r`How many other people must you gather for a better than 50% chance that at least one shares **your** birthday? (Solve $1 - \left(\frac{364}{365}\right)^n > \frac12$.)`,
+              hint: r`Try some values: $\left(\frac{364}{365}\right)^n$ first drops below $\frac12$ somewhere above $n = 250$. Or take logs of both sides: $n > \frac{\ln 2}{\ln(365/364)}$.`,
               answer: 253,
               wrong: [{ v: 183, why: r`That's half of 365, but people can share birthdays with each other, wasting chances. Solve $\left(\frac{364}{365}\right)^n < \frac12$.` }, { v: 23, why: 'That’s for any pair to match. Matching one particular date needs far more people.' }],
               explain: r`$n > \frac{\ln 2}{-\ln(364/365)} \approx 252.7$, so 253 people, the same as the number of pairs in a group of 23. That's no accident: either way, you need about 253 "chances" of a $\frac{1}{365}$ match.`,

@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 // live readouts keep a fixed d decimals, so they never change length (DESIGN.md, Live numbers)
@@ -113,6 +114,16 @@ Archimedes is said to have boasted: "Give me a place to stand and a lever long e
             {
               type: 'numeric',
               title: 'A slanted push',
+              widget: {
+                kind: 'figure', h: 220, label: 'A 0.4 m spanner pushed with 50 N at 30° to the handle', maxWidth: 460,
+                draw: () => {
+                  const O = [130, 150], E = [430, 150], d = [Math.cos(Math.PI / 6), -Math.sin(Math.PI / 6)], S = [E[0] - 110 * d[0], E[1] - 110 * d[1]];
+                  return [Dw.seg(O, E, { color: 'ink-2', width: 14 }), Dw.circle(O, 26, { stroke: 'ink-2', width: 8 }), Dw.circle(O, 9, { fill: 'ink-3', stroke: 'ink', width: 2 }), Dw.label(O[0], O[1] + 52, 'bolt', { size: 13, color: 'ink-2' }),
+                    Dw.pointer(S[0], S[1] + 0, E[0] - 4, E[1] + 2, 'coral', 4), Dw.label(S[0] - 6, S[1] + 6, '50 N', { size: 15, anchor: 'end', color: 'coral' }),
+                    Dw.seg([E[0] - 120, E[1]], [E[0] + 50, E[1]], { color: 'ink-3', width: 1.5, dash: '5 5' }), ...Dw.angle(E, [E[0] - 120, E[1]], S, { r: 56, text: '30°', color: 'amber', lr: 76 }),
+                    Dw.seg([O[0], 105], [E[0], 105], { width: 1.5 }), Dw.label((O[0] + E[0]) / 2, 95, '0.4 m', { size: 14 })];
+                },
+              },
               prompt: r`You push with 50 N on the end of a 0.4 m spanner, but at $30°$ to the handle instead of at right angles. Only the perpendicular part of the force, $F\sin 30°$, turns it. What torque do you produce, in N·m?`,
               unit: 'N·m',
               answer: 50 * 0.4 * 0.5,
@@ -645,6 +656,18 @@ $$\mu \ge \frac{1}{2\tan\theta}.$$`,
             {
               type: 'numeric',
               title: 'Sixty degrees',
+              widget: {
+                kind: 'figure', h: 270, label: 'A ladder at 60° to the floor with its weight, the wall push, the floor push and friction', maxWidth: 460,
+                draw: () => {
+                  const g = 240, W = 420, L = 220, a = Math.PI / 3, foot = [W - L * Math.cos(a), g], top = [W, g - L * Math.sin(a)], M = Dw.mid(foot, top);
+                  return [Dw.box(W, 20, 30, g - 20, 'surface-2', { rx: 0 }), Dw.seg([W, 20], [W, g], { width: 3 }), ...Dw.ground(120, 470, g),
+                    Dw.seg(foot, top, { color: 'amber', width: 8 }), ...Dw.angle(foot, [foot[0] + 80, g], top, { r: 40, text: '60°', color: 'amber', lr: 60 }),
+                    Dw.pointer(M[0], M[1], M[0], M[1] + 60, 'violet', 3), Dw.label(M[0] + 8, M[1] + 52, 'weight', { size: 13, anchor: 'start', color: 'violet' }),
+                    Dw.pointer(top[0], top[1], top[0] - 60, top[1], 'teal', 3), Dw.label(top[0] - 64, top[1] - 8, 'wall push', { size: 13, anchor: 'end', color: 'teal' }),
+                    Dw.pointer(foot[0], g, foot[0], g - 60, 'blue', 3), Dw.label(foot[0] - 8, g - 50, 'floor push', { size: 13, anchor: 'end', color: 'blue' }),
+                    Dw.pointer(foot[0], g - 4, foot[0] + 55, g - 4, 'coral', 3), Dw.label(foot[0] + 30, g + 30, 'friction', { size: 13, color: 'coral' })];
+                },
+              },
               prompt: r`What coefficient of friction is needed to hold a ladder at 60° to the floor? (3 decimal places.)`,
               answer: 1 / (2 * Math.tan(Math.PI / 3)),
               tol: 0.002,

@@ -89,6 +89,11 @@ Two summaries matter most:
             {
               type: 'numeric',
               title: 'The mean',
+              body: r`The distribution of the number of heads in 3 flips:
+
+| heads | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| probability | 1/8 | 3/8 | 3/8 | 1/8 |`,
               prompt: r`Using the table, what is the mean number of heads in 3 flips?`,
               lhs: r`$\mu =$`,
               answer: 1.5,

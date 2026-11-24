@@ -51,8 +51,8 @@ export const courses = [
       "title": "Scale Drawings & Maps",
       "summary": "Lengths, areas and volumes",
       "icon": "grip",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    },
@@ -704,8 +704,8 @@ export const courses = [
       "title": "Weight & Normal Force",
       "summary": "Free-body diagrams and elevators",
       "icon": "down",
-      "nSteps": 7,
-      "minutes": 6
+      "nSteps": 8,
+      "minutes": 7
      },
      {
       "id": "friction",
@@ -979,8 +979,8 @@ export const courses = [
       "title": "Sets & Venn Diagrams",
       "summary": "Logic you can draw",
       "icon": "grip",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "fallacies",
