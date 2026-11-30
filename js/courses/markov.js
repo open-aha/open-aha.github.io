@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const FS = (px) => `font-size:max(calc(${px}px * var(--fs, 1)), var(--fmin, 0px))`;
@@ -275,6 +276,7 @@ export default {
               type: 'numeric',
               title: 'A sunny week',
               prompt: r`Today is sunny. What is the probability that the next **3** days are all sunny too? (3 decimal places.)`,
+              hint: r`Each day stays sunny with probability 0.8, independently of earlier days: $0.8 \times 0.8 \times 0.8$.`,
               answer: 0.512,
               tol: 0.001,
               wrong: [{ v: 2.4, why: 'Probabilities of a sequence multiply, not add.' }, { v: 0.8, why: 'That’s just tomorrow. Each of the three days must stay sunny.' }],
@@ -311,6 +313,7 @@ export default {
               kicker: 'Challenge',
               title: 'Rain, then sun',
               prompt: r`Today is rainy. What is the probability that tomorrow is rainy and the day after is sunny? (2 decimal places.)`,
+              hint: r`Rainy stays rainy with probability $1 - 0.4 = 0.6$, then rainy turns sunny with probability 0.4. Multiply.`,
               answer: 0.6 * 0.4,
               tol: 0.002,
               wrong: [{ v: 0.4, why: 'That’s only the second step. First it must stay rainy (0.6).' }, { v: 0.12, tol: 0.002, why: r`From rain, staying rainy is $0.6$ (not $0.2$ or $0.3$), and rain → sun is $0.4$.` }],
@@ -395,6 +398,7 @@ and the day after's are $xP^2$. Matrix multiplication adds up all the paths auto
               kicker: 'Challenge',
               title: 'Mixed start',
               prompt: r`The forecast for today is 50% sunny, 50% rainy. Using the original model, what is the probability of sun **tomorrow**?`,
+              hint: r`$0.5 \times 0.8$ (start sunny, stay sunny) $+\ 0.5 \times 0.4$ (start rainy, turn sunny).`,
               answer: 0.6,
               tol: 0.001,
               wrong: [{ v: 0.5, why: 'The chain moves the probabilities: compute xP.' }, { v: 1.2, why: 'Weight each row by today’s probability: 0.5 × 0.8 + 0.5 × 0.4.' }],
@@ -647,6 +651,7 @@ This trick, **first-step analysis**, works for any absorbing Markov chain: write
               type: 'numeric',
               title: 'Two hits',
               prompt: r`A video-game boss needs **two** hits. Each turn you hit with probability 0.3. On average, how many turns does the fight last? (2 decimal places.)`,
+              hint: r`Each hit takes on average $\frac{1}{0.3}$ turns, like waiting for a six takes 6 rolls. You need two hits, so two of those waits, one after the other.`,
               unit: 'turns',
               answer: 2 / 0.3,
               tol: 0.01,
@@ -657,7 +662,19 @@ This trick, **first-step analysis**, works for any absorbing Markov chain: write
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Back to the start',
+              widget: {
+                kind: 'figure', h: 200, label: 'Three states in a row: from 0 always to 1; from 1 to 2 or back to 0, each with probability one half; 2 is the end', maxWidth: 500,
+                draw: () => {
+                  const S = [[110, 100], [300, 100], [490, 100]];
+                  return [Dw.pointer(140, 88, 268, 88, 'blue', 3), Dw.label(205, 72, 'always', { size: 13, color: 'blue' }),
+                    Dw.pointer(268, 114, 140, 114, 'coral', 3), Dw.label(205, 140, '½', { size: 16, color: 'coral', weight: 700 }),
+                    Dw.pointer(332, 100, 458, 100, 'teal', 3), Dw.label(395, 86, '½', { size: 16, color: 'teal', weight: 700 }),
+                    ...S.map((p, k) => Dw.circle(p, 28, { fill: k === 2 ? 'teal' : 'surface', stroke: 'ink', width: 2.5 })), ...S.map((p, k) => Dw.label(p[0], p[1] + 6, String(k), { size: 18, weight: 700, halo: false })),
+                    Dw.label(110, 160, 'start', { size: 13, color: 'ink-2' }), Dw.label(490, 160, 'end', { size: 13, color: 'ink-2' })];
+                },
+              },
               prompt: r`A token moves on states 0, 1, 2: from 0 it always moves to 1; from 1 it moves to 2 or back to 0 with probability $\frac12$ each; state 2 is the end. Starting at 0, how many moves does it take on average to reach 2?`,
+              hint: r`Let $E_0$ and $E_1$ be the average moves still needed from 0 and from 1. Then $E_0 = 1 + E_1$ and $E_1 = 1 + \frac12 \cdot 0 + \frac12 E_0$. Substitute and solve.`,
               unit: 'moves',
               answer: 4,
               wrong: [{ v: 2, why: 'That’s the shortest path. Half the time the token is sent back to 0 from state 1.' }, { v: 3, why: r`Set up the equations: $E_0 = 1 + E_1$ and $E_1 = 1 + \frac12 E_0$.` }],
@@ -748,6 +765,7 @@ This trick, **first-step analysis**, works for any absorbing Markov chain: write
               kicker: 'Challenge',
               title: 'Against HHT',
               prompt: r`If your opponent picks **HHT**, the best reply is **THH**. What is the probability that THH appears first? (2 decimal places.)`,
+              hint: r`HHT can only win if the very first two tosses are both heads (chance $\frac14$). Otherwise a T comes before any HH, and from then on THH is sure to appear first.`,
               answer: penney('THH', 'HHT'),
               tol: 0.006,
               wrong: [{ v: 0.875, tol: 0.006, why: 'That’s against HHH. Against HHT, THH wins less often.' }, { v: 0.5, why: 'The race isn’t even: overlaps favour one pattern.' }],
@@ -891,6 +909,9 @@ After "the", the next word is cat (2 times), dog (2), mat (1) or log (1). After 
             {
               type: 'numeric',
               title: 'A transition probability',
+              body: r`The training text again:
+
+*the cat sat on the mat . the dog sat on the log . the cat saw the dog .*`,
               prompt: r`In the training text, what is the probability that "the" is followed by "cat"?`,
               answer: 1 / 3,
               tol: 0.002,
@@ -900,7 +921,11 @@ After "the", the next word is cat (2 times), dog (2), mat (1) or log (1). After 
             {
               type: 'numeric',
               title: 'A whole sentence',
+              body: r`The training text again:
+
+*the cat sat on the mat . the dog sat on the log . the cat saw the dog .*`,
               prompt: r`Starting from "the", what's the probability the chain generates exactly "the cat sat on the mat ." ? Multiply: $P(\text{cat}|\text{the}) \cdot P(\text{sat}|\text{cat}) \cdot P(\text{on}|\text{sat}) \cdot P(\text{the}|\text{on}) \cdot P(\text{mat}|\text{the}) \cdot P(.|\text{mat})$. (4 decimal places.)`,
+              hint: r`From the text: after “the”, cat is 2 of 6; after “cat”, sat is 1 of 2; after “sat”, always on; after “on”, always the; after “the”, mat is 1 of 6; after “mat”, always “.”.`,
               answer: 1 / 36,
               tol: 0.0004,
               wrong: [{ v: 1 / 6, tol: 0.001, why: r`Don't forget $P(\text{sat}|\text{cat}) = \frac12$ ("cat" is followed by "sat" once and "saw" once) and $P(\text{mat}|\text{the}) = \frac16$.` }, { v: 1 / 18, tol: 0.001, why: r`$P(\text{mat}|\text{the}) = \frac16$, not $\frac13$.` }],

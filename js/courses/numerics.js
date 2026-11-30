@@ -1,4 +1,5 @@
 import { fix, sig } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const f = (x) => x * x - 2;
@@ -109,6 +110,7 @@ export default {
               type: 'numeric',
               title: 'How many steps?',
               prompt: r`Starting with an interval of width 1, how many bisection steps are needed to make the width smaller than 0.001?`,
+              hint: r`Each step halves the width: $\frac12, \frac14, \frac18, \ldots$ After $k$ steps it is $\frac{1}{2^k}$. Remember $2^{10} = 1024$.`,
               unit: 'steps',
               answer: 10,
               wrong: [{ v: 1000, why: 'Each step halves the width, so it shrinks like 2⁻ⁿ. You need 2ⁿ > 1000.' }, { v: 9, why: r`$2^{-9} = \frac{1}{512} \approx 0.00195$: not small enough yet.` }],
@@ -229,6 +231,7 @@ For $f(x) = x^2 - 2$, with $f'(x) = 2x$, this becomes $x_{n+1} = \frac12\left(x_
               type: 'numeric',
               title: 'Cube root of 10',
               prompt: r`Use one Newton step on $f(x) = x^3 - 10$ (so $f'(x) = 3x^2$), starting from $x_0 = 2$. What is $x_1$? (4 decimal places.)`,
+              hint: r`$x_1 = x_0 - \frac{f(x_0)}{f'(x_0)}$ with $f(2) = 8 - 10 = -2$ and $f'(2) = 3 \times 4 = 12$.`,
               answer: 2 - (8 - 10) / 12,
               tol: 0.0001,
               wrong: [{ v: 2 - (8 - 10) / 6, tol: 0.0002, why: r`$f'(2) = 3 \times 2^2 = 12$, not 6.` }, { v: 2 - (8 - 10) / 12 - 2 * 0.1667, tol: 0.001, why: r`$x_1 = 2 - \frac{f(2)}{f'(2)} = 2 - \frac{-2}{12}$: subtracting a negative adds.` }],
@@ -420,6 +423,7 @@ But many simple decimals have no exact binary form. Just as $\frac13 = 0.333\ldo
               kicker: 'Challenge',
               title: 'A deadly drift',
               prompt: r`During the 1991 Gulf War, a Patriot missile battery counted time in tenths of a second, but its stored value of 0.1 was too small by about $9.5 \times 10^{-8}$ seconds. After 100 hours of continuous running, how large had the clock error grown, in seconds? (2 decimal places.)`,
+              hint: r`First count the tenths of a second in 100 hours: $100 \times 3600 \times 10$. Each one adds an error of $9.5 \times 10^{-8}$ s.`,
               unit: 's',
               answer: 100 * 3600 * 10 * 9.5e-8,
               tol: 0.006,
@@ -450,7 +454,19 @@ But many simple decimals have no exact binary form. Just as $\frac13 = 0.333\ldo
               kicker: 'Warm-up',
               title: 'Darts at a square',
               body: r`A circle of radius 1 sits inside a $2 \times 2$ square. You throw darts that land uniformly at random in the square.`,
+              widget: {
+                kind: 'figure', h: 250, label: 'A circle of radius 1 inside a 2 by 2 square, with darts scattered over the square', maxWidth: 480,
+                draw: () => {
+                  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+                  const c = [300, 120], r = 100, dots = [...Array(70)].map(() => [200 + rnd() * 200, 20 + rnd() * 200]);
+                  return [Dw.box(200, 20, 200, 200, 'surface', { rx: 0, stroke: 'ink' }), Dw.circle(c, r, { fill: 'blue', stroke: 'blue', width: 2.5 }),
+                    ...dots.map(([x, y]) => Dw.dot(x, y, Math.hypot(x - c[0], y - c[1]) < r ? 'blue' : 'coral', 3.5)),
+                    Dw.seg(c, [400, 120], { color: 'ink', width: 2 }), Dw.label(350, 112, '1', { size: 15, weight: 700 }),
+                    Dw.label(300, 242, 'square: 2 × 2', { size: 14 }), Dw.label(420, 60, 'circle:', { size: 14, anchor: 'start', color: 'blue' }), Dw.label(420, 80, 'radius 1', { size: 14, anchor: 'start', color: 'blue' })];
+                },
+              },
               prompt: 'What fraction of the darts should land inside the circle?',
+              hint: r`Darts land evenly, so the fraction inside is (area of circle) ÷ (area of square) $= \frac{\pi \times 1^2}{2 \times 2}$.`,
               choices: [
                 { t: r`$\frac{\pi}{4} \approx 0.785$`, ok: true },
                 { t: r`$\frac12$`, why: r`The circle fills much more than half of the square: compare areas, $\pi \times 1^2$ against $2 \times 2$.` },
@@ -485,6 +501,7 @@ But many simple decimals have no exact binary form. Just as $\frac13 = 0.333\ldo
               type: 'numeric',
               title: 'From a count',
               prompt: r`In an experiment, 7,854 out of 10,000 random darts landed inside the circle. What is the estimate of $\pi$?`,
+              hint: r`The fraction inside should be $\frac{\pi}{4}$. So $\pi \approx 4 \times \frac{7854}{10000}$.`,
               answer: 3.1416,
               tol: 0.0001,
               wrong: [{ v: 0.7854, tol: 0.0001, why: 'That’s the fraction inside. Multiply by 4.' }],
@@ -536,6 +553,7 @@ Today Monte Carlo methods price financial options, render light in animated film
               kicker: 'Warm-up',
               title: 'Between two readings',
               prompt: r`A thermometer reads 12 °C at 9:00 and 18 °C at 11:00. Assuming the temperature changed steadily, what was it at 10:30?`,
+              hint: r`10:30 is three quarters of the way from 9:00 to 11:00. The temperature rose 6 °C over that time.`,
               unit: '°C',
               answer: 16.5,
               wrong: [{ v: 15, why: 'That’s at 10:00, halfway. 10:30 is three-quarters of the way.' }],
@@ -630,6 +648,7 @@ The **midpoint method** is smarter: it takes a half step to estimate the slope i
               type: 'numeric',
               title: 'Two Euler steps',
               prompt: r`Solve $y' = y$ with $y(0) = 1$ using Euler’s method with two steps of $h = 0.5$. What value do you get for $y(1)$? (The exact answer is $e \approx 2.718$.)`,
+              hint: r`Each Euler step is $y_\text{new} = y + h \cdot y'$, and here $y' = y$. Step 1: $1 + 0.5 \times 1 = 1.5$. Step 2 starts from 1.5.`,
               answer: 2.25,
               tol: 0.001,
               explain: r`Step 1: $1 + 0.5 \times 1 = 1.5$. Step 2: $1.5 + 0.5 \times 1.5 = 2.25$. Euler underestimates here because the true slope keeps increasing during each step.`,

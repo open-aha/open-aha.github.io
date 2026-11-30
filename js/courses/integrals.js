@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 // live readouts keep a fixed 3 decimals, so they never change length (DESIGN.md, Live numbers)
@@ -108,6 +109,15 @@ The $\int$ is a stretched S, for "sum". The $dx$ is the infinitely thin width th
             {
               type: 'numeric',
               title: 'Estimate by hand',
+              widget: {
+                kind: 'figure', h: 260, label: 'The line y = x from 0 to 4 with four rectangles of width 1, each as tall as the line at its right edge', maxWidth: 520,
+                draw: () => {
+                  const X = (x) => 120 + x * 90, Y = (y) => 225 - y * 45;
+                  return [...[1, 2, 3, 4].flatMap((i) => [Dw.box(X(i - 1), Y(i), 90, 45 * i, 'violet', { rx: 0, soft: true, stroke: 'violet' }), Dw.label(X(i - 0.5), Y(i) - 8, String(i), { size: 15, color: 'violet', weight: 700 })]),
+                    Dw.seg([X(0), Y(0)], [X(4.3), Y(0)], { width: 2 }), Dw.seg([X(0), Y(0)], [X(0), Y(4.5)], { width: 2 }), Dw.curve([[X(0), Y(0)], [X(4.2), Y(4.2)]], { color: 'ink', width: 3 }),
+                    Dw.label(X(4.2) - 10, Y(4.2) - 4, 'y = x', { size: 14, anchor: 'end', weight: 700 }), ...[0, 1, 2, 3, 4].map((x) => Dw.label(X(x), Y(0) + 22, String(x), { size: 13, color: 'ink-2' }))];
+                },
+              },
               prompt: r`Estimate $\int_0^4 x\,dx$ using 4 rectangles of width 1, with heights taken at each strip's **right** edge.`,
               answer: 10,
               wrong: [
@@ -182,7 +192,19 @@ The $\int$ is a stretched S, for "sum". The $dx$ is the infinitely thin width th
             {
               type: 'numeric',
               title: 'Triangles',
+              widget: {
+                kind: 'figure', h: 270, label: 'The line y = x from −2 to 4: a triangle below the axis from −2 to 0, and a bigger triangle above it from 0 to 4', maxWidth: 520,
+                draw: () => {
+                  const A = -2, B = 4;
+                  const X = (x) => 300 + x * 52, Y = (y) => 150 - y * 26, P = (x) => [X(x), Y(x)];
+                  return [Dw.poly([P(A), [X(A), Y(0)], [X(0), Y(0)]], { fill: 'coral', stroke: 'coral', width: 2 }), Dw.poly([[X(0), Y(0)], [X(B), Y(0)], P(B)], { fill: 'teal', stroke: 'teal', width: 2 }),
+                    Dw.seg([X(-3), Y(0)], [X(5), Y(0)], { width: 2 }), Dw.seg([X(0), Y(-3)], [X(0), Y(4.6)], { width: 2 }), Dw.curve([P(-3), P(4.6)], { color: 'ink', width: 3 }), Dw.label(X(4.6) + 6, Y(4.6) + 16, 'y = x', { size: 14, anchor: 'start', weight: 700 }),
+                    ...[-2, -1, 1, 2, 3, 4].map((x) => Dw.label(X(x), Y(0) + (x < 0 ? -8 : 22), String(x), { size: 14, color: 'ink-2' })),
+                    Dw.label((X(0) + X(B)) / 2 + 22, Y(B / 3) + 5, 'above: +', { size: 14, color: 'teal', weight: 700 }), Dw.label(X(0) + 10, Y(0) + 46, '← below: −', { size: 14, color: 'coral', weight: 700, anchor: 'start' })];
+                },
+              },
               prompt: r`Using areas of shapes, find $\int_{-2}^{4} x\,dx$.`,
+              hint: r`Each piece is a triangle: area $= \frac12 \times$ base $\times$ height. The one below the axis counts as negative.`,
               answer: 6,
               wrong: [
                 { v: 10, why: r`The piece from $-2$ to $0$ is **below** the axis, so it counts as $-2$, not $+2$.` },
@@ -205,6 +227,17 @@ The $\int$ is a stretched S, for "sum". The $dx$ is the infinitely thin width th
             {
               type: 'numeric',
               title: 'Area that cancels',
+              widget: {
+                kind: 'figure', h: 270, label: 'The line y = x from −1 to 2: a small triangle below the axis and a bigger one above it', maxWidth: 520,
+                draw: () => {
+                  const A = -1, B = 2;
+                  const X = (x) => 300 + x * 52, Y = (y) => 150 - y * 26, P = (x) => [X(x), Y(x)];
+                  return [Dw.poly([P(A), [X(A), Y(0)], [X(0), Y(0)]], { fill: 'coral', stroke: 'coral', width: 2 }), Dw.poly([[X(0), Y(0)], [X(B), Y(0)], P(B)], { fill: 'teal', stroke: 'teal', width: 2 }),
+                    Dw.seg([X(-3), Y(0)], [X(5), Y(0)], { width: 2 }), Dw.seg([X(0), Y(-3)], [X(0), Y(4.6)], { width: 2 }), Dw.curve([P(-3), P(4.6)], { color: 'ink', width: 3 }), Dw.label(X(4.6) + 6, Y(4.6) + 16, 'y = x', { size: 14, anchor: 'start', weight: 700 }),
+                    ...[-2, -1, 1, 2, 3, 4].map((x) => Dw.label(X(x), Y(0) + (x < 0 ? -8 : 22), String(x), { size: 14, color: 'ink-2' })),
+                    Dw.label((X(0) + X(B)) / 2 + 22, Y(B / 3) + 5, 'above: +', { size: 14, color: 'teal', weight: 700 }), Dw.label(X(0) + 10, Y(0) + 46, '← below: −', { size: 14, color: 'coral', weight: 700, anchor: 'start' })];
+                },
+              },
               prompt: r`Compute $\int_{-1}^{2} x\,dx$, counting area below the axis as negative.`,
               answer: 1.5,
               tol: 0.001,
@@ -392,6 +425,7 @@ This theorem, worked out by Newton and Leibniz in the 1600s, links the two halve
               type: 'numeric',
               title: 'Between two limits',
               prompt: r`Compute $\int_1^2 (3x^2 + 1)\,dx$.`,
+              hint: r`An antiderivative of $3x^2 + 1$ is $F(x) = x^3 + x$. Compute $F(2) - F(1)$.`,
               answer: 8,
               wrong: [
                 { v: 7, why: r`Don't forget the antiderivative of the $+1$, which is $x$: $F(x) = x^3 + x$.` },
@@ -507,6 +541,7 @@ For a spring, $F = kx$, so stretching it by $x$ takes $\int_0^x kx'\,dx' = \tfra
               type: 'numeric',
               title: 'Stretch a spring',
               prompt: 'How much work does it take to stretch a spring (k = 400 N/m) from 0.1 m to 0.3 m of extension?',
+              hint: r`$W = \int_{0.1}^{0.3} 400x\,dx = \left[200x^2\right]_{0.1}^{0.3}$.`,
               unit: 'J',
               answer: 16,
               wrong: [
@@ -520,6 +555,7 @@ For a spring, $F = kx$, so stretching it by $x$ takes $\int_0^x kx'\,dx' = \tfra
               kicker: 'Challenge',
               title: 'Distance travelled',
               prompt: r`A car's velocity is $v(t) = 3t^2$ m/s. How far does it travel between $t = 1$ s and $t = 3$ s?`,
+              hint: r`Distance is the integral of velocity: an antiderivative of $3t^2$ is $t^3$. Compute $3^3 - 1^3$.`,
               unit: 'm',
               answer: 26,
               wrong: [

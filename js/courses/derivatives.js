@@ -44,6 +44,7 @@ export default {
               title: 'Average speed',
               body: r`A ball rolls down a ramp. After $t$ seconds it has travelled $d(t) = t^2$ metres.`,
               prompt: 'What is its average speed between t = 1 s and t = 3 s?',
+              hint: r`Average speed = distance covered ÷ time taken: $\frac{d(3) - d(1)}{3 - 1}$.`,
               unit: 'm/s',
               answer: 4,
               wrong: [
@@ -229,6 +230,7 @@ Drag the point. The {coral:tangent slope} at each $x$ gets plotted as the height
               kicker: 'Challenge',
               title: 'Cube it',
               prompt: r`Using $(x + h)^3 = x^3 + 3x^2h + 3xh^2 + h^3$, find the slope of $f(x) = x^3$ at $x = 2$.`,
+              hint: r`Put $x = 2$: $\frac{(2 + h)^3 - 8}{h} = \frac{12h + 6h^2 + h^3}{h} = 12 + 6h + h^2$. Now let $h$ shrink to 0.`,
               answer: 12,
               wrong: [
                 { v: 8, why: r`That's $f(2) = 2^3$, the height. You want the slope.` },
@@ -351,6 +353,7 @@ The notation $\frac{d}{dx}$ means "the derivative with respect to $x$". It's the
               kicker: 'Challenge',
               title: 'Tangent line',
               prompt: r`The tangent to $y = x^2$ at the point $(3, 9)$ has equation $y = mx + b$. What is $b$?`,
+              hint: r`The slope is $m = 2x = 6$ at $x = 3$. The line passes through $(3, 9)$, so $9 = 6 \times 3 + b$.`,
               lhs: r`$b =$`,
               answer: -9,
               wrong: [
@@ -417,6 +420,7 @@ Careful: $f' = 0$ doesn't guarantee a peak or valley. $y = x^3$ has $f'(0) = 0$,
               type: 'numeric',
               title: 'Find the valley',
               prompt: r`Where does $f(x) = x^2 - 6x + 11$ have its minimum?`,
+              hint: r`The minimum is where the slope is zero: $f'(x) = 2x - 6 = 0$.`,
               lhs: r`$x =$`,
               answer: 3,
               wrong: [
@@ -553,6 +557,7 @@ $V' = 0$ at $x = 2$ or $x = 6$. At $x = 6$ there's nothing left of the card (the
               type: 'numeric',
               title: 'Least sum of squares',
               prompt: r`Two numbers add up to 10. What is the smallest possible value of the sum of their squares?`,
+              hint: r`Call the numbers $x$ and $10 - x$. Minimise $S = x^2 + (10 - x)^2$: set $S' = 2x - 2(10 - x) = 0$.`,
               answer: 50,
               explain: r`With $x$ and $10 - x$: $f(x) = x^2 + (10 - x)^2$ has $f'(x) = 4x - 20 = 0$ at $x = 5$, giving $25 + 25 = 50$. Splitting evenly minimises the sum of squares.`,
             },
@@ -648,6 +653,7 @@ The equations from the Motion course are calculus in disguise. Newton invented c
               kicker: 'Challenge',
               title: 'When does it stop?',
               prompt: r`A particle moves along a line with $x(t) = t^3 - 6t^2 + 9t$. At what time $t > 1$ is it momentarily at rest?`,
+              hint: r`At rest means velocity zero: $x'(t) = 3t^2 - 12t + 9 = 3(t - 1)(t - 3)$.`,
               unit: 's',
               answer: 3,
               wrong: [

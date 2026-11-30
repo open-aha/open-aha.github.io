@@ -1,4 +1,5 @@
 import { sig, fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const MU_AIR = 1.8e-5;
@@ -75,7 +76,20 @@ Honey is thousands of times more viscous than water.`,
             {
               type: 'numeric',
               title: 'Shearing honey',
+              widget: {
+                kind: 'figure', h: 230, label: 'Honey in a 1 mm gap: the bottom plate is fixed, the top plate slides at 0.1 m/s, and the honey speeds up steadily from bottom to top', maxWidth: 520,
+                draw: () => {
+                  const T = 60, B = 190, x0 = 120, x1 = 470;
+                  return [Dw.box(x0, T, x1 - x0, B - T, 'amber', { rx: 0, soft: true }), Dw.box(x0 - 20, T - 18, x1 - x0 + 40, 18, 'ink-2', { rx: 3 }), ...Dw.ground(x0 - 20, x1 + 20, B),
+                    Dw.pointer(x1 + 26, T - 9, x1 + 96, T - 9, 'coral', 4), Dw.label(x1 + 60, T - 24, '0.1 m/s', { size: 14, color: 'coral' }),
+                    ...[0.2, 0.4, 0.6, 0.8].map((f) => { const y = B - f * (B - T); return Dw.pointer(200, y, 200 + 150 * f + 2, y, 'blue', 2.5); }),
+                    Dw.label(290, 230 - 8, 'fixed plate: speed 0', { size: 13, color: 'ink-2' }), Dw.label(300, T - 26, 'sliding plate', { size: 13, color: 'ink-2' }),
+                    Dw.seg([95, T], [95, B], { color: 'ink', width: 1.5 }), Dw.seg([88, T], [102, T], { width: 1.5 }), Dw.seg([88, B], [102, B], { width: 1.5 }),
+                    Dw.label(82, (T + B) / 2, 'h = 1 mm', { size: 14, anchor: 'end' }), Dw.label(420, 140, 'honey', { size: 15, weight: 700 }), Dw.label(420, 162, 'μ = 10 Pa·s', { size: 13, color: 'ink-2' })];
+                },
+              },
               prompt: r`Honey (viscosity about 10 Pa·s) fills a 1 mm gap between two plates; the top plate slides at 0.1 m/s. The shear stress is $\tau = \mu \frac{v}{h}$. What is it, in pascals?`,
+              hint: r`Put the numbers into $\tau = \mu \frac{v}{h}$, with the gap in metres: $h = 1$ mm $= 0.001$ m.`,
               unit: 'Pa',
               answer: 10 * 0.1 / 1e-3,
               tol: 1,
@@ -157,6 +171,7 @@ One factor $R^2$ comes from the area, and another $R^2$ from the centre speed, w
               type: 'numeric',
               title: 'A narrowed artery',
               prompt: r`Fatty deposits narrow an artery to 80% of its original radius. If the blood pressure stays the same, what percentage of the original flow gets through? (Nearest whole percent.)`,
+              hint: r`Poiseuille's law: the flow goes as the radius to the 4th power (halving the radius gave $\frac{1}{16}$). So the flow is $0.8^4$ of the original.`,
               unit: '%',
               answer: 41,
               tol: 0.6,
@@ -193,6 +208,7 @@ One factor $R^2$ comes from the area, and another $R^2$ from the centre speed, w
               type: 'numeric',
               title: 'How much water?',
               prompt: r`Water flows at an average speed of 0.5 m/s through a pipe 2 cm across. The flow rate is the average speed times the cross-section area. How many litres flow per second? (2 decimal places.)`,
+              hint: r`The radius is 1 cm $= 0.01$ m, so the area is $\pi \times 0.01^2$ m². Speed × area gives m³ per second, and 1 m³ $= 1000$ litres.`,
               unit: 'L/s',
               answer: Math.PI * 0.01 ** 2 * 0.5 * 1000,
               tol: 0.005,
@@ -443,12 +459,13 @@ Small things fall **very** slowly, because speed scales as $r^2$.`,
             {
               type: 'numeric',
               title: 'Fog',
-              prompt: r`Fog droplets have radii of about 5 μm, so by Stokes' law they fall at about a quarter of a 10 μm droplet's speed. How long would they take to settle through 100 m of still air, in hours? (1 decimal place.)`,
+              prompt: r`A 10 μm droplet falls at about 1.2 cm/s. Fog droplets have radii of about 5 μm, so by Stokes' law they fall at a quarter of that speed. How long would they take to settle through 100 m of still air, in hours? (1 decimal place.)`,
+              hint: 'A quarter of 1.2 cm/s is 0.3 cm/s = 0.003 m/s. Time = distance ÷ speed gives seconds; divide by 3600 for hours.',
               unit: 'hours',
-              answer: 100 / vStokes(5e-6) / 3600,
+              answer: 100 / 0.003 / 3600, // from the 1.2 cm/s stated in the question
               tol: 0.1,
-              wrong: [{ v: 100 / vStokes(10e-6) / 3600, tol: 0.1, why: 'Use the 5 µm speed: a quarter of the 10 µm speed.' }],
-              explain: r`About 0.3 cm/s, so 100 m takes roughly 9 hours: fog lingers until the Sun evaporates it or wind carries it away.`,
+              wrong: [{ v: 100 / 0.012 / 3600, tol: 0.1, why: 'Use the 5 µm speed: a quarter of the 10 µm speed.' }],
+              explain: r`A quarter of 1.2 cm/s is 0.3 cm/s $= 0.003$ m/s, so 100 m takes about $33{,}000$ s, roughly 9.3 hours: fog lingers until the Sun evaporates it or wind carries it away.`,
             },
             {
               type: 'numeric',
@@ -630,6 +647,7 @@ That's the definition of viscosity in action. A thin oil film replaces scraping 
               kicker: 'Challenge',
               title: 'Power lost',
               prompt: r`The viscous force on a sliding surface is 2 N at 0.05 m/s. How much power is turned into heat in the oil?`,
+              hint: 'Power is force × speed.',
               unit: 'W',
               answer: 0.1,
               tol: 0.001,

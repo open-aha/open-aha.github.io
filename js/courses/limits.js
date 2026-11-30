@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 // live readouts keep a fixed number of decimals, so they never change length (DESIGN.md, Live numbers)
@@ -62,6 +63,7 @@ The limit describes where the function is **heading**, not what happens exactly 
               type: 'numeric',
               title: 'Cancel and substitute',
               prompt: r`Find $\displaystyle\lim_{x \to 3} \frac{x^2 - 9}{x - 3}$.`,
+              hint: r`Factor the top: $x^2 - 9 = (x - 3)(x + 3)$. Cancel the $(x - 3)$, then put $x = 3$ into what is left.`,
               answer: 6,
               wrong: [{ v: 0, why: r`Plugging in gives $\frac00$, which tells you nothing yet. Factor: $x^2 - 9 = (x - 3)(x + 3)$.` }, { v: 3, why: r`After cancelling, you get $x + 3$. At $x = 3$ that's 6.` }],
               explain: r`$\dfrac{x^2 - 9}{x - 3} = \dfrac{(x - 3)(x + 3)}{x - 3} = x + 3 \to 6$.`,
@@ -190,6 +192,7 @@ As $x \to 0$, $\cos x \to 1$. The middle is **squeezed** between two things that
               type: 'numeric',
               title: 'A stretched sine',
               prompt: r`Using $\lim_{u \to 0} \frac{\sin u}{u} = 1$, find $\displaystyle\lim_{x \to 0} \frac{\sin 3x}{x}$.`,
+              hint: r`Write $\frac{\sin 3x}{x} = 3 \cdot \frac{\sin 3x}{3x}$. With $u = 3x$, the fraction $\frac{\sin u}{u}$ goes to 1 as $x \to 0$.`,
               answer: 3,
               wrong: [{ v: 1, why: r`Write $\frac{\sin 3x}{x} = 3 \cdot \frac{\sin 3x}{3x}$.` }, { v: 1 / 3, tol: 0.01, why: r`Multiply, don't divide: $\frac{\sin 3x}{x} = 3 \cdot \frac{\sin 3x}{3x}$.` }],
               explain: r`$\dfrac{\sin 3x}{x} = 3 \cdot \dfrac{\sin 3x}{3x}$. As $x \to 0$, $u = 3x \to 0$ too, so the fraction tends to 1 and the whole thing to 3. For small $x$, $\sin 3x \approx 3x$.`,
@@ -408,6 +411,7 @@ If you can always win, however small $\varepsilon$ is, then $\lim_{x \to a} f(x)
               type: 'numeric',
               title: 'A steeper line',
               prompt: r`For $f(x) = 5x$ near $x = 1$, how small must $\delta$ be to guarantee $|f(x) - 5| < 0.1$ whenever $|x - 1| < \delta$? (Give the largest such $\delta$.)`,
+              hint: r`$|5x - 5| = 5\,|x - 1|$. You need $5\,|x - 1| < 0.1$.`,
               answer: 0.02,
               tol: 0.0001,
               explain: r`$|5x - 5| = 5|x - 1| < 0.1$ needs $|x - 1| < 0.02$. For a line of slope $m$, $\delta = \frac{\varepsilon}{|m|}$ always works: steeper lines need tighter $\delta$.`,
@@ -417,6 +421,7 @@ If you can always win, however small $\varepsilon$ is, then $\lim_{x \to a} f(x)
               kicker: 'Challenge',
               title: 'A lopsided curve',
               prompt: r`For $f(x) = \frac1x$ near $x = 1$ (limit 1), the skeptic picks $\varepsilon = 0.1$. What is the **largest** $\delta$ that guarantees $|f(x) - 1| < \varepsilon$? (3 decimal places.)`,
+              hint: r`$|\frac1x - 1| < 0.1$ means $\frac1x$ is between $0.9$ and $1.1$, so $x$ is between $\frac{1}{1.1} \approx 0.909$ and $\frac{1}{0.9} \approx 1.111$. The safe $\delta$ is the smaller of the two distances from 1.`,
               lhs: r`$\delta =$`,
               answer: 1 / 11,
               tol: 0.0005,
@@ -496,6 +501,7 @@ $a_n \to L$ if for every $\varepsilon > 0$ there is an $N$ such that $|a_n - L| 
               type: 'numeric',
               title: 'Leading terms',
               prompt: r`Find the limit of $a_n = \dfrac{2n + 1}{n + 3}$ as $n \to \infty$.`,
+              hint: r`Divide the top and bottom by $n$: $\frac{2 + 1/n}{1 + 3/n}$. What happens to $\frac1n$ and $\frac3n$ as $n$ grows?`,
               answer: 2,
               wrong: [{ v: 1 / 3, tol: 0.01, why: 'For large n the constants hardly matter. Compare the n terms.' }, { v: 0.5, why: 'Upside down: the numerator is about 2n and the denominator about n.' }],
               explain: r`Divide top and bottom by $n$: $\dfrac{2 + 1/n}{1 + 3/n} \to \dfrac{2}{1} = 2$. For example $a_{1000} = \frac{2001}{1003} \approx 1.995$.`,
@@ -530,6 +536,15 @@ $a_n \to L$ if for every $\varepsilon > 0$ there is an $N$ such that $|a_n - L| 
               kicker: 'Warm-up',
               title: 'A hexagon inside',
               body: r`A regular hexagon fits inside a circle of radius 1, with its corners on the circle. Its six sides each have length 1 (it's made of six equilateral triangles).`,
+              widget: {
+                kind: 'figure', h: 250, label: 'A regular hexagon inside a circle of radius 1: six equilateral triangles with sides of length 1', maxWidth: 560,
+                draw: () => {
+                  const O = [300, 125], R = 110, V = [0, 1, 2, 3, 4, 5].map((k) => Dw.onCircle(O, R, k * 60));
+                  return [Dw.circle(O, R, { stroke: 'coral', width: 3 }), Dw.poly(V, { fill: 'teal', stroke: 'teal', width: 3 }), ...V.map((p) => Dw.seg(O, p, { color: 'ink-3', width: 1.5 })),
+                    Dw.seg(O, V[0], { color: 'ink', width: 3 }), Dw.label(355, 117, '1', { size: 16, weight: 700 }), Dw.sideLabel(V[0], V[1], '1', { off: 16, color: 'teal', size: 16 }),
+                    ...Dw.point(O, '', { r: 4 }), Dw.label(590, 40, 'circle: length 2π', { size: 14, color: 'coral', anchor: 'end' }), Dw.label(590, 220, 'hexagon: 6 sides of 1', { size: 14, color: 'teal', anchor: 'end' })];
+                },
+              },
               prompt: r`What does this tell us about $\pi$? (The circle's circumference is $2\pi$.)`,
               choices: [
                 { t: r`$\pi > 3$, since the hexagon's perimeter, 6, is shorter than the circle's`, ok: true },
@@ -590,6 +605,15 @@ that is, $3.1408 < \pi < 3.1429$. This was the best estimate of $\pi$ for centur
               kicker: 'Challenge',
               title: 'The staircase paradox',
               body: r`Walk from one corner of a unit square to the opposite corner along a staircase of $n$ tiny steps, each going right then up. As $n$ grows, the staircase hugs the diagonal more and more closely.`,
+              widget: {
+                kind: 'figure', h: 270, label: 'Staircases of 4 and 8 steps from one corner of a unit square to the opposite corner, next to the diagonal', maxWidth: 560,
+                draw: () => {
+                  const stair = (x0, n) => { const s = 200 / n, pts = [[x0, 230]]; for (let i = 0; i < n; i++) { const [x, y] = pts[pts.length - 1]; pts.push([x + s, y], [x + s, y - s]); } return pts; };
+                  return [80, 330].flatMap((x0, k) => [Dw.box(x0, 30, 200, 200, 'surface', { rx: 0, stroke: 'ink-3' }), Dw.seg([x0, 230], [x0 + 200, 30], { color: 'blue', width: 2, dash: '6 5' }),
+                    Dw.curve(stair(x0, k ? 8 : 4), { color: 'coral', width: 3.5 }), Dw.label(x0 + 100, 256, k ? '8 steps' : '4 steps', { size: 14, weight: 700 })])
+                    .concat([Dw.label(70, 135, '1', { size: 15, anchor: 'end' }), Dw.label(180, 22, '1', { size: 15 }), Dw.label(150, 105, 'diagonal', { size: 13, color: 'blue', anchor: 'end' }), Dw.label(340, 50, 'staircase', { size: 13, color: 'coral', anchor: 'start' })]);
+                },
+              },
               prompt: r`What happens to the staircase's length?`,
               choices: [
                 { t: r`It stays exactly 2, even though the staircase approaches the diagonal, of length $\sqrt2$`, ok: true },
@@ -623,6 +647,7 @@ $$\frac{3x^2 + x}{x^2 + 1} = \frac{3 + \frac1x}{1 + \frac{1}{x^2}} \to \frac{3}{
               type: 'numeric',
               title: 'Leading terms',
               prompt: r`Find $\lim_{x \to \infty} \dfrac{6x^3 - 4x}{3x^3 + 7}$.`,
+              hint: r`Divide the top and bottom by $x^3$, the highest power. Every term with $x$ left on the bottom of a fraction goes to 0.`,
               answer: 2,
               wrong: [{ v: 0, why: r`Top and bottom both grow like $x^3$, so their ratio settles at a finite, non-zero value.` }],
               explain: r`Divide top and bottom by $x^3$: $\frac{6 - 4/x^2}{3 + 7/x^3} \to \frac63 = 2$.`,
@@ -668,6 +693,7 @@ $$\frac{3x^2 + x}{x^2 + 1} = \frac{3 + \frac1x}{1 + \frac{1}{x^2}} \to \frac{3}{
               kicker: 'Challenge',
               title: 'A difference of large numbers',
               prompt: r`Find $\lim_{x \to \infty} \left(\sqrt{x^2 + 6x} - x\right)$.`,
+              hint: r`Multiply top and bottom by $\sqrt{x^2 + 6x} + x$. The top becomes $(x^2 + 6x) - x^2 = 6x$, so the expression is $\frac{6x}{\sqrt{x^2 + 6x} + x}$. Now divide top and bottom by $x$.`,
               answer: 3,
               wrong: [{ v: 0, why: r`Both terms grow, but their difference doesn’t vanish. Multiply by $\frac{\sqrt{x^2 + 6x} + x}{\sqrt{x^2 + 6x} + x}$.` }, { v: 6, why: r`After rationalising you get $\frac{6x}{\sqrt{x^2 + 6x} + x}$, and the bottom is about $2x$.` }],
               explain: r`Multiply by the conjugate: $\frac{(x^2 + 6x) - x^2}{\sqrt{x^2 + 6x} + x} = \frac{6x}{\sqrt{x^2 + 6x} + x} = \frac{6}{\sqrt{1 + 6/x} + 1} \to \frac{6}{2} = 3$.`,

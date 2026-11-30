@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const FS = (px) => `font-size:max(calc(${px}px * var(--fs, 1)), var(--fmin, 0px))`;
@@ -247,6 +248,7 @@ export default {
               kicker: 'Challenge',
               title: 'Spreading out',
               prompt: r`In the source field $\mathbf F = (x, y)$, a leaf starts at $(1, 0)$. Its position obeys $\frac{dx}{dt} = x$. Where is it at time $t = 2$? Give $x$ to 2 decimal places.`,
+              hint: r`$\frac{dx}{dt} = x$ with $x(0) = 1$ is exponential growth: $x = e^t$.`,
               answer: Math.exp(2),
               tol: 0.01,
               wrong: [{ v: 3, why: r`The speed grows with distance: $\frac{dx}{dt} = x$ gives exponential growth, $x = e^t$.` }, { v: 2, why: r`$\frac{dx}{dt} = x$ with $x(0) = 1$ gives $x = e^t$.` }],
@@ -312,6 +314,7 @@ Tailwind counts positive, headwind negative, and crosswind (perpendicular) count
               type: 'numeric',
               title: 'Once around',
               prompt: r`Walk once anticlockwise around the circle of radius 3 centred at the origin in the whirl $\mathbf F = (-y, x)$. On the circle, $\mathbf F$ points along your direction with magnitude 3. How much work does the field do?`,
+              hint: r`The push is always along your path with size 3, so the work is $3 \times$ (the distance walked). The circle's circumference is $2\pi \times 3$.`,
               answer: 18 * Math.PI,
               tol: 0.05,
               wrong: [{ v: 0, why: 'You end where you started, but the field pushed you forwards the whole way round.' }, { v: 6 * Math.PI, tol: 0.05, why: 'That’s the circumference. Multiply by the force along the path, 3.' }],
@@ -333,6 +336,7 @@ Tailwind counts positive, headwind negative, and crosswind (perpendicular) count
               kicker: 'Challenge',
               title: 'An integral by hand',
               prompt: r`Compute $\int_C \mathbf F \cdot d\mathbf r$ for $\mathbf F = (y, x)$ along the straight segment from $(0, 0)$ to $(2, 2)$. (On it, $x = y = t$ for $t$ from 0 to 2.)`,
+              hint: r`On the path $\mathbf F = (t, t)$ and $d\mathbf r = (1, 1)\,dt$, so $\mathbf F \cdot d\mathbf r = 2t\,dt$. Integrate from 0 to 2.`,
               answer: 4,
               wrong: [{ v: 2, why: r`$P\,dx + Q\,dy = t\,dt + t\,dt = 2t\,dt$, which integrates to $t^2$.` }, { v: 8, why: r`$\int_0^2 2t\,dt = [t^2]_0^2 = 4$.` }],
               explain: r`With $x = y = t$: $P\,dx + Q\,dy = t\,dt + t\,dt$, and $\int_0^2 2t\,dt = 4$. This field is special: $(y, x) = \nabla(xy)$, so the answer is just $xy$ at the end minus at the start: $4 - 0$. That's the next lesson.`,
@@ -405,6 +409,7 @@ the **fundamental theorem for line integrals**. The path doesn't matter, and the
               type: 'numeric',
               title: 'Find the potential',
               prompt: r`$\mathbf F = (2xy,\ x^2 + 1)$ has a potential $\phi$ with $\phi(0, 0) = 0$. What is $\phi(2, 3)$? (Find $\phi$ by asking which function has these partial derivatives.)`,
+              hint: r`You need $\frac{\partial\phi}{\partial x} = 2xy$ and $\frac{\partial\phi}{\partial y} = x^2 + 1$. Try $\phi = x^2 y + y$ and check both.`,
               answer: 15,
               wrong: [{ v: 12, why: r`$\phi = x^2y + y$: don't forget the $y$ term, whose $y$-derivative supplies the $+1$.` }, { v: 13, why: r`$\phi = x^2 y + y$, so $\phi(2, 3) = 4 \times 3 + 3$.` }],
               explain: r`$\frac{\partial\phi}{\partial x} = 2xy$ suggests $\phi = x^2y + g(y)$; then $\frac{\partial\phi}{\partial y} = x^2 + g'(y) = x^2 + 1$, so $g = y$. So $\phi = x^2y + y$ and $\phi(2, 3) = 12 + 3 = 15$.`,
@@ -469,6 +474,7 @@ For a curved net, add up $\mathbf F \cdot \mathbf n\,ds$ along it. In 3D, flux t
               type: 'numeric',
               title: 'A source through a circle',
               prompt: r`The source field $\mathbf F = (x, y)$ points straight out of the origin. On the circle of radius 2, it is perpendicular to the circle with magnitude 2. What is the total flux out through the circle?`,
+              hint: r`The field crosses the circle straight out with strength 2 everywhere, so the flux is $2 \times$ (the circle's length) $= 2 \times 2\pi \times 2$.`,
               answer: 8 * Math.PI,
               tol: 0.05,
               wrong: [{ v: 4 * Math.PI, tol: 0.05, why: 'That’s the circumference. Multiply by the outward flow, 2.' }, { v: 4, why: r`Flux = (outward component) × (length) $= 2 \times 4\pi$.` }],
@@ -478,6 +484,7 @@ For a curved net, add up $\mathbf F \cdot \mathbf n\,ds$ along it. In 3D, flux t
               type: 'numeric',
               title: 'A point source',
               prompt: r`Now take a field that weakens with distance: $\mathbf F = \frac{(x, y)}{x^2 + y^2}$, pointing outwards with magnitude $\frac1r$. What is the flux out through the circle of radius 5?`,
+              hint: r`On the circle of radius 5 the field has strength $\frac15$ and points straight out. Multiply by the circle's length, $2\pi \times 5$.`,
               answer: TAU,
               tol: 0.02,
               wrong: [{ v: 2 * Math.PI * 25, tol: 0.5, why: r`The magnitude on the circle is $\frac15$, not 5.` }, { v: 0.2, tol: 0.01, why: r`Multiply the outward flow $\frac15$ by the circumference $10\pi$.` }],
@@ -498,6 +505,16 @@ For a curved net, add up $\mathbf F \cdot \mathbf n\,ds$ along it. In 3D, flux t
               type: 'numeric',
               kicker: 'Challenge',
               title: 'A square net',
+              widget: {
+                kind: 'figure', h: 245, label: 'A uniform flow to the right through the square from (0, 0) to (2, 2): it enters through the left side and leaves through the right side', maxWidth: 520,
+                draw: () => {
+                  const x0 = 200, y0 = 30, s = 170;
+                  return [Dw.box(x0, y0, s, s, 'amber', { rx: 0, soft: true, stroke: 'ink' }), ...[50, 95, 140, 185].map((y) => Dw.pointer(90, y, 520, y, 'blue', 2)),
+                    Dw.label(x0 - 8, y0 + s + 5, '(0, 0)', { size: 13, color: 'ink-2', anchor: 'end' }), Dw.label(x0 + s + 8, y0 + 5, '(2, 2)', { size: 13, color: 'ink-2', anchor: 'start' }),
+                    Dw.label(x0, y0 - 10, 'in', { size: 14, color: 'teal', weight: 700 }), Dw.label(x0 + s, y0 - 10, 'out', { size: 14, color: 'coral', weight: 700 }),
+                    Dw.label(560, 120, 'F = (3, 0)', { size: 14, color: 'blue', anchor: 'end' }), Dw.label(x0 + s / 2, y0 + s + 34, 'top and bottom sides: the flow runs along them', { size: 13, color: 'ink-2' })];
+                },
+              },
               prompt: r`In the uniform flow $\mathbf F = (3, 0)$, what is the total flux **out** of the square with corners $(0, 0)$ and $(2, 2)$? (Add the flux out of all four sides; inflow counts as negative.)`,
               answer: 0,
               wrong: [{ v: 6, why: r`The right side lets out $3 \times 2 = 6$, but the left side lets in 6.` }, { v: 12, why: 'Inflow through the left side counts negative.' }],
@@ -536,6 +553,7 @@ Here $\nabla\cdot\mathbf F = 2x + 1$: positive (a source) to the right of $x = -
               type: 'numeric',
               title: 'Compute a divergence',
               prompt: r`What is the divergence of $\mathbf F = (x^2,\ xy)$ at the point $(1, 2)$?`,
+              hint: r`Divergence $= \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y}$ with $P = x^2$ and $Q = xy$: that's $2x + x$.`,
               answer: 3,
               wrong: [{ v: 4, why: r`$\frac{\partial}{\partial y}(xy) = x$, not $y$.` }, { v: 2, why: r`Add both terms: $\frac{\partial}{\partial x}(x^2) = 2x$ and $\frac{\partial}{\partial y}(xy) = x$.` }],
               explain: r`$\nabla\cdot\mathbf F = 2x + x = 3x$, which is $3$ at $(1, 2)$: a source of strength 3 per unit area there.`,
@@ -624,6 +642,7 @@ $$\text{curl}\,\mathbf F = \frac{\partial Q}{\partial x} - \frac{\partial P}{\pa
               type: 'numeric',
               title: 'Curl of a whirl',
               prompt: r`What is the curl of $\mathbf F = (-y, x)$?`,
+              hint: r`In 2D the curl is $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$. Here $P = -y$ and $Q = x$.`,
               answer: 2,
               wrong: [{ v: 0, why: r`$\frac{\partial Q}{\partial x} = \frac{\partial x}{\partial x} = 1$ and $\frac{\partial P}{\partial y} = \frac{\partial(-y)}{\partial y} = -1$: subtract.` }, { v: 1, why: r`$1 - (-1) = 2$.` }],
               explain: r`$\frac{\partial}{\partial x}(x) - \frac{\partial}{\partial y}(-y) = 1 + 1 = 2$. The field is a rigid rotation with angular speed 1, and the curl is **twice** the angular speed: that's why the paddle wheel turns at half the curl.`,
@@ -663,6 +682,7 @@ $$\text{curl}\,\mathbf F = \frac{\partial Q}{\partial x} - \frac{\partial P}{\pa
               type: 'numeric',
               title: 'Curl of a shear',
               prompt: r`What is the curl of the shear flow $\mathbf F = (3y, 0)$?`,
+              hint: r`Curl $= \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$ with $P = 3y$ and $Q = 0$.`,
               answer: -3,
               wrong: [{ v: 3, why: r`The curl is $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 0 - 3$.` }, { v: 0, why: 'The arrows all point the same way, but they’re faster higher up, which turns the wheel.' }],
               explain: r`$0 - \frac{\partial}{\partial y}(3y) = -3$: clockwise spin. Rivers are faster in the middle than at the banks, so floating logs near a bank rotate as they drift.`,

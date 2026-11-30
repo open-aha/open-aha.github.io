@@ -1,4 +1,5 @@
 import { fix, sig } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const TAU = 2 * Math.PI;
@@ -101,6 +102,7 @@ Put them together: a changing E-field makes a changing B-field, which makes a ch
               type: 'numeric',
               title: 'The magnetic part',
               prompt: r`In an electromagnetic wave the magnetic field strength is $B = \frac{E}{c}$. A strong radio signal near a transmitter has $E = 300$ V/m. What is $B$, in microtesla? ($c = 3 \times 10^8$ m/s.)`,
+              hint: r`$B = \frac{300}{3 \times 10^8}$ tesla. One microtesla is $10^{-6}$ T.`,
               unit: 'µT',
               answer: 1,
               wrong: [{ v: 9e10, why: 'Divide by c, don’t multiply.' }, { v: 1e-6, why: 'That’s in tesla. Convert to microtesla.' }],
@@ -191,6 +193,7 @@ Put them together: a changing E-field makes a changing B-field, which makes a ch
               type: 'numeric',
               title: 'An FM station',
               prompt: r`An FM radio station broadcasts at 100 MHz. What is its wavelength?`,
+              hint: r`Wavelength $= \frac{c}{f} = \frac{3 \times 10^8}{100 \times 10^6}$ metres.`,
               unit: 'm',
               answer: 3,
               wrong: [{ v: 3e16, why: r`$\lambda = c / f$: divide, don't multiply.` }, { v: 0.33, tol: 0.01, why: r`That's $f / c$ (with the units mixed). Use $\lambda = \frac{3 \times 10^8}{1 \times 10^8}$.` }, { v: 3000000, why: 'Mega means 10⁶, so 100 MHz = 10⁸ Hz.' }],
@@ -207,6 +210,7 @@ So high-frequency waves have high-energy photons. A single ultraviolet or X-ray 
               type: 'numeric',
               title: 'Wi-Fi wavelength',
               prompt: r`Wi-Fi often uses radio waves at 2.4 GHz. What is their wavelength, in centimetres? ($c = 3 \times 10^8$ m/s.)`,
+              hint: r`$\lambda = \frac{c}{f} = \frac{3 \times 10^8}{2.4 \times 10^9}$ m. Then convert to centimetres.`,
               unit: 'cm',
               answer: 12.5,
               tol: 0.05,
@@ -303,7 +307,19 @@ $$I = I_0 \cos^2\theta$$`,
             {
               type: 'numeric',
               title: 'The three-polariser paradox',
+              widget: {
+                kind: 'figure', h: 220, label: 'Unpolarised light passing three polarisers in a row, at 0°, 45° and 90°', maxWidth: 540,
+                draw: () => {
+                  const P = [[170, 0], [300, 45], [430, 90]], I = ['1', '½', '?', '?'];
+                  const filt = ([x, a]) => { const r = 48, d = [Math.sin(a * Math.PI / 180), -Math.cos(a * Math.PI / 180)];
+                    return [Dw.circle([x, 100], r, { fill: 'violet', stroke: 'ink-2', width: 2.5 }), Dw.seg([x - d[0] * (r - 6), 100 - d[1] * (r - 6)], [x + d[0] * (r - 6), 100 + d[1] * (r - 6)], { color: 'ink', width: 4 }), Dw.label(x, 170, a + '°', { size: 15, weight: 700 })]; };
+                  return [Dw.box(30, 94, 540, 12, 'amber', { rx: 6, soft: true }), Dw.pointer(540, 100, 585, 100, 'amber', 4),
+                    ...P.flatMap(filt), ...[[75, 0], [235, 1], [365, 2], [500, 3]].map(([x, k]) => Dw.label(x, 50, I[k], { size: 18, weight: 700, color: k > 1 ? 'coral' : null })),
+                    Dw.label(75, 140, 'unpolarised', { size: 13, color: 'ink-2' }), Dw.label(300, 204, 'black bar: the direction each polariser lets through', { size: 13, color: 'ink-2' })];
+                },
+              },
               prompt: r`Two crossed polarisers (0° and 90°) block all light. Now slide a **third** polariser at 45° **between** them. What fraction of the original unpolarised light gets through?`,
+              hint: r`The first polariser passes half of unpolarised light. After that, each polariser at angle $\theta$ to the light's wiggle passes $\cos^2\theta$ of it, and $\cos^2 45° = \frac12$.`,
               answer: 0.125,
               tol: 0.002,
               wrong: [{ v: 0, why: 'Surprisingly, adding a filter lets light through! Apply Malus’s law at each step.' }, { v: 0.25, why: r`Don't forget the first polariser halves the unpolarised light: $\frac12 \times \cos^2 45° \times \cos^2 45°$.` }, { v: 0.5, why: r`Each 45° step passes only $\cos^2 45° = \frac12$.` }],
@@ -365,6 +381,7 @@ That's why antennas shrank as frequencies rose: AM radio towers are tens of metr
               type: 'numeric',
               title: 'A Wi-Fi antenna',
               prompt: r`Fast Wi-Fi also uses a 5 GHz band. How long is a half-wave dipole antenna for it, in centimetres?`,
+              hint: r`Wavelength $= \frac{3 \times 10^8}{5 \times 10^9}$ m $= 6$ cm. A half-wave dipole is half of that.`,
               unit: 'cm',
               answer: 3,
               tol: 0.05,
@@ -382,6 +399,7 @@ Take out the turntable, put in a bar of chocolate, and run the oven for 20 secon
               type: 'numeric',
               title: 'Kitchen physics',
               prompt: r`The melted spots on the chocolate are 6.1 cm apart, and the oven's label says 2,450 MHz. What value of $c$ does this give? Answer in units of $10^8$ m/s.`,
+              hint: r`Neighbouring hot spots are half a wavelength apart, so $\lambda = 2 \times 6.1$ cm. Then $c = f\lambda$ with $f = 2.45 \times 10^9$ Hz and $\lambda$ in metres.`,
               unit: r`$\times 10^8$ m/s`,
               answer: 2 * 0.061 * 2.45e9 / 1e8,
               tol: 0.02,
@@ -436,6 +454,7 @@ A perfect mirror gets **twice** that push, $2I/c$, because the light bounces bac
               type: 'numeric',
               title: 'Sunlight’s push',
               prompt: r`Near Earth, sunlight has intensity 1,361 W/m². What pressure does it exert on a perfect mirror facing the Sun? Answer in micropascals (µPa).`,
+              hint: r`A mirror bounces the light back, so it gets twice the push: $P = \frac{2I}{c}$.`,
               unit: 'µPa',
               answer: (2 * 1361) / 3e8 * 1e6,
               tol: 0.1,
@@ -561,6 +580,7 @@ A modulated carrier is no longer a single frequency: it spreads over a narrow ba
               type: 'numeric',
               title: 'Tuning in',
               prompt: r`An AM station broadcasts on 909 kHz. What is the wavelength of its carrier, in metres? ($c = 3 \times 10^8$ m/s; nearest metre.)`,
+              hint: r`$\lambda = \frac{c}{f} = \frac{3 \times 10^8}{909 \times 10^3}$ m.`,
               unit: 'm',
               answer: 3e8 / 909e3,
               tol: 1,
@@ -664,6 +684,7 @@ More antennas make a narrower, more powerful beam.`,
               title: 'How narrow?',
               body: r`The width of a phased array's beam is roughly $\frac{\lambda}{L}$ radians, where $L$ is the length of the array.`,
               prompt: r`A 5G base station transmits at 28 GHz (wavelength about 1.07 cm) from an array 16 cm long. Roughly how wide is its beam, in degrees? (Nearest degree.)`,
+              hint: r`$\frac{\lambda}{L} = \frac{1.07}{16}$ radians. Multiply by $\frac{180}{\pi}$ for degrees.`,
               unit: '°',
               answer: (1.07 / 16) * (180 / Math.PI),
               tol: 0.6,

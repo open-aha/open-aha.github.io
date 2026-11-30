@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 const r = String.raw;
 
 // galaxy rotation-curve model (kpc, km/s, solar masses)
@@ -177,6 +178,7 @@ $$1 + z = \frac{\lambda_{\text{observed}}}{\lambda_{\text{emitted}}} = \frac{1}{
               type: 'numeric',
               title: 'A third of the size',
               prompt: r`Light left a galaxy when the universe was one-third of its present size. What redshift $z$ do we measure?`,
+              hint: r`$1 + z = \frac1a$, and here $a = \frac13$.`,
               answer: 2,
               wrong: [{ v: 3, why: r`$1 + z = 3$, so $z = 2$.` }, { v: 1 / 3, tol: 0.01, why: r`That's the scale factor. $1 + z = \frac{1}{a} = 3$.` }],
               explain: r`$1 + z = \frac{1}{1/3} = 3$, so $z = 2$: every wavelength has tripled. Ultraviolet light emitted then may arrive as infrared.`,
@@ -201,6 +203,7 @@ $$1 + z = \frac{\lambda_{\text{observed}}}{\lambda_{\text{emitted}}} = \frac{1}{
               type: 'numeric',
               title: 'Why JWST sees in infrared',
               prompt: r`Hydrogen atoms emit strongly at an ultraviolet wavelength of 121.6 nm. At what wavelength does this light arrive from a galaxy at redshift $z = 10$? (Nearest nm.)`,
+              hint: r`Wavelengths stretch by $1 + z = 11$: $121.6 \times 11$ nm.`,
               unit: 'nm',
               answer: 121.6 * 11,
               tol: 1,
@@ -392,6 +395,7 @@ In the 1970s, Vera Rubin and Kent Ford measured the orbital speeds of stars and 
               type: 'numeric',
               title: 'Mass that grows',
               prompt: r`For a circular orbit, $v^2 = \frac{G M(r)}{r}$, where $M(r)$ is the mass inside radius $r$. If the orbital speed is the same at 10 kpc and at 30 kpc, how many times more mass lies within 30 kpc than within 10 kpc?`,
+              hint: r`With $v$ the same, $M(r) = \frac{v^2 r}{G}$ grows in proportion to $r$. 30 kpc is 3 times 10 kpc.`,
               unit: '×',
               answer: 3,
               wrong: [{ v: 1, why: r`With $v$ constant, $M(r) = \frac{v^2 r}{G}$ grows in proportion to $r$.` }, { v: 9, why: r`$M \propto r$ (not $r^2$) when $v$ is constant.` }],
@@ -530,7 +534,19 @@ Then almost every neutron was locked into helium-4 nuclei (2 protons + 2 neutron
             {
               type: 'numeric',
               title: 'Predict the helium',
+              widget: {
+                kind: 'figure', h: 200, label: '2 neutrons and 14 protons: 2 neutrons and 2 protons join into one helium-4 nucleus, and 12 protons stay single as hydrogen', maxWidth: 520,
+                draw: () => {
+                  const P = (x, y) => Dw.circle([x, y], 11, { fill: 'coral', stroke: 'coral', soft: false }), N = (x, y) => Dw.circle([x, y], 11, { fill: 'blue', stroke: 'blue', soft: false });
+                  const singles = [...Array(12)].map((_, i) => P(250 + (i % 6) * 44, 70 + Math.floor(i / 6) * 50));
+                  return [Dw.circle([120, 95], 52, { fill: 'violet', stroke: 'violet', width: 2.5 }), P(108, 83), N(132, 83), N(108, 107), P(132, 107),
+                    Dw.label(120, 172, 'one helium-4', { size: 14, color: 'violet', weight: 700 }), Dw.label(120, 192, '4 particles', { size: 13, color: 'ink-2' }),
+                    ...singles, Dw.label(360, 172, '12 hydrogen (single protons)', { size: 14, color: 'coral', weight: 700 }), Dw.label(360, 192, '12 particles', { size: 13, color: 'ink-2' }),
+                    Dw.label(560, 40, 'proton', { size: 13, color: 'coral', anchor: 'end' }), Dw.label(560, 60, 'neutron', { size: 13, color: 'blue', anchor: 'end' })];
+                },
+              },
               prompt: r`Start with 2 neutrons and 14 protons (a 1 : 7 ratio). The 2 neutrons pair with 2 protons to make one helium-4 nucleus; the remaining 12 protons stay as hydrogen. What fraction of the total **mass** is helium? (Treat protons and neutrons as equal in mass.)`,
+              hint: r`Count particles (they weigh about the same): helium has 4 of the 16. What fraction is that?`,
               answer: 0.25,
               tol: 0.001,
               wrong: [{ v: 1 / 13, tol: 0.001, why: 'That’s the fraction of nuclei that are helium (1 of 13). By mass, helium-4 counts 4 units out of 16.' }, { v: 0.125, tol: 0.001, why: 'Helium includes the 2 neutrons and 2 protons: 4 of the 16 particles.' }],
@@ -633,6 +649,7 @@ Then almost every neutron was locked into helium-4 nuclei (2 protons + 2 neutron
               type: 'numeric',
               title: 'Measuring the Earth',
               prompt: r`On a sphere of radius $R$, a triangle's angle excess in radians equals its area divided by $R^2$. Our triangle had an excess of 90° ($\frac{\pi}{2}$ radians). What is its area on Earth ($R = 6{,}371$ km), in millions of km²?`,
+              hint: r`Area $=$ excess $\times R^2 = \frac{\pi}{2} \times 6371^2$ km². Divide by a million.`,
               unit: 'million km²',
               answer: (Math.PI / 2) * 6371 ** 2 / 1e6,
               relTol: 0.01,

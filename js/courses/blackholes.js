@@ -174,6 +174,7 @@ Imagine you're in a windowless room. If you feel pressed to the floor, you can't
               type: 'numeric',
               title: 'Getting lost',
               prompt: r`GPS works out distances from signal travel times at the speed of light ($3 \times 10^8$ m/s). If the 38 µs/day error weren't corrected, roughly how far would positions drift each day, in km?`,
+              hint: r`Distance = speed × time error: $3 \times 10^8$ m/s $\times\ 38 \times 10^{-6}$ s. Then convert to km.`,
               unit: 'km',
               answer: 38e-6 * 3e8 / 1000,
               tol: 0.5,
@@ -230,6 +231,7 @@ Planets orbiting the Sun aren't being pulled by a force. They're moving as strai
               type: 'numeric',
               title: 'Bending starlight',
               prompt: r`General relativity predicts that light grazing the Sun bends by an angle $\frac{4GM}{c^2R} = \frac{2r_s}{R}$ radians. With $r_s = 2.95$ km and the Sun's radius $R = 696{,}000$ km, what is the angle in arcseconds? (1 radian = 206,265 arcseconds; 2 decimal places.)`,
+              hint: r`Angle $= \frac{2 \times 2.95}{696{,}000}$ radians (both in km). Multiply by 206,265 for arcseconds.`,
               unit: '″',
               answer: ((2 * 2.953) / 696000) * 206265,
               tol: 0.02,
@@ -432,6 +434,7 @@ On 14 September 2015, the LIGO detectors recorded waves from two black holes, ab
               type: 'numeric',
               title: 'Three Suns of energy',
               prompt: r`In the 2015 merger, about 3 solar masses ($3 \times 2.0 \times 10^{30}$ kg) were converted into gravitational waves. How much energy is that, in units of $10^{47}$ J? ($c = 3 \times 10^8$ m/s.)`,
+              hint: r`$E = mc^2 = 6.0 \times 10^{30} \times (3 \times 10^8)^2$ J.`,
               unit: r`$\times 10^{47}$ J`,
               answer: (3 * 2e30 * 9e16) / 1e47,
               tol: 0.05,
@@ -584,7 +587,7 @@ On 14 September 2015, the LIGO detectors recorded waves from two black holes, ab
               type: 'explain',
               title: 'A glowing horizon',
               body: r`In 1974, Stephen Hawking combined general relativity with quantum mechanics and found that black holes should glow faintly, like a hot object, with temperature
-$$T = \frac{\hbar c^3}{8\pi G M k_B} \approx 6 \times 10^{-8}\,\text{K} \times \frac{M_\odot}{M}$$
+$$T = \frac{\hbar c^3}{8\pi G M k_B} \approx 6.2 \times 10^{-8}\,\text{K} \times \frac{M_\odot}{M}$$
 Smaller black holes are **hotter**. As they radiate they lose mass, get hotter still, and radiate faster: eventually they **evaporate** completely, with a lifetime that grows like $M^3$.`,
             },
             {
@@ -607,10 +610,11 @@ Smaller black holes are **hotter**. As they radiate they lose mass, get hotter s
               type: 'numeric',
               title: 'A stellar black hole',
               prompt: r`What is the Hawking temperature of a 10-solar-mass black hole, in units of $10^{-9}$ K?`,
+              hint: r`From the first slide of this lesson: $T \approx 6.2 \times 10^{-8}\,\text{K} \times \frac{M_\odot}{M}$. Heavier means colder: here $\frac{M_\odot}{M} = \frac{1}{10}$.`,
               unit: r`$\times 10^{-9}$ K`,
               answer: 6.17,
-              tol: 0.1,
-              wrong: [{ v: 617, tol: 5, why: 'Bigger black holes are colder: divide by 10, don’t multiply.' }, { v: 61.7, tol: 0.5, why: r`$6 \times 10^{-8}$ K divided by 10 is $6 \times 10^{-9}$ K.` }],
+              tol: 0.25,
+              wrong: [{ v: 617, tol: 5, why: 'Bigger black holes are colder: divide by 10, don’t multiply.' }, { v: 61.7, tol: 0.5, why: r`$6.2 \times 10^{-8}$ K divided by 10 is $6.2 \times 10^{-9}$ K.` }],
               explain: r`$\frac{6.2 \times 10^{-8}}{10} \approx 6.2 \times 10^{-9}$ K: six billionths of a degree above absolute zero, hopelessly undetectable against the 2.7 K sky. Hawking radiation has never been observed, though analogues in fluids and light have reproduced its key features.`,
             },
             {

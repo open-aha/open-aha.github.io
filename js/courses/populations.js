@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 const r = String.raw;
 const AL = 1, BE = 0.1, DE = 0.02, GA = 0.5; // prey growth, predation, predator gain, predator death
 const T_END = 40, DT = 0.02;
@@ -193,6 +194,7 @@ $$\frac{dx}{dt} = (\alpha - h)x - \beta xy, \qquad \frac{dy}{dt} = \delta xy - (
               type: 'numeric',
               title: 'What the fishermen saw',
               prompt: r`The catch contains prey and predators in proportion to their numbers. With no fishing, the equilibrium is 25 prey and 10 predators, so predators are $\frac{10}{35} \approx 29\%$ of the catch. At $h = 0.2$ (35 prey, 8 predators), what percentage of the catch is predators? (1 decimal place.)`,
+              hint: r`Predators as a share of the whole catch: $\frac{8}{35 + 8}$, times 100.`,
               unit: '%',
               answer: (8 / 43) * 100,
               tol: 0.1,
@@ -315,6 +317,7 @@ Catch $H$ fish per year, and the stock is in balance wherever the natural growth
               type: 'numeric',
               title: 'The danger line',
               prompt: r`The same stock ($r = 0.4$, $K = 10{,}000$) now has a fixed catch of 640 fish a year. The balance points solve $0.4N\left(1 - \frac{N}{10{,}000}\right) = 640$. What is the **lower** (unstable) one?`,
+              hint: r`Multiply out: $0.4N - 0.00004N^2 = 640$. Dividing by $-0.00004$ gives $N^2 - 10{,}000N + 16{,}000{,}000 = 0$. Solve the quadratic (or try $N = 2000$).`,
               unit: 'fish',
               answer: 2000,
               tol: 5,
@@ -398,6 +401,7 @@ The **competition coefficients** $a$ and $b$ say how strongly each species crowd
               type: 'numeric',
               title: 'Where they settle',
               prompt: r`With $a = b = 0.5$, both populations settle at the same level, where $1 - x - 0.5x = 0$. What is it? (3 decimal places.)`,
+              hint: r`$1 - 1.5x = 0$.`,
               answer: 2 / 3,
               tol: 0.001,
               wrong: [{ v: 0.5, tol: 0.001, why: r`Solve $1 - x - 0.5x = 0$: $1.5x = 1$.` }, { v: 1, why: 'That’s the level each species would reach alone. Competition holds both lower.' }],
@@ -444,7 +448,20 @@ The **competition coefficients** $a$ and $b$ say how strongly each species crowd
               kicker: 'Warm-up',
               title: 'One year on',
               body: r`A bird population has 100 juveniles and 50 adults this year. Each adult raises 2 chicks a year; half of juveniles survive to become adults; 60% of adults survive each year.`,
+              widget: {
+                kind: 'figure', h: 220, label: 'A bird life cycle: 100 juveniles and 50 adults; half the juveniles become adults, 60% of adults survive, each adult raises 2 chicks', maxWidth: 520,
+                draw: () => {
+                  const J = [130, 110], A = [450, 110];
+                  return [Dw.circle(J, 60, { fill: 'blue', stroke: 'blue' }), Dw.label(J[0], J[1] - 4, 'juveniles', { size: 15, weight: 700 }), Dw.label(J[0], J[1] + 18, '100 now', { size: 14 }),
+                    Dw.circle(A, 60, { fill: 'coral', stroke: 'coral' }), Dw.label(A[0], A[1] - 4, 'adults', { size: 15, weight: 700 }), Dw.label(A[0], A[1] + 18, '50 now', { size: 14 }),
+                    Dw.pointer(J[0] + 64, J[1] - 22, A[0] - 66, A[1] - 22, 'teal', 3), Dw.label(290, 72, 'half survive and grow up', { size: 13, color: 'teal' }),
+                    Dw.pointer(A[0] - 66, A[1] + 26, J[0] + 64, J[1] + 26, 'violet', 3), Dw.label(290, 160, 'each adult raises 2 chicks', { size: 13, color: 'violet' }),
+                    ...(() => { const c = [A[0] + 52, A[1] - 62], pts = [...Array(24)].map((_, i) => Dw.onCircle(c, 28, 200 - i * 10)), p = pts[20], q = pts[23]; return [Dw.curve(pts.slice(0, 21), { color: 'ink-2', width: 2.5 }), Dw.pointer(p[0], p[1], q[0], q[1], 'ink-2', 2.5)]; })(),
+                    Dw.label(A[0] - 10, 18, '60% of adults survive', { size: 13, color: 'ink-2' })];
+                },
+              },
               prompt: 'How many adults will there be next year?',
+              hint: r`Next year's adults come from two places: juveniles that survive and grow up ($0.5 \times 100$), plus adults that survive ($0.6 \times 50$).`,
               answer: 0.5 * 100 + 0.6 * 50,
               wrong: [{ v: 50, why: 'Add the surviving juveniles (half of 100) to the surviving adults (60% of 50).' }, { v: 100, why: r`Juveniles: $0.5 \times 100 = 50$ survive. Adults: $0.6 \times 50 = 30$ survive.` }],
               explain: r`$0.5 \times 100 + 0.6 \times 50 = 50 + 30 = 80$ adults, and $2 \times 50 = 100$ new juveniles. Splitting a population into **stages** lets us see who survives and who breeds, which a single number can't.`,
@@ -502,6 +519,7 @@ Whatever the starting mix, after a few years the population settles into a fixed
               kicker: 'Challenge',
               title: 'Tenfold growth',
               prompt: r`A population settles into growing by a factor $\lambda = 1.5$ every year. About how many years does it take to grow tenfold? (1 decimal place.)`,
+              hint: r`You need $1.5^t = 10$. Take logs: $t = \frac{\log 10}{\log 1.5}$.`,
               unit: 'years',
               answer: Math.log(10) / Math.log(1.5),
               tol: 0.05,
@@ -700,6 +718,7 @@ Colonisation needs both occupied patches (to send migrants) and empty ones (to r
               kicker: 'Challenge',
               title: 'Half a landscape',
               prompt: r`A species has $c = 0.4$ and $e = 0.1$ per year. Half its habitat patches are destroyed ($D = 0.5$). At the new equilibrium, what percentage of the **surviving** patches is occupied?`,
+              hint: r`$p^* = 1 - D - \frac{e}{c} = 1 - 0.5 - 0.25$ of **all** patches. Only half the patches survive, so divide by 0.5.`,
               unit: '%',
               answer: 50,
               tol: 0.5,

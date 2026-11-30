@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const M = 0.2, ARM = 0.05, I = 1e-4, G = 9.8; // toy gyroscope
@@ -60,7 +61,17 @@ Crucially, the change happens in the direction of the **torque**, which need not
             {
               type: 'numeric',
               title: 'Turning the axle',
+              widget: {
+                kind: 'figure', h: 240, label: 'The old angular momentum arrow and the new one at 90° to it, both of length 5, with the change drawn from tip to tip', maxWidth: 460,
+                draw: () => {
+                  const O = [190, 210], A = [390, 210], B = [190, 30];
+                  return [Dw.pointer(O[0], O[1], A[0], A[1], 'blue', 4), Dw.pointer(O[0], O[1], B[0], B[1], 'teal', 4), Dw.rightAngle(O, A, B, 16),
+                    Dw.pointer(A[0], A[1], B[0] + 8, B[1] + 8, 'coral', 3.5), Dw.label(300, 228, 'old L = 5', { size: 14, color: 'blue', weight: 700 }), Dw.label(176, 120, 'new L = 5', { size: 14, color: 'teal', weight: 700, anchor: 'end' }),
+                    Dw.label(304, 106, 'change in L: 5√2', { size: 14, color: 'coral', weight: 700, anchor: 'start' })];
+                },
+              },
               prompt: r`That wheel ($L = 5$ kg·m²/s along the axle) is turned so its axle points $90°$ away, in 0.5 s. The change in $\mathbf L$ is a vector from the old arrow to the new one, of length $5\sqrt2$. What average torque does that take, in N·m? (1 decimal place.)`,
+              hint: r`Torque is the rate of change of angular momentum: $\tau = \frac{\Delta L}{\Delta t} = \frac{5\sqrt2}{0.5}$.`,
               unit: 'N·m',
               answer: 5 * Math.SQRT2 / 0.5,
               tol: 0.1,
@@ -88,6 +99,7 @@ Crucially, the change happens in the direction of the **torque**, which need not
               title: 'Flip the wheel',
               body: r`You sit on a swivel chair holding that spinning wheel with its axle vertical, angular momentum 5 kg·m²/s pointing **up**. You turn the wheel upside down, so its angular momentum points **down**.`,
               prompt: r`How much angular momentum do you and the chair gain (pointing up), in kg·m²/s?`,
+              hint: r`The wheel goes from $+5$ (up) to $-5$ (down): a change of $-10$. The total can't change, so you and the chair must gain the opposite.`,
               unit: 'kg·m²/s',
               answer: 10,
               wrong: [{ v: 5, why: 'The wheel’s angular momentum changes from +5 to −5: a change of 10, which you must make up.' }, { v: 0, why: 'Total angular momentum must stay +5 (up). The wheel now has −5, so you need +10.' }],
@@ -241,6 +253,7 @@ The Greek astronomer Hipparchus noticed the effect around 130 BC, by comparing h
               type: 'numeric',
               title: 'How fast?',
               prompt: r`If the axis completes one full circle ($360°$) in 25,800 years, how many **arcseconds** does it turn per year? ($1° = 3600$ arcseconds; nearest whole number.)`,
+              hint: r`$360°$ is $360 \times 3600$ arcseconds. Share that over 25,800 years.`,
               unit: '″/year',
               answer: Math.round((360 * 3600) / 25800),
               tol: 0.6,
@@ -251,6 +264,7 @@ The Greek astronomer Hipparchus noticed the effect around 130 BC, by comparing h
               type: 'numeric',
               title: 'Drifting zodiac',
               prompt: r`The zodiac signs were fixed about 2000 years ago. Precession shifts the Sun's position against the stars by one full sign ($30°$) in how many years, if a full circle takes 25,800 years? (Nearest hundred.)`,
+              hint: r`$30°$ is $\frac{30}{360} = \frac{1}{12}$ of a full circle, so it takes $\frac{25{,}800}{12}$ years.`,
               unit: 'years',
               answer: 25800 / 12,
               tol: 50,
@@ -341,6 +355,7 @@ In 1985, cosmonaut Vladimir Dzhanibekov saw a wing nut spinning off a bolt in ze
               type: 'numeric',
               title: 'Spinning bullets',
               prompt: r`A rifle barrel’s grooves twist one full turn every 25 cm. A bullet leaves at 900 m/s. How many revolutions per second is it spinning?`,
+              hint: r`Every 25 cm (0.25 m) the bullet travels, it turns once. In one second it travels 900 m.`,
               unit: 'rev/s',
               answer: 900 / 0.25,
               tol: 1,

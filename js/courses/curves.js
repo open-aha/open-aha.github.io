@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 const r = String.raw;
 const G = 9.8, XEND = Math.PI, YEND = -2;
 
@@ -202,6 +203,7 @@ The straight line is the **shortest** path. But is it the **fastest**?`,
               type: 'numeric',
               title: 'The top of the wheel',
               prompt: r`A wheel rolls without slipping at speed $v$. The point touching the ground is momentarily at rest. How many times $v$ is the speed of the point at the top of the wheel?`,
+              hint: r`The top moves forward with the wheel (speed $v$) and is also carried forward by the spin, which at the rim is as fast as the wheel rolls ($v$ again).`,
               answer: 2,
               explain: r`The top moves at $2v$: the wheel’s forward motion plus its spin add up there, and cancel at the bottom. That’s why the top of a moving bicycle wheel looks blurred while the bottom spokes look sharp.`,
             },
@@ -298,6 +300,7 @@ Compare it with the parabola through the same three points. Change how tightly t
               type: 'numeric',
               title: 'Angle at the post',
               prompt: r`The slope of the catenary $y = a\cosh\frac{x}{a}$ is $\sinh\frac{x}{a}$. A chain with $a = 2$ hangs between posts at $x = \pm 2$. At what angle above the horizontal does it leave each post? ($\sinh 1 \approx 1.175$; nearest degree.)`,
+              hint: r`At $x = 2$ the slope is $\sinh\frac22 = \sinh 1 \approx 1.175$. The angle whose tangent is the slope: $\arctan 1.175$.`,
               unit: '°',
               answer: (Math.atan(Math.sinh(1)) * 180) / Math.PI,
               tol: 0.6,
@@ -345,6 +348,7 @@ Compare it with the parabola through the same three points. Change how tightly t
               type: 'numeric',
               title: 'How much sag?',
               prompt: r`A chain hangs as $y = 10\cosh\frac{x}{10}$ between posts at $x = \pm 10$ m. Its lowest point is at height 10 m. How far does it sag below the tops of the posts, in metres? (2 decimal places.)`,
+              hint: r`At the posts the height is $10\cosh\frac{10}{10} = 10\cosh 1$, with $\cosh 1 \approx 1.5431$. Subtract the lowest point, 10 m.`,
               unit: 'm',
               answer: 10 * Math.cosh(1) - 10,
               tol: 0.01,
@@ -385,6 +389,17 @@ In the 1870s, Joseph Plateau found that where soap films meet, they always meet 
             {
               type: 'numeric',
               title: 'Connecting four towns',
+              widget: {
+                kind: 'figure', h: 250, label: 'Four towns at the corners of a square: joined by both diagonals (left), and by the shortest network with two 120° junctions (right)', maxWidth: 560,
+                draw: () => {
+                  const sq = (x0) => [[x0, 30], [x0 + 170, 30], [x0 + 170, 200], [x0, 200]];
+                  const A = sq(50), B = sq(340), k = 170 / (2 * Math.sqrt(3)), J1 = [340 + k, 115], J2 = [510 - k, 115];
+                  return [Dw.poly(A, { stroke: 'ink-3', width: 1.5, dash: '4 5' }), Dw.seg(A[0], A[2], { color: 'coral', width: 4 }), Dw.seg(A[1], A[3], { color: 'coral', width: 4 }),
+                    Dw.poly(B, { stroke: 'ink-3', width: 1.5, dash: '4 5' }), Dw.seg(B[0], J1, { color: 'teal', width: 4 }), Dw.seg(B[3], J1, { color: 'teal', width: 4 }), Dw.seg(J1, J2, { color: 'teal', width: 4 }), Dw.seg(B[1], J2, { color: 'teal', width: 4 }), Dw.seg(B[2], J2, { color: 'teal', width: 4 }),
+                    ...[...A, ...B].map((p) => Dw.dot(p[0], p[1], 'ink', 7)), ...Dw.angle(J1, B[0], J2, { r: 22, text: '120°', color: 'violet', size: 13, lr: 42 }),
+                    Dw.label(135, 228, 'both diagonals: 2.83', { size: 14, color: 'coral', weight: 700 }), Dw.label(425, 228, 'soap-film network: ?', { size: 14, color: 'teal', weight: 700 })];
+                },
+              },
               prompt: r`Four towns sit at the corners of a square with side 1. Joining them with an X (both diagonals) needs total road length $2\sqrt2 \approx 2.83$. The shortest network (found by soap films stretched between pins) uses two junctions with 120° angles and has length $1 + \sqrt3$. How long is that, to 2 decimal places?`,
               answer: 1 + Math.sqrt(3),
               tol: 0.006,
@@ -651,6 +666,7 @@ Its signature property: every line from the centre crosses the spiral at the **s
               type: 'numeric',
               title: 'Growth per turn',
               prompt: r`For $r = e^{0.1\theta}$, by what factor does $r$ grow in one full turn ($\theta$ increases by $2\pi$)? (2 decimal places.)`,
+              hint: r`One full turn adds $2\pi$ to $\theta$, so $r$ is multiplied by $e^{0.1 \times 2\pi} = e^{0.2\pi}$.`,
               answer: Math.exp(0.2 * Math.PI),
               tol: 0.01,
               explain: r`$e^{0.1 \times 2\pi} = e^{0.628} \approx 1.87$. Every turn, the spiral is 1.87 times further out, whichever turn you start from.`,
@@ -686,6 +702,7 @@ Its signature property: every line from the centre crosses the spiral at the **s
               type: 'numeric',
               title: 'A nautilus',
               prompt: r`A nautilus shell grows by a factor of about 3 per turn. What is its crossing angle $\alpha$? (Degrees, 1 decimal place.)`,
+              hint: r`Growth per turn is $e^{2\pi b} = 3$, so $b = \frac{\ln 3}{2\pi}$. Since $\cot\alpha = b$, the angle is $\alpha = \arctan\frac1b$.`,
               unit: '°',
               answer: (Math.atan((2 * Math.PI) / Math.log(3)) * 180) / Math.PI,
               tol: 0.1,

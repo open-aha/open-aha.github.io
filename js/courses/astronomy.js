@@ -1,4 +1,5 @@
 import { fix, sig } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const f1 = (v) => (Math.round(v * 10) / 10).toString();
@@ -68,6 +69,7 @@ export default {
               kicker: 'Warm-up',
               title: 'Sunlight’s journey',
               prompt: 'The Sun is about 150 million km away, and light travels at 300,000 km/s. How many minutes does sunlight take to reach us?',
+              hint: 'Time = distance ÷ speed. That gives seconds; divide by 60 for minutes.',
               unit: 'min',
               answer: 150e6 / 3e5 / 60,
               tol: 0.1,
@@ -232,6 +234,7 @@ Looking far away means looking back in time: we see Andromeda as it was 2.5 mill
               type: 'mcq',
               title: 'Full moon timing',
               prompt: 'At what time does a full moon rise?',
+              hint: 'A full moon is on the opposite side of Earth from the Sun. When the Sun sets in the west, what is rising on the opposite side, in the east?',
               choices: [
                 { t: 'Around sunset', ok: true },
                 { t: 'Around noon', why: 'A full moon is opposite the Sun in the sky, so it rises as the Sun sets.' },
@@ -269,7 +272,27 @@ Looking far away means looking back in time: we see Andromeda as it was 2.5 mill
             {
               type: 'numeric',
               title: 'The noon Sun',
+              widget: {
+                kind: 'figure', h: 270, label: 'Left: Earth at the June solstice, with the Sun overhead at 23.4° N and London at 51.5° N. Right: London at noon, the Sun at an unknown angle above the horizon', maxWidth: 560,
+                draw: () => {
+                  const O = [150, 160], R = 105, S = Dw.onCircle(O, R, 23.4), L = Dw.onCircle(O, R, 51.5);
+                  const u = [Math.cos(23.4 * Math.PI / 180), -Math.sin(23.4 * Math.PI / 180)], at = (p, k) => [p[0] + u[0] * k, p[1] + u[1] * k];
+                  const P = [440, 225], e = 61.9 * Math.PI / 180, src = [P[0] + 135 * Math.cos(e), P[1] - 135 * Math.sin(e)];
+                  return [Dw.circle(O, R, { fill: 'blue', stroke: 'ink', width: 2.5 }), Dw.seg([O[0] - R, O[1]], [O[0] + R, O[1]], { color: 'ink-3', width: 1.5, dash: '5 5' }), Dw.label(O[0] - 45, O[1] - 8, 'equator', { size: 13, color: 'ink-2' }),
+                    Dw.seg(O, S, { color: 'ink-3', width: 1.5 }), Dw.seg(O, L, { color: 'ink-3', width: 1.5 }),
+                    Dw.pointer(...at(S, 105), S[0] + u[0] * 3, S[1] + u[1] * 3, 'amber', 3), Dw.pointer(...at(L, 105), L[0] + u[0] * 3, L[1] + u[1] * 3, 'amber', 3),
+                    ...Dw.point(S, '', { r: 5 }), Dw.label(S[0] + 10, S[1] + 22, 'Sun overhead', { size: 13, anchor: 'start' }), Dw.label(S[0] + 10, S[1] + 40, '23.4° N', { size: 13, anchor: 'start' }),
+                    ...Dw.point(L, '', { r: 5 }), Dw.seg([L[0] - 8, 44], [L[0] - 2, L[1] - 6], { color: 'ink-3', width: 1.5 }), Dw.label(L[0] - 10, 38, 'London: 51.5° N', { size: 13, anchor: 'end' }),
+                    Dw.seg([355, 20], [355, 250], { color: 'ink-3', width: 1, dash: '3 5' }),
+                    Dw.label(475, 24, 'London at noon', { size: 14, weight: 700 }),
+                    ...Dw.ground(380, 590, P[1]), Dw.label(588, P[1] - 10, 'horizon', { size: 13, anchor: 'end', color: 'ink-2' }),
+                    Dw.seg(P, [P[0], 70], { color: 'ink-2', width: 1.5, dash: '4 4' }), Dw.label(P[0], 60, 'straight up', { size: 13, color: 'ink-2' }),
+                    Dw.pointer(...src, P[0] + 3, P[1] - 5, 'amber', 3.5), Dw.label(src[0] + 8, src[1] - 6, 'sunlight', { size: 13, anchor: 'start', color: 'amber' }),
+                    ...Dw.angle(P, [P[0] + 80, P[1]], src, { r: 42, text: '?', color: 'coral', size: 18 }), ...Dw.point(P, '', { r: 5 })];
+                },
+              },
               prompt: r`On the June solstice the Sun is directly overhead at $23.4°$ N. How high above the horizon is the noon Sun in London ($51.5°$ N)?`,
+              hint: r`Where the Sun is overhead (23.4° N) it is straight up. London is $51.5° - 23.4°$ farther north, and every degree north tips the Sun that much away from straight up. The horizon is $90°$ from straight up.`,
               unit: '°',
               answer: 90 - 51.5 + 23.4,
               tol: 0.3,
@@ -351,6 +374,7 @@ Change the temperature.`,
               type: 'numeric',
               title: 'Sun’s peak',
               prompt: 'The Sun’s surface is about 5,800 K. At what wavelength does it glow most strongly, in nm?',
+              hint: r`Put $T = 5800$ into Wien's law from the first slide of this lesson: $\lambda = \frac{2.9 \times 10^{-3}}{5800}$. That comes out in metres, and $1$ nm $= 10^{-9}$ m.`,
               unit: 'nm',
               answer: 2.9e-3 / 5800 * 1e9,
               tol: 5,
@@ -372,6 +396,7 @@ Sirius is magnitude $-1.5$, the full Moon $-12.7$, the Sun $-26.7$. The Hubble S
               type: 'numeric',
               title: 'Two magnitudes',
               prompt: 'A star of magnitude 2 is how many times brighter than a star of magnitude 4?',
+              hint: 'The stars are 2 magnitudes apart, and each magnitude is a factor of about 2.512 in brightness. Multiply by 2.512 twice.',
               answer: 100 ** (2 / 5),
               tol: 0.05,
               wrong: [{ v: 2, why: 'Magnitudes are logarithmic: each step is a factor of 2.512.' }, { v: 40, tol: 0.5, why: r`That's $100 \times \frac25$. The factor is $100^{2/5}$, or $2.512 \times 2.512$.` }],
@@ -460,6 +485,7 @@ Supernovae scatter the heavy elements made inside stars across space. The calciu
               kicker: 'Challenge',
               title: 'Mass into energy',
               prompt: 'Hydrogen fusion turns about 0.7% of the fuel’s mass into energy. How much energy (in units of 10¹⁴ J) comes from fusing 1 kg of hydrogen? (c = 3 × 10⁸ m/s)',
+              hint: r`Use $E = mc^2$ with only the mass that disappears: 0.7% of 1 kg is $m = 0.007$ kg.`,
               unit: r`$\times 10^{14}$ J`,
               answer: (0.007 * 9e16) / 1e14,
               tol: 0.1,
@@ -578,6 +604,7 @@ Friedrich Bessel made the first measurement in 1838, finding $0.3''$ for the sta
               kicker: 'Challenge',
               title: 'Using a Cepheid',
               prompt: r`Two Cepheids pulse with the same period, so they have the same true brightness. One, 2,000 light-years away, appears $10{,}000$ times brighter than the other. How far away is the fainter one, in light-years?`,
+              hint: r`Brightness falls as $1/d^2$: twice as far looks 4 times dimmer, 10 times as far looks 100 times dimmer. Which distance factor makes it $10{,}000$ times dimmer?`,
               unit: 'ly',
               answer: 200000,
               relTol: 0.01,
@@ -796,6 +823,7 @@ The speeds are measured from **redshift**: light from receding galaxies is stret
               title: 'Age from expansion',
               body: r`A rough age for the universe is the time it would take galaxies, moving at today's speeds, to reach their current distances: $t \approx 1/H_0$. One megaparsec is $3.09 \times 10^{19}$ km, and a year is $3.16 \times 10^7$ s.`,
               prompt: 'With H₀ = 70 km/s/Mpc, estimate 1/H₀ in billions of years.',
+              hint: r`$1/H_0$ is (one megaparsec in km) ÷ (70 km/s), which gives seconds. Then divide by the seconds in a year, and by $10^9$.`,
               unit: 'billion years',
               answer: 3.09e19 / 70 / 3.16e7 / 1e9,
               tol: 0.2,

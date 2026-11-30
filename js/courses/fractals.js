@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 // live readouts keep a fixed 3 decimals, so they never change length (DESIGN.md, Live numbers)
@@ -154,7 +155,18 @@ export default {
             {
               type: 'numeric',
               title: 'Area left',
+              widget: {
+                kind: 'figure', h: 210, label: 'The Sierpinski triangle at the start, after 1 step and after 2 steps', maxWidth: 560,
+                draw: () => {
+                  const tri = (x, y, s) => [[x, y], [x + s, y], [x + s / 2, y - s * 0.866]];
+                  const sier = (x, y, s, k) => k === 0 ? [Dw.poly(tri(x, y, s), { fill: 'teal', stroke: 'teal', width: 1.5 })] : [...sier(x, y, s / 2, k - 1), ...sier(x + s / 2, y, s / 2, k - 1), ...sier(x + s / 4, y - s * 0.433, s / 2, k - 1)];
+                  const S = 150, Y = 160;
+                  return [0, 1, 2].flatMap((k) => [Dw.poly(tri(15 + k * 200, Y, S), { stroke: 'ink-3', width: 1.5 }), ...sier(15 + k * 200, Y, S, k),
+                    Dw.label(90 + k * 200, Y + 28, ['start: all of it', 'after 1 step: ¾ left', 'after 2 steps: ?'][k], { size: 14, color: k === 2 ? 'teal' : null, weight: k === 2 ? 700 : null })]);
+                },
+              },
               prompt: 'What fraction of the original area remains after 2 steps? (A fraction like 9/16 is fine.)',
+              hint: 'Each step cuts every teal triangle into 4 equal pieces and keeps 3 of them. So each step keeps ¾ of what was there.',
               answer: 9 / 16,
               tol: 0.001,
               wrong: [{ v: 0.5, why: r`Each step keeps $\tfrac34$ of the area: $\left(\tfrac34\right)^2$.` }, { v: 0.75, why: 'That’s after 1 step. Multiply by ¾ again.' }],
@@ -213,12 +225,28 @@ export default {
             {
               type: 'numeric',
               title: 'Total length',
+              widget: {
+                kind: 'figure', h: 270, label: 'A branching tree: a trunk of 1 m, then 2 branches of 0.4 m, then 4 branches of 0.16 m', maxWidth: 520,
+                draw: () => {
+                  const els = [], tot = ['1 × 1 = 1', '2 × 0.4 = 0.8', '4 × 0.16 = 0.64', '8 × 0.064 = 0.512'];
+                  const grow = (x, y, ang, len, k) => {
+                    if (k > 3) return;
+                    const x2 = x + len * Math.sin(ang), y2 = y - len * Math.cos(ang);
+                    els.push(Dw.seg([x, y], [x2, y2], { color: ['ink', 'teal', 'blue', 'violet'][k], width: 7 - k * 1.5 }));
+                    grow(x2, y2, ang - 0.6, len * 0.62, k + 1); grow(x2, y2, ang + 0.6, len * 0.62, k + 1);
+                  };
+                  grow(170, 255, 0, 95, 0);
+                  tot.forEach((t, k) => els.push(Dw.label(360, 230 - k * 52, t, { size: 15, anchor: 'start', color: ['ink', 'teal', 'blue', 'violet'][k], weight: 700 })));
+                  els.push(Dw.label(360, 26, '… and so on forever. Total: ?', { size: 14, anchor: 'start', color: 'ink-2' }));
+                  return els;
+                },
+              },
               prompt: r`A tree's trunk is 1 m long, and every branch splits into 2 branches, each $0.4$ times as long. If it branched forever, what would the total length of all its branches be (trunk included)?`,
               unit: 'm',
               answer: 5,
               tol: 0.01,
               wrong: [{ v: 1.6667, tol: 0.01, why: r`That's $\frac{1}{1 - 0.4}$, a single line of branches. Each level has twice as many branches: the levels total $1, 0.8, 0.64, \ldots$` }, { v: 1.8, tol: 0.01, why: 'That’s just the first two levels. Keep adding: it’s a geometric series.' }],
-              hint: r`Level $k$ has $2^k$ branches of length $0.4^k$, so the levels total $0.8^k$. Sum the geometric series.`,
+              hint: r`Each level is $0.8$ times as long as the one before: $1 + 0.8 + 0.64 + \cdots$. A never-ending sum $1 + q + q^2 + \cdots$ with $q$ below 1 adds up to $\frac{1}{1 - q}$.`,
               explain: r`The levels add $1 + 0.8 + 0.64 + \cdots = \frac{1}{1 - 0.8} = 5$ m. With a ratio above $0.5$, each level would be longer than the last and the total length would be infinite, even though the tree stays a finite size.`,
             },
             {
@@ -298,7 +326,20 @@ It's more than a line, but less than a filled-in area. A fractional dimension is
             {
               type: 'numeric',
               title: 'The Sierpinski carpet',
+              widget: {
+                kind: 'figure', h: 220, label: 'The Sierpinski carpet: a square with its middle ninth removed, then the same again on each of the 8 small squares', maxWidth: 560,
+                draw: () => {
+                  const els = [], S = 170, Y = 20;
+                  const carpet = (x, y, s, k) => {
+                    if (k === 0) { els.push(Dw.box(x, y, s, s, 'violet', { rx: 0, soft: true })); return; }
+                    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) if (i !== 1 || j !== 1) carpet(x + i * s / 3, y + j * s / 3, s / 3, k - 1);
+                  };
+                  [0, 1, 2].forEach((k) => { els.push(Dw.box(15 + k * 195, Y, S, S, 'surface', { rx: 0, stroke: 'ink-3' })); carpet(15 + k * 195, Y, S, k); });
+                  return [...els, ...['start', '1 step: 8 of 9 left', '2 steps'].map((t, k) => Dw.label(100 + k * 195, Y + S + 24, t, { size: 14 }))];
+                },
+              },
               prompt: r`Divide a square into a $3 \times 3$ grid and remove the middle square, leaving 8. Repeat on each remaining square forever. What is the dimension of the resulting carpet? (3 decimal places.)`,
+              hint: r`Use $D = \frac{\log N}{\log s}$ from earlier in this lesson. Each step makes $N = 8$ copies, each $\frac13$ as wide, so the scale factor is $s = 3$.`,
               answer: Math.log(8) / Math.log(3),
               tol: 0.003,
               wrong: [{ v: Math.log(3) / Math.log(8), tol: 0.003, why: r`Upside down: $D = \frac{\log(\text{copies})}{\log(\text{scale factor})} = \frac{\log 8}{\log 3}$.` }, { v: 2, tol: 0.003, why: 'Removing squares at every scale makes it less than a full area.' }, { v: 8 / 3, tol: 0.003, why: 'Use logarithms: D = log 8 ÷ log 3.' }],
@@ -361,6 +402,7 @@ Small populations grow (by the factor $r$), but crowding $(1 - x)$ holds them ba
               type: 'numeric',
               title: 'Steady state',
               prompt: r`For $r = 2$, the population settles to a steady value where $x = 2x(1 - x)$. What is that value (other than 0)?`,
+              hint: r`Both sides have a factor $x$. Divide both sides by $x$ to get $1 = 2(1 - x)$, then solve for $x$.`,
               answer: 0.5,
               wrong: [{ v: 1, why: r`Check: $2 \times 1 \times 0 = 0 \ne 1$.` }],
               explain: r`$x = 2x(1 - x)$. Divide by $x$: $1 = 2(1 - x)$, so $x = \tfrac12$. In general the steady state is $x^* = 1 - \frac1r$.`,
@@ -689,6 +731,16 @@ The paper also gave the field its name: this is where the word **chaos** entered
               kicker: 'Warm-up',
               title: 'A random walk',
               body: r`Mark the three corners of a triangle and put a dot anywhere. Now repeat: pick one of the three corners at random, and move the dot **halfway** towards it, leaving a mark.`,
+              widget: {
+                kind: 'figure', h: 275, label: 'One move of the game: from the dot, jump halfway towards a randomly chosen corner', maxWidth: 500,
+                draw: () => {
+                  const A = [300, 25], B = [80, 240], Cc = [520, 240], P = [230, 190], Q = Dw.mid(P, Cc);
+                  return [Dw.poly([A, B, Cc], { stroke: 'ink-3', width: 2 }), ...Dw.point(A, 'corner 1', { dy: -6, dx: 14, anchor: 'start' }), ...Dw.point(B, 'corner 2', { dy: -14 }), ...Dw.point(Cc, 'corner 3', { dy: -14 }),
+                    Dw.seg(P, Cc, { color: 'ink-3', width: 2, dash: '5 5' }), Dw.pointer(P[0], P[1], Q[0] - 4, Q[1] + 1, 'coral', 3),
+                    ...Dw.point(P, 'dot', { dy: -14, color: 'blue', r: 6 }), ...Dw.point(Q, 'new mark', { dy: -14, color: 'coral', r: 6 }),
+                    Dw.label((P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2 + 24, 'halfway', { size: 13, color: 'ink-2' }), Dw.label(400, 266, 'corner 3 was picked at random', { size: 13, color: 'ink-2' })];
+                },
+              },
               prompt: 'After thousands of moves, what picture do the marks make?',
               choices: [
                 { t: 'A Sierpinski triangle', ok: true },
@@ -769,6 +821,7 @@ This is an **iterated function system**. Each move maps the whole fern onto one 
               kicker: 'Challenge',
               title: 'A pentagonal fractal',
               prompt: r`The five-corner pattern with shrink factor $0.382$ is made of 5 copies of itself, each scaled by $0.382$. What is its dimension? (2 decimal places.)`,
+              hint: r`Use $D = \frac{\log N}{\log s}$ with $N = 5$ copies. Shrinking by $0.382$ means the scale factor is $s = \frac{1}{0.382} \approx 2.618$.`,
               answer: Math.log(5) / Math.log(1 / 0.382),
               tol: 0.01,
               wrong: [{ v: Math.log(0.382) / Math.log(5), tol: 0.01, why: r`Use $D = \frac{\log N}{\log s}$ with $N = 5$ copies and scale factor $s = \frac{1}{0.382}$.` }, { v: 5 * 0.382, tol: 0.01, why: 'Dimension uses logarithms: log 5 ÷ log(1/0.382).' }],

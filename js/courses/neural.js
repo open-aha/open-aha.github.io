@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 
@@ -144,6 +145,7 @@ A common activation is the **sigmoid**, $\sigma(z) = \dfrac{1}{1 + e^{-z}}$, whi
               type: 'numeric',
               title: 'Through the sigmoid',
               prompt: r`What is $\sigma(z)$ for $z = 0$?`,
+              hint: r`$\sigma(z) = \frac{1}{1 + e^{-z}}$, and $e^0 = 1$.`,
               answer: 0.5,
               wrong: [{ v: 0, why: r`$e^0 = 1$, so $\sigma(0) = \frac{1}{1 + 1}$.` }, { v: 1, why: r`$\sigma(0) = \frac{1}{1 + e^0} = \frac12$.` }],
               explain: r`$\sigma(0) = \frac{1}{1 + 1} = 0.5$: right on the fence. Large positive $z$ gives outputs near 1, large negative $z$ near 0. A neuron can be read as "how confident am I that the answer is yes?".`,
@@ -268,6 +270,7 @@ A common activation is the **sigmoid**, $\sigma(z) = \dfrac{1}{1 + e^{-z}}$, whi
               type: 'numeric',
               title: 'One correction by hand',
               prompt: r`Weights are $w_1 = 0.2$, $w_2 = -0.1$, $b = 0$. The blue point $(1, 4)$ (label $+1$) is misclassified. After one correction with rate 0.1, what is the new $w_2$?`,
+              hint: r`The rule adds $0.1 \times \text{label} \times \text{input}$ to each weight. For $w_2$ the input is $y = 4$ and the label is $+1$: $-0.1 + 0.1 \times 4$.`,
               answer: 0.3,
               tol: 0.001,
               wrong: [{ v: -0.5, tol: 0.001, why: r`For a blue point (label $+1$) you **add**: $w_2 + 0.1 \times 1 \times 4$.` }, { v: 0, tol: 0.001, why: r`The input $y = 4$ multiplies the step: $-0.1 + 0.1 \times 4$.` }],
@@ -276,7 +279,20 @@ A common activation is the **sigmoid**, $\sigma(z) = \dfrac{1}{1 + e^{-z}}$, whi
             {
               type: 'mcq',
               title: 'The XOR problem',
+              widget: {
+                kind: 'figure', h: 250, label: 'The XOR pattern: coral points at (0, 0) and (1, 1), blue points at (0, 1) and (1, 0)', maxWidth: 480,
+                draw: () => {
+                  const X = (v) => 210 + v * 180, Y = (v) => 205 - v * 160;
+                  return [Dw.seg([X(-0.2), Y(0)], [X(1.3), Y(0)], { width: 2 }), Dw.seg([X(0), Y(-0.15)], [X(0), Y(1.2)], { width: 2 }),
+                    Dw.label(X(1.3) + 4, Y(0) + 5, 'x₁', { size: 15, anchor: 'start', italic: true }), Dw.label(X(0) + 12, Y(1.2) + 8, 'x₂', { size: 15, italic: true, anchor: 'start' }),
+                    Dw.label(X(1), Y(0) + 34, '1', { size: 13, color: 'ink-2' }), Dw.label(X(0) - 26, Y(1) + 5, '1', { size: 13, color: 'ink-2' }), Dw.label(X(0) - 24, Y(0) + 26, '0', { size: 13, color: 'ink-2' }),
+                    Dw.circle([X(0), Y(0)], 13, { fill: 'coral', stroke: 'coral', soft: false }), Dw.circle([X(1), Y(1)], 13, { fill: 'coral', stroke: 'coral', soft: false }),
+                    Dw.circle([X(0), Y(1)], 13, { fill: 'blue', stroke: 'blue', soft: false }), Dw.circle([X(1), Y(0)], 13, { fill: 'blue', stroke: 'blue', soft: false }),
+                    Dw.label(X(0.5), Y(0.5) + 5, 'one straight line?', { size: 14, color: 'ink-2' })];
+                },
+              },
               prompt: r`Four points: $(0,0)$ and $(1,1)$ are coral; $(0,1)$ and $(1,0)$ are blue. (This is the XOR pattern: blue when exactly one input is 1.) Can a single neuron classify them?`,
+              hint: r`Try drawing one straight line with both blue points on one side and both coral points on the other. The two pairs sit on crossing diagonals.`,
               choices: [
                 { t: 'No: no single straight line separates the blues from the corals', ok: true },
                 { t: 'Yes, with the right weights', why: 'Try it: any line that puts both blues on one side also catches a coral. They sit on opposite corners of a square.' },
@@ -335,7 +351,19 @@ Each hidden neuron draws its own line; the output neuron combines the two half-p
             {
               type: 'numeric',
               title: 'Counting parameters',
+              widget: {
+                kind: 'figure', h: 250, label: 'A network with 2 inputs, a hidden layer of 3 neurons and 1 output neuron; every neuron is joined to every neuron in the layer before', maxWidth: 520,
+                draw: () => {
+                  const I = [[110, 85], [110, 175]], Hd = [[300, 50], [300, 130], [300, 210]], O = [[490, 130]];
+                  return [...I.flatMap((a) => Hd.map((b) => Dw.seg(a, b, { color: 'ink-3', width: 2 }))), ...Hd.map((b) => Dw.seg(b, O[0], { color: 'ink-3', width: 2 })),
+                    ...I.map((p) => Dw.circle(p, 20, { fill: 'surface', stroke: 'ink-2', width: 2.5 })), ...Hd.map((p) => Dw.circle(p, 20, { fill: 'blue', stroke: 'blue' })), Dw.circle(O[0], 20, { fill: 'coral', stroke: 'coral' }),
+                    ...Hd.map((p) => Dw.label(p[0], p[1] + 5, '+b', { size: 13, halo: false })), Dw.label(O[0][0], O[0][1] + 5, '+b', { size: 13, halo: false }),
+                    Dw.label(110, 232, 'inputs', { size: 13, color: 'ink-2' }), Dw.label(300, 246, 'hidden layer', { size: 13, color: 'blue' }), Dw.label(490, 172, 'output', { size: 13, color: 'coral' }),
+                    Dw.label(560, 40, 'each line: a weight', { size: 13, anchor: 'end', color: 'ink-2' }), Dw.label(560, 60, 'each +b: a bias', { size: 13, anchor: 'end', color: 'ink-2' })];
+                },
+              },
               prompt: r`A network has 2 inputs, a hidden layer of 3 neurons, and 1 output neuron. Every neuron is connected to every neuron in the layer before, and each neuron has its own bias. How many weights and biases are there in total?`,
+              hint: r`Count the lines (weights) and the neurons that have a bias: $2 \times 3$ lines into the hidden layer, $3 \times 1$ into the output, plus one bias for each of the 4 non-input neurons.`,
               answer: 13,
               wrong: [{ v: 9, why: 'That’s just the weights (2 × 3 + 3 × 1). Add one bias per neuron: 4 more.' }, { v: 6, why: 'Count the hidden-to-output connections too, and the biases.' }],
               explain: r`Weights: $2 \times 3 + 3 \times 1 = 9$. Biases: $3 + 1 = 4$. Total 13. Modern language models have hundreds of billions of these numbers, all adjusted by training.`,
@@ -527,6 +555,7 @@ $$\frac{\partial L}{\partial w} = \frac{\partial L}{\partial \hat y} \cdot \frac
               type: 'numeric',
               title: 'Compute a gradient',
               prompt: r`With $w = 2$, input $x = 3$ and target $t = 4$, what is $\frac{\partial L}{\partial w}$?`,
+              hint: r`With $L = (wx - t)^2$, the chain rule gives $\frac{\partial L}{\partial w} = 2(wx - t) \cdot x = 2(6 - 4) \times 3$.`,
               answer: 12,
               wrong: [{ v: 4, why: r`That's $2(\hat y - t)$. Multiply by $\frac{\partial \hat y}{\partial w} = x = 3$.` }, { v: 2, why: r`$\hat y - t = 6 - 4 = 2$, but the gradient is $2(\hat y - t) \cdot x$.` }],
               explain: r`$\hat y = 6$, so $\frac{\partial L}{\partial w} = 2(6 - 4)(3) = 12$. The gradient is positive (increasing $w$ makes things worse), so gradient descent will **decrease** $w$.`,
@@ -806,7 +835,18 @@ The same 9 weights are used everywhere, so a filter that detects an edge finds e
               type: 'numeric',
               title: 'One output pixel',
               body: r`The vertical-edge filter is $\begin{pmatrix} -1 & 0 & 1 \\ -2 & 0 & 2 \\ -1 & 0 & 1 \end{pmatrix}$. It sits over a patch that is dark (0) in its left two columns and bright (1) in its right column.`,
+              widget: {
+                kind: 'figure', h: 210, label: 'The 3 by 3 image patch (0, 0, 1 in every row) next to the vertical-edge filter (−1, 0, 1 / −2, 0, 2 / −1, 0, 1)', maxWidth: 520,
+                draw: () => {
+                  const P = [[0, 0, 1], [0, 0, 1], [0, 0, 1]], F = [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], c = 46;
+                  const grid = (x0, M, img) => M.flatMap((row, i) => row.map((v, j) => [Dw.box(x0 + j * c, 30 + i * c, c, c, img ? (v ? 'surface' : 'ink-2') : (v > 0 ? 'blue' : v < 0 ? 'coral' : 'surface'), { rx: 0, soft: true, stroke: 'ink-3' }),
+                    Dw.label(x0 + j * c + c / 2, 30 + i * c + c / 2 + 6, String(v).replace('-', '−'), { size: 16, weight: 700, color: img && !v ? 'surface' : null, halo: false })]).flat());
+                  return [...grid(60, P, true), Dw.label(246, 105, '×', { size: 26 }), ...grid(290, F, false), Dw.label(470, 105, '→ ?', { size: 22, anchor: 'start' }),
+                    Dw.label(129, 196, 'image patch', { size: 13, color: 'ink-2' }), Dw.label(359, 196, 'filter', { size: 13, color: 'ink-2' })];
+                },
+              },
               prompt: 'What does it output?',
+              hint: r`Multiply each patch number by the filter number in the same position, then add all nine products. Only the right column of the patch is not zero.`,
               answer: 4,
               wrong: [{ v: 0, why: 'The right column (all 1s) meets the weights 1, 2, 1.' }, { v: 3, why: r`The middle-right weight is 2: $1 + 2 + 1$.` }],
               explain: r`Only the right column contributes: $1 \times 1 + 2 \times 1 + 1 \times 1 = 4$. Over a flat patch (all 0s or all 1s) the output would be 0, since the weights add up to zero. Big outputs mean "there's an edge here".`,

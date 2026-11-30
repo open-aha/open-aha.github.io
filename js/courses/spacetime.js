@@ -1,4 +1,5 @@
 import { sig, fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const STAR = 4; // light-years
@@ -60,7 +61,20 @@ Measure time in years and distance in light-years. Then light travels 1 light-ye
             {
               type: 'numeric',
               title: 'Reading a worldline',
+              widget: {
+                kind: 'figure', h: 270, label: 'A spacetime diagram: time in years upwards, distance in light-years across, a light ray at 45° and a ship worldline rising 5 years for every 3 light-years', maxWidth: 480,
+                draw: () => {
+                  const X = (x) => 120 + x * 40, Y = (t) => 240 - t * 40;
+                  const grid = [0, 1, 2, 3, 4, 5].flatMap((k) => [Dw.seg([X(k), Y(0)], [X(k), Y(5.3)], { color: 'line-2', width: 1 }), Dw.seg([X(0), Y(k)], [X(5.3), Y(k)], { color: 'line-2', width: 1 })]);
+                  return [...grid, Dw.seg([X(0), Y(0)], [X(5.5), Y(0)], { width: 2 }), Dw.seg([X(0), Y(0)], [X(0), Y(5.6)], { width: 2 }),
+                    Dw.seg([X(0), Y(0)], [X(5.3), Y(5.3)], { color: 'amber', width: 2.5, dash: '6 5' }), Dw.label(X(5.3) + 6, Y(5.3) + 4, 'light: 45°', { size: 13, color: 'amber', anchor: 'start' }),
+                    Dw.seg([X(0), Y(0)], [X(3), Y(5)], { color: 'coral', width: 4 }), Dw.label(X(3) + 8, Y(5) + 5, 'ship', { size: 14, color: 'coral', weight: 700, anchor: 'start' }),
+                    Dw.seg([X(0), Y(5)], [X(3), Y(5)], { color: 'blue', width: 2, dash: '4 4' }), Dw.label(X(1.3), Y(5) + 20, '3 light-years', { size: 13, color: 'blue' }),
+                    Dw.label(X(0) - 8, Y(2.5), '5 years', { size: 13, anchor: 'end', color: 'ink-2' }), Dw.label(X(5.5), Y(0) + 22, 'space (light-years)', { size: 13, color: 'ink-2', anchor: 'end' }), Dw.label(X(0) - 8, Y(5.6) + 4, 'time (years)', { size: 13, color: 'ink-2', anchor: 'end' })];
+                },
+              },
               prompt: r`On a spacetime diagram (years up, light-years across), a spaceship's worldline rises 5 years for every 3 light-years across. What is its speed, as a fraction of $c$?`,
+              hint: r`Speed = distance ÷ time = 3 light-years ÷ 5 years. Light would go 1 light-year per year.`,
               answer: 0.6,
               tol: 0.001,
               wrong: [{ v: 5 / 3, tol: 0.01, why: 'That would be faster than light. Speed = distance ÷ time = 3 ÷ 5.' }],
@@ -133,6 +147,7 @@ It's like Pythagoras, but with a **minus** sign. For a clock moving directly fro
               type: 'numeric',
               title: 'Proper time',
               prompt: r`Two events happen 5 years apart and 3 light-years apart, as measured on Earth. A traveller moves at constant speed from the first event to the second. How much time passes on the traveller's watch?`,
+              hint: r`The traveller's time is the interval: $\sqrt{(c\Delta t)^2 - \Delta x^2} = \sqrt{5^2 - 3^2}$ years.`,
               unit: 'years',
               answer: 4,
               wrong: [{ v: 5, why: 'That’s Earth’s time. The traveller’s proper time is √(5² − 3²).' }, { v: Math.sqrt(34), tol: 0.01, why: 'The spacetime interval uses a minus sign: √(5² − 3²), not √(5² + 3²).' }],
@@ -188,6 +203,7 @@ It's like Pythagoras, but with a **minus** sign. For a clock moving directly fro
               type: 'numeric',
               title: 'Proper distance',
               prompt: r`Two events are 5 light-years apart and 3 years apart in Earth's frame. This interval is **spacelike**. For an observer who sees them as simultaneous, how far apart are they?`,
+              hint: r`For a spacelike pair the invariant is $\Delta x^2 - (c\Delta t)^2 = 5^2 - 3^2$. Where they are simultaneous, that is all distance.`,
               unit: 'ly',
               answer: 4,
               wrong: [{ v: 5, why: r`That's Earth's distance. Use $\sqrt{\Delta x^2 - \Delta t^2}$.` }, { v: Math.sqrt(34), tol: 0.01, why: 'Remember the minus sign: √(5² − 3²).' }],
@@ -320,6 +336,7 @@ For everyday speeds, $\frac{uv}{c^2}$ is tiny and the formula is just $u + v$. N
               type: 'numeric',
               title: 'Half plus half',
               prompt: r`A spaceship moving at $0.5c$ fires a probe forward at $0.5c$ relative to the ship. How fast is the probe moving relative to Earth, as a fraction of $c$?`,
+              hint: r`$\frac{u + v}{1 + uv/c^2} = \frac{0.5 + 0.5}{1 + 0.25}$.`,
               answer: 0.8,
               tol: 0.001,
               wrong: [{ v: 1, why: r`Velocities don't simply add: $\frac{0.5 + 0.5}{1 + 0.25}$.` }],
@@ -426,6 +443,7 @@ $$\beta = \tanh\phi$$
               type: 'numeric',
               title: 'A longer trip',
               prompt: r`Bob travels at $0.6c$ ($\gamma = 1.25$) to a star 10 light-years away and back. Alice ages $\frac{2 \times 10}{0.6} \approx 33.3$ years. How many years younger than Alice is Bob when he returns? (1 decimal place.)`,
+              hint: r`Bob's time is Alice's divided by $\gamma$: $\frac{33.3}{1.25}$. Then subtract it from 33.3.`,
               unit: 'years',
               answer: 2 * 10 / 0.6 * (1 - 0.8),
               tol: 0.06,
@@ -579,6 +597,7 @@ In the barn's frame, the moving ladder is contracted, so at high enough speed it
               type: 'numeric',
               title: 'The runner’s view',
               prompt: r`Now the runner moves at $0.8c$ ($\gamma = \frac53$). In the runner's frame, how long is the barn?`,
+              hint: r`In the runner's frame the barn moves at $0.8c$, so it is contracted: $\frac{8}{\gamma} = 8 \times \frac35$.`,
               unit: 'm',
               answer: 4.8,
               tol: 0.01,

@@ -42,6 +42,7 @@ export function renderLesson(root, { course, lesson, next, go, start = 0 }) {
   const shareBtn = h('button.icon-btn.share-btn', { type: 'button', 'aria-label': 'Share this step', title: 'Share this step', html: icons.share, onClick: share });
   const top = h('header.player-top', closeBtn, h('div.player-title', lesson.title), seg, shareBtn, suggestBtn, progressLabel);
   let tip = null;
+  let hintBtn = null, hintCard = null; // the current step's "Help me" button, and its help card once shown
   const stage = h('main.stage', { id: 'stage' });
 
   // action bar
@@ -116,6 +117,7 @@ export function renderLesson(root, { course, lesson, next, go, start = 0 }) {
       const step = steps[i];
       ctrl = renderStep(step, { onReady: refresh, course });
       stage.append(ctrl.el);
+      addHint(step);
       state = ctrl.kind === 'explain' ? 'explain' : 'answering';
       setBar();
       if (state === 'answering' && done.has(i)) review();
@@ -194,6 +196,7 @@ export function renderLesson(root, { course, lesson, next, go, start = 0 }) {
       fbTitle.textContent = 'Here’s the answer';
       fbMsg.innerHTML = steps[i].explain ? 'Read the explanation above, then continue.' : '';
       clearNote();
+      dropHintBtn();
       secondary.hidden = true;
       main.textContent = 'Continue';
       main.className = 'btn btn-main btn-success';
@@ -217,6 +220,7 @@ export function renderLesson(root, { course, lesson, next, go, start = 0 }) {
       fbBadge.innerHTML = icons.check;
       fbTitle.textContent = step.praise || pick(PRAISE);
       fbMsg.innerHTML = '';
+      dropHintBtn();
       showNote('is-correct', r.msg || step.success ? [['Why it’s right', r.msg || step.success]] : []);
       xpPop(gained);
       main.textContent = 'Continue';
@@ -236,12 +240,14 @@ export function renderLesson(root, { course, lesson, next, go, start = 0 }) {
       bar.classList.add('is-wrong');
       fbBadge.innerHTML = icons.cross;
       fbTitle.textContent = pick(NOT_YET);
-      // longer feedback goes in a card inside the step (where explanations appear), not in the cramped bar
-      const parts = [], hint = step.hint || step.widget?.hint;
+      // longer feedback goes in a card inside the step (where explanations appear), not in the cramped bar;
+      // the step's hint, when one is due (or was already asked for), opens in its own Help card above that
+      const parts = [], hint = hintOf(step);
       if (r.msg && r.msg !== hint) parts.push(['Why it’s not right', r.msg]);
-      if (hint && (r.msg === hint || attempts >= 2)) parts.push(['Hint', hint]);
+      if (hint && (r.msg === hint || attempts >= 2)) openHint(false);
       showNote('is-wrong', parts);
-      fbMsg.innerHTML = parts.length ? 'Read the note above, then try again.' : 'Take another look and try again.';
+      const read = hintCard && parts.length ? 'the notes' : hintCard ? 'the help' : parts.length ? 'the note' : '';
+      fbMsg.innerHTML = read ? `Read ${read} above, then try again.` : 'Take another look and try again.';
       if (attempts === 2) showTip();
       main.textContent = 'Try again';
       main.className = 'btn btn-main btn-error';
@@ -270,6 +276,35 @@ export function renderLesson(root, { course, lesson, next, go, start = 0 }) {
     const why = ctrl.el.querySelector('.why');
     why ? why.before(box) : ctrl.el.append(box);
     setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+  }
+
+  // a question's hint is there from the start behind a "Help me" button, so a stuck beginner
+  // can ask before guessing. A wrong answer that calls for it opens the same card.
+  function hintOf(step) {
+    return step.hint || step.widget?.hint || null;
+  }
+  function addHint(step) {
+    hintBtn = hintCard = null;
+    if (ctrl.kind !== 'question' || done.has(i) || !hintOf(step)) return;
+    hintBtn = h('button.hint-btn', { type: 'button', html: `${icons.bulb}<span>Help me</span>`, onClick: () => openHint(true) });
+    ctrl.el.append(hintBtn);
+  }
+  function openHint(asked) {
+    if (hintCard) return;
+    hintCard = h('div.hint', { tabindex: '-1' },
+      h('h4', { html: `${icons.bulb}<span>Help</span>` }),
+      h('div.prose', { html: md(hintOf(steps[i])) }));
+    const note = ctrl.el.querySelector('.note, .why');
+    if (hintBtn) hintBtn.replaceWith(hintCard);
+    else if (note) note.before(hintCard);
+    else ctrl.el.append(hintCard);
+    hintBtn = null;
+    if (asked) hintCard.focus({ preventScroll: true });
+    setTimeout(() => hintCard?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+  }
+  function dropHintBtn() {
+    hintBtn?.remove();
+    hintBtn = null;
   }
 
   // after a second wrong answer, point at the flag button (only the first few times ever)

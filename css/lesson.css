@@ -644,19 +644,58 @@
 .why .prose {
   font-size: 17px;
 }
+/* a question's hint: the "Help me" button under the question, and the Help card it opens */
+.hint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  min-height: 44px;
+  padding: 8px 16px 8px 12px;
+  border: 2px solid var(--select-edge);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--select);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--t) var(--ease-out);
+}
+.hint-btn:hover { background: var(--select-tint); }
+.hint-btn svg,
+.hint h4 svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
 .hint {
-  scroll-margin-bottom: 150px;
-  margin-top: 18px;
+  scroll-margin-bottom: 200px;
+  margin-top: 20px;
   padding: 14px 18px;
   border-radius: var(--r-md);
-  background: var(--warn-tint);
+  border: 2px solid var(--select-edge);
+  background: var(--select-tint);
   color: var(--ink);
-  font-size: 16px;
   animation: page-in var(--t) var(--ease-out) both;
 }
-.hint b {
-  color: var(--warn);
+.hint:focus { outline: none; }
+.hint h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--select);
+  margin-bottom: 4px;
 }
+.hint .prose {
+  font-size: 16px;
+  color: var(--ink);
+}
+.hint .prose p:last-child { margin-bottom: 0; }
 
 .shake {
   animation: shake 360ms var(--ease);

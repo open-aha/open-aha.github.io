@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 
 const r = String.raw;
 const FS = (px) => `font-size:max(calc(${px}px * var(--fs, 1)), var(--fmin, 0px))`;
@@ -198,6 +199,7 @@ export default {
               type: 'numeric',
               title: 'How far apart?',
               prompt: r`Two fruits have (sweetness, crunchiness) of $(2, 1)$ and $(5, 5)$. How far apart are they?`,
+              hint: r`Across the difference is $5 - 2 = 3$, up it is $5 - 1 = 4$. The straight-line distance is the hypotenuse: $\sqrt{3^2 + 4^2}$.`,
               answer: 5,
               wrong: [{ v: 7, why: 'That adds the differences (3 + 4). Distance uses Pythagoras.' }, { v: 25, why: 'That’s the squared distance. Take the square root.' }],
               explain: r`$\sqrt{(5 - 2)^2 + (5 - 1)^2} = \sqrt{9 + 16} = 5$. With more features (say, colour, weight and size too), the same formula adds more squared differences under the root.`,
@@ -315,6 +317,7 @@ Trees are learned from data by choosing, at each step, the question that best se
               type: 'numeric',
               title: 'Scoring a split',
               prompt: r`A split sends 4 fruits left (all blue, impurity 0) and 6 right (3 blue, 3 coral, impurity 0.5). The split's score is the average impurity, weighted by box size. What is it?`,
+              hint: r`Weight each box by its share of the 10 fruits: $\frac{4}{10} \times 0 + \frac{6}{10} \times 0.5$.`,
               answer: 0.3,
               tol: 0.001,
               wrong: [{ v: 0.25, why: r`That's the plain average of 0 and 0.5. Weight by size: $\frac{4}{10} \times 0 + \frac{6}{10} \times 0.5$.` }, { v: 0.5, why: 'The pure left box lowers the average.' }],
@@ -377,6 +380,7 @@ The **k-means** algorithm finds $k$ groups:
               type: 'numeric',
               title: 'Move the centre',
               prompt: r`A centre's group contains the points $(1, 2)$, $(3, 4)$ and $(5, 0)$. Where does the centre move? Give the $x$-coordinate.`,
+              hint: r`The centre moves to the average of its points. Average the $x$-coordinates: $\frac{1 + 3 + 5}{3}$.`,
               answer: 3,
               wrong: [{ v: 2, why: 'That’s the y-coordinate of the mean. The x-coordinates are 1, 3 and 5.' }, { v: 9, why: 'That’s the sum. Divide by the 3 points.' }],
               explain: r`The mean is $\left(\frac{1 + 3 + 5}{3}, \frac{2 + 4 + 0}{3}\right) = (3, 2)$. The mean is exactly the point that minimises the total squared distance to the group, which is why k-means moves centres there.`,
@@ -412,6 +416,7 @@ The **k-means** algorithm finds $k$ groups:
               kicker: 'Challenge',
               title: 'Inertia by hand',
               prompt: r`A cluster has points $(0, 0)$, $(2, 0)$ and $(1, 3)$, with its centre at their mean. What is the cluster's inertia (the sum of squared distances from the points to the centre)?`,
+              hint: r`The centre is the average point, $(1, 1)$. Squared distances: from $(0, 0)$ it is $1^2 + 1^2$, from $(2, 0)$ also 2, from $(1, 3)$ it is $0^2 + 2^2$. Add them.`,
               answer: 8,
               wrong: [{ v: 6, why: r`The centre is $(1, 1)$. Squared distances: $1 + 1 = 2$, $1 + 1 = 2$, $0 + 4 = 4$.` }, { v: 2.83, tol: 0.02, why: 'Add the squared distances, not the distances.' }],
               explain: r`The mean is $(1, 1)$. Squared distances: $(0-1)^2 + (0-1)^2 = 2$, $(2-1)^2 + (0-1)^2 = 2$, $(1-1)^2 + (3-1)^2 = 4$. Total: 8. This is the number k-means tries to make small, summed over all clusters.`,
@@ -538,6 +543,7 @@ Two key measures:
               type: 'numeric',
               title: 'Precision from counts',
               prompt: r`A spam filter flags 50 emails. 45 of them really are spam. Meanwhile 15 spam emails slipped through into the inbox. What is the filter's precision?`,
+              hint: r`Precision = (flagged emails that really are spam) ÷ (all flagged emails).`,
               answer: 0.9,
               tol: 0.001,
               wrong: [{ v: 0.75, why: r`That's the recall: $\frac{45}{45 + 15}$. Precision asks how many of the **flagged** emails are spam.` }],
@@ -672,7 +678,18 @@ Before reading the email, 40% of mail is spam. **Bayes' rule** updates this usin
             {
               type: 'numeric',
               title: 'One word, by hand',
+              widget: {
+                kind: 'figure', h: 230, label: 'Out of 1000 emails: 400 spam, of which 240 contain “free”; 600 ham, of which 30 contain “free”', maxWidth: 560,
+                draw: () => {
+                  const node = (x, y, t1, t2, col) => [Dw.box(x - 70, y - 26, 140, 52, col, { soft: true, stroke: col === 'surface' ? 'ink-3' : col }), Dw.label(x, y - 4, t1, { size: 14, weight: 700 }), Dw.label(x, y + 17, t2, { size: 13, color: 'ink-2' })];
+                  return [Dw.seg([150, 115], [210, 60], { color: 'ink-3', width: 2 }), Dw.seg([150, 115], [210, 175], { color: 'ink-3', width: 2 }), Dw.seg([350, 60], [400, 60], { color: 'ink-3', width: 2 }), Dw.seg([350, 175], [400, 175], { color: 'ink-3', width: 2 }),
+                    ...node(80, 115, '1000 emails', 'all mail', 'surface'), ...node(280, 60, '400 spam', '40% of mail', 'coral'), ...node(280, 175, '600 ham', '60% of mail', 'blue'),
+                    ...node(470, 60, '240 say “free”', '60% of spam', 'coral'), ...node(470, 175, '30 say “free”', '5% of ham', 'blue'),
+                    Dw.label(400, 222, 'Of all emails with “free”, what share is spam?', { size: 13, color: 'ink-2' })];
+                },
+              },
               prompt: r`Ignore every word except "free". The prior chance of spam is 0.4; "free" appears in 60% of spam and 5% of ham. If an email contains "free", what is the chance it's spam? (3 decimal places.)`,
+              hint: r`Picture 1000 emails, as in the drawing: $240 + 30 = 270$ of them contain “free”. What fraction of those 270 are spam?`,
               answer: (0.4 * 0.6) / (0.4 * 0.6 + 0.6 * 0.05),
               tol: 0.001,
               wrong: [{ v: 0.6, why: 'That’s the chance of the word, given spam. Bayes’ rule turns it around.' }, { v: 0.24, tol: 0.001, why: r`That's the numerator only, $0.4 \times 0.6$. Divide by the total chance of seeing "free": $0.24 + 0.6 \times 0.05$.` }],
@@ -709,6 +726,7 @@ Before reading the email, 40% of mail is spam. **Bayes' rule** updates this usin
               kicker: 'Challenge',
               title: 'Odds multiply',
               prompt: r`Starting odds of spam are $0.4 : 0.6$ (that's $\frac23$). The word "winner" has likelihood ratio $\frac{0.30}{0.01} = 30$. If an email contains "winner" (ignore other words), what are the new odds of spam?`,
+              hint: r`New odds = old odds × likelihood ratio $= \frac23 \times 30$.`,
               answer: 20,
               wrong: [{ v: 30, why: 'Multiply the prior odds (2/3) by the likelihood ratio.' }, { v: 45, why: r`The prior odds are $\frac{0.4}{0.6} = \frac23$, not $\frac32$.` }],
               explain: r`New odds $= \frac23 \times 30 = 20$, that is $20 : 1$, a probability of $\frac{20}{21} \approx 95\%$. In odds form, Bayes' rule is just multiplication: each independent clue multiplies the odds by its likelihood ratio.`,
@@ -764,6 +782,7 @@ The first **principal component** is the direction where the data is most spread
               type: 'numeric',
               title: 'Shortest spread',
               prompt: r`For this cloud, at what angle (between $0°$ and $180°$) is the variance of the projections **smallest**? (Nearest degree.)`,
+              hint: r`The narrowest direction is at right angles to the widest one you found on the last slide: add or subtract $90°$.`,
               unit: '°',
               answer: Math.round((PC_ANGLE + 90) % 180),
               tol: 2.5,
@@ -834,6 +853,7 @@ Will you like *Star Quest*? **Collaborative filtering** looks for users with sim
               type: 'numeric',
               title: 'Cosine similarity',
               prompt: r`The **cosine similarity** of two rating vectors is $\frac{\mathbf a \cdot \mathbf b}{|\mathbf a|\,|\mathbf b|}$, the cosine of the angle between them. Using the first four films, compute it for You $(5, 4, 1, 2)$ and Ben $(1, 2, 5, 4)$. (3 decimal places.)`,
+              hint: r`Dot product: $5 \cdot 1 + 4 \cdot 2 + 1 \cdot 5 + 2 \cdot 4 = 26$. Each length is $\sqrt{25 + 16 + 1 + 4} = \sqrt{46}$.`,
               answer: cosine(RATINGS.You, RATINGS.Ben),
               tol: 0.002,
               wrong: [{ v: 26, why: r`That's the dot product. Divide by the lengths: $|\mathbf a| = |\mathbf b| = \sqrt{46}$.` }, { v: 0, why: 'All the ratings are positive, so the cosine can’t be 0 or negative here.' }],
@@ -866,6 +886,7 @@ You $(5, 4, 1, 2)$ has average 3, so centred: $(2, 1, -2, -1)$.`,
               type: 'numeric',
               title: 'Predict the rating',
               prompt: r`Predict your rating of *Star Quest* as the average of Ana's and Dee's ratings for it (your two most similar users), weighting each by their correlation with you: Ana 0.8 (rated it 5), Dee 0.95 (rated it 4). (2 decimal places.)`,
+              hint: r`Weighted average: $\frac{0.8 \times 5 + 0.95 \times 4}{0.8 + 0.95}$.`,
               unit: 'stars',
               answer: (0.8 * 5 + 0.95 * 4) / 1.75,
               tol: 0.01,

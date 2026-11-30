@@ -1,4 +1,5 @@
 import { fix } from '../lib/svg.js';
+import * as Dw from '../lib/draw.js';
 const r = String.raw;
 
 // ── trefoil knot diagram: find crossings numerically, alternate over/under, split into 3 arcs ──
@@ -439,6 +440,7 @@ Draw a grid on a **doughnut** (torus) instead, and you get a different value.`,
               type: 'numeric',
               title: 'A picture frame',
               prompt: r`A triangular picture frame (a triangular slab with a triangular tunnel through it), made of flat faces, has 12 vertices and 24 edges. It's a torus, so $\chi = 0$. How many faces does it have?`,
+              hint: r`$V - E + F = 0$ with $V = 12$ and $E = 24$.`,
               lhs: r`$F =$`,
               answer: 12,
               wrong: [{ v: 14, why: r`That would make $V - E + F = 2$, the sphere's value. A frame has a hole, so $\chi = 0$.` }],
@@ -448,6 +450,7 @@ Draw a grid on a **doughnut** (torus) instead, and you get a different value.`,
               type: 'numeric',
               title: 'An open box',
               prompt: r`Take the surface of a cube and remove the top face, leaving an open box. What is $V - E + F$ now?`,
+              hint: r`A closed cube has 8 vertices, 12 edges and 6 faces. Removing the top face keeps every vertex and edge.`,
               lhs: r`$\chi =$`,
               answer: 1,
               wrong: [{ v: 2, why: r`The cube has $8 - 12 + 6 = 2$, but you've removed a face: $F = 5$.` }, { v: 0, why: 'The vertices and edges are all still there. Only one face is gone.' }],
@@ -458,6 +461,7 @@ Draw a grid on a **doughnut** (torus) instead, and you get a different value.`,
               kicker: 'Challenge',
               title: 'Pretzels',
               prompt: r`A pretzel-shaped surface (three holes) is covered with a mesh. What will $V - E + F$ be?`,
+              hint: r`A sphere has $\chi = 2$, a torus (one hole) 0. Each extra hole lowers $\chi$ by 2.`,
               cols: 2,
               choices: [
                 { t: '−4', ok: true },
@@ -534,6 +538,7 @@ Can the trefoil be wiggled, without cutting, into a plain circle? Trying and fai
               type: 'numeric',
               title: 'Counting colourings',
               prompt: r`Count **all** the ways to colour the trefoil's three arcs with three colours so that every crossing is all-same or all-different, including the three one-colour colourings.`,
+              hint: r`Each crossing must be all-same or all-different. So either all three arcs share a colour, or all three are different. How many ways to give 3 arcs 3 different colours?`,
               answer: 9,
               wrong: [{ v: 6, why: 'You’ve counted the all-different colourings. Add the 3 one-colour ones.' }, { v: 27, why: 'That’s every colouring, valid or not. Each crossing uses all three arcs, so they must be all the same or all different.' }, { v: 3, why: 'Those are the one-colour colourings. Add the all-different ones: 3 × 2 × 1 = 6.' }],
               explain: r`3 one-colour colourings plus $3 \times 2 \times 1 = 6$ all-different ones makes **9**. The unknot has only 3. This count is itself an invariant (and always a power of 3), so it gives the same verdict: the trefoil isn't the unknot.`,
@@ -631,6 +636,7 @@ In maths language: every continuous tangent vector field on a sphere has a zero 
               type: 'numeric',
               title: 'Vortices and saddles',
               prompt: r`A wind pattern on the whole Earth has three cyclones (vortices, index $+1$ each), some saddle points (index $-1$ each), and no other calm points. How many saddles are there?`,
+              hint: r`On a sphere the indices always add up to 2, as in the North-to-South example. Three cyclones give $+3$.`,
               answer: 1,
               wrong: [{ v: 3, why: r`The indices must add up to $\chi = 2$, not 0.` }, { v: 5, why: r`Saddles **subtract** 1 each: $3 - s = 2$.` }],
               explain: r`The indices must total $\chi = 2$: $3 - s = 2$, so $s = 1$. Weather maps obey this: the numbers of highs, lows and saddle points (called "cols") are always linked by the sphere's topology.`,
@@ -696,7 +702,21 @@ In maths language: every continuous tangent vector field on a sphere has a zero 
             {
               type: 'numeric',
               title: 'Closing the loop',
+              widget: {
+                kind: 'figure', h: 260, label: 'The flat torus: a path of slope 2/3 from the bottom-left corner, wrapping through the right and top edges until it closes at a corner', maxWidth: 560,
+                draw: () => {
+                  const x0 = 170, y0 = 230, s = 200, P = ([x, y]) => [x0 + x * s, y0 - y * s];
+                  const pieces = [[[0, 0], [1, 2 / 3]], [[0, 2 / 3], [0.5, 1]], [[0.5, 0], [1, 1 / 3]], [[0, 1 / 3], [1, 1]]];
+                  return [Dw.box(x0, y0 - s, s, s, 'blue', { rx: 0, soft: true, stroke: 'ink' }),
+                    Dw.pointer(x0 + s / 2 - 20, y0 - s - 10, x0 + s / 2 + 20, y0 - s - 10, 'teal', 3), Dw.pointer(x0 + s / 2 - 20, y0 + 10, x0 + s / 2 + 20, y0 + 10, 'teal', 3),
+                    Dw.pointer(x0 - 10, y0 - s / 2 + 20, x0 - 10, y0 - s / 2 - 20, 'violet', 3), Dw.pointer(x0 + s + 10, y0 - s / 2 + 20, x0 + s + 10, y0 - s / 2 - 20, 'violet', 3),
+                    ...pieces.map(([a, b], k) => Dw.pointer(...P(a), ...P(b), 'coral', 3)), ...[[1, 2 / 3], [1, 1 / 3], [1, 1]].map((p) => Dw.dot(...P(p), 'coral', 6)),
+                    ...Dw.point(P([0, 0]), 'start', { dy: 22, size: 13 }), Dw.label(x0 + s + 30, y0 - s / 2 + 5, 'right edge = left edge', { size: 13, color: 'violet', anchor: 'start' }),
+                    Dw.label(x0 + s + 30, 40, 'top edge = bottom edge', { size: 13, color: 'teal', anchor: 'start' }), Dw.label(x0 - 20, 70, 'slope ⅔', { size: 14, color: 'coral', anchor: 'end', weight: 700 })];
+                },
+              },
               prompt: r`On the flat torus, a ship flies in a straight line with slope $\tfrac23$ (it climbs 2 for every 3 across), starting from a corner. How many times does it cross the right edge before its path closes up?`,
+              hint: r`Unroll the path: after going 3 squares across it has climbed exactly 2 squares up, so it lands on a corner again. Each square across is one crossing of the right edge.`,
               answer: 3,
               wrong: [{ v: 2, why: 'It crosses the top edge 2 times. Count the crossings of the right edge.' }, { v: 6, why: 'The path closes when it has gone 3 across and 2 up at the same time.' }],
               explain: r`After moving 3 across and 2 up, the ship is back at a corner: it crossed the right edge **3** times and the top edge 2 times. Any rational slope gives a closed loop. An **irrational** slope, like $\sqrt 2$, never closes: the path comes arbitrarily close to every point of the torus (a theorem of Kronecker).`,
@@ -851,6 +871,7 @@ More precisely: any continuous map from a disc (or a ball, or a square) to itsel
               type: 'numeric',
               title: 'Finding the fixed point',
               prompt: r`A road map of a 10 km road is printed at half scale, then placed 3 km along the road. A point $x$ km along the road appears on the map at position $\tfrac{x}{2} + 3$. Which point lies over its own picture?`,
+              hint: r`Solve $x = \frac{x}{2} + 3$.`,
               lhs: r`$x =$`,
               unit: 'km',
               answer: 6,

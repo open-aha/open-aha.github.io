@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 const r = String.raw;
 const SYM = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr'.split(' ');
 const NAME = 'hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium magnesium aluminium silicon phosphorus sulfur chlorine argon potassium calcium scandium titanium vanadium chromium manganese iron cobalt nickel copper zinc gallium germanium arsenic selenium bromine krypton'.split(' ');
@@ -121,6 +122,7 @@ Where the pattern demanded it, he left **gaps**, and predicted the missing eleme
               type: 'numeric',
               title: 'Moseley’s law',
               prompt: r`Moseley found that an element’s characteristic X-ray frequency is proportional to $(Z - 1)^2$. How many times higher is the frequency for zinc ($Z = 30$) than for calcium ($Z = 20$)? (2 decimal places.)`,
+              hint: r`$\frac{(30 - 1)^2}{(20 - 1)^2} = \frac{29^2}{19^2}$.`,
               answer: (29 / 19) ** 2,
               tol: 0.01,
               explain: r`$\left(\frac{29}{19}\right)^2 \approx 2.33$. Plotting these frequencies revealed that atomic number, not atomic mass, orders the table, and exposed gaps for undiscovered elements.`,
@@ -166,6 +168,7 @@ In 1925, Wolfgang Pauli stated the **exclusion principle**: no two electrons in 
               type: 'numeric',
               title: 'Shell capacity',
               prompt: r`How many electrons can the $n = 3$ shell hold in total? (It has subshells $\ell = 0, 1, 2$.)`,
+              hint: r`Each orbital holds 2 electrons. The s subshell has 1 orbital, p has 3, d has 5.`,
               unit: 'electrons',
               answer: 18,
               wrong: [{ v: 8, why: r`That's s + p only. The $n = 3$ shell also has a d subshell ($\ell = 2$) with room for 10.` }, { v: 9, why: r`There are 9 orbitals, but each holds 2 electrons.` }],
@@ -188,6 +191,7 @@ In 1925, Wolfgang Pauli stated the **exclusion principle**: no two electrons in 
               type: 'numeric',
               title: 'Counting orbitals',
               prompt: r`How many orbitals are there in the $n = 4$ shell (subshells s, p, d and f)?`,
+              hint: r`s has 1 orbital, p has 3, d has 5, f has 7. Add them.`,
               unit: 'orbitals',
               answer: 16,
               wrong: [{ v: 32, why: 'That’s the number of electrons (2 per orbital).' }, { v: 4, why: r`Each subshell has $2\ell + 1$ orbitals: 1 + 3 + 5 + 7.` }],
@@ -261,6 +265,7 @@ In 1925, Wolfgang Pauli stated the **exclusion principle**: no two electrons in 
               type: 'numeric',
               title: 'Period lengths',
               prompt: r`The 4th row of the periodic table fills the 4s, 3d and 4p subshells. How many elements does it contain?`,
+              hint: r`4s holds 2 electrons, 3d holds 10 and 4p holds 6. One element per electron added.`,
               unit: 'elements',
               answer: 18,
               wrong: [{ v: 8, why: 'That’s 4s and 4p only. The 3d subshell (10 electrons) is filled in this row too.' }, { v: 32, why: 'That’s the length of rows 6 and 7, which also fill an f subshell.' }],
@@ -292,6 +297,7 @@ In 1925, Wolfgang Pauli stated the **exclusion principle**: no two electrons in 
               type: 'numeric',
               title: 'Unpaired electrons',
               prompt: r`Iron (Z = 26) ends in $3d^6$. Following Hund's rule (one electron per orbital before pairing), how many **unpaired** electrons does it have in 3d?`,
+              hint: r`3d has 5 orbitals. Put one electron in each first (5 unpaired); the 6th must pair up with one of them.`,
               unit: 'electrons',
               answer: 4,
               wrong: [{ v: 6, why: 'Five electrons go in one per orbital; the sixth must pair up with one of them.' }, { v: 2, why: 'Only one 3d orbital ends up with a pair. The other four have one electron each.' }],
@@ -316,6 +322,7 @@ In 1925, Wolfgang Pauli stated the **exclusion principle**: no two electrons in 
               type: 'numeric',
               title: 'Chromium breaks the rule',
               prompt: r`Chromium ($Z = 24$) "should" be $[\text{Ar}]\,4s^2\,3d^4$, but really it's $[\text{Ar}]\,4s^1\,3d^5$: one electron moves from 4s into 3d to half-fill it. How many **unpaired** electrons does chromium have?`,
+              hint: r`$3d^5$: one electron in each of the 5 orbitals. Plus the single $4s^1$ electron.`,
               answer: 6,
               wrong: [{ v: 4, why: r`That's the "expected" $3d^4$ with a paired 4s. In the real configuration, 4s has one electron and each of the five 3d orbitals has one.` }, { v: 5, why: r`Don't forget the lone 4s electron, which is unpaired too.` }],
               explain: r`Five 3d orbitals with one electron each, plus the single 4s electron: **6** unpaired, all with parallel spins. A half-filled (or full) d subshell is especially stable, which is why chromium and copper ($4s^1\,3d^{10}$) break the simple filling order.`,
@@ -612,7 +619,20 @@ Corner atoms are shared by 8 neighbouring cells and face atoms by 2, so a BCC ce
             {
               type: 'numeric',
               title: 'Counting FCC atoms',
+              widget: {
+                kind: 'figure', h: 260, label: 'A face-centred cubic unit cell: an atom at each of the 8 corners and one in the middle of each of the 6 faces', maxWidth: 560,
+                draw: () => {
+                  const o = [150, 236], s = 160, d = [70, -55], P = (x, y, z) => [o[0] + x * s + z * d[0], o[1] - y * s + z * d[1]];
+                  const V = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]].map((v) => P(...v));
+                  const E = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
+                  const F = [[0.5, 0.5, 0], [0.5, 0.5, 1], [0, 0.5, 0.5], [1, 0.5, 0.5], [0.5, 0, 0.5], [0.5, 1, 0.5]].map((v) => P(...v));
+                  return [...E.map(([a, b]) => Dw.seg(V[a], V[b], { color: 'ink-2', width: 2 })),
+                    ...F.map((p) => Dw.circle(p, 12, { fill: 'teal', stroke: 'teal', soft: false })), ...V.map((p) => Dw.circle(p, 12, { fill: 'coral', stroke: 'coral', soft: false })),
+                    Dw.label(592, 120, 'corner atom:', { size: 13, color: 'coral', anchor: 'end' }), Dw.label(592, 138, 'shared by 8 cells', { size: 13, color: 'coral', anchor: 'end' }), Dw.label(592, 170, 'face atom:', { size: 13, color: 'teal', anchor: 'end' }), Dw.label(592, 188, 'shared by 2 cells', { size: 13, color: 'teal', anchor: 'end' })];
+                },
+              },
               prompt: r`How many atoms belong to one face-centred cubic unit cell?`,
+              hint: r`8 corner atoms, each with $\frac18$ inside this cell, plus 6 face atoms, each with $\frac12$ inside.`,
               answer: 4,
               explain: r`$8 \times \frac18$ (corners) $+ 6 \times \frac12$ (faces) $= 1 + 3 = 4$.`,
             },
@@ -657,6 +677,7 @@ Corner atoms are shared by 8 neighbouring cells and face atoms by 2, so a BCC ce
               kicker: 'Challenge',
               title: 'Density of copper',
               prompt: r`Copper is FCC with cell side 361.5 pm and molar mass 63.55 g/mol. What is its density in g/cm³? (2 decimal places; $N_A = 6.022 \times 10^{23}$.)`,
+              hint: r`Density $= \frac{4 \times 63.55}{N_A\,a^3}$ with $a = 361.5$ pm $= 3.615 \times 10^{-8}$ cm, so the answer comes out in g/cm³.`,
               unit: 'g/cm³',
               answer: (4 * 63.55) / (6.022e23 * (3.615e-8) ** 3),
               tol: 0.02,
