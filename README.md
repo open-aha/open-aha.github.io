@@ -47,7 +47,7 @@
 | `js/head.js` | Writes a page's `<head>` tags |
 | `js/lesson.js` | Lesson player: steps, Check → feedback, XP, streak, completion |
 | `js/steps.js` | Step types: explain, mcq, multi, numeric, interactive, order |
-| `js/widgets/` | Interactive figures: graph (the general workhorse: sliders, draggable points, animation), figure, balance, track, projectile, forces, energy, circuit, sampler, monty, orbit, collide, sieve, gas, doubleslit, network, decay, mandel, ipd, bits, symmetry, gates, turing |
+| `js/widgets/` | Interactive figures: graph (the general workhorse: sliders, draggable points, animation), figure, balance, track, projectile, forces, energy, circuit, sampler, monty, orbit, collide, sieve, gas, doubleslit, network, decay, mandel, ipd, bits, symmetry, gates, turing, fbd (build a free-body diagram) |
 | `js/courses/` | Course content (data + small drawing helpers) |
 | `js/courses/catalog.js` | Generated: every course without its lesson steps, for the home and course pages. A course's full file loads only when one of its lessons opens |
 | `js/art.js` | Course cover illustrations |

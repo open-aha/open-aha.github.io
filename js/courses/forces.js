@@ -1,5 +1,6 @@
 import { fix } from '../lib/svg.js';
 import { label, box, seg, dot, pointer, poly, ground, circle, angle, curve } from '../lib/draw.js';
+import * as F from './_fbd.js';
 
 // a person on bathroom scales inside a lift; N and a in newtons and m/s² (a > 0 is up)
 const liftFig = ({ N, a, note }) => {
@@ -29,7 +30,7 @@ export default {
   level: 'Foundational',
   cover: 'forces',
   tagline: 'Why things start, stop and turn: pushes, pulls, friction, ramps, springs and pulleys.',
-  description: r`Push blocks, tilt ramps and ride elevators to discover Newton's three laws. Learn to draw free-body diagrams, predict accelerations with $F = ma$, tame friction, measure springs, connect objects with strings and pulleys, and balance forces like an engineer.`,
+  description: r`Push blocks, tilt ramps and ride elevators to discover Newton's three laws. Practice drawing free-body diagrams, predict accelerations with $F = ma$, tame friction, measure springs, connect objects with strings and pulleys, and balance forces like an engineer.`,
   prereq: 'Motion',
   chapters: [
     {
@@ -383,7 +384,7 @@ The real partners are: Earth pulls the book ↔ the book pulls Earth, and the ta
     },
     {
       title: 'Forces in Action',
-      summary: 'Weight, friction and ramps.',
+      summary: 'Weight, friction, ramps and free-body diagrams.',
       lessons: [
         {
           id: 'weight-normal',
@@ -742,6 +743,182 @@ The mass cancels again: a 1 kg or a 100 kg box would accelerate at the same rate
             r`An object starts to slip when $\tan\theta > \mu_\text{s}$, whatever its mass.`,
           ],
         },
+        {
+          id: 'free-body',
+          title: 'Free-Body Diagrams',
+          summary: 'Which forces act, and which way?',
+          icon: 'pencil',
+          steps: [
+            {
+              type: 'explain',
+              title: 'Cut it free',
+              body: r`Most mistakes with forces happen before any calculation: a force is forgotten, counted twice, or drawn the wrong way round. A **free-body diagram** prevents that. Click **Next step** to draw one for a crate being pulled along a rough floor.`,
+              widget: {
+                kind: 'walk', h: 330, label: 'Drawing the free-body diagram of a crate pulled by a rope', draw: F.recipe,
+                steps: [
+                  r`**Pick one object.** Here it's the crate. Only forces **on the crate** go in the drawing, never the forces the crate puts on other things.`,
+                  r`**Start with gravity.** It acts without touching. The {violet:weight $W$} points straight down.`,
+                  r`**Go round the edge.** What touches the crate? Only two things: the **floor** and the **rope**. Every other force has to come from one of these.`,
+                  r`**The floor can do two things.** It pushes straight out of its surface: the {teal:normal force $N$}. It also rubs along the surface, against the sliding: the {amber:friction $f$}.`,
+                  r`**The rope can only pull**, along its own length: the {blue:tension $T$}.`,
+                  r`**Cut it free.** Nothing else touches the crate, so the list is complete: four forces. The surroundings can go, because the arrows now stand for everything they do to the crate.`,
+                ],
+              },
+              after: r`Many textbooks call the push from a support, such as the normal force, a **reaction force**.`,
+            },
+            {
+              type: 'interactive',
+              title: 'Your first diagram',
+              body: r`A book lies still on a table. Tap each force that acts **on the book**. Then drag the tip of its arrow until it points the right way.`,
+              widget: {
+                kind: 'fbd', name: 'book', ...F.book, balance: true,
+                forces: [
+                  { id: 'N', sym: 'N', name: 'Normal force from the table', color: 'teal', dir: 90, turn: 'The table can only push the book away from its surface. Which way is that?' },
+                  { id: 'B', sym: 'B', name: 'Book’s push on the table', color: 'coral', no: 'The book does push on the table, but that force acts on the **table**. It belongs in the table’s diagram, not the book’s.' },
+                  { id: 'W', sym: 'W', name: 'Weight (gravity)', color: 'violet', dir: 270, turn: 'Gravity pulls everything straight down.' },
+                ],
+                hint: 'Ask of each force: does it act **on the book**? The table and the Earth are the only two things that push or pull on it.',
+              },
+              explain: r`Two forces act on the book: its weight, straight down, and the normal force, straight up. The book isn't accelerating, so they are equally long.
+
+The book's push on the table is real, but it acts on the table. It's the third-law partner of $N$.`,
+            },
+            {
+              type: 'interactive',
+              title: 'Gliding puck',
+              body: r`You hit a hockey puck a moment ago. Now it glides to the right over ice so smooth that friction is zero. Draw the forces acting on the puck **now**.`,
+              widget: {
+                kind: 'fbd', name: 'puck', ...F.puck, balance: true,
+                forces: [
+                  { id: 'M', sym: 'F', name: 'Force of the motion', color: 'coral', no: 'What object would be giving this push? The stick no longer touches the puck. Moving things keep moving without a force (Newton’s first law).' },
+                  { id: 'W', sym: 'W', name: 'Weight (gravity)', color: 'violet', dir: 270, turn: 'Gravity pulls straight down, whichever way the puck is moving.' },
+                  { id: 'N', sym: 'N', name: 'Normal force from the ice', color: 'teal', dir: 90, turn: 'The ice pushes straight out of its surface.' },
+                ],
+                hint: 'Name the object that gives each force. If nothing touches the puck and it isn’t gravity, there is no force.',
+              },
+              explain: r`Only the weight and the normal force. The two balance, so the net force is zero and the puck keeps its speed.
+
+A good test: every arrow needs a **giver**. Earth gives $W$ and the ice gives $N$. Nobody gives a "force of motion", so it isn't there.`,
+            },
+            {
+              type: 'explain',
+              title: 'Which way does each force point?',
+              body: r`You don't have to guess directions. Each kind of force has its own rule.`,
+              widget: { kind: 'figure', h: 400, label: 'Four rules: weight points straight down, the normal force at 90 degrees to the surface, friction against the sliding, tension along the rope', draw: F.directions },
+              after: r`If you're unsure about a support, imagine taking it away. The support pushes **against** the way the object would then move. Take away the table and the book falls down, so the table pushes up.`,
+            },
+            {
+              type: 'interactive',
+              title: 'Pushing a crate',
+              body: r`You push a crate to the right across a rough floor, and it speeds up. Draw all the forces on the crate.`,
+              widget: {
+                kind: 'fbd', name: 'crate', ...F.pushed, accel: 0,
+                forces: [
+                  { id: 'f', sym: 'f', name: 'Friction from the floor', color: 'amber', dir: 180, len: 2, turn: 'Friction acts along the surface, against the sliding. The crate slides to the right.' },
+                  { id: 'P', sym: 'P', name: 'Push from your hands', color: 'coral', dir: 0, len: 4, turn: 'You are pushing the crate to the right.' },
+                  { id: 'N', sym: 'N', name: 'Normal force from the floor', color: 'teal', dir: 90, turn: 'The floor pushes straight out of its surface.' },
+                  { id: 'W', sym: 'W', name: 'Weight (gravity)', color: 'violet', dir: 270, turn: 'Gravity pulls straight down.' },
+                ],
+                hint: 'Two things touch the crate: your hands and the floor. The floor gives two forces, one straight out of its surface and one along it.',
+              },
+              explain: r`Four forces: gravity, one from your hands, and **two** from the floor. $N$ and $W$ balance, because the crate doesn't move up or down. The push is longer than the friction, so the net force points right and the crate speeds up.`,
+            },
+            {
+              type: 'numeric',
+              title: 'From arrows to numbers',
+              widget: { kind: 'figure', h: 300, label: 'A 5 kg crate with weight 49 N down, normal force 49 N up, push 40 N right and friction 15 N left', draw: F.numbers },
+              body: r`A finished diagram does the accounting for you. Take the up–down arrows and the left–right arrows separately, and use $F_\text{net} = ma$ for each.`,
+              prompt: 'What is the crate’s acceleration to the right?',
+              hint: 'Up and down cancel: 49 − 49 = 0. What is left over from the two sideways arrows? Divide that by the mass.',
+              unit: 'm/s²',
+              answer: 5,
+              tol: 0.01,
+              wrong: [
+                { v: 8, tol: 0.01, why: 'That’s the push on its own. Friction points the other way, so subtract it.' },
+                { v: 11, tol: 0.01, why: 'The friction arrow points left, against the push, so subtract it instead of adding it.' },
+                { v: 25, tol: 0.01, why: 'That’s the net force in newtons. Divide it by the mass to get the acceleration.' },
+              ],
+              explain: r`Up–down: $49 - 49 = 0$, so there is no acceleration that way.
+Left–right: $40 - 15 = 25$ N, so $a = \frac{25}{5} = 5$ m/s² to the right.`,
+            },
+            {
+              type: 'interactive',
+              title: 'Resting on a ramp',
+              body: r`A block sits still on a rough 30° ramp. Draw all the forces on the block.`,
+              widget: {
+                kind: 'fbd', name: 'block', ...F.ramp(false), balance: true,
+                forces: [
+                  { id: 'N', sym: 'N', name: 'Normal force from the ramp', color: 'teal', dir: 120, len: 3.984, turn: 'The normal force is at 90° to the **surface**. This surface is tilted, so the normal force is tilted too.' },
+                  { id: 'W', sym: 'W', name: 'Weight (gravity)', color: 'violet', dir: 270, len: 4.6, turn: 'Gravity pulls straight down, towards the centre of the Earth, even on a ramp.' },
+                  { id: 'S', sym: 'F', name: r`Pull down the slope ($mg\sin\theta$)`, color: 'coral', no: r`$mg\sin\theta$ is a **part of the weight**, not an extra force. With $W$ in the diagram, it would be counted twice.` },
+                  { id: 'f', sym: 'f', name: 'Friction from the ramp', color: 'amber', dir: 30, len: 2.3, turn: 'Without friction the block would slide down the ramp. Friction acts along the surface, against that.' },
+                ],
+                hint: 'One force comes from gravity and two come from the ramp: one at 90° to its surface, one along it. If the ramp were perfectly slippery, which way would the block go?',
+              },
+              explain: r`Three forces: $W$ straight down, $N$ at 90° to the ramp, and friction **up** the slope, because the block would slide down without it. The three add to zero.
+
+You may split $W$ into $mg\sin\theta$ and $mg\cos\theta$ for the calculation. Those two **replace** $W$. They never appear next to it as extra forces.`,
+            },
+            {
+              type: 'interactive',
+              title: 'Sliding up',
+              body: r`You gave the block a shove, let go, and now it is **still sliding up** the rough ramp while slowing down. Draw the forces acting on it now.`,
+              widget: {
+                kind: 'fbd', name: 'block', ...F.ramp(true), accel: 210,
+                forces: [
+                  { id: 'W', sym: 'W', name: 'Weight (gravity)', color: 'violet', dir: 270, len: 4.6, turn: 'Gravity pulls straight down, even on a ramp.' },
+                  { id: 'P', sym: 'P', name: 'The shove', color: 'coral', no: 'You have already let go. Your hand no longer touches the block, so it can’t push on it.' },
+                  { id: 'f', sym: 'f', name: 'Friction from the ramp', color: 'amber', dir: 210, len: 2, turn: 'Friction acts along the surface, against the sliding. Which way is the block sliding this time?' },
+                  { id: 'N', sym: 'N', name: 'Normal force from the ramp', color: 'teal', dir: 120, len: 3.984, turn: 'The normal force is at 90° to the ramp’s surface.' },
+                ],
+                hint: 'What touches the block now? Only the ramp. Then compare with the block at rest: which of the three arrows depends on the direction of sliding?',
+              },
+              explain: r`The same three forces as before, but friction has **turned round**. The block slides up, so friction points down the slope. No force points up the slope any more, which is why the block slows down.
+
+Friction doesn't always point up a ramp. It points against the sliding.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Read the equation off the diagram',
+              widget: { kind: 'figure', h: 320, label: 'Forces on a block sliding up a ramp: weight down, normal force at 90 degrees to the ramp, friction down the slope', draw: F.upRamp },
+              body: r`Here is the finished diagram of the block sliding up. The part of $W$ along the slope is $mg\sin\theta$.`,
+              prompt: 'Counting **up the slope as positive**, which equation fits?',
+              choices: [
+                { t: r`$-mg\sin\theta - f = ma$`, ok: true },
+                { t: r`$-mg\sin\theta + f = ma$`, why: 'The plus sign says that friction points up the slope. In the diagram it points down.' },
+                { t: r`$mg\sin\theta - f = ma$`, why: r`The part of the weight along the slope points **down** the slope, so it is negative here too.` },
+                { t: r`$N - mg\sin\theta - f = ma$`, why: r`$N$ is at 90° to the slope, so it has no part along it.` },
+              ],
+              hint: r`Give each arrow a sign: plus if it points up the slope, minus if it points down it. Does $N$ point along the slope at all?`,
+              explain: r`Both arrows along the slope point down it, so both are negative: $a = -\left(g\sin\theta + \frac{f}{m}\right)$. The minus sign means that the block slows down. Pick a positive direction first, and the diagram tells you every sign.`,
+            },
+            {
+              type: 'interactive',
+              kicker: 'Challenge',
+              title: 'Held against a wall',
+              body: r`You press a book flat against a rough wall. It stays where it is. Draw all the forces on the book.`,
+              widget: {
+                kind: 'fbd', name: 'book', ...F.wall, balance: true,
+                forces: [
+                  { id: 'P', sym: 'P', name: 'Push from your hand', color: 'coral', dir: 0, turn: 'Your hand presses the book towards the wall.' },
+                  { id: 'W', sym: 'W', name: 'Weight (gravity)', color: 'violet', dir: 270, len: 3, turn: 'Gravity pulls straight down.' },
+                  { id: 'N', sym: 'N', name: 'Normal force from the wall', color: 'teal', dir: 180, turn: '"Normal" doesn’t mean "up". It means at 90° to the surface, and this surface is a wall.' },
+                  { id: 'f', sym: 'f', name: 'Friction from the wall', color: 'amber', dir: 90, len: 3, turn: 'If the wall were slippery, which way would the book slide? Friction points against that.' },
+                ],
+                hint: 'Use the rules one at a time: weight straight down, normal force at 90° to the wall, friction along the wall against the way the book would slip.',
+              },
+              explain: r`The normal force is **horizontal** here, because the wall's surface is vertical. It balances your push. Friction holds the book up and balances its weight.
+
+Pressing harder doesn't make this friction bigger. It raises the limit $\mu_\text{s}N$, which makes the book harder to dislodge.`,
+            },
+          ],
+          recap: [
+            'Pick one object and draw only the forces acting on it.',
+            'Start with gravity, then go round the edge: everything that touches the object can push or pull on it.',
+            'Weight points straight down, the normal force at 90° to the surface, friction along the surface against sliding, and tension along the rope.',
+            'Every force needs a giver. A "force of motion" has none, and the parts of the weight aren’t extra forces.',
+          ],
+        },
       ],
     },
     {
@@ -1024,6 +1201,190 @@ An object is in **equilibrium** when all its forces add to zero: it stays at res
             'Forces add as vectors; in equilibrium they sum to zero.',
             r`Two symmetric supports at angle $\theta$: $T = \frac{W}{2\sin\theta}$.`,
             'Shallow angles make tensions far larger than the weight.',
+          ],
+        },
+        {
+          id: 'free-body-workshop',
+          title: 'Free-Body Workshop',
+          summary: 'Reaction forces, stacks, strings and ladders',
+          icon: 'pencil',
+          steps: [
+            {
+              type: 'interactive',
+              kicker: 'Warm-up',
+              title: 'A lamp on two wires',
+              body: r`A lamp hangs still from two wires, each at 30° to the ceiling. Draw all the forces on the lamp.`,
+              widget: {
+                kind: 'fbd', name: 'lamp', ...F.lamp, balance: true,
+                forces: [
+                  { id: 'T1', sym: 'L', name: 'Tension in the left wire', color: 'blue', dir: 150, turn: 'A wire pulls along its own length, away from the lamp.' },
+                  { id: 'N', sym: 'N', name: 'Normal force', color: 'teal', no: 'A normal force comes from a surface pressing on the lamp. No surface touches it, only the two wires do.' },
+                  { id: 'W', sym: 'W', name: 'Weight (gravity)', color: 'violet', dir: 270, turn: 'Gravity pulls straight down.' },
+                  { id: 'T2', sym: 'R', name: 'Tension in the right wire', color: 'coral', dir: 30, turn: 'A wire pulls along its own length, away from the lamp.' },
+                ],
+                hint: 'What touches the lamp? Each wire gives one pull, along the wire.',
+              },
+              explain: r`Three forces. The sideways parts of the two tensions cancel, and their upward parts together hold up the weight. At 30° each tension is exactly as big as the weight, so all three arrows are equally long.`,
+            },
+            {
+              type: 'interactive',
+              title: 'Steady speed',
+              body: r`You push a crate that weighs 40 N with a force of 30 N. It slides to the right at a **steady speed**. Your push and the weight are already drawn. Add the two missing forces, and drag each tip to set its direction **and its length**.`,
+              widget: {
+                kind: 'fbd', name: 'crate', ...F.pushed, balance: true, sizes: { per: 10 },
+                forces: [
+                  { id: 'P', sym: 'P', name: 'Push from your hands', color: 'coral', dir: 0, len: 3, fixed: true },
+                  { id: 'W', sym: 'W', name: 'Weight (gravity)', color: 'violet', dir: 270, len: 4, fixed: true },
+                  { id: 'N', sym: 'N', name: 'Normal force from the floor', color: 'teal', dir: 90, len: 4, turn: 'The floor pushes straight out of its surface.', size: 'The crate moves neither up nor down, so the two vertical forces must balance.' },
+                  { id: 'f', sym: 'f', name: 'Friction from the floor', color: 'amber', dir: 180, len: 3, turn: 'Friction acts along the floor, against the sliding.', size: 'A **steady** speed means no acceleration. What must the net force be?' },
+                ],
+                hint: 'Steady speed in a straight line means zero acceleration, so the net force has to be zero. Watch the net force under the drawing.',
+              },
+              explain: r`Steady speed means $a = 0$, so all the forces balance: $N = 40$ N and $f = 30$ N.
+
+Many people make the push a little bigger than the friction, "because the crate is moving". But a bigger push would make it **speed up**.`,
+            },
+            {
+              type: 'interactive',
+              title: 'Parcel in a lift',
+              body: r`A 4 kg parcel lies on the floor of a lift. The lift speeds up **upward** at 2.5 m/s². Add the force from the floor, with the right direction and length. (Use $g = 10$ m/s², so the weight is 40 N.)`,
+              widget: {
+                kind: 'fbd', name: 'parcel', ...F.lift, accel: 90, sizes: { per: 10 },
+                forces: [
+                  { id: 'W', sym: 'W', name: 'Weight (gravity)', color: 'violet', dir: 270, len: 4, fixed: true },
+                  { id: 'U', sym: 'F', name: 'Upward force of the lift’s motion', color: 'coral', no: 'The moving lift acts on the parcel only through its floor, and that push is the normal force. It isn’t a second force.' },
+                  { id: 'N', sym: 'N', name: 'Normal force from the floor', color: 'teal', dir: 90, len: 5, turn: 'The floor pushes the parcel away from its surface.', size: r`The net force has to be $ma = 4 \times 2.5 = 10$ N upward. How long must $N$ be to beat the weight by exactly that much?` },
+                ],
+                hint: r`First find the net force the parcel needs: $F_\text{net} = ma$. Then make $N$ longer than $W$ by that amount.`,
+              },
+              explain: r`The parcel needs a net force of $4 \times 2.5 = 10$ N upward, so $N - 40 = 10$ and $N = 50$ N.
+
+The normal force isn't always equal to the weight. The diagram plus $F_\text{net} = ma$ tells you how big it is.`,
+            },
+            {
+              type: 'interactive',
+              title: 'The box underneath',
+              body: r`Box A (20 N) stands on box B (30 N), which stands on the floor. Nothing moves. Draw all the forces on **box B**.`,
+              widget: {
+                kind: 'fbd', name: 'box B', ...F.stacked, balance: true, unit: 21,
+                forces: [
+                  { id: 'A', sym: 'P', name: 'Box A’s push on B', color: 'coral', dir: 270, len: 2, turn: 'Box A stands on top of B, so it presses B away from itself.' },
+                  { id: 'WA', sym: 'G', name: 'Weight of box A', color: 'pink', no: 'The weight of A is the Earth pulling on **A**, so it belongs in A’s diagram. B only feels the push where A touches it.' },
+                  { id: 'N', sym: 'N', name: 'Normal force from the floor', color: 'teal', dir: 90, len: 5, turn: 'The floor pushes up, out of its surface.' },
+                  { id: 'W', sym: 'W', name: 'Weight of box B', color: 'violet', dir: 270, len: 3, turn: 'Gravity pulls straight down.' },
+                ],
+                hint: 'Go round the edge of B only. What touches it from above? What touches it from below? Then add gravity on B itself.',
+              },
+              explain: r`Three forces on B: its own weight, the push from A, and the normal force from the floor.
+
+A's push on B **equals** A's weight here (20 N), but it is a different force: a contact force on B, not gravity on A. In an accelerating lift the two wouldn't even be the same size.`,
+            },
+            {
+              type: 'numeric',
+              title: 'Add it up',
+              widget: { kind: 'figure', h: 330, label: 'Box A weighing 20 N on top of box B weighing 30 N, on the floor', draw: () => [...F.stacked.scene(), ...F.stacked.body()] },
+              prompt: 'How hard does the floor push up on box B?',
+              hint: 'Box B is at rest, so up equals down. Two forces push or pull B down: its own weight and the push from A.',
+              unit: 'N',
+              answer: 50,
+              wrong: [
+                { v: 30, why: 'That only holds up B itself. Box A presses down on B as well.' },
+                { v: 20, why: 'That’s the push between A and B. The floor has to hold up B as well.' },
+                { v: 10, why: 'Both of the other forces on B point down, so they add. They don’t cancel each other.' },
+              ],
+              explain: r`$N = 20 + 30 = 50$ N. As a check, treat both boxes as one object that weighs 50 N: the floor has to hold up all of it.`,
+            },
+            {
+              type: 'mcq',
+              title: 'Pairs across two diagrams',
+              widget: { kind: 'figure', h: 270, label: 'Separate free-body diagrams for box A and box B', draw: F.twoBoxes },
+              body: r`Here are both boxes, each cut free with its own forces.`,
+              prompt: 'Which force is the third-law partner of "A pushes B down"?',
+              choices: [
+                { t: 'B pushes A up', ok: true },
+                { t: 'The floor pushes B up', why: 'That force acts on B too. The two forces in a third-law pair act on **different** objects.' },
+                { t: 'The weight of A', why: 'It has the same size here, but it is gravity from the Earth. The partner has to be a contact force between the same two boxes.' },
+                { t: 'The weight of B', why: 'That’s the Earth pulling on B. The partner of "A on B" is "B on A".' },
+              ],
+              hint: 'Swap the two names: "A pushes B" becomes "B pushes A".',
+              explain: r`"A on B" pairs with "B on A": the two pink arrows, equally long and in opposite directions. The two forces in a pair always sit in **different** diagrams. If two arrows are in the same diagram, they can't be a third-law pair, even if they balance.`,
+            },
+            {
+              type: 'interactive',
+              title: 'Box on a truck',
+              body: r`A box lies on the flat bed of a truck. The truck speeds up to the right, and the box **moves along with it** without slipping. Draw all the forces on the box.`,
+              widget: {
+                kind: 'fbd', name: 'box', ...F.truck, accel: 0,
+                forces: [
+                  { id: 'W', sym: 'W', name: 'Weight (gravity)', color: 'violet', dir: 270, turn: 'Gravity pulls straight down.' },
+                  { id: 'f', sym: 'f', name: 'Friction from the truck bed', color: 'blue', dir: 0, len: 3, turn: 'The box speeds up to the right, so something has to push it that way. Friction is the only sideways force there is.' },
+                  { id: 'N', sym: 'N', name: 'Normal force from the truck bed', color: 'teal', dir: 90, turn: 'The truck bed pushes straight out of its surface.' },
+                  { id: 'B', sym: 'F', name: 'Backward pull from speeding up', color: 'coral', no: 'Which object would pull the box backward? None. If the bed were slippery, the truck would simply drive out from under the box.' },
+                ],
+                hint: 'Imagine a perfectly slippery bed: the box would be left behind, sliding backward **compared with the truck**. Friction acts against that.',
+              },
+              explain: r`Friction points **forward**. It is the only sideways force on the box, and it's what speeds the box up.
+
+Friction doesn't always slow things down. It acts against slipping between the two surfaces, and here that means pulling the box along with the truck.`,
+            },
+            {
+              type: 'interactive',
+              title: 'Over the edge',
+              body: r`A 3 kg block lies on a very smooth table (no friction). A string runs from it over a pulley to a hanging 2 kg block. Draw all the forces on the **3 kg block**.`,
+              widget: {
+                kind: 'fbd', name: '3 kg block', ...F.table, accel: 0,
+                forces: [
+                  { id: 'H', sym: 'G', name: 'Weight of the hanging block', color: 'coral', no: 'That’s the Earth pulling on the **hanging** block. The 3 kg block only feels the string that is tied to it.' },
+                  { id: 'N', sym: 'N', name: 'Normal force from the table', color: 'teal', dir: 90, len: 4, turn: 'The table pushes straight out of its surface.' },
+                  { id: 'T', sym: 'T', name: 'Tension in the string', color: 'blue', dir: 0, len: 3, turn: 'A string pulls along its own length, away from the block. Look at the piece of string that is tied to this block.' },
+                  { id: 'W', sym: 'W', name: 'Weight of the 3 kg block', color: 'violet', dir: 270, len: 4, turn: 'Gravity pulls straight down.' },
+                ],
+                hint: 'What touches the 3 kg block? The table and the string. The hanging block doesn’t touch it.',
+              },
+              explain: r`$W$ and $N$ balance, and the tension $T$ pulls the block to the right. The hanging block acts on it only through the string.`,
+            },
+            {
+              type: 'numeric',
+              title: 'One diagram each',
+              widget: { kind: 'figure', h: 270, label: 'The 3 kg block with tension to the right, and the 2 kg block with tension up and weight 19.6 N down', draw: F.tablePair },
+              body: r`Each block gets its own diagram and its own equation. The string ties them together, so both have the **same** acceleration $a$ and feel the same tension $T$.`,
+              prompt: 'What is the acceleration? (2 decimal places)',
+              hint: r`The 3 kg block: $T = 3a$. The hanging block: $19.6 - T = 2a$. Put the first equation into the second.`,
+              unit: 'm/s²',
+              answer: 3.92,
+              tol: 0.02,
+              wrong: [
+                { v: 6.53, tol: 0.02, why: 'That uses the whole 19.6 N as the tension. The hanging block is accelerating downward, so the string pulls on it with less than its weight.' },
+                { v: 9.8, tol: 0.02, why: 'That’s free fall. The hanging block also has to drag the 3 kg block along.' },
+              ],
+              explain: r`The 3 kg block: $T = 3a$. The 2 kg block: $19.6 - T = 2a$. Together, $19.6 = 5a$, so $a = 3.92$ m/s² and $T = 3 \times 3.92 \approx 11.8$ N. That is less than 19.6 N, as it should be: the hanging block is speeding up downward.`,
+            },
+            {
+              type: 'interactive',
+              kicker: 'Challenge',
+              title: 'The ladder',
+              body: r`A ladder leans against a **smooth** wall (no friction) and stands on **rough** ground. It stays still. Draw all the forces on the ladder. Each arrow starts where its force acts.`,
+              widget: {
+                kind: 'fbd', name: 'ladder', ...F.ladder, h: 355, balance: true, unit: 34,
+                forces: [
+                  { id: 'H', sym: 'H', name: 'Normal force from the wall', color: 'coral', at: F.LADDER.top, dir: 0, len: 1.5, turn: 'The wall can only push the ladder away from itself, at 90° to its surface.' },
+                  { id: 'W', sym: 'W', name: 'Weight (gravity)', color: 'violet', dir: 270, len: 4, turn: 'Gravity pulls straight down.' },
+                  { id: 'U', sym: 'F', name: 'Friction from the wall', color: 'pink', at: F.LADDER.top, len: 1.5, no: 'The wall is smooth, so it can’t rub along the ladder. It can only push at 90° to its surface.' },
+                  { id: 'N', sym: 'N', name: 'Normal force from the ground', color: 'teal', at: F.LADDER.foot, dir: 90, len: 4, turn: 'The ground pushes straight out of its surface.' },
+                  { id: 'f', sym: 'f', name: 'Friction from the ground', color: 'amber', at: F.LADDER.foot, dir: 180, len: 1.5, turn: 'On slippery ground, which way would the foot of the ladder slide? Friction points against that.' },
+                ],
+                hint: 'Take away one support at a time. Without the wall, the top would fall to the left. Without friction, the foot would slide to the right. Each support pushes against that movement.',
+              },
+              explain: r`Up and down: $N$ balances $W$. Left and right: the wall pushes the top away with $H$, and friction at the foot pushes back towards the wall, so $f = H$.
+
+That's why a ladder on a slippery floor is dangerous. Without friction nothing balances the wall's push, and the foot slides out.`,
+            },
+          ],
+          recap: [
+            'A support pushes against the way the object would move if the support weren’t there.',
+            'Steady speed means that the arrows balance. When the object accelerates, the net force points along the acceleration.',
+            'Give each object its own diagram. The two forces of a third-law pair always sit in different diagrams.',
+            'Friction acts against slipping, so it can also push an object forward.',
           ],
         },
       ],

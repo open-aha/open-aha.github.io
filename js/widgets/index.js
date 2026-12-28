@@ -35,6 +35,7 @@ const LOADERS = {
   mol3d: () => import('./mol3d.js'),
   fold: () => import('./fold.js'),
   walk: () => import('./walk.js'),
+  fbd: () => import('./fbd.js'),
 };
 const REGISTRY = {};
 

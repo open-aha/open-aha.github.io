@@ -662,7 +662,7 @@ export const courses = [
   "level": "Foundational",
   "cover": "forces",
   "tagline": "Why things start, stop and turn: pushes, pulls, friction, ramps, springs and pulleys.",
-  "description": "Push blocks, tilt ramps and ride elevators to discover Newton's three laws. Learn to draw free-body diagrams, predict accelerations with $F = ma$, tame friction, measure springs, connect objects with strings and pulleys, and balance forces like an engineer.",
+  "description": "Push blocks, tilt ramps and ride elevators to discover Newton's three laws. Practice drawing free-body diagrams, predict accelerations with $F = ma$, tame friction, measure springs, connect objects with strings and pulleys, and balance forces like an engineer.",
   "prereq": "Motion",
   "chapters": [
    {
@@ -697,7 +697,7 @@ export const courses = [
    },
    {
     "title": "Forces in Action",
-    "summary": "Weight, friction and ramps.",
+    "summary": "Weight, friction, ramps and free-body diagrams.",
     "lessons": [
      {
       "id": "weight-normal",
@@ -722,6 +722,14 @@ export const courses = [
       "icon": "target",
       "nSteps": 6,
       "minutes": 5
+     },
+     {
+      "id": "free-body",
+      "title": "Free-Body Diagrams",
+      "summary": "Which forces act, and which way?",
+      "icon": "pencil",
+      "nSteps": 10,
+      "minutes": 9
      }
     ]
    },
@@ -752,6 +760,14 @@ export const courses = [
       "icon": "target",
       "nSteps": 6,
       "minutes": 5
+     },
+     {
+      "id": "free-body-workshop",
+      "title": "Free-Body Workshop",
+      "summary": "Reaction forces, stacks, strings and ladders",
+      "icon": "pencil",
+      "nSteps": 10,
+      "minutes": 9
      }
     ]
    }

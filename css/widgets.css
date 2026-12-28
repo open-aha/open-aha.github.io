@@ -659,3 +659,66 @@
 @media (prefers-reduced-motion: reduce) {
   .wk-line.now { animation: none; }
 }
+
+/* ---------- free-body diagram builder (fbd.js) ---------- */
+.fbd-scene {
+  transition: opacity var(--t-slow) var(--ease);
+}
+.fbd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px 4px;
+}
+.fbd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-align: left;
+}
+.fbd-chip b {
+  flex: 0 0 auto;
+  min-width: 1.2em;
+  text-align: center;
+  color: var(--ink);
+}
+/* a line in the arrow's colour ties the button to the drawing */
+.fbd-chip b::after {
+  content: "";
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sc);
+}
+.fbd-chip[disabled]:not(.on) {
+  opacity: 0.45;
+}
+.fbd-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 28px;
+  padding: 8px 16px 16px;
+}
+.fbd-tools > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+.fbd-tools span {
+  min-width: 4.6em;
+  text-align: center;
+}
+.fbd-tools .sl-nudge {
+  width: 44px;
+  height: 44px;
+}
+.fbd-tools .sl-nudge[disabled] {
+  opacity: 0.4;
+  cursor: default;
+}

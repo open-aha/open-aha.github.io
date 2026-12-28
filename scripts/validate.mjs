@@ -13,6 +13,7 @@ import { solves as robotSolves, parseWorld } from '../js/widgets/robot-core.js';
 import { collect as traceCollect } from '../js/widgets/trace.js';
 import { molProblems } from '../js/lib/chem.js';
 import { foldScore } from '../js/widgets/fold.js';
+import { fbdProblems } from '../js/widgets/fbd.js';
 
 const COLORS = ['blue', 'coral', 'teal', 'amber', 'violet', 'pink', 'green', 'red'];
 const macros = {};
@@ -235,6 +236,7 @@ for (const c of courses) {
           if (!w.solution || w.solution.length !== n - 2 || !okOf(w.solution)) errors.push(`${sw}: fold solution missing or fails`);
           if (okOf(w.turns || 'S'.repeat(n - 2))) warns.push(`${sw}: fold already solved at the start`);
         }
+        if (w?.kind === 'fbd') for (const msg of fbdProblems(w)) errors.push(`${sw}: ${msg}`);
         if (typeof w?.validate === 'function') {
           const msg = w.validate();
           if (msg) errors.push(`${sw}: ${msg}`);
