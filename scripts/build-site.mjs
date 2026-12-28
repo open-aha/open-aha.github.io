@@ -15,7 +15,7 @@ import { updateCatalog } from './build-catalog.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const OUT = join(ROOT, '_site');
-const STATIC = ['css', 'js', 'img', 'vendor', 'favicon.svg', 'CNAME'];
+const STATIC = ['css', 'js', 'img', 'vendor', 'favicon.svg', 'manifest.webmanifest', 'CNAME'];
 const TEMPLATE = readFileSync(join(ROOT, 'index.html'), 'utf8');
 
 if (updateCatalog()) console.log('updated js/courses/catalog.js');
@@ -130,6 +130,15 @@ for (const file of files) {
     if (/^[a-z]+:/.test(local) || local.startsWith('//') || local.startsWith('#')) continue;
     if (!local.startsWith('/')) errors.push(`${name}: relative link ${url} (breaks below the top folder)`);
     else if (!exists(local.split(/[?#]/)[0])) errors.push(`${name}: broken link ${url}`);
+  }
+}
+{
+  // the manifest that makes the site installable: every image is there, at the size it claims
+  const app = JSON.parse(readFileSync(join(OUT, 'manifest.webmanifest'), 'utf8'));
+  for (const { src, sizes } of [...app.icons, ...app.screenshots]) {
+    if (!exists(src)) { errors.push(`manifest.webmanifest: missing ${src}`); continue; }
+    const png = readFileSync(join(OUT, src)), real = `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`;
+    if (real !== sizes) errors.push(`manifest.webmanifest: ${src} is ${real}, not ${sizes}`);
   }
 }
 for (const { path } of sitemap) if (!exists(path)) errors.push(`sitemap.xml: ${path} has no page`);

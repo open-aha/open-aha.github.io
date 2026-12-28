@@ -40,6 +40,7 @@
 |---|---|
 | `index.html` | App shell, and the template for every built page |
 | `css/` | Design tokens (light/dark), components, lesson player, widgets |
+| `manifest.webmanifest` | Makes the site installable as an app (name, icons, screenshots). No service worker: it needs a connection |
 | `js/app.js` | Starts the app: picks the page for the address, loads courses and lessons |
 | `js/routes.js` | The site's URLs (`/courses/<course>/<lesson>/`), and redirects for old `#/` links |
 | `js/router.js` | Navigation between pages without reloading (History API) |
@@ -52,6 +53,7 @@
 | `js/courses/catalog.js` | Generated: every course without its lesson steps, for the home and course pages. A course's full file loads only when one of its lessons opens |
 | `js/art.js` | Course cover illustrations |
 | `scripts/validate.mjs` | Content validator |
+| `scripts/app-images.mjs` | Makes the app icons and install screenshots in `img/app/` |
 | `scripts/build-catalog.mjs` | Builds `js/courses/catalog.js` (the validator runs it too) |
 | `scripts/build-site.mjs` | Builds the deployed site in `_site/`: a real page for every course and lesson, `sitemap.xml`, `robots.txt`, `404.html` |
 | `.github/workflows/deploy.yml` | On every push to `main`: validate, build, publish on GitHub Pages |

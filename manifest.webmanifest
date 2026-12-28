@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "OpenAha",
+  "short_name": "OpenAha",
+  "description": "Free, interactive lessons in math and science. Learn by doing, with instant feedback. No account, no ads.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/img/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/img/app/narrow-lesson.png", "sizes": "824x1720", "type": "image/png", "form_factor": "narrow", "label": "Build a free-body diagram for a block on a ramp" },
+    { "src": "/img/app/narrow-home.png", "sizes": "824x1720", "type": "image/png", "form_factor": "narrow", "label": "Learn math and science by doing" },
+    { "src": "/img/app/wide-lesson.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Build a free-body diagram for a block on a ramp" },
+    { "src": "/img/app/wide-home.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Learn math and science by doing" }
+  ]
+}

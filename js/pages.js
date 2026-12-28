@@ -61,6 +61,12 @@ const breadcrumbs = (...items) => ({
 export function applyTheme(t) {
   if (t) document.documentElement.setAttribute('data-theme', t);
   else document.documentElement.removeAttribute('data-theme');
+  // the browser's (or installed app's) status bar follows the page: index.html has one colour per
+  // system theme, and a theme chosen here overrides both
+  for (const m of document.querySelectorAll('meta[name="theme-color"]')) {
+    m.dataset.system ||= m.content;
+    m.content = t === 'dark' ? '#22272e' : t === 'light' ? '#ffffff' : m.dataset.system;
+  }
 }
 const isDark = () =>
   document.documentElement.dataset.theme === 'dark' ||
