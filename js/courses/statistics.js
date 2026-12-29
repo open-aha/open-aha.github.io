@@ -257,10 +257,12 @@ Drag the dots and watch $\sigma$.`,
             {
               type: 'explain',
               title: 'The 68–95–99.7 rule',
-              body: r`For a normal distribution with mean $\mu$ and standard deviation $\sigma$:
+              body: r`Heights, exam marks, sums of dice: their bell curves have different centres and widths. But slide a bell curve so that its mean is at 0, stretch it so that one standard deviation is 1 unit wide, and they **all turn into the same curve**. So the share of values within $1\sigma$ of the mean is the same for every one of them. You only need to measure it once:
 - about **68%** of values fall within $1\sigma$ of the mean,
 - about **95%** within $2\sigma$,
-- about **99.7%** within $3\sigma$.`,
+- about **99.7%** within $3\sigma$.
+
+Step through the shaded areas and see how fast the tails run out.`,
               widget: {
                 kind: 'graph', xmin: -4, xmax: 4, ymin: 0, ymax: 0.45, grid: 1, gridY: 0.1, height: 260, axes: { xlabel: 'σ from mean', ylabel: '', yticks: 10 },
                 params: { k: { min: 1, max: 3, step: 1, value: 2, label: 'within', color: 'violet', format: (v) => `${v}σ` } },
@@ -339,9 +341,11 @@ Drag the dots and watch $\sigma$.`,
             {
               type: 'explain',
               title: 'Margin of error',
-              body: r`For a poll of $n$ random people, the 95% **margin of error** on a percentage is roughly
-$$\pm \frac{1}{\sqrt{n}}$$
-(as a fraction). Because of the square root, to halve the margin of error you need **four times** the sample.`,
+              body: r`Ask $n$ random people a yes–no question where the country is split about 50–50. It's like tossing $n$ coins. You expect $\frac n2$ yeses, but luck pushes the count up and down, and the lucky and unlucky answers mostly cancel. What's left over grows only like the square root: the standard deviation of the count is $\tfrac12\sqrt n$.
+
+Two standard deviations cover 95% of polls. That's $\sqrt n$ people out of $n$, so the 95% **margin of error**, as a fraction, is roughly
+$$\pm \frac{\sqrt n}{n} = \pm \frac{1}{\sqrt{n}}$$
+Because of the square root, to halve the margin of error you need **four times** the sample.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 4000, ymin: 0, ymax: 0.12, grid: 500, gridY: 0.02, height: 260, axes: { xlabel: 'sample size n', ylabel: 'margin', yfmt: (v) => `${Math.round(v * 100)}%` },
                 params: { n: { min: 100, max: 4000, step: 100, value: 1000, label: '$n$', color: 'teal', format: (v) => `${v}` } },

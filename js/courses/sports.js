@@ -98,6 +98,7 @@ Real athletes rarely use 45°, though. This lesson is about why.`,
             {
               type: 'numeric',
               title: 'A javelin',
+              body: r`At 45°, the speed splits equally into $\frac{v}{\sqrt2}$ upwards and $\frac{v}{\sqrt2}$ forwards. Going up and coming down takes $t = \frac{2}{g} \times \frac{v}{\sqrt2}$. In that time it flies forward $\frac{v}{\sqrt2} \times t = \frac{v^2}{g}$.`,
               prompt: r`Ignoring air and launch height, how far does a javelin thrown at 28 m/s and 45° travel? ($R = \frac{v^2}{g}$ at 45°; nearest metre.)`,
               unit: 'm',
               answer: Math.round((28 * 28) / G),
@@ -231,7 +232,7 @@ Real athletes rarely use 45°, though. This lesson is about why.`,
               title: 'How bouncy is a ball?',
               body: r`When a ball hits the ground, some kinetic energy is lost as heat and sound. The **coefficient of restitution** $e$ compares speeds:
 $$e = \frac{\text{speed just after}}{\text{speed just before}}$$
-$e = 1$ is a perfect bounce, and $e = 0$ is a dead thud. Since the bounce height goes as speed squared, a ball dropped from height $H$ rebounds to $e^2 H$.`,
+$e = 1$ is a perfect bounce, and $e = 0$ is a dead thud. Now think about heights. A ball that leaves the ground at speed $v$ rises to $\frac{v^2}{2g}$, so height goes as speed **squared**. If the speed is multiplied by $e$, the height is multiplied by $e^2$: a ball dropped from $H$ rebounds to $e^2 H$.`,
             },
             {
               type: 'numeric',
@@ -256,7 +257,10 @@ $e = 1$ is a perfect bounce, and $e = 0$ is a dead thud. Since the bounce height
             {
               type: 'numeric',
               title: 'Total distance',
-              prompt: r`A ball with $e = 0.8$ is dropped from 2 m and keeps bouncing forever. The total up-and-down distance is $H \cdot \frac{1 + e^2}{1 - e^2}$. How far does it travel in total? (1 decimal place.)`,
+              body: r`A ball dropped from $H$ keeps bouncing forever. Can the total distance be finite? It falls $H$, then goes up **and** down $e^2H$, then up and down $e^4H$, and so on. The first drop is only half a trip, so
+$$H + 2H\,(e^2 + e^4 + e^6 + \cdots) = H + 2H\,\frac{e^2}{1 - e^2} = H \cdot \frac{1 + e^2}{1 - e^2}.$$
+(The bracket is a geometric series: each term is $e^2$ times the one before.)`,
+              prompt: r`A ball with $e = 0.8$ is dropped from 2 m. How far does it travel in total? (1 decimal place.)`,
               unit: 'm',
               answer: (2 * 1.64) / 0.36,
               tol: 0.06,
@@ -592,7 +596,7 @@ means a big momentum change in a tiny time needs an enormous force. The product 
             {
               type: 'explain',
               title: 'Fighting the air',
-              body: r`At racing speeds, most of a cyclist's effort goes into pushing air aside. Drag force grows as speed squared, $F = \tfrac12 \rho C_d A v^2$, and power is force × speed, so the power needed grows as speed **cubed**:
+              body: r`At racing speeds, most of a cyclist's effort goes into pushing air aside. Ride twice as fast and two things happen. You run into **twice** as much air every second, and you have to push each bit of it aside **twice** as fast. So the drag force is 4 times as big: it grows as speed squared, $F = \tfrac12 \rho C_d A v^2$. On top of that, you also have to keep up that force over twice the distance each second. Power is force × speed, so the power needed grows as speed **cubed**:
 $$P \approx \tfrac12 \rho C_d A\, v^3 + \text{(rolling resistance)}$$
 For a racing cyclist, $C_d A \approx 0.3$ m² and air density $\rho \approx 1.2$ kg/m³.`,
             },

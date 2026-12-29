@@ -136,7 +136,9 @@ export default {
                   return `final positions: ${ends.join(', ')} · root-mean-square: **${rms.toFixed(1)}** (√400 = 20)`;
                 },
               },
-              after: r`On average the walkers end up at 0: they're as likely to go left as right. But a typical walker strays about $\sqrt{n}$ steps from the start. After 400 steps, that's about 20. The dashed curves at $\pm 2\sqrt n$ contain about 95% of walkers at any moment.`,
+              after: r`On average the walkers end up at 0: they're as likely to go left as right. But a typical walker strays about $\sqrt{n}$ steps from the start. After 400 steps, that's about 20. The dashed curves at $\pm 2\sqrt n$ contain about 95% of walkers at any moment.
+
+Where does the square root come from? Follow the **square** of the distance. From position $x$ the next step leads to $x + 1$ or $x - 1$, and the average of the two squares is $\frac{(x+1)^2 + (x-1)^2}{2} = x^2 + 1$. So on average the squared distance grows by exactly 1 per step, wherever you are. After $n$ steps it's $n$, and the typical distance is $\sqrt n$.`,
             },
             {
               type: 'numeric',
@@ -250,7 +252,10 @@ $$p = \frac{k}{N}$$`,
             {
               type: 'numeric',
               title: 'How long does it last?',
-              prompt: r`For a fair coin, the expected number of bets until the game ends (at \$0 or \$N) is $k(N - k)$. Starting with \$20 and aiming for \$100, how many bets does the game last on average?`,
+              body: r`Watch the **square** of the gambler's money. With a fair coin, \$$x$ becomes $x + 1$ or $x - 1$, and the average of the two squares is $x^2 + 1$. So every bet raises the average square by exactly 1.
+
+The square starts at $k^2$. At the end it's $N^2$ with probability $\frac kN$, and otherwise 0, which averages $kN$. The number of bets must be the difference: on average, $kN - k^2 = k(N - k)$.`,
+              prompt: r`Starting with \$20 and aiming for \$100, how many bets does the game last on average?`,
               unit: 'bets',
               answer: 1600,
               wrong: [{ v: 80, why: r`That's $N - k$. Multiply by $k$: $20 \times 80$.` }, { v: 2000, why: r`$k(N - k) = 20 \times 80$.` }],
@@ -345,7 +350,10 @@ In 1908, Jean Perrin confirmed the prediction and used it to estimate the size o
             {
               type: 'numeric',
               title: 'Einstein’s formula',
-              prompt: r`Einstein showed that the mean squared distance moved along one direction is $\langle x^2 \rangle = 2Dt$, where $D$ is the **diffusion coefficient**. For sugar in water, $D \approx 5 \times 10^{-10}$ m²/s. About how long does it take sugar to spread 1 mm ($10^{-3}$ m)?`,
+              body: r`A walker's squared distance grows, on average, by the same amount with every step. A molecule takes its steps at a steady rate, so its mean squared distance grows steadily with **time**. Einstein wrote it, along one direction, as
+$$\langle x^2 \rangle = 2Dt$$
+The **diffusion coefficient** $D$ says how fast: it's bigger for longer steps or more of them.`,
+              prompt: r`For sugar in water, $D \approx 5 \times 10^{-10}$ m²/s. About how long does it take sugar to spread 1 mm ($10^{-3}$ m)?`,
               unit: 's',
               answer: 1000,
               relTol: 0.02,

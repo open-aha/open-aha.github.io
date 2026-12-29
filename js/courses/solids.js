@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 import { fix } from '../lib/svg.js';
 const r = String.raw;
 const PHI = (1 + Math.sqrt(5)) / 2;
@@ -239,9 +240,7 @@ export default {
             {
               type: 'explain',
               title: 'Euler’s polyhedron formula',
-              body: r`::: key
-For any convex polyhedron (no holes): $V - E + F = 2$.
-:::
+              body: r`Count the corners (V), edges (E) and faces (F) of the five Platonic solids:
 
 | Solid | V | E | F | V − E + F |
 |---|---|---|---|---|
@@ -251,7 +250,16 @@ For any convex polyhedron (no holes): $V - E + F = 2$.
 | Dodecahedron | 20 | 30 | 12 | 2 |
 | Icosahedron | 12 | 30 | 20 | 2 |
 
-Euler noticed this in 1750. It holds for **every** convex polyhedron: a prism, a pyramid, even a soccer ball (12 pentagons and 20 hexagons).`,
+Always 2! Euler noticed this in 1750. Can it be an accident? Imagine the solid is made of rubber. Pull one face wide open and flatten the rest onto the table: a flat drawing, with the opened face as the region around it. Now rub out the drawing bit by bit:
+
+- Rub out an edge **between two regions**, and they merge. One edge fewer, one face fewer: no change in $V - E + F$.
+- Rub out an edge that ends in a **loose corner**, together with the corner. One edge fewer, one corner fewer: no change again.
+
+In the end a single dot is left on the empty page: $1 - 0 + 1 = 2$. Since the number never changed, it was 2 all along.
+::: key
+For any convex polyhedron (no holes): $V - E + F = 2$.
+:::
+It holds for a prism, a pyramid, even a soccer ball (12 pentagons and 20 hexagons).`,
             },
             {
               type: 'numeric',
@@ -337,10 +345,34 @@ Euler noticed this in 1750. It holds for **every** convex polyhedron: a prism, a
             },
             {
               type: 'explain',
+              kicker: 'Discover',
               title: 'A cone is a third',
-              body: r`A cone with the same base and height as a cylinder holds exactly **one third** as much:
-$$V_\text{cone} = \tfrac13 \pi r^2 h$$
-You can check this by filling a cone with water three times to fill the matching cylinder. The same $\tfrac13$ applies to every pyramid, compared with the prism that has the same base and height.`,
+              body: r`A cone with the same base and height as a cylinder holds exactly **one third** as much. You could check it with water: three full cones fill the cylinder. But why a third, of all numbers? Start with a pyramid inside a cube.`,
+              widget: {
+                kind: 'walk', h: 330, label: 'A cube split into three equal pyramids that share one corner',
+                draw: ({ s, k }) => {
+                  const u = 128, ox = 285, oy = 188, P = ([x, y, z], [dx, dy] = [0, 0]) => [ox + dx + x * u * 0.9 - y * u * 0.52, oy + dy + x * u * 0.24 + y * u * 0.52 - z * u];
+                  const F = { top: { c: 'blue', p: [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], d: [0, -44] }, right: { c: 'coral', p: [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]], d: [96, 2] }, left: { c: 'teal', p: [[0, 1, 0], [1, 1, 0], [1, 1, 1], [0, 1, 1]], d: [-92, 26] } };
+                  const els = [], face = (pts, c, o) => s('polygon', { points: pts.map((p) => p.join(',')).join(' '), fill: `var(--${c})`, 'fill-opacity': o, stroke: `var(--${c})`, 'stroke-width': 2, 'stroke-linejoin': 'round' });
+                  for (const key of ['top', 'left', 'right']) {
+                    const f = F[key], d = k >= 2 ? f.d : [0, 0], q = f.p.map((p) => P(p, d)), a = P([0, 0, 0], d);
+                    if (k >= 2) q.forEach((p, i) => els.push(face([a, p, q[(i + 1) % 4]], f.c, 0.1)));
+                    els.push(face(q, f.c, k === 0 ? 0.12 : 0.32));
+                    if (k === 1) q.forEach((p) => els.push(Dw.seg(a, p, { color: f.c, width: 1.8, dash: '6 5' })));
+                    if (k >= 2) els.push(Dw.dot(a[0], a[1], 'ink', 5));
+                  }
+                  if (k < 2) { const a = P([0, 0, 0]); for (const e of [[1, 0, 0], [0, 1, 0], [0, 0, 1]]) els.push(Dw.seg(a, P(e), { color: 'ink-3', width: 1.8, dash: '5 5' })); els.push(Dw.dot(a[0], a[1], 'ink', 7)); }
+                  return els;
+                },
+                steps: [
+                  r`Here's a cube, seen from outside. Pick the corner at the back that you can't see (the black dot).`,
+                  r`Three faces don't touch that corner: the top, the front and the right side. Join each of them to the black dot.`,
+                  r`Pull the pieces apart. The cube falls into **three pyramids**, each with a full square face as its base and the cube's edge as its height. They're identical and nothing is left over, so each is $\tfrac13$ of the cube.`,
+                  r`Stretch the picture in any direction, and pyramid and box grow by the same factor: still a third. And a round base? At every height, a cone's slice is the same fraction of its base as the pyramid's. Equal slices, equal share: $\tfrac13$ again.`,
+                ],
+              },
+              after: r`So for a cone, a pyramid, or anything that narrows straight to a tip:
+$$V = \tfrac13 \times \text{base} \times \text{height}, \qquad V_\text{cone} = \tfrac13 \pi r^2 h$$`,
             },
             {
               type: 'mcq',

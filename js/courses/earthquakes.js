@@ -273,7 +273,9 @@ $$d = \frac{\Delta t}{1/v_S - 1/v_P} \approx 8.4\ \text{km per second of lag}$$
               title: 'Steps of ten',
               body: r`Earthquakes range from tiny tremors to catastrophes, so their size is measured on a **logarithmic** scale. On the modern **moment magnitude** scale (which replaced the original Richter scale for big quakes):
 - each step of **1** in magnitude means about **10×** the ground-shaking amplitude (on a seismometer at a given distance);
-- and about **32×** the energy released ($10^{1.5} \approx 31.6$).`,
+- and about **32×** the energy released ($10^{1.5} \approx 31.6$).
+
+Where does the 32 come from? A quake releases more energy when a **larger patch** of the fault breaks, and when it **slips farther**. Compare two quakes one step apart. The bigger one breaks about 10 times the area, and since big patches also slip more, about 3.2 times as far. Together that's $10 \times 3.2 = 32$ times the energy.`,
             },
             {
               type: 'numeric',
@@ -514,7 +516,9 @@ Harry Fielding Reid proposed this after the 1906 San Francisco earthquake, when 
 $$M_0 = \mu A D$$
 where $\mu \approx 3 \times 10^{10}$ Pa is the rock's rigidity, $A$ the area of the fault that slipped, and $D$ the average slip. The moment magnitude is then
 $$M_w = \tfrac23\left(\log_{10} M_0 - 9.1\right)$$
-with $M_0$ in newton-metres. A big quake is big because a huge area of fault slips a long way.`,
+with $M_0$ in newton-metres. A big quake is big because a huge area of fault slips a long way.
+
+Read the formula from the inside out. $\log_{10}$ counts the zeros in $M_0$. The $\tfrac23$ makes a step of 1 in magnitude equal to $1\tfrac12$ zeros in $M_0$, that is $10^{1.5} \approx 32$ times the moment. And the $9.1$ just slides the scale so that it lines up with the old Richter numbers.`,
             },
             {
               type: 'numeric',
@@ -633,7 +637,9 @@ If the ground shakes with a period close to a building's own, the building **res
               title: 'Not a timetable',
               body: r`Geologists can often say that a fault produces a large earthquake every 150 years **on average**, from layers of disturbed sediment or historical records. But the gaps are irregular, so forecasts are given as probabilities.
 
-The simplest model treats quakes as random events at a steady average rate (a **Poisson process**). With an average gap of $T$ years, the chance of at least one quake in the next $t$ years is
+The simplest model treats quakes as random events at a steady average rate (a **Poisson process**). With an average gap of $T$ years, each single year has a chance of about $\frac1T$ of a quake, so $1 - \frac1T$ of **no** quake. For $t$ quiet years in a row you multiply that $t$ times:
+$$\left(1 - \tfrac1T\right)^t \approx e^{-t/T}$$
+So the chance of at least one quake in the next $t$ years is everything else:
 $$P = 1 - e^{-t/T}.$$`,
             },
             {

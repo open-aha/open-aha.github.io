@@ -176,16 +176,18 @@ export default {
           icon: 'right',
           steps: [
             {
-              type: 'explain',
-              title: 'The rules',
-              body: r`A curly arrow shows **one pair of electrons** moving. It always starts at electrons, either
-- a **lone pair**, which becomes a new bond to the atom it points at, or
-- a **bond**, whose pair moves onto one of its atoms (the bond breaks) or into a new bond nearby,
+  type: 'explain',
+  title: 'What the arrows show',
+  body: r`Every bond is a **pair of electrons**. So whenever a reaction makes or breaks a bond, a pair of electrons has moved. The nuclei are thousands of times heavier, and simply follow. To tell the story of a reaction, you only have to show where the pairs go. That's all a **curly arrow** is: one pair of electrons, on the move.
 
-and it ends where the pair goes. Arrows never start at an atom or a positive charge: electrons move, nuclei follow.
+So you can work out how to draw one:
+
+- It has to **start** where a pair is: at a lone pair or at a bond. Never at a bare atom or a positive charge, because there's no pair there to move.
+- A **lone pair** moves to an atom, and becomes a new bond to it.
+- The pair of a **bond** can move onto one of its atoms (then the bond breaks) or swing round into a new bond nearby.
 
 In these puzzles, tap where the pair starts (a lone pair or a bond), then where it goes (an atom or a bond). Tap an arrow to remove it.`,
-            },
+},
             {
               type: 'interactive',
               title: 'One arrow',
@@ -607,19 +609,33 @@ Curly arrows almost always run from nucleophile to electrophile.`,
           icon: 'flag',
           steps: [
             {
-              type: 'explain',
-              title: 'A map of reactions',
-              body: r`Each reaction is a road between two kinds of compound. Planning a synthesis means finding a route on this map from what you can buy to what you want:
+  type: 'explain',
+  title: 'A map of reactions',
+  body: r`Each reaction is a road between two kinds of compound. Planning a synthesis means finding a route from what you can buy to what you want. You already know several roads, and why they work:
 
-| from | reagent | gives |
-|---|---|---|
-| alkene | water, acid catalyst | alcohol |
-| alkene | HBr | bromoalkane |
-| bromoalkane | NaOH in water | alcohol (SN2) |
-| primary alcohol | dichromate, gentle (distil off) | aldehyde |
-| primary alcohol or aldehyde | dichromate, reflux | carboxylic acid |
-| carboxylic acid | alcohol, acid catalyst | ester |`,
-            },
+- An **alkene's** π bond grabs a proton, and then whatever is around joins the carbocation. With HBr that gives a **bromoalkane**, with water and acid an **alcohol**.
+- Hydroxide pushes bromide off a **bromoalkane** in one move (SN2): an **alcohol** again.
+
+Two roads are new. **Oxidation** takes hydrogens away from the carbon that carries the oxygen. In a primary alcohol, $\mathrm{R{-}CH_2{-}OH}$, that carbon has two. Take off the first (along with the one on O), and C–O becomes C=O: an **aldehyde**. Swap the second for an OH, and it's a **carboxylic acid**. How do you stop halfway? The aldehyde can't hydrogen-bond to itself, so it boils first: let it distil off, out of reach.
+
+**Condensation** joins an acid and an alcohol into an **ester**, and gives off water.`,
+},
+            {
+  type: 'explain',
+  title: 'The map on one page',
+  body: r`Here are all the roads together. Keep this page in mind for the puzzles that follow:
+
+| road | what you add |
+|---|---|
+| alkene → alcohol | water, acid catalyst |
+| alkene → bromoalkane | HBr |
+| bromoalkane → alcohol | NaOH in water |
+| primary alcohol → aldehyde | dichromate, gentle |
+| primary alcohol or aldehyde → carboxylic acid | dichromate, reflux |
+| carboxylic acid → ester | alcohol, acid catalyst |
+
+**Gentle** means letting the aldehyde distil off as soon as it forms. **Reflux** means boiling with a condenser on top, so everything drips back in and the oxidation goes all the way.`,
+},
             {
               type: 'interactive',
               title: 'Ethene to vinegar',

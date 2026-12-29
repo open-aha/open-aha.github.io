@@ -632,7 +632,7 @@ Two hawks fight: each wins half the time but risks an injury costing $C$, so on 
                 hint: r`Set $p\frac{V - C}{2} + (1 - p)V = (1 - p)\frac{V}{2}$.`,
                 solution: { p: 0.333 },
               },
-              explain: r`The lines cross at $p = \frac{V}{C} = \frac13$. With more hawks than that, doves do better and hawks decline; with fewer, hawks do better and increase. So the population settles at one-third hawks: an **evolutionarily stable strategy** (ESS).`,
+              explain: r`Swap a dove for a hawk. Against a hawk (chance $p$) that changes the payoff from $0$ to $\frac{V - C}{2}$; against a dove (chance $1 - p$) from $\frac V2$ to $V$, a gain of $\frac V2$. The two balance when $p\,\frac{C - V}{2} = (1 - p)\frac{V}{2}$, which simplifies to $p = \frac VC$. Here that's $\frac13$. With more hawks than that, doves do better and hawks decline; with fewer, hawks do better and increase. So the population settles at one-third hawks: an **evolutionarily stable strategy** (ESS).`,
             },
             {
               type: 'mcq',

@@ -230,9 +230,10 @@ Good solar panels convert about **20%** of the sunlight that hits them into elec
               type: 'explain',
               kicker: 'Explore',
               title: 'The wind’s cube law',
-              body: r`The power carried by wind through a turbine's swept area $A$ is
-$$P = \tfrac12 \rho A v^3$$
-where $\rho \approx 1.2$ kg/m³ is the density of air. Adjust the blade length and wind speed.`,
+              body: r`How much power does wind carry? In one second, a tube of air as long as the wind speed $v$ passes through the turbine's swept area $A$. Its mass is $\rho A v$, and each kilogram carries $\tfrac12 v^2$ of kinetic energy. Multiply:
+$$P = \rho A v \times \tfrac12 v^2 = \tfrac12 \rho A v^3$$
+Faster wind counts three times over: **more** air arrives, and its energy goes as the **square** of its speed.
+Here $\rho \approx 1.2$ kg/m³ is the density of air. Adjust the blade length and wind speed.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 16, ymin: 0, ymax: 30, grid: 2, gridY: 5, height: 320, axes: { xlabel: 'wind speed (m/s)', ylabel: 'MW' },
                 params: {
@@ -420,12 +421,16 @@ The atmosphere is mostly **transparent** to visible sunlight. But water vapour, 
               title: 'Adding CO₂',
               body: r`Atmospheric CO₂ has risen from about **280 ppm** before the industrial era to over **420 ppm** today, mainly from burning fossil fuels. Extra CO₂ traps extra heat: a **radiative forcing** of approximately
 $$\Delta F \approx 5.35 \ln\!\left(\frac{C}{C_0}\right)\ \text{W/m}^2$$
-The logarithm means each **doubling** of CO₂ adds the same forcing, about 3.7 W/m². Climate models and past climates suggest a doubling eventually warms Earth by about **3 °C** (likely range roughly 2.5–4 °C), once feedbacks like water vapour and melting ice are included.`,
+Why a logarithm? At the colours that CO₂ absorbs best, the air is already opaque, so more gas changes nothing there. Extra CO₂ only works at the **edges** of those bands, where the absorption fades away steeply. Double the gas, and the opaque band gets wider by one fixed step. Double it again: one more step. So each **doubling** of CO₂ adds the same forcing, about 3.7 W/m². Climate models and past climates suggest a doubling eventually warms Earth by about **3 °C** (likely range roughly 2.5–4 °C), once feedbacks like water vapour and melting ice are included.`,
             },
             {
               type: 'interactive',
               title: 'One blanket of air',
-              body: r`In the simplest model, the atmosphere absorbs a fraction $\varepsilon$ of the infrared that the ground emits and radiates half of it back down. The surface then settles at $T_s = 255\ \text{K} \times \left(\frac{2}{2 - \varepsilon}\right)^{1/4}$. Find the absorption that gives Earth’s actual average, **15 °C (288 K)**.`,
+              body: r`In the simplest model, the atmosphere absorbs a fraction $\varepsilon$ of the infrared that the ground emits and radiates half of it back down. The other half, $\frac\varepsilon2$, goes up to space, along with the $1 - \varepsilon$ that got straight through. So only a fraction $1 - \frac\varepsilon2$ of the ground's glow escapes.
+
+That must still balance the incoming sunshine, which a bare surface at 255 K could do. So the ground has to glow $\frac{2}{2 - \varepsilon}$ times as brightly, and since the glow goes as $T^4$, it settles at $T_s = 255\ \text{K} \times \left(\frac{2}{2 - \varepsilon}\right)^{1/4}$.
+
+Find the absorption that gives Earth’s actual average, **15 °C (288 K)**.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 1, ymin: 250, ymax: 310, grid: false, height: 260, axes: { xlabel: 'fraction of infrared absorbed ε', ylabel: 'surface temperature (K)', xticks: 0.2, yticks: 10, yAt: 0 },
                 params: { eps: { min: 0, max: 1, step: 0.005, value: 0.3, label: 'absorbed', color: 'coral', format: (v) => v.toFixed(3) } },

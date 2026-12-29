@@ -287,7 +287,7 @@ A helpful picture is water in pipes: voltage is like the **pressure** (or the he
               title: 'Ohm’s law',
               body: r`For many materials, current is proportional to voltage. The constant of proportionality defines the **resistance** $R$, measured in **ohms** (Ω):
 $$V = I R$$
-Double the voltage and you double the current. Double the resistance and you halve it. The same law answers three different questions. Click **Next step** to see how.`,
+Double the voltage and you double the current. Double the resistance and you halve it. The same law answers three different questions, because you can divide both sides by $R$ to get $I$ on its own, or by $I$ to get $R$. The triangle is just a picture of that. Click **Next step** to see how.`,
               widget: {
                 kind: 'walk', h: 290, label: 'Ohm’s law triangle',
                 draw: ohmWalk,
@@ -496,7 +496,9 @@ Double the voltage and you double the current. Double the resistance and you hal
               after: r`**Parallel rules**
 - Every branch gets the battery's full voltage.
 - Branch currents add: $I = I_1 + I_2$.
-- $\dfrac{1}{R_\text{total}} = \dfrac{1}{R_1} + \dfrac{1}{R_2}$, so the total is always less than the smallest branch.`,
+- $\dfrac{1}{R_\text{total}} = \dfrac{1}{R_1} + \dfrac{1}{R_2}$, so the total is always less than the smallest branch.
+
+The last rule is really the second one in disguise. Each branch current is $\frac{V}{R}$, so "branch currents add" says $\frac{V}{R_\text{total}} = \frac{V}{R_1} + \frac{V}{R_2}$. Divide by $V$ and there it is. The flipped resistance $\frac1R$ measures how **easily** current gets through, and side by side, it's the ease that adds up.`,
             },
             {
               type: 'mcq',

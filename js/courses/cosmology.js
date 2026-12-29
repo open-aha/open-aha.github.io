@@ -296,7 +296,7 @@ Before then, the universe was a hot, opaque fog of charged particles. When it co
             {
               type: 'numeric',
               title: 'Where the glow peaks',
-              prompt: r`Wien's law says a blackbody's spectrum peaks at $\lambda_{\text{peak}} = \frac{2.898\ \text{mm·K}}{T}$. At what wavelength does the 2.725 K background peak? (2 decimal places.)`,
+              prompt: r`A photon's typical energy goes with the temperature, so the hotter the glow, the shorter its waves. That's Wien's law: the spectrum peaks at $\lambda_{\text{peak}} = \frac{2.898\ \text{mm·K}}{T}$. At what wavelength does the 2.725 K background peak? (2 decimal places.)`,
               unit: 'mm',
               answer: 2.898 / 2.725,
               tol: 0.01,
@@ -394,7 +394,7 @@ In the 1970s, Vera Rubin and Kent Ford measured the orbital speeds of stars and 
             {
               type: 'numeric',
               title: 'Mass that grows',
-              prompt: r`For a circular orbit, $v^2 = \frac{G M(r)}{r}$, where $M(r)$ is the mass inside radius $r$. If the orbital speed is the same at 10 kpc and at 30 kpc, how many times more mass lies within 30 kpc than within 10 kpc?`,
+              prompt: r`On a circular orbit, gravity supplies exactly the pull needed for turning: $\frac{GM(r)}{r^2} = \frac{v^2}{r}$, so $v^2 = \frac{G M(r)}{r}$. Here $M(r)$ is the mass inside radius $r$. If the orbital speed is the same at 10 kpc and at 30 kpc, how many times more mass lies within 30 kpc than within 10 kpc?`,
               hint: r`With $v$ the same, $M(r) = \frac{v^2 r}{G}$ grows in proportion to $r$. 30 kpc is 3 times 10 kpc.`,
               unit: '×',
               answer: 3,
@@ -477,7 +477,8 @@ The expansion is **accelerating**. Saul Perlmutter, Brian Schmidt and Adam Riess
             {
               type: 'numeric',
               title: 'The changeover',
-              prompt: r`Matter's density falls like $\Omega_m/a^3$, while dark energy's stays at $\Omega_\Lambda$. Today $\Omega_m = 0.31$ and $\Omega_\Lambda = 0.69$. At what redshift were they equal? (2 decimal places.)`,
+              body: r`When space grows by a factor $a$, every box of space grows to $a^3$ times its volume, with the same atoms inside. So matter's density falls like $\Omega_m/a^3$. Dark energy belongs to space itself: new space comes with its own, so its density stays at $\Omega_\Lambda$.`,
+              prompt: r`Today $\Omega_m = 0.31$ and $\Omega_\Lambda = 0.69$. At what redshift were they equal? (2 decimal places.)`,
               lhs: r`$z =$`,
               answer: 1 / Math.pow(0.31 / 0.69, 1 / 3) - 1,
               tol: 0.01,
@@ -555,7 +556,7 @@ Then almost every neutron was locked into helium-4 nuclei (2 protons + 2 neutron
             {
               type: 'interactive',
               title: 'Tuning the neutrons',
-              body: r`If every neutron ends up in helium, the helium mass fraction is $Y = \dfrac{2r}{1 + r}$, where $r$ is the number of neutrons per proton when nuclei form. Observations of the oldest gas give $Y \approx 0.245$. Find the neutron-to-proton ratio that matches.`,
+              body: r`Say there are $r$ neutrons for every proton when nuclei form. Each neutron takes one proton with it into helium, so helium gets $2r$ of the $1 + r$ particles. All of them weigh about the same, so the helium mass fraction is $Y = \dfrac{2r}{1 + r}$. Observations of the oldest gas give $Y \approx 0.245$. Find the neutron-to-proton ratio that matches.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 0.4, ymin: 0, ymax: 0.6, grid: false, height: 280, axes: { xlabel: 'neutrons per proton', ylabel: 'helium mass fraction', xticks: 0.1, yticks: 0.1 },
                 params: { r: { min: 0, max: 0.4, step: 0.001, value: 0.2, label: '$n/p$', color: 'coral', format: (v) => (v ? `${v.toFixed(3)} (1 in ${1 / v >= 10 ? Math.round(1 / v) : (1 / v).toFixed(1)})` : '0') } },
@@ -648,7 +649,10 @@ Then almost every neutron was locked into helium-4 nuclei (2 protons + 2 neutron
             {
               type: 'numeric',
               title: 'Measuring the Earth',
-              prompt: r`On a sphere of radius $R$, a triangle's angle excess in radians equals its area divided by $R^2$. Our triangle had an excess of 90° ($\frac{\pi}{2}$ radians). What is its area on Earth ($R = 6{,}371$ km), in millions of km²?`,
+              body: r`Cut a triangle in two, and the excesses of the two pieces add up to the excess of the whole, because the new angles along the cut make a straight 180°. Areas add up the same way. So the excess is **proportional** to the area.
+
+By how much? Test the triangle from the last question: its excess is $\frac\pi2$, and its area is an eighth of the sphere, $\frac{4\pi R^2}{8} = \frac{\pi R^2}{2}$. So on any sphere, the excess in radians is the area divided by $R^2$.`,
+              prompt: r`Our triangle had an excess of 90° ($\frac{\pi}{2}$ radians). What is its area on Earth ($R = 6{,}371$ km), in millions of km²?`,
               hint: r`Area $=$ excess $\times R^2 = \frac{\pi}{2} \times 6371^2$ km². Divide by a million.`,
               unit: 'million km²',
               answer: (Math.PI / 2) * 6371 ** 2 / 1e6,

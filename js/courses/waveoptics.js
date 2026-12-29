@@ -42,7 +42,7 @@ Light from the two slits travels slightly different distances to each point on t
             {
               type: 'explain',
               title: 'Fringe spacing',
-              body: r`For slits a distance $d$ apart and a screen at distance $L$ (much bigger than $d$), the path difference at height $y$ on the screen is about $\frac{d\,y}{L}$. Bright fringes occur when this equals $0, \lambda, 2\lambda, \dots$, so neighbouring bright fringes are separated by
+              body: r`For slits a distance $d$ apart and a screen at distance $L$ (much bigger than $d$), the light from both slits heads for a point at height $y$ in nearly the same direction, at an angle $\theta$. The farther slit's light has a little extra to go. That extra piece is the short side of a thin right triangle whose long side is the gap $d$, so it's $d\sin\theta$. For small angles $\sin\theta \approx \frac yL$, which makes the path difference about $\frac{d\,y}{L}$. Bright fringes occur when this equals $0, \lambda, 2\lambda, \dots$, so neighbouring bright fringes are separated by
 $$\Delta y = \frac{\lambda L}{d}$$
 Longer wavelengths and closer slits give wider fringes.`,
             },
@@ -185,7 +185,9 @@ Different wavelengths bend by different amounts, so white light fans out into a 
               type: 'interactive',
               kicker: 'Try it',
               title: 'Split the sodium lines',
-              prompt: r`Sodium's yellow light is really two lines, at 589.0 nm and 589.6 nm. A grating with $N$ illuminated lines can separate wavelengths differing by $\Delta\lambda = \frac{\lambda}{mN}$. In first order, find the **smallest** $N$ (in steps of 50) that resolves the pair.`,
+              body: r`Two colours are separate when the bright line of one falls on the first dark spot next to the other. In order $m$, neighbouring slits differ by $m$ wavelengths, so over all $N$ slits the path difference grows to $mN\lambda$. **One more wavelength** in that total, and the slits cancel in pairs: dark. A slightly longer wave reaches the same total when $mN(\lambda + \Delta\lambda) = mN\lambda + \lambda$. So a grating can separate
+$$\Delta\lambda = \frac{\lambda}{mN}$$`,
+              prompt: r`Sodium's yellow light is really two lines, at 589.0 nm and 589.6 nm. In first order, find the **smallest** $N$ (in steps of 50) that resolves the pair.`,
               widget: {
                 kind: 'graph', xmin: 587.5, xmax: 591, ymin: 0, ymax: 1.1, grid: 0.5, gridY: 0.25, height: 250, axes: { xlabel: 'wavelength (nm)', ylabel: 'intensity', yfmt: () => '', xAt: 587.5 },
                 params: { N: { min: 100, max: 3000, step: 50, value: 300, label: 'lines N', color: 'violet' } },
@@ -409,8 +411,9 @@ By counting fringes, you can measure distances in fractions of a wavelength. Mic
             {
               type: 'explain',
               title: 'Waves spread',
-              body: r`Shine light through a single narrow slit of width $a$, and it doesn't make a sharp line: it spreads into a bright central band with fainter bands either side. Waves from different parts of the slit interfere, and the first dark fringes appear at
-$$\sin\theta = \frac{\lambda}{a}$$
+              body: r`Shine light through a single narrow slit of width $a$, and it doesn't make a sharp line: it spreads into a bright central band with fainter bands either side.
+Where is the first dark fringe? Split the slit into a top half and a bottom half, and pair up points that are $\frac a2$ apart: the top edge with the middle, and so on down. In a direction $\theta$, each pair has a path difference of $\frac a2\sin\theta$. If that is exactly half a wavelength, **every pair cancels**, and nothing is left:
+$$\frac a2\sin\theta = \frac\lambda2 \quad\Rightarrow\quad \sin\theta = \frac{\lambda}{a}$$
 The **narrower** the slit, the **wider** the spread: squeezing a wave makes it fan out.`,
             },
             {
@@ -488,9 +491,10 @@ The **narrower** the slit, the **wider** the spread: squeezing a wave makes it f
             {
               type: 'explain',
               title: 'Crystals as gratings',
-              body: r`Atoms in a crystal form regular layers a few tenths of a nanometre apart, which is about the wavelength of X-rays. X-rays reflecting off successive layers interfere. In 1913, William Henry Bragg and his son Lawrence showed that strong reflections occur only when
+              body: r`Atoms in a crystal form regular layers a few tenths of a nanometre apart, which is about the wavelength of X-rays. X-rays reflecting off successive layers interfere.
+The ray that bounces off the second layer has to go deeper and come back up. With layers $d$ apart and rays at an angle $\theta$ to them, that costs an extra $d\sin\theta$ on the way in and the same again on the way out. The two reflections are in step only if this detour is a whole number of wavelengths:
 $$2d\sin\theta = n\lambda$$
-where $d$ is the layer spacing and $\theta$ the angle between the rays and the layers. Measuring these angles reveals the spacing, and with many reflections, the whole arrangement of atoms.`,
+That's **Bragg's law**, found by William Henry Bragg and his son Lawrence in 1913. With thousands of layers, even a tiny mismatch adds up until everything cancels, so the reflections appear only at very sharp angles. Measuring these angles reveals the spacing, and with many reflections, the whole arrangement of atoms.`,
             },
             {
               type: 'interactive',
@@ -568,7 +572,7 @@ where $d$ is the layer spacing and $\theta$ the angle between the rays and the l
               title: 'A wedge of air',
               body: r`Rest a gently curved lens on a flat sheet of glass. Between them is a thin film of air, zero thickness at the contact point and growing outwards. Light reflected from the top and bottom of this air film interferes, giving a pattern of bright and dark **rings**, first studied in detail by Isaac Newton.
 
-For a lens surface of radius of curvature $R$, the air gap at distance $r$ from the centre is about $t = \frac{r^2}{2R}$. The $m$-th dark ring appears where the round-trip path $2t$ equals $m\lambda$, so
+How thick is the gap at a distance $r$ from the centre? The lens surface is part of a sphere of radius $R$. Pythagoras in the triangle from the sphere's centre gives $(R - t)^2 + r^2 = R^2$. The gap $t$ is tiny, so forget $t^2$, and $2Rt \approx r^2$: the gap is about $t = \frac{r^2}{2R}$. The $m$-th dark ring appears where the round-trip path $2t$ equals $m\lambda$, so
 $$r_m = \sqrt{m\lambda R}.$$`,
             },
             {

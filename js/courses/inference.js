@@ -331,8 +331,8 @@ Two kinds of mistakes are possible:
               title: 'Randomised experiments',
               body: r`A website wants to know whether a green "Buy" button sells more than a blue one. In an **A/B test**, each visitor is randomly shown version A or B. Randomisation balances everything else (age, device, mood) between the groups, on average, so any clear difference must come from the button.
 
-But each group's sales rate is itself noisy. For a rate $p$ measured on $n$ visitors, the typical random error, called the **standard error**, is
-$$SE = \sqrt{\frac{p(1 - p)}{n}}$$`,
+But each group's sales rate is itself noisy. How noisy? The number of buyers among $n$ visitors is binomial, with standard deviation $\sqrt{np(1 - p)}$. The rate is that number divided by $n$, so its typical random error, called the **standard error**, is
+$$SE = \frac{\sqrt{np(1 - p)}}{n} = \sqrt{\frac{p(1 - p)}{n}}$$`,
             },
             {
               type: 'numeric',
@@ -377,7 +377,10 @@ $$SE = \sqrt{\frac{p(1 - p)}{n}}$$`,
             {
               type: 'numeric',
               title: 'A rule of thumb',
-              prompt: r`A rule of thumb for an A/B test with 80% power at 5% significance: each group needs about $\frac{16\,p(1 - p)}{\delta^2}$ visitors, where $p$ is the baseline rate and $\delta$ the difference to detect. For $p = 0.1$ and $\delta = 0.01$, how many per group?`,
+              body: r`How many visitors does a test need? Each group's rate is uncertain by $\sqrt{\frac{p(1 - p)}{n}}$, and the **difference** between two groups by $\sqrt2$ times that. To call a result significant, it must lie about 2 of these errors from zero. To catch a real effect 80% of the time, the effect should be nearly 1 error bigger still: about 2.8 in all.
+
+So the difference $\delta$ must be $2.8 \times \sqrt{\frac{2p(1 - p)}{n}}$. Solve for $n$, and since $2 \times 2.8^2 \approx 16$, each group needs about $\frac{16\,p(1 - p)}{\delta^2}$ visitors.`,
+              prompt: r`For $p = 0.1$ and $\delta = 0.01$, how many per group?`,
               answer: 14400,
               explain: r`$\frac{16 \times 0.09}{0.0001} = 14{,}400$ per group. Detecting small improvements takes a lot of traffic; halving $\delta$ would need four times as many.`,
             },
@@ -437,7 +440,8 @@ $$SE = \sqrt{\frac{p(1 - p)}{n}}$$`,
             {
               type: 'explain',
               title: 'A range, not a number',
-              body: r`A single estimate, like "the average is 48.7", hides how uncertain it is. A **confidence interval** gives a range instead. If a sample of size $n$ has mean $\bar x$, and individual values have standard deviation $\sigma$, then the 95% confidence interval for the true mean is
+              body: r`A single estimate, like "the average is 48.7", hides how uncertain it is. A **confidence interval** gives a range instead.
+How far off can a sample mean be? Say individual values have standard deviation $\sigma$. Add up $n$ of them and the variances add to $n\sigma^2$, so the **sum** is typically off by $\sqrt n\,\sigma$. Divide by $n$ to get the mean, and the error shrinks to $\frac{\sqrt n\,\sigma}{n} = \frac{\sigma}{\sqrt n}$. If the sample mean is within 1.96 of these errors of the truth, then the truth is just as close to the sample mean. So the 95% confidence interval is
 $$\bar x \pm 1.96\,\frac{\sigma}{\sqrt n}$$
 The 1.96 comes from the normal distribution: 95% of the area lies within 1.96 standard deviations of the centre.`,
             },

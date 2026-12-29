@@ -307,7 +307,8 @@ Trees are learned from data by choosing, at each step, the question that best se
             {
               type: 'numeric',
               title: 'Gini impurity',
-              prompt: r`A box's **Gini impurity** is $1 - p_1^2 - p_2^2$, where $p_1, p_2$ are the fractions of each class. A box holds 3 blue and 1 coral fruit. What is its impurity?`,
+              body: r`How mixed is a box? Here's a natural way to measure it: pull out two fruits at random (putting the first one back) and see whether they are **different**. Both are of the first kind with probability $p_1^2$, both of the second kind with $p_2^2$, where $p_1, p_2$ are the fractions of each class. Otherwise they differ, so the chance of that is $1 - p_1^2 - p_2^2$. This is called the **Gini impurity**: 0 for a pure box, $\frac12$ for an even mix.`,
+              prompt: r`A box holds 3 blue and 1 coral fruit. What is its impurity?`,
               answer: 0.375,
               tol: 0.001,
               wrong: [{ v: 0.25, why: r`$p_{\text{coral}} = 0.25$, but the impurity is $1 - 0.75^2 - 0.25^2$.` }, { v: 0.625, why: r`$0.75^2 + 0.25^2 = 0.625$. Subtract it from 1.` }],

@@ -40,7 +40,9 @@ export default {
             {
               type: 'explain',
               title: 'A star above the pole',
-              body: r`Polaris sits almost exactly above the Earth's North Pole. At the pole it's directly overhead; at the equator it's on the horizon. In between, its **altitude** (angle above the horizon) equals your **latitude**.
+              body: r`Polaris sits almost exactly above the Earth's North Pole. Stand at the pole and it's directly overhead, $90°$ up. Now walk south. Polaris is so far away that its direction never changes, but the ground under your feet **tilts**: one degree for every degree of latitude you cover. So the star sinks one degree towards the horizon with each one. At the equator you've tilted by $90°$, and it lies on the horizon.
+
+Start at $90°$ up at latitude $90°$, lose one for one, and you get a beautifully simple rule: the **altitude** of Polaris (its angle above the horizon) equals your **latitude**.
 
 Sailors measured it with instruments like the quadrant, astrolabe and later the sextant. In the southern hemisphere, with no bright pole star, navigators used the Sun's height at noon instead, corrected for the date.`,
             },
@@ -56,10 +58,10 @@ Sailors measured it with instruments like the quadrant, astrolabe and later the 
             {
               type: 'explain',
               title: 'The noon Sun',
-              body: r`By day, navigators used the Sun at local noon, when it's highest. At the equinoxes (March and September), the Sun is overhead at the equator, and its noon altitude is $90° - \text{latitude}$.
+              body: r`By day, navigators used the Sun at local noon, when it's highest. The same tilting idea works. Somewhere on your meridian the Sun is directly overhead. For every degree you are away from that spot, the noon Sun stands one degree lower than $90°$.
 
-The rest of the year, the Sun's **declination** $\delta$ (how far north of the equator it is overhead) shifts between $+23.4°$ in June and $-23.4°$ in December. Then, north of the tropics:
-$$\text{noon altitude} = 90° - \varphi + \delta$$
+Where is it overhead? At the equinoxes (March and September), over the equator, so the noon altitude is $90° - \text{latitude}$. The rest of the year that spot wanders between $+23.4°$ in June and $-23.4°$ in December. Its latitude is called the Sun's **declination** $\delta$. North of the tropics, you are $\varphi - \delta$ degrees away from it, so
+$$\text{noon altitude} = 90° - (\varphi - \delta) = 90° - \varphi + \delta$$
 Navigators looked up $\delta$ for each day in printed tables, the *nautical almanac*.`,
             },
             {
@@ -421,7 +423,8 @@ One line isn't enough. Two bearings on two different landmarks give two lines, a
                     Dw.label(90, eye[1] - 12, 'deck 4 m', { size: 13, anchor: 'start' }), Dw.label(520, light[1] - 10, 'light 50 m', { size: 13, anchor: 'end' }), Dw.label(300, 236, '(heights exaggerated)', { size: 12, color: 'ink-3', weight: 600 })];
                 },
               },
-              prompt: r`On a round Earth, the distance to the horizon from height $h$ metres is about $3.57\sqrt{h}$ km. From a deck 4 m above the sea, how far away can you first see the top of a light 50 m high? (Nearest km.)`,
+              body: r`How far away is the horizon? Your line of sight just touches the Earth, so it makes a right angle with the Earth's radius $R$. By Pythagoras, $d^2 + R^2 = (R + h)^2$, which gives $d^2 = 2Rh + h^2$. Your height is tiny compared with the Earth, so $h^2$ can go, and $d \approx \sqrt{2Rh}$. With $R = 6371$ km and $h$ in metres, that's about $3.57\sqrt h$ km.`,
+              prompt: r`From a deck 4 m above the sea, how far away can you first see the top of a light 50 m high? (Nearest km.)`,
               hint: 'Your line of sight just grazes the sea at one point. You can see that far (your horizon distance), and the light can be seen from that point too (its own horizon distance). Add the two.',
               unit: 'km',
               answer: Math.round(3.57 * (Math.sqrt(50) + Math.sqrt(4))),

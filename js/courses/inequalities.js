@@ -255,7 +255,12 @@ with equality only when $a = b$ (the chord passes through the centre). Algebraic
 $$\underbrace{\frac{2}{\frac1a + \frac1b}}_{\text{harmonic}} \;\le\; \underbrace{\sqrt{ab}}_{\text{geometric}} \;\le\; \underbrace{\frac{a + b}{2}}_{\text{arithmetic}} \;\le\; \underbrace{\sqrt{\frac{a^2 + b^2}{2}}}_{\text{quadratic}}$$
 All four are equal exactly when $a = b$. For 60 and 40: $48 \le 48.99 \le 50 \le 50.99$.
 
-AM–GM also works for more numbers: $\frac{a_1 + \dots + a_n}{n} \ge \sqrt[n]{a_1 a_2 \cdots a_n}$.`,
+AM–GM also works for more numbers: $\frac{a_1 + \dots + a_n}{n} \ge \sqrt[n]{a_1 a_2 \cdots a_n}$.
+
+Why does the chain hold? You've proved the middle link, geometric ≤ arithmetic. The other two follow from it.
+
+- **Harmonic ≤ geometric.** The harmonic mean is $\frac{2ab}{a + b}$. Multiply it by the arithmetic mean, $\frac{a + b}{2}$, and you get exactly $ab$, the square of the geometric mean. So the geometric mean sits between the two: if one is above it, the other must be below.
+- **Arithmetic ≤ quadratic.** Square both and subtract: $\frac{a^2 + b^2}{2} - \left(\frac{a + b}{2}\right)^2 = \left(\frac{a - b}{2}\right)^2$, and a square is never negative.`,
             },
             {
               type: 'numeric',
@@ -486,7 +491,9 @@ This is the **Cauchy–Schwarz inequality**. It works in any number of dimension
             {
               type: 'explain',
               title: 'Pairing up',
-              body: r`You have two lists of numbers and must pair them up, then add the products. Which pairing gives the **largest** total? The **rearrangement inequality** says: pair the largest with the largest, the next with the next, and so on (both lists sorted the same way). Pairing them in opposite orders gives the **smallest** total.`,
+              body: r`You have two lists of numbers. Pair them up, multiply each pair, and add the products. Different pairings give different totals. Which one gives the **largest**, and which the smallest?
+
+Before you read on, try it. The next slide has a small stall to run.`,
             },
             {
               type: 'interactive',
@@ -512,6 +519,18 @@ This is the **Cauchy–Schwarz inequality**. It works in any number of dimension
                 solution: { k: 0 },
               },
               explain: r`£5 × 40 + £3 × 25 + £2 × 10 = £295, the maximum. The reverse pairing gives only £205. Sorting both lists the same way always maximises the sum of products.`,
+            },
+            {
+              type: 'explain',
+              title: 'Why big belongs with big',
+              body: r`Look at just two of the items. Suppose the £5 item got only 10 units, and the £2 item got 40:
+$$5 \times 10 + 2 \times 40 = 130$$
+Swap the quantities. The 30 extra units now sell at £5 instead of £2, a gain of £3 on each of them:
+$$5 \times 40 + 2 \times 10 = 220 = 130 + 3 \times 30$$
+A swap like that always helps. If $a > c$ and $b > d$, then
+$$(ab + cd) - (ad + cb) = (a - c)(b - d) > 0.$$
+
+So whenever a bigger number is paired with a smaller partner than it could have, swap and gain. You can only stop improving when nothing is out of order: largest with largest, next with next, and so on. That's the **rearrangement inequality**. Run the argument backwards and pairing in **opposite** orders gives the smallest total.`,
             },
             {
               type: 'mcq',

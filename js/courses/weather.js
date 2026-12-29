@@ -45,7 +45,7 @@ export default {
               title: 'A pile of air',
               body: r`Air pressure at any height is the weight of all the air above it, per square metre. Climb higher and there's less air above you, so the pressure drops.
 
-But air is **compressible**: the lower layers are squashed by the weight above, so they're denser. Each layer's density is proportional to its pressure, and that makes pressure fall off **exponentially** with height $h$:
+But air is **compressible**: the lower layers are squashed by the weight above, so they're denser. Each layer's density is proportional to its pressure. So where the pressure is half as big, a kilometre of air weighs only half as much, and climbing it takes away half as much pressure. Every kilometre removes the same **fraction** of what's left (about 12%), and that is exactly what exponential decay means:
 $$P = P_0\, e^{-h/H}$$
 The **scale height** $H$ is about 8 km for Earth's atmosphere.`,
             },
@@ -138,7 +138,7 @@ The **scale height** $H$ is about 8 km for Earth's atmosphere.`,
               title: 'The lapse rate',
               body: r`The air is warmed mainly from **below**, by the sunlit ground, not directly by sunlight. And air that rises moves into lower pressure, so it **expands**. Pushing the surrounding air aside uses up some of its own energy, so it **cools**, even though no heat leaves it.
 
-For dry air, the cooling rate works out as $\frac{g}{c_p}$, where $c_p \approx 1005$ J/(kg·K) is the specific heat of air:
+How much? Lifting 1 kg of anything by 1 km takes $9.8 \times 1000 = 9800$ J. A rising parcel of dry air gets no help from outside, so it pays with its own heat. Cooling 1 kg of air by 1 °C releases about $c_p = 1005$ J (its specific heat). So it has to cool by $\frac{9800}{1005}$, nearly 10 degrees for every kilometre. In symbols that's $\frac{g}{c_p}$:
 $$\frac{9.8 \text{ m/s}^2}{1005 \text{ J/(kg·K)}} \approx 9.8 \text{ °C per km}$$
 This is the **dry adiabatic lapse rate**. Sinking air warms up at the same rate. The real atmosphere averages about **6.5 °C per km**, because moisture and mixing complicate things.`,
             },
@@ -313,7 +313,8 @@ This is the **dry adiabatic lapse rate**. Sinking air warms up at the same rate.
             {
               type: 'numeric',
               title: 'Pushed by pressure',
-              prompt: r`The pressure difference between two places 100 km apart is 1 hPa (100 Pa). For air of density 1.2 kg/m³, the acceleration is $a = \dfrac{\Delta P}{\rho\, \Delta x}$. If nothing else acted, how fast (in m/s) would the air be moving after one hour?`,
+              body: r`Take a box of air of length $\Delta x$ and end area $A$. The pressure is $\Delta P$ higher at one end, so the net push is $\Delta P \times A$. The mass is $\rho \times A\,\Delta x$. Force divided by mass, and the area cancels: $a = \dfrac{\Delta P}{\rho\, \Delta x}$.`,
+              prompt: r`The pressure difference between two places 100 km apart is 1 hPa (100 Pa). The density of the air is 1.2 kg/m³. If nothing else acted, how fast (in m/s) would the air be moving after one hour?`,
               unit: 'm/s',
               answer: (100 / (1.2 * 1e5)) * 3600,
               tol: 0.05,
@@ -364,7 +365,7 @@ This is the **dry adiabatic lapse rate**. Sinking air warms up at the same rate.
             {
               type: 'numeric',
               title: 'The geostrophic wind',
-              prompt: r`When the pressure force balances the Coriolis force, the wind speed is $v = \dfrac{\Delta P}{\rho f \Delta x}$, where $f = 2\Omega\sin(\text{latitude})$ is the **Coriolis parameter**. At 45° latitude $f \approx 1.03 \times 10^{-4}$ s⁻¹. For the same 100 Pa per 100 km and $\rho = 1.2$ kg/m³, what is the wind speed? (1 decimal place.)`,
+              prompt: r`The pressure difference accelerates each kilogram of air by $\frac{\Delta P}{\rho\,\Delta x}$. The Coriolis effect turns moving air with an acceleration $fv$, where $f = 2\Omega\sin(\text{latitude})$ is the **Coriolis parameter**. When the two balance, $fv = \frac{\Delta P}{\rho\,\Delta x}$, so $v = \dfrac{\Delta P}{\rho f \Delta x}$. At 45° latitude $f \approx 1.03 \times 10^{-4}$ s⁻¹. For the same 100 Pa per 100 km and $\rho = 1.2$ kg/m³, what is the wind speed? (1 decimal place.)`,
               unit: 'm/s',
               answer: 100 / (1.2 * 1.03e-4 * 1e5),
               tol: 0.06,
@@ -517,6 +518,7 @@ Real updrafts are slower, because rising air mixes with its surroundings and car
               type: 'interactive',
               kicker: 'Try it',
               title: 'Pressure and wind',
+              body: r`Air rushing into low pressure trades pressure for speed: each cubic metre can gain at most $\frac12\rho v^2 = \Delta P$. So the wind speed goes as the **square root** of the pressure drop. Friction with the sea takes its share, and measurements of real storms give roughly $v \approx 7\sqrt{\Delta P}$ m/s, with $\Delta P$ in hPa.`,
               prompt: r`A rough rule of thumb links a hurricane's top wind speed to how far its central pressure is below 1010 hPa: $v \approx 7\sqrt{\Delta P}$ m/s (with $\Delta P$ in hPa). Find the pressure drop that gives **70 m/s** winds, Category 5 strength.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 150, ymin: 0, ymax: 90, grid: 25, gridY: 10, height: 250, axes: { xlabel: 'pressure drop (hPa)', ylabel: 'top wind (m/s)' },

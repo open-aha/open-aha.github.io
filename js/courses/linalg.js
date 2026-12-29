@@ -186,8 +186,9 @@ The numbers $(a, b)$ are the point's **coordinates in that basis**. The usual $x
 $$A(B\mathbf x) = (AB)\mathbf x$$
 Notice the order: $AB$ means **$B$ first, then $A$**, read right to left, just like function composition $f(g(x))$.
 
-Each entry of $AB$ is a row of $A$ "dotted" with a column of $B$:
-$$\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} e & f \\ g & h \end{pmatrix} = \begin{pmatrix} ae + bg & af + bh \\ ce + dg & cf + dh \end{pmatrix}$$`,
+How do you find it? Follow the two basic arrows. $B$ sends $\hat\imath$ to its first column, $(e, g)$. Then $A$ acts on that arrow and gives $(ae + bg,\ ce + dg)$. So that's where $\hat\imath$ ends up, which makes it the **first column of the product**. Do the same with $\hat\jmath$ and the second column:
+$$\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} e & f \\ g & h \end{pmatrix} = \begin{pmatrix} ae + bg & af + bh \\ ce + dg & cf + dh \end{pmatrix}$$
+Look at any entry, and you'll see a row of $A$ "dotted" with a column of $B$. That's the usual recipe, and now you know where it comes from.`,
             },
             {
               type: 'numeric',
@@ -302,7 +303,9 @@ $$\begin{pmatrix} 2 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatr
 $$\mathbf x = A^{-1}\mathbf b$$
 For a $2 \times 2$ matrix:
 $$\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$$
-Swap the diagonal, negate the off-diagonal, and divide by the determinant.`,
+Swap the diagonal, negate the off-diagonal, and divide by the determinant. It looks like a magic spell, but multiply the two matrices and watch what the swapping and negating do:
+$$\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}\begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{pmatrix} ad - bc & 0 \\ 0 & ad - bc \end{pmatrix}$$
+Off the diagonal, everything cancels. On it, you get the determinant twice, and dividing by it leaves the identity. (If the determinant is 0, the plane has been squashed flat, and nothing can undo that.)`,
             },
             {
               type: 'numeric',

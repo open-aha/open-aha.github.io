@@ -91,13 +91,16 @@ export default {
             {
               type: 'explain',
               title: 'Up and down quarks',
-              body: r`Ordinary matter needs just two kinds of quark:
-- the **up** quark, with charge $+\tfrac23$,
-- the **down** quark, with charge $-\tfrac13$
+              body: r`Ordinary matter needs just two kinds of quark, called **up** and **down**. A proton is **uud** and a neutron is **udd**. That's enough to work out their charges!
 
-(in units of the proton's charge). A proton is **uud**: $\tfrac23 + \tfrac23 - \tfrac13 = +1$. A neutron is **udd**: $\tfrac23 - \tfrac13 - \tfrac13 = 0$.
+The proton has charge $+1$ and the neutron 0. They differ by swapping one u for one d, so an up quark has exactly 1 more charge than a down quark. Now look at the neutron: one u and two d's make 0. If d has charge $q$, then $(q + 1) + 2q = 0$, so $q = -\tfrac13$.
 
-Quarks are never found alone. They're always confined inside composite particles. Try to pull one out, and the energy you put in creates new quark–antiquark pairs instead.`,
+- The **down** quark has charge $-\tfrac13$.
+- The **up** quark has charge $+\tfrac23$.
+
+Check the proton: $\tfrac23 + \tfrac23 - \tfrac13 = +1$. Charges in **thirds**! Nobody had ever seen such a thing, and nobody ever sees one alone.
+
+Quarks are always confined inside composite particles. Try to pull one out, and the energy you put in creates new quark–antiquark pairs instead.`,
             },
             {
               type: 'numeric',
@@ -158,7 +161,7 @@ Quarks are never found alone. They're always confined inside composite particles
             {
               type: 'explain',
               title: 'The particle table',
-              body: r`Everything we know is built from a small set of particles: the **Standard Model**.`,
+              body: r`Start with what you're made of: up quarks, down quarks and electrons. Beta decay adds one more, the **neutrino**. Those four are the first column, and they'd be enough for the whole everyday world. For reasons nobody knows, nature has two heavier copies of the column. Then each force needs a particle to carry it. Together that's the **Standard Model**.`,
               widget: SM,
               after: r`- **{coral:Quarks}** (6): they feel the strong force and make up protons and neutrons.
 - **{blue:Leptons}** (6): the electron and its heavier cousins (muon, tau), plus three nearly massless **neutrinos**.
@@ -243,17 +246,17 @@ Quarks are never found alone. They're always confined inside composite particles
           icon: 'bolt',
           steps: [
             {
-              type: 'explain',
-              title: 'Four fundamental forces',
-              body: r`| Force | Relative strength | Range | What it does |
-|---|---|---|---|
-| Strong | 1 | ~10⁻¹⁵ m | binds quarks and nuclei |
-| Electromagnetic | ~1/137 | infinite | atoms, chemistry, light |
-| Weak | ~10⁻⁶ | ~10⁻¹⁸ m | radioactive decay, fusion |
-| Gravity | ~10⁻³⁹ | infinite | planets, stars, galaxies |
+  type: 'explain',
+  title: 'What holds you together?',
+  body: r`Take yourself apart, layer by layer, and ask at each step what was holding things together.
 
-Every force you've ever felt (friction, tension, a push) is electromagnetism between atoms, apart from gravity.`,
-            },
+- **You, on the ground.** Mass attracts mass: **gravity**. It also holds the Earth, the Sun and the galaxy together.
+- **Your atoms.** Negative electrons stay near positive nuclei: **electromagnetism**. Friction, tension, a push: every force you've ever felt, apart from gravity, is this one, acting between atoms.
+- **Your nuclei.** Here electromagnetism is the problem. Protons repel one another, and at that distance they repel fiercely. Something stronger must hold them: the **strong force**. But it can't reach far, or all the nuclei in the world would clump together.
+- **Sunlight.** The Sun shines because, now and then, a proton turns into a neutron. None of the other three forces can change one kind of particle into another. That takes a fourth: the **weak force**.
+
+As far as we know, that's all of them. How strong is each, and how far does it reach? That's what the rest of this lesson works out.`,
+},
             {
               type: 'mcq',
               kicker: 'Warm-up',
@@ -304,13 +307,30 @@ Every force you've ever felt (friction, tension, a push) is electromagnetism bet
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Range from mass',
-              prompt: r`A force carried by a particle of mass $m$ has a range of roughly $\frac{\hbar c}{mc^2}$, with $\hbar c = 197$ MeV·fm. In 1935 Hideki Yukawa noted that the nuclear force reaches about 1.4 fm and predicted a new particle to carry it. What mass did that imply, in MeV? (Nearest 10 MeV.)`,
+              body: r`Forces are carried by particles, and making a particle of mass $m$ costs an energy $mc^2$. Quantum uncertainty lets nature borrow energy $E$, but only for a time of about $\frac{\hbar}{E}$. Even at the speed of light, a borrowed carrier gets no further than
+$$c \times \frac{\hbar}{mc^2} = \frac{\hbar c}{mc^2}$$
+A **heavy** carrier means a **short** reach. The photon has no mass, so electromagnetism has no limit at all.`,
+              prompt: r`In 1935 Hideki Yukawa noted that the nuclear force reaches about 1.4 fm and predicted a new particle to carry it. What mass did that imply, in MeV? (Use $\hbar c = 197$ MeV·fm; nearest 10 MeV.)`,
               unit: 'MeV',
               answer: 197.3 / 1.4,
               tol: 6,
               wrong: [{ v: 197.3 * 1.4, tol: 6, why: r`Mass and range are inversely related: $mc^2 = \frac{\hbar c}{\text{range}}$.` }],
               explain: r`$\frac{197}{1.4} \approx 140$ MeV. The **pion**, at 140 MeV, was found in cosmic rays in 1947, and Yukawa won the 1949 Nobel Prize. The same reasoning explains the weak force's tiny range: the W boson's 80 GeV mass gives about $2.5 \times 10^{-18}$ m.`,
             },
+            {
+  type: 'explain',
+  title: 'The four forces side by side',
+  body: r`Now the whole picture fits in one table:
+
+| Force | Strength | Range |
+|---|---|---|
+| Strong | 1 | ~10⁻¹⁵ m |
+| Electromagnetic | ~1/137 | no limit |
+| Weak | ~10⁻⁶ | ~10⁻¹⁸ m |
+| Gravity | ~10⁻³⁹ | no limit |
+
+You can read the reasons off it. The strong force is the strongest, or nuclei would fly apart. The weak force has very heavy carriers, so it hardly reaches across a proton, and that's what makes it **weak**. Gravity is the feeblest by an absurd factor, the $10^{36}$ you worked out against electricity. It rules the sky only because it reaches everywhere and never cancels.`,
+},
           ],
           recap: [
             'Four forces: strong, electromagnetic, weak and gravity, in decreasing strength.',
@@ -447,9 +467,12 @@ Every force you've ever felt (friction, tension, a push) is electromagnetism bet
             {
               type: 'explain',
               title: 'Energy you can use',
-              body: r`To create a heavy new particle, you need enough energy in the **centre-of-mass frame**: the frame where the total momentum is zero. Fire a beam of energy $E$ at a stationary proton, and most of the energy goes into moving the debris forward, not into making new particles. The usable energy is only about
-$$E_{\text{cm}} \approx \sqrt{2 E\, m_p c^2}$$
-Collide two beams head-on, each of energy $E$, and **all** of it is usable: $E_{\text{cm}} = 2E$.`,
+              body: r`To create a heavy new particle, you need enough energy in the **centre-of-mass frame**: the frame where the total momentum is zero. Fire a beam of energy $E$ at a stationary proton, and most of the energy goes into moving the debris forward, not into making new particles.
+How much is left? Relativity gives a neat way to find out: everyone agrees on (total energy)² − (total momentum × $c$)², and in the centre-of-mass frame, where the momentum is zero, that's simply the usable energy squared. In the lab, the total energy is $E + m_pc^2$, and a fast beam has momentum $\times\,c$ of almost exactly $E$. So
+$$E_{\text{cm}}^2 \approx (E + m_pc^2)^2 - E^2 \approx 2E\,m_pc^2$$
+which gives $E_{\text{cm}} \approx \sqrt{2 E\, m_p c^2}$: only the **square root** of the beam energy counts.
+
+Collide two beams head-on, each of energy $E$, and the momenta cancel from the start. **All** of the energy is usable: $E_{\text{cm}} = 2E$.`,
             },
             {
               type: 'interactive',
@@ -470,7 +493,8 @@ Collide two beams head-on, each of energy $E$, and **all** of it is usable: $E_{
             {
               type: 'numeric',
               title: 'Bending the beam',
-              prompt: r`A magnetic field $B$ bends a particle of momentum $p$ into a circle of radius $r = \frac{p}{eB}$. For a 6.8 TeV proton, $p/e \approx 2.27 \times 10^{4}$ T·m. With the LHC's 8.3 T magnets, what is the bending radius, in km? (2 decimal places.)`,
+              body: r`A magnetic field $B$ pushes a charge $e$ sideways with force $evB$. Turning something with momentum $p$ in a circle of radius $r$ takes a force of $\frac{pv}{r}$. Set them equal, $evB = \frac{pv}{r}$, and the speed cancels: $r = \frac{p}{eB}$.`,
+              prompt: r`For a 6.8 TeV proton, $p/e \approx 2.27 \times 10^{4}$ T·m. With the LHC's 8.3 T magnets, what is the bending radius, in km? (2 decimal places.)`,
               unit: 'km',
               answer: 2.27e4 / 8.3 / 1000,
               tol: 0.03,
@@ -528,9 +552,14 @@ Collide two beams head-on, each of energy $E$, and **all** of it is usable: $E_{
             {
               type: 'explain',
               title: 'Reconstructing a particle',
-              body: r`The Higgs boson decays almost instantly, so it's never seen directly. Instead, physicists look at its decay products. In one rare channel it decays into **two photons**. From their energies $E_1, E_2$ and the angle $\theta$ between them, they compute the **invariant mass**
+              body: r`The Higgs boson decays almost instantly, so it's never seen directly. Instead, physicists look at its decay products. In one rare channel it decays into **two photons**. The photons carry away all of the Higgs boson's energy and momentum, so they still know its mass. For anything with energy $E$ and momentum $p$, $(mc^2)^2 = E^2 - (pc)^2$. Add up the two photons, with energies $E_1, E_2$ and an angle $\theta$ between them:
+
+- total energy squared: $(E_1 + E_2)^2 = E_1^2 + E_2^2 + 2E_1E_2$,
+- total momentum squared, by the law of cosines: $E_1^2 + E_2^2 + 2E_1E_2\cos\theta$.
+
+Subtract, and what's left is the **invariant mass**:
 $$m c^2 = \sqrt{2E_1E_2\,(1 - \cos\theta)}$$
-which equals the mass of whatever produced them. Photon pairs from a Higgs all give the same value; pairs from other processes give a smooth spread.`,
+It equals the mass of whatever produced them. Photon pairs from a Higgs all give the same value; pairs from other processes give a smooth spread.`,
             },
             {
               type: 'numeric',
@@ -606,9 +635,11 @@ which equals the mass of whatever produced them. Photon pairs from a Higgs all g
             {
               type: 'explain',
               title: 'Bent by a magnet',
-              body: r`Particle detectors sit inside powerful magnets. A charged particle crossing a magnetic field $B$ curves in a circle, and the faster (more momentum) it is, the straighter its path. For a particle with one unit of charge,
-$$p = 0.3\,B\,r,$$
-with momentum $p$ in GeV/$c$, field $B$ in tesla and radius $r$ in metres. Positive and negative particles curve in **opposite** directions, so the track also reveals the sign of the charge.`,
+              body: r`Particle detectors sit inside powerful magnets. A charged particle crossing a magnetic field $B$ curves in a circle, and the faster (more momentum) it is, the straighter its path. The magnet's sideways push $evB$ does the turning, which takes $\frac{pv}{r}$, so $p = eBr$. Measure the radius and you know the momentum!
+
+Particle physicists give momentum in GeV/$c$. The change of units brings in the speed of light, $c = 0.3 \times 10^9$ m/s, and the $10^9$ is swallowed by the "giga". So for one unit of charge,
+$$p = 0.3\,B\,r$$
+with $B$ in tesla and $r$ in metres. Positive and negative particles curve in **opposite** directions, so the track also reveals the sign of the charge.`,
             },
             {
               type: 'numeric',
@@ -650,7 +681,8 @@ with momentum $p$ in GeV/$c$, field $B$ in tesla and radius $r$ in metres. Posit
             {
               type: 'numeric',
               title: 'How bent is a fast track?',
-              prompt: r`A track of radius 8.33 m crosses 1 m of detector. The **sagitta** (how far the middle of the arc bulges from a straight line) is about $\frac{L^2}{8r}$. How many centimetres is that? (1 decimal place.)`,
+              body: r`The **sagitta** $s$ is how far the middle of an arc bulges from the straight line between its ends. Half that line, $\frac L2$, the distance $r - s$ from the circle's centre to the line, and the radius $r$ make a right triangle: $r^2 = (r - s)^2 + \left(\frac L2\right)^2$. When $s$ is tiny, $s^2$ hardly matters, and that leaves $2rs \approx \frac{L^2}{4}$, so $s \approx \frac{L^2}{8r}$.`,
+              prompt: r`A track of radius 8.33 m crosses 1 m of detector. How big is the sagitta, in centimetres? (1 decimal place.)`,
               unit: 'cm',
               answer: (1 / (8 * 8.33)) * 100,
               tol: 0.05,

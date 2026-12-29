@@ -527,7 +527,9 @@ That's exactly why astronauts float on the Space Station. Gravity there is still
             {
               type: 'explain',
               title: 'Static friction holds on',
-              body: r`While the crate is still, **static friction** pushes back exactly as hard as you push, but only up to a limit:
+              body: r`Why does a surface resist at all? Even smooth surfaces are rough up close, and they only touch at tiny peaks, where they stick a little. Press them together harder and the peaks squash, so more of the surfaces really touch. Twice the pressing force $N$ gives about twice the contact, and about twice the grip.
+
+While the crate is still, **static friction** pushes back exactly as hard as you push, but only up to a limit:
 $$f_\text{s} \le \mu_\text{s} N$$
 Here $\mu_\text{s}$ (the *coefficient of static friction*) is a number that depends on the two surfaces. For this crate, $\mu_\text{s} = 0.5$ and $N = mg = 49$ N, so the limit is $0.5 \times 49 = 24.5$ N.
 
@@ -636,10 +638,14 @@ Once it slides, **kinetic friction** takes over. It has a fixed size, $f_\text{k
             {
               type: 'explain',
               title: 'Components of gravity',
-              body: r`On a ramp tilted at angle $\theta$, split the weight $mg$ into two perpendicular parts:
+              body: r`Gravity pulls straight down, but the block can only move along the slope. So split the weight $mg$ into a part **along** the slope and a part **into** it.
+
+Tilt a flat table by $\theta$, and the direction "straight into the table" tilts by $\theta$ too. So $\theta$ is also the angle between the weight and the into-the-slope arrow. In that right triangle the weight is the long side, the into-part lies next to $\theta$, and the along-part is opposite:
 
 - **Along the slope:** $mg\sin\theta$. This pulls the block down the ramp.
 - **Into the slope:** $mg\cos\theta$. The ramp pushes back with an equal normal force, $N = mg\cos\theta$.
+
+A quick check that you have them the right way round: on level ground $\theta = 0$, and $\sin 0 = 0$, so nothing pulls the block along. ✓
 
 Without friction, the block accelerates at
 $$a = \frac{mg\sin\theta}{m} = g\sin\theta$$
@@ -980,6 +986,7 @@ The **spring constant** $k$ (in N/m) measures stiffness: a stiff car suspension 
             {
               type: 'numeric',
               title: 'Energy in a spring',
+              body: r`Stretching a spring takes work: force times distance. But the force isn't constant. It starts at 0 and climbs steadily to $kx$, so on average you pull with half of that, $\tfrac12 kx$. Over a distance $x$ the work is $\tfrac12 kx \times x = \tfrac12 kx^2$, and it's all stored in the spring.`,
               prompt: r`A spring with stiffness 200 N/m is stretched by 10 cm. How much energy does it store, $\frac12 kx^2$, in joules?`,
               unit: 'J',
               answer: 1,

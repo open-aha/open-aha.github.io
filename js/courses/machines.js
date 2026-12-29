@@ -48,14 +48,49 @@ export default {
           summary: 'Give me a place to stand',
           icon: 'target',
           steps: [
+            { /*anim:machines*/
+              type: 'explain',
+              kicker: 'Explore',
+              title: 'No free lunch',
+              body: r`A crowbar lifts a heavy rock. The rock sits 0.2 m from the pivot, your hand is 1.2 m away on the other side. Watch how far each end **moves**.`,
+              widget: {
+                kind: 'graph', equal: true, xmin: -0.42, xmax: 1.34, ymin: -0.32, ymax: 0.42, grid: false, axes: false, maxWidth: 560,
+                animate: { param: 't', speed: 0.9, max: 2 * Math.PI, autoplay: true },
+                extra: ({ plot, p, s }) => {
+                  const A0 = 0.2, phi0 = 0.25, phi = phi0 * Math.cos(p.t), a = 0.2, b = 1.2;
+                  const P = (r, f) => [r * Math.cos(f), r * Math.sin(f)];
+                  const L = P(-a, phi), R = P(b, phi);
+                  const els = [];
+                  const arc = (r, f0, f1, col) => {
+                    const pts = [];
+                    for (let i = 0; i <= 30; i++) { const f = f0 + ((f1 - f0) * i) / 30; pts.push(P(r, f)); }
+                    return s('path', { d: pts.map(([x, y], i) => `${i ? 'L' : 'M'}${plot.X(x).toFixed(1)} ${plot.Y(y).toFixed(1)}`).join(''), fill: 'none', stroke: `var(--${col})`, 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0.55 });
+                  };
+                  els.push(s('path', { d: `M${plot.X(-0.42)} ${plot.Y(-0.13)} H${plot.X(0.16)} V${plot.Y(-0.32)}`, fill: 'none', stroke: 'var(--axis)', 'stroke-width': 1.5 }));
+                  els.push(arc(-a, phi0, phi, 'coral'), arc(b, phi0, phi, 'blue'));
+                  // pivot, bar, rock and hand
+                  els.push(s('path', { d: `M${plot.X(0)} ${plot.Y(0)} L${plot.X(-0.06)} ${plot.Y(-0.13)} L${plot.X(0.06)} ${plot.Y(-0.13)} Z`, class: 'fl-muted' }));
+                  els.push(s('line', { x1: plot.X(L[0] * 1.15), y1: plot.Y(L[1] * 1.15), x2: plot.X(R[0]), y2: plot.Y(R[1]), stroke: 'var(--ink)', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+                  const rs = plot.X(0.14) - plot.X(0);
+                  els.push(s('rect', { x: plot.X(L[0]) - rs / 2, y: plot.Y(L[1]) - rs - 3, width: rs, height: rs, rx: 6, class: 'fl-coral' }));
+                  els.push(s('text', { x: plot.X(L[0]), y: plot.Y(L[1]) - rs / 2 + 2, 'text-anchor': 'middle', style: 'font-size:max(calc(12px * var(--fs, 1)), var(--fmin, 0px));font-weight:800;fill:#fff', text: '600 N' }));
+                  els.push(s('circle', { cx: plot.X(R[0]), cy: plot.Y(R[1]) - 11, r: 9, class: 'fl-blue' }));
+                  els.push(s('text', { x: plot.X(R[0]), y: plot.Y(R[1]) - 28, 'text-anchor': 'middle', class: 'halo-text', style: 'font-size:max(calc(13px * var(--fs, 1)), var(--fmin, 0px));font-weight:700;fill:var(--blue)', text: '100 N' }));
+                  return els;
+                },
+                readout: (p) => { const phi = 0.25 * Math.cos(p.t), h = 0.2 * (Math.sin(0.25) - Math.sin(phi)) * 100; return r`rock rises $\coral{${fix(h, 1)}}$ cm, your hand moves $\blue{${fix(6 * h, 1)}}$ cm · work: $600 \times ${fix(h / 100, 3)} = 100 \times ${fix((6 * h) / 100, 3)}$ J`; },
+              },
+              after: r`Your hand travels **six times as far** as the rock rises. The effort you put in is force × distance, called **work**, and it has to come out at the other end. The rock's end moves six times *less* far, so it must push with six times *more* force. That's the whole secret of every simple machine: you pay with distance and get force, and you never get more work out than you put in. Archimedes boasted that with a long enough lever he could move the Earth; he would also have needed to push it an astronomically long way.`,
+            },
             {
               type: 'explain',
               title: 'Mechanical advantage',
-              body: r`The **mechanical advantage** (MA) of a machine is how much it multiplies your force:
+              body: r`How much a machine multiplies your force is called its **mechanical advantage** (MA):
 $$\text{MA} = \frac{\text{load force}}{\text{effort force}}$$
-For a lever, $\text{MA} = \dfrac{\text{effort arm}}{\text{load arm}}$ (the distances from the pivot).
 
-The catch: your end moves **farther**. With an MA of 5, you push 5 times less hard, but your hand travels 5 times as far.`,
+For a lever you can read it straight off the lengths. Both ends turn through the same angle, so an end that is 6 times as far from the pivot moves 6 times as far, and by the trade you just saw, the short end pushes 6 times as hard:
+$$\text{MA} = \dfrac{\text{effort arm}}{\text{load arm}}$$
+(The *arms* are the distances from the pivot.)`,
             },
             {
               type: 'mcq',
@@ -89,40 +124,6 @@ The catch: your end moves **farther**. With an MA of 5, you push 5 times less ha
               answer: 100,
               wrong: [{ v: 3600, why: 'The long side gives you an advantage, so you need *less* force than 600 N.' }, { v: 120, why: r`$\text{MA} = 1.2 / 0.2 = 6$, so the effort is $600 / 6$.` }],
               explain: r`$\text{MA} = \frac{1.2}{0.2} = 6$, so the effort is $\frac{600}{6} = 100$ N. Your hand moves 6 times as far as the rock does.`,
-            },
-            { /*anim:machines*/
-              type: 'explain',
-              kicker: 'Explore',
-              title: 'No free lunch',
-              body: r`The same crowbar in motion: the rock sits 0.2 m from the pivot and your hand 1.2 m away, so the lever multiplies your force by 6. Watch how far each end **moves**.`,
-              widget: {
-                kind: 'graph', equal: true, xmin: -0.42, xmax: 1.34, ymin: -0.32, ymax: 0.42, grid: false, axes: false, maxWidth: 560,
-                animate: { param: 't', speed: 0.9, max: 2 * Math.PI, autoplay: true },
-                extra: ({ plot, p, s }) => {
-                  const A0 = 0.2, phi0 = 0.25, phi = phi0 * Math.cos(p.t), a = 0.2, b = 1.2;
-                  const P = (r, f) => [r * Math.cos(f), r * Math.sin(f)];
-                  const L = P(-a, phi), R = P(b, phi);
-                  const els = [];
-                  const arc = (r, f0, f1, col) => {
-                    const pts = [];
-                    for (let i = 0; i <= 30; i++) { const f = f0 + ((f1 - f0) * i) / 30; pts.push(P(r, f)); }
-                    return s('path', { d: pts.map(([x, y], i) => `${i ? 'L' : 'M'}${plot.X(x).toFixed(1)} ${plot.Y(y).toFixed(1)}`).join(''), fill: 'none', stroke: `var(--${col})`, 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0.55 });
-                  };
-                  els.push(s('path', { d: `M${plot.X(-0.42)} ${plot.Y(-0.13)} H${plot.X(0.16)} V${plot.Y(-0.32)}`, fill: 'none', stroke: 'var(--axis)', 'stroke-width': 1.5 }));
-                  els.push(arc(-a, phi0, phi, 'coral'), arc(b, phi0, phi, 'blue'));
-                  // pivot, bar, rock and hand
-                  els.push(s('path', { d: `M${plot.X(0)} ${plot.Y(0)} L${plot.X(-0.06)} ${plot.Y(-0.13)} L${plot.X(0.06)} ${plot.Y(-0.13)} Z`, class: 'fl-muted' }));
-                  els.push(s('line', { x1: plot.X(L[0] * 1.15), y1: plot.Y(L[1] * 1.15), x2: plot.X(R[0]), y2: plot.Y(R[1]), stroke: 'var(--ink)', 'stroke-width': 6, 'stroke-linecap': 'round' }));
-                  const rs = plot.X(0.14) - plot.X(0);
-                  els.push(s('rect', { x: plot.X(L[0]) - rs / 2, y: plot.Y(L[1]) - rs - 3, width: rs, height: rs, rx: 6, class: 'fl-coral' }));
-                  els.push(s('text', { x: plot.X(L[0]), y: plot.Y(L[1]) - rs / 2 + 2, 'text-anchor': 'middle', style: 'font-size:max(calc(12px * var(--fs, 1)), var(--fmin, 0px));font-weight:800;fill:#fff', text: '600 N' }));
-                  els.push(s('circle', { cx: plot.X(R[0]), cy: plot.Y(R[1]) - 11, r: 9, class: 'fl-blue' }));
-                  els.push(s('text', { x: plot.X(R[0]), y: plot.Y(R[1]) - 28, 'text-anchor': 'middle', class: 'halo-text', style: 'font-size:max(calc(13px * var(--fs, 1)), var(--fmin, 0px));font-weight:700;fill:var(--blue)', text: '100 N' }));
-                  return els;
-                },
-                readout: (p) => { const phi = 0.25 * Math.cos(p.t), h = 0.2 * (Math.sin(0.25) - Math.sin(phi)) * 100; return r`rock rises $\coral{${fix(h, 1)}}$ cm, your hand moves $\blue{${fix(6 * h, 1)}}$ cm · work: $600 \times ${fix(h / 100, 3)} = 100 \times ${fix((6 * h) / 100, 3)}$ J`; },
-              },
-              after: r`Your hand travels **six times as far** as the rock rises. The lever multiplies force by 6 but divides distance by 6, so force × distance, the **work**, is the same on both ends. Every simple machine makes this trade: you never get more work out than you put in. Archimedes boasted that with a long enough lever he could move the Earth; he would also have needed to push it an astronomically long way.`,
             },
             {
               type: 'interactive',
@@ -292,8 +293,8 @@ $$\text{MA} = \text{number of rope segments supporting the load}$$`,
             {
               type: 'explain',
               title: 'Inclined planes',
-              body: r`For a frictionless ramp, the force needed is
-$$F = W\,\frac{h}{L}, \qquad \text{MA} = \frac{L}{h}$$
+              body: r`Lift a box straight up by a height $h$ and you do work $W \times h$, where $W$ is its weight. Push it up a frictionless ramp of length $L$ instead. The box ends up just as high, so it needs the same work, but now it's spread over the longer distance $L$. So the push $F$ can be smaller:
+$$F \times L = W \times h \quad\Rightarrow\quad F = W\,\frac{h}{L}, \qquad \text{MA} = \frac{W}{F} = \frac{L}{h}$$
 A ramp twice as long (for the same height) halves the push. Ancient builders probably raised the stones of the pyramids with ramps.
 
 A **screw** is a ramp wrapped around a cylinder: each turn advances it a small distance (the **pitch**), so turning it with a modest force drives it in with great force. A **wedge** (like an axe) is a pair of ramps back to back.`,
@@ -653,7 +654,7 @@ $$\text{MA} = \frac{R}{r}$$`,
               title: 'Machines in series',
               body: r`Most real machines are **compound**: several simple machines feeding into each other. Scissors are two levers with wedge-shaped blades. A bicycle combines pedal cranks (wheel and axle), a chain drive (gears) and wheels. A crane combines winches and pulleys.
 
-When the output of one machine drives the next, the mechanical advantages **multiply**:
+Suppose a lever triples your push, and that tripled push turns a winch which makes any force 5 times as big. Your 10 N becomes 30 N, and the 30 N becomes 150 N: 15 times what you started with. Each machine multiplies what the one before hands it, so the mechanical advantages **multiply**:
 $$\text{MA}_{\text{total}} = \text{MA}_1 \times \text{MA}_2 \times \cdots$$`,
             },
             {

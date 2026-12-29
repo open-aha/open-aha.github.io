@@ -71,8 +71,9 @@ export default {
             {
               type: 'explain',
               title: 'Torque',
-              body: r`$$\tau = F \times d$$
-where $d$ is the perpendicular distance from the pivot to the line of the force. Torque is measured in N·m.
+              body: r`Why is it easier to loosen a tight bolt with a long spanner? Turn the bolt by a small angle, and the end of a spanner twice as long travels **twice as far**. The work you do is force × distance, and the bolt needs the same work either way. So you only have to push **half as hard**. What the bolt "feels" is the product of force and arm length, the **torque**:
+$$\tau = F \times d$$
+Here $d$ is the perpendicular distance from the pivot to the line of the force. Torque is measured in N·m.
 
 A seesaw balances when the torques on each side match. For masses on a beam, that's
 $$m_1 d_1 = m_2 d_2.$$
@@ -171,7 +172,7 @@ Archimedes is said to have boasted: "Give me a place to stand and a lever long e
             {
               type: 'explain',
               title: 'Centre of mass',
-              body: r`For masses along a line, the centre of mass is the mass-weighted average position:
+              body: r`Where must you put your finger so that a rod with several masses on it balances? At a point $x_\text{cm}$ where all the torques cancel: $m_1(x_1 - x_\text{cm}) + m_2(x_2 - x_\text{cm}) + \cdots = 0$. Solve for $x_\text{cm}$ and you get an average position in which heavy masses count for more, the **centre of mass**:
 $$x_\text{cm} = \frac{m_1 x_1 + m_2 x_2 + \cdots}{m_1 + m_2 + \cdots}$$
 Gravity acts on an object **as if** all its weight were concentrated at this point.`,
             },
@@ -299,11 +300,13 @@ Gravity acts on an object **as if** all its weight were concentrated at this poi
             {
               type: 'explain',
               title: 'Moment of inertia',
-              body: r`Just as mass resists changes in motion, the **moment of inertia** $I$ resists changes in rotation. It depends on how far the mass sits from the axis:
-$$I = \sum m r^2$$
-- Solid sphere: $I = \tfrac25 MR^2$
-- Solid disc: $I = \tfrac12 MR^2$
-- Hoop: $I = MR^2$ (all the mass at the rim)
+              body: r`Just as mass resists changes in motion, the **moment of inertia** $I$ resists changes in rotation.
+Let something spin at $\omega$ and add up the kinetic energy of its parts. A piece of mass $m$ at a distance $r$ from the axis moves at $v = r\omega$, so it carries $\tfrac12 m r^2\omega^2$. The $\omega$ is the same for every piece, so pull it out:
+$$E = \tfrac12\left(\sum m r^2\right)\omega^2, \qquad I = \sum m r^2$$
+The bracket plays the part of the mass, and the **squared** distance is there because pieces farther out move faster. So what counts is the average of $r^2$:
+- **Hoop:** all the mass is at the rim, so $I = MR^2$.
+- **Solid disc:** the average of $r^2$ over a disc is half of $R^2$, so $I = \tfrac12 MR^2$.
+- **Solid ball:** more of the mass sits close to the axis, so it's less again: $I = \tfrac25 MR^2$.
 
 Rolling down a ramp, gravitational energy must supply both motion **and** spin. Objects with a bigger $I$ put more energy into spinning, so less goes into speed.`,
             },
@@ -331,7 +334,8 @@ Rolling down a ramp, gravitational energy must supply both motion **and** spin. 
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Rolling speed',
-              prompt: r`A solid ball rolls without slipping down a ramp that drops 1.4 m in height. Energy conservation gives $v = \sqrt{\tfrac{10}{7} g h}$. How fast is it moving at the bottom? (g = 9.8)`,
+              body: r`A rolling ball has two kinds of motion energy: $\frac12mv^2$ for moving along, and $\frac12I\omega^2$ for spinning. For a solid ball $I = \frac25mR^2$, and rolling means $\omega = \frac vR$, so the spinning part is $\frac15mv^2$. Together that's $\frac{7}{10}mv^2$. It all comes from the drop, $mgh$, so $v = \sqrt{\tfrac{10}{7} g h}$.`,
+              prompt: r`A solid ball rolls without slipping down a ramp that drops 1.4 m in height. How fast is it moving at the bottom? (g = 9.8)`,
               unit: 'm/s',
               answer: Math.sqrt((10 / 7) * 9.8 * 1.4),
               tol: 0.02,
@@ -459,7 +463,7 @@ Shrink $I$ and $\omega$ must grow. Divers tuck to spin faster and stretch out to
               type: 'numeric',
               kicker: 'Warm-up',
               title: 'Newton’s law for spinning',
-              body: r`Just as $F = ma$, rotation obeys $\tau = I\alpha$: a torque $\tau$ gives an angular acceleration $\alpha$, resisted by the moment of inertia $I$.`,
+              body: r`Take one bit of a wheel, with mass $m$ at distance $r$ from the axle. To give the wheel an angular acceleration $\alpha$, this bit has to speed up by $a = r\alpha$, which takes a force $mr\alpha$. Acting at distance $r$, that's a torque of $mr^2\alpha$. Add up all the bits, and the sum of the $mr^2$ is the moment of inertia: $\tau = I\alpha$. It's $F = ma$, for spinning.`,
               prompt: r`A torque of 10 N·m acts on a wheel with $I = 2$ kg·m². What is its angular acceleration, in rad/s²?`,
               unit: 'rad/s²',
               answer: 5,
@@ -665,7 +669,7 @@ where $v_{\text{rim}} = R\omega$ is the speed of the rim. A **flywheel** uses th
               title: 'A classic of statics',
               body: r`A uniform ladder leans against a smooth wall. Three things act on it: its weight at the middle, a push from the wall (horizontal, since the wall is smooth), and the floor, which pushes up and also grips with friction. For the ladder to stay put, the forces must balance **and** the torques must balance.
 
-Taking torques about the foot, the wall’s push must be $\frac{W}{2\tan\theta}$, where $\theta$ is the angle between ladder and floor. Friction at the floor must supply exactly that horizontal force, and it can provide at most $\mu W$. So the ladder holds if
+Take torques about the foot of a ladder of length $L$, at an angle $\theta$ to the floor. The weight $W$ acts at the middle, $\frac L2\cos\theta$ to the side, and tries to bring the ladder down. The wall's push $N$ acts at the top, $L\sin\theta$ up, and holds it. Balance: $N \times L\sin\theta = W \times \frac L2\cos\theta$. The length cancels, and the wall’s push must be $\frac{W}{2\tan\theta}$. Friction at the floor must supply exactly that horizontal force, and it can provide at most $\mu W$. So the ladder holds if
 $$\mu \ge \frac{1}{2\tan\theta}.$$`,
             },
             {

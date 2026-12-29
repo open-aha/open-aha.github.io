@@ -270,13 +270,13 @@ Each puzzle in this lesson gives you the end. Ask: *what must things have looked
             {
               type: 'explain',
               title: 'The surprise',
-              body: r`With 6 points (placed so that no three lines meet at one point), there are only **31** regions, not 32. With 7 points there are 57, nowhere near 64. The real formula is
-$$\binom{n}{4} + \binom{n}{2} + 1$$
-which happens to match $2^{n-1}$ for $n = 1$ to $5$, and then breaks.
+              body: r`With 6 points (placed so that no three lines meet at one point), there are only **31** regions, not 32. With 7 points there are 57, nowhere near 64. The doubling was never really there.
 
 ::: key
-A pattern that fits the first few cases is a **guess**, not a proof. To be sure, you need a reason why it must continue.
-:::`,
+A pattern that fits the first few cases is a **guess**, not a proof. To be sure, you need a **reason** why it must continue.
+:::
+
+So let's look for a reason. The next puzzle is a warm-up: count something by thinking about *how* it's made, not by spotting a pattern.`,
             },
             {
               type: 'numeric',
@@ -288,9 +288,36 @@ A pattern that fits the first few cases is a **guess**, not a proof. To be sure,
               explain: r`Each of the 10 people shakes 9 hands, giving $10 \times 9 = 90$. Every handshake is counted twice (once by each person), so there are $90 / 2 = 45$. In general, $\dfrac{n(n - 1)}{2}$. Unlike the circle pattern, here we have a **reason**, so the formula is guaranteed.`,
             },
             {
+              type: 'explain',
+              kicker: 'Discover',
+              title: 'Where the regions come from',
+              body: r`Now count the circle's regions the same way, by watching how they are made.`,
+              widget: {
+                kind: 'walk', h: 270, label: 'A circle with six points; chords are added one at a time',
+                draw: ({ k }) => {
+                  const c = [300, 135], R = 118, pts = [10, 62, 128, 185, 246, 305].map((d) => [c[0] + R * Math.cos((d * Math.PI) / 180), c[1] - R * Math.sin((d * Math.PI) / 180)]);
+                  const els = [circle(c, R, { fill: 'blue', width: 3 })];
+                  const pairs = k === 0 ? [] : k === 1 ? [[1, 3]] : k === 2 ? [[1, 3], [1, 4], [2, 5]] : pts.flatMap((_, i) => pts.map((__, j) => [i, j]).filter(([a, b]) => a < b));
+                  for (const [i, j] of pairs) els.push(seg(pts[i], pts[j], { color: k === 2 && i === 2 ? 'coral' : k === 3 ? 'ink-3' : 'ink', width: k === 2 && i === 2 ? 4 : k === 3 ? 1.5 : 2.5 }));
+                  if (k === 3) { const q = [0, 1, 3, 4]; els.push(seg(pts[0], pts[3], { color: 'coral', width: 4 }), seg(pts[1], pts[4], { color: 'coral', width: 4 })); for (const i of q) els.push(dot(pts[i][0], pts[i][1], 'coral', 9)); }
+                  pts.forEach((p, i) => { if (k !== 3 || ![0, 1, 3, 4].includes(i)) els.push(dot(p[0], p[1], 'ink', 6)); });
+                  return els;
+                },
+                steps: [
+                  r`Before any lines are drawn there is **1** region: the whole disc.`,
+                  r`Every new line cuts a region in two, so it adds **1** region.`,
+                  r`If the new line crosses others on its way, it cuts one *more* region for every crossing. The coral line crosses 2 lines, so it adds $1 + 2 = 3$.`,
+                  r`So $\;\text{regions} = 1 + \text{lines} + \text{crossings}$. There's a line for every **pair** of points. And there's a crossing for every **four** points: any four corners have exactly one pair of crossing diagonals (coral).`,
+                ],
+              },
+              after: r`The number of ways to pick $k$ things out of $n$ is written $\binom{n}{k}$, read "$n$ choose $k$". So the true formula is
+$$\text{regions} = 1 + \binom{n}{2} + \binom{n}{4}$$
+For 6 points that's $1 + 15 + 15 = 31$. This one is guaranteed, because you know where every piece comes from. (It happens to equal $2^{n-1}$ up to $n = 5$, and that's all the "doubling" ever was.)`,
+            },
+            {
               type: 'numeric',
               title: 'The next term',
-              body: r`$\binom{n}{k}$, read "$n$ choose $k$", counts the ways to pick $k$ things out of $n$. Multiply $k$ numbers counting down from $n$, then divide by $k$ numbers counting down from $k$. For example $\binom{6}{2} = \dfrac{6 \times 5}{2 \times 1} = 15$, and $\binom{6}{4} = \dfrac{6 \times 5 \times 4 \times 3}{4 \times 3 \times 2 \times 1} = 15$.`,
+              body: r`To work out $\binom{n}{k}$, pick the $k$ things one after another: $n$ choices for the first, $n - 1$ for the next, and so on. That counts every group once for each **order** you could pick it in, so divide by the number of orders. (With pairs, that's the "divide by 2" from the handshakes.) For example $\binom{6}{2} = \dfrac{6 \times 5}{2 \times 1} = 15$, and $\binom{6}{4} = \dfrac{6 \times 5 \times 4 \times 3}{4 \times 3 \times 2 \times 1} = 15$.`,
               prompt: r`The circle-and-chords sequence goes $1, 2, 4, 8, 16, 31$ for 1 to 6 points. The formula is $\binom{n}{4} + \binom{n}{2} + 1$. How many regions are there for 7 points?`,
               answer: 57,
               explain: r`$\binom74 + \binom72 + 1 = 35 + 21 + 1 = 57$. Nowhere near 64: the doubling pattern was a coincidence of small numbers.`,

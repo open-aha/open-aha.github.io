@@ -383,9 +383,44 @@ $$\angle AOB = 2x + 2y = 2(x + y) = 2\,\angle APB$$`,
               explain: r`Both angles stand on the same arc $AB$, so both are half of the central angle: $\angle ACB = 35°$ too. Angles in the same segment are equal, which is how surveyors once located positions from angles alone.`,
             },
             {
+  type: 'explain',
+  kicker: 'Discover',
+  title: 'Two diagonals and four sides',
+  body: r`Put any four points on a circle. The two diagonals and the four sides turn out to be tied together by one beautiful rule, found by Ptolemy almost 2,000 years ago. All you need is equal angles.`,
+  widget: {
+    kind: 'walk', h: 330, label: 'A quadrilateral ABCD inside a circle with both diagonals, and a point K on the diagonal AC',
+    draw: ({ k }) => {
+      const O = [300, 165], R = 138, at = (d) => Dw.onCircle(O, R, d);
+      const A = at(200), B = at(112), C = at(20), D = at(315);
+      const ang = (p, q) => Math.atan2(q[1] - p[1], q[0] - p[0]);
+      const t = ang(B, A) + ang(B, C) - ang(B, D);
+      // K: turn BA towards the inside by the angle DBC, then cut the diagonal AC
+      const u = [Math.cos(t), Math.sin(t)], e = [C[0] - A[0], C[1] - A[1]], den = u[0] * e[1] - u[1] * e[0];
+      const m = ((A[0] - B[0]) * e[1] - (A[1] - B[1]) * e[0]) / den, K = [B[0] + m * u[0], B[1] + m * u[1]];
+      const els = [Dw.circle(O, R, { stroke: 'ink-3', width: 2 })];
+      if (k === 2) els.push(Dw.poly([A, B, K], { fill: 'coral', stroke: null }), Dw.poly([D, B, C], { fill: 'coral', stroke: null }));
+      if (k === 3) els.push(Dw.poly([K, B, C], { fill: 'blue', stroke: null }), Dw.poly([A, B, D], { fill: 'blue', stroke: null }));
+      els.push(Dw.poly([A, B, C, D], { stroke: 'ink', width: 3 }), Dw.seg(A, C, { color: 'violet', width: 4 }), Dw.seg(B, D, { color: 'teal', width: 4 }));
+      if (k >= 1) {
+        els.push(Dw.seg(B, K, { color: 'ink-2', width: 2.5, dash: '6 5' }), Dw.dot(K[0], K[1], 'ink', 6), Dw.label(K[0] + 4, K[1] + 26, 'K', { size: 18, weight: 700 }));
+        if (k <= 2) els.push(Dw.angle(B, A, K, { r: 34 }), Dw.angle(B, D, C, { r: 34 }));
+      }
+      for (const [p, n, dx, dy] of [[A, 'A', -18, 10], [B, 'B', -8, -12], [C, 'C', 18, 6], [D, 'D', 10, 24]]) els.push(Dw.dot(p[0], p[1], 'ink', 6), Dw.label(p[0] + dx, p[1] + dy, n, { size: 19, weight: 700 }));
+      return els;
+    },
+    steps: [
+      r`Four points on a circle, with diagonals $\violet{AC}$ and $\teal{BD}$. Remember the last question: angles standing on the same arc are equal. That's going to give us similar triangles.`,
+      r`Now a clever helper. Mark a point $K$ on $\violet{AC}$ so that the two coral angles at $B$ are equal: $ABK$ on the left and $DBC$ on the right.`,
+      r`Triangles $ABK$ and $DBC$ have the same angle at $B$, and their angles at $A$ and $D$ stand on the same arc $BC$. So they're similar: $\frac{AK}{AB} = \frac{CD}{BD}$, or $AK \cdot BD = AB \cdot CD$.`,
+      r`Triangles $KBC$ and $ABD$ are similar too, for the same kind of reason: equal angles at $B$, and the same arc $AB$. That gives $KC \cdot BD = BC \cdot DA$.`,
+      r`Add the two results. $AK$ and $KC$ together make the whole diagonal, so $\violet{AC} \cdot \teal{BD} = AB \cdot CD + BC \cdot DA$. Diagonals multiplied, opposite sides multiplied: that's the rule.`,
+    ],
+  },
+},
+            {
               type: 'numeric',
               title: 'Ptolemy’s theorem',
-              prompt: r`For any cyclic quadrilateral $ABCD$, Ptolemy’s theorem says $AC \cdot BD = AB \cdot CD + BC \cdot DA$. For a 3 × 4 rectangle (which is cyclic), what is $AC \cdot BD$?`,
+              prompt: r`Try out Ptolemy’s theorem, $AC \cdot BD = AB \cdot CD + BC \cdot DA$, on a 3 × 4 rectangle (which is cyclic). What is $AC \cdot BD$?`,
               answer: 25,
               explain: r`$AB \cdot CD + BC \cdot DA = 3 \times 3 + 4 \times 4 = 25$, and indeed both diagonals are 5. For a rectangle, Ptolemy’s theorem is exactly Pythagoras’ theorem.`,
             },
@@ -417,11 +452,13 @@ $$\angle AOB = 2x + 2y = 2(x + y) = 2\,\angle APB$$`,
             {
               type: 'explain',
               title: 'Tangents',
-              body: r`A **tangent** touches a circle at exactly one point. Two key facts:
-- A tangent is **perpendicular** to the radius at the point where it touches.
-- From a point outside the circle, the two tangents to the circle have **equal lengths**.
+              body: r`A **tangent** touches a circle at exactly one point, $T$. Every other point of the line lies outside the circle, so it's farther from the centre $O$ than the radius. That makes $T$ the **closest** point of the line to $O$. And the shortest way from a point to a line is always the perpendicular one. So:
 
-Together with Pythagoras, these solve many problems.`,
+- A tangent is **perpendicular** to the radius at the point where it touches.
+
+Now stand at a point $P$ outside and draw both tangents, touching at $T_1$ and $T_2$. Triangles $OT_1P$ and $OT_2P$ both have a right angle, share the long side $OP$, and have a radius as one leg. By Pythagoras the last side must match too:
+
+- From a point outside the circle, the two tangents have **equal lengths**, $\sqrt{OP^2 - r^2}$.`,
             },
             {
               type: 'numeric',
@@ -523,7 +560,7 @@ The triangles $AEC$ and $DEB$ are **similar** (their angles match, by the inscri
               title: 'Fractions of a circle',
               body: r`A **sector** is a pizza-slice region between two radii; its curved edge is an **arc**. If the angle at the centre is $\theta$ degrees, the sector is the fraction $\frac{\theta}{360}$ of the whole circle:
 $$\text{arc length} = \frac{\theta}{360} \times 2\pi r, \qquad \text{sector area} = \frac{\theta}{360} \times \pi r^2$$
-In radians it's even simpler: arc $= r\theta$ and area $= \tfrac12 r^2 \theta$.`,
+In **radians** it's even simpler, because of how they're defined: an angle of 1 radian is the one whose arc is exactly one radius long. So an angle of $\theta$ radians has an arc of $\theta$ radii, $r\theta$. A full turn is $2\pi$ radians, so the sector is $\frac{\theta}{2\pi}$ of the circle, with area $\frac{\theta}{2\pi} \times \pi r^2 = \tfrac12 r^2 \theta$.`,
             },
             {
               type: 'interactive',
@@ -627,7 +664,7 @@ In radians it's even simpler: arc $= r\theta$ and area $= \tfrac12 r^2 \theta$.`
                   return r`$PA = ${t1.toFixed(2)}$, $\;PB = ${t2.toFixed(2)}$, $\;PA \times PB = ${(t1 * t2).toFixed(2)}$, $\;PT^2 = ${(2.5 * 2.5 - 1).toFixed(2)}$`;
                 },
               },
-              after: r`The product stays at **5.25** for every line, and equals the square of the tangent length $PT$ (dashed). This constant is the **power** of the point $P$: for a point at distance $d$ from the centre of a circle of radius $r$, it's $d^2 - r^2$.`,
+              after: r`The product stays at **5.25** for every line, and equals the square of the tangent length $PT$ (dashed). Why? Compare the triangles $PAT$ and $PTB$. They share the angle at $P$, and the angle between the tangent and the chord $TA$ equals the inscribed angle at $B$ (from the first lesson). Two matching angles make them similar, so $\frac{PA}{PT} = \frac{PT}{PB}$, which says $PA \times PB = PT^2$. The tangent doesn't care which secant you drew, so the product can't change. This constant is the **power** of the point $P$: for a point at distance $d$ from the centre of a circle of radius $r$, it's $d^2 - r^2$.`,
             },
             {
               type: 'numeric',
@@ -733,7 +770,11 @@ All nine lie on a single circle, discovered in the early 1800s. Its radius is ex
                 extra: ({ plot, p, s }) => { const A = [-3, -1.5], B = [3.2, -1.5], C = [p.cx, p.cy], mid = (P, Q) => [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2], foot = (P, Q, R) => { const dx = R[0] - Q[0], dy = R[1] - Q[1], t = ((P[0] - Q[0]) * dx + (P[1] - Q[1]) * dy) / (dx * dx + dy * dy); return [Q[0] + t * dx, Q[1] + t * dy]; }; const d = 2 * (A[0] * (B[1] - C[1]) + B[0] * (C[1] - A[1]) + C[0] * (A[1] - B[1])), sq = (P) => P[0] ** 2 + P[1] ** 2, O = [(sq(A) * (B[1] - C[1]) + sq(B) * (C[1] - A[1]) + sq(C) * (A[1] - B[1])) / d, (sq(A) * (C[0] - B[0]) + sq(B) * (A[0] - C[0]) + sq(C) * (B[0] - A[0])) / d], H = [A[0] + B[0] + C[0] - 2 * O[0], A[1] + B[1] + C[1] - 2 * O[1]], N = mid(O, H), R = Math.hypot(A[0] - O[0], A[1] - O[1]), L = (P, Q, st) => s('line', { x1: plot.X(P[0]), y1: plot.Y(P[1]), x2: plot.X(Q[0]), y2: plot.Y(Q[1]), stroke: st, 'stroke-width': 1.3, 'stroke-dasharray': '4 4' }), dot = (P, c) => s('circle', { cx: plot.X(P[0]), cy: plot.Y(P[1]), r: 5, class: `fl-${c}` }); return [s('circle', { cx: plot.X(N[0]), cy: plot.Y(N[1]), r: (plot.X(R / 2) - plot.X(0)), fill: 'none', stroke: 'var(--violet)', 'stroke-width': 2 }), s('path', { d: `M${plot.X(A[0])} ${plot.Y(A[1])} L${plot.X(B[0])} ${plot.Y(B[1])} L${plot.X(C[0])} ${plot.Y(C[1])} Z`, fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 2 }), L(A, foot(A, B, C), 'var(--blue)'), L(B, foot(B, C, A), 'var(--blue)'), L(C, foot(C, A, B), 'var(--blue)'), dot(mid(A, B), 'coral'), dot(mid(B, C), 'coral'), dot(mid(C, A), 'coral'), dot(foot(A, B, C), 'blue'), dot(foot(B, C, A), 'blue'), dot(foot(C, A, B), 'blue'), dot(mid(A, H), 'teal'), dot(mid(B, H), 'teal'), dot(mid(C, H), 'teal')]; },
                 readout: (p) => { const A = [-3, -1.5], B = [3.2, -1.5], C = [p.cx, p.cy], a = Math.hypot(B[0] - C[0], B[1] - C[1]), b = Math.hypot(A[0] - C[0], A[1] - C[1]), c = 6.2, area = Math.abs((B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1])) / 2, R = (a * b * c) / (4 * area); return `circumradius R = ${R.toFixed(2)} · nine-point radius **${(R / 2).toFixed(2)}** = R/2`; },
               },
-              after: r`However you drag, all nine points stay on the violet circle. When the triangle gets an obtuse angle, the orthocentre moves outside it and some feet land on the extended sides, but the circle still passes through all nine.`,
+              after: r`However you drag, all nine points stay on the violet circle. When the triangle gets an obtuse angle, the orthocentre moves outside it and some feet land on the extended sides, but the circle still passes through all nine.
+
+Why would nine such different points agree? The secret is the big circle through the three corners. It has nine special points of its own: the 3 corners, the 3 mirror images of $H$ in the sides, and the 3 reflections of $H$ through the side midpoints. All nine lie on the circumcircle. (You can check it with inscribed angles.)
+
+Now shrink that whole picture to **half size** towards $H$. Each corner moves to the midpoint between it and $H$. Each mirror image moves to the foot of its altitude. Each reflection moves to the side midpoint. So your nine points are the big circle's nine points, seen at half scale. That's why they lie on a circle, why its radius is half of $R$, and why its centre is halfway between $H$ and $O$.`,
             },
             {
               type: 'mcq',

@@ -340,6 +340,8 @@ The Greek astronomer Hipparchus noticed the effect around 130 BC, by comparing h
 - About the **largest** or **smallest** axis, the spin is stable.
 - About the **intermediate** axis, the object flips over unpredictably as it spins.
 
+Why is the middle one special? In free flight, both the angular momentum and the energy stay fixed. For a given angular momentum, spinning about the largest axis takes the **least** energy and spinning about the smallest the **most**. Start close to one of these extremes, and there's nowhere to go: only a small loop around the axis has the right energy. The middle axis is like a mountain **pass** between them. Paths of the same energy lead away from it on both sides, and the tiniest nudge sends the spin off along one of them, right round to the opposite direction and back.
+
 In 1985, cosmonaut Vladimir Dzhanibekov saw a wing nut spinning off a bolt in zero gravity flip back and forth every few seconds, a vivid demonstration now called the **Dzhanibekov effect**.`,
             },
             {
@@ -411,7 +413,7 @@ In 1985, cosmonaut Vladimir Dzhanibekov saw a wing nut spinning off a bolt in ze
               title: 'What it takes to turn',
               body: r`To move in a circle of radius $r$ at speed $v$, something must push you towards the centre with a force $\dfrac{mv^2}{r}$. On a bike, that push is the road gripping the tyres sideways.
 
-That grip acts at the ground, far below the rider's body. On its own it would tip the bike **outwards**, the way a rug pulled from under your feet tips you over. Leaning **into** the turn fixes this: gravity then tries to tip the bike inwards, and at the right angle the two tipping effects cancel. That balance angle $\theta$, measured from vertical, satisfies
+That grip acts at the ground, far below the rider's body. On its own it would tip the bike **outwards**, the way a rug pulled from under your feet tips you over. Leaning **into** the turn fixes this: gravity then tries to tip the bike inwards, and at the right angle the two tipping effects cancel. If the centre of mass is a distance $h$ from the ground along the leaning bike, the grip acts $h\cos\theta$ below it, and the road's upward push $mg$ acts $h\sin\theta$ to the side. Set the two torques equal, $\frac{mv^2}{r}\,h\cos\theta = mg\,h\sin\theta$, and both the mass and the height cancel. So the balance angle $\theta$, measured from vertical, satisfies
 $$\tan\theta = \frac{v^2}{gr}$$
 Faster or tighter turns need a bigger lean.
 
@@ -479,7 +481,8 @@ Leaning and steering go together. A bike that starts to fall to one side stays u
             {
               type: 'numeric',
               title: 'Leaning on a corner',
-              prompt: r`A cyclist rounds a curve of radius 20 m at 10 m/s. The lean angle from vertical satisfies $\tan\theta = \frac{v^2}{gr}$. What is it? (Nearest degree.)`,
+              body: r`The road pushes on the tyres in two ways: up with $mg$, to carry the weight, and sideways with $\frac{mv^2}{r}$, to turn the bike. Unless the two together point straight along the bike, through the rider, they tip it over. So the bike has to lean at the same slant as the combined push: $\tan\theta = \frac{mv^2/r}{mg} = \frac{v^2}{gr}$.`,
+              prompt: r`A cyclist rounds a curve of radius 20 m at 10 m/s. What is the lean angle from vertical? (Nearest degree.)`,
               unit: '°',
               answer: Math.atan(100 / (9.8 * 20)) * 180 / Math.PI,
               tol: 0.6,
@@ -664,7 +667,11 @@ which depends only on the planet’s average density $\rho$.`,
             {
               type: 'numeric',
               title: 'The asteroid spin barrier',
-              prompt: r`Many asteroids are loose "rubble piles" held together only by gravity, with density about 2,000 kg/m³. Using $T_{\min} = \sqrt{\frac{3\pi}{G\rho}}$ ($G = 6.67 \times 10^{-11}$), what is the shortest spin period such an asteroid can have, in hours? (1 decimal place.)`,
+              body: r`Many asteroids are loose "rubble piles", held together only by gravity. Spin one too fast, and stones float off its equator. That happens when gravity can only just supply the turning pull: $\frac{GM}{R^2} = \omega^2R$.
+
+Put in the mass of a ball, $M = \frac43\pi R^3\rho$, and the size cancels! What's left is $\omega^2 = \frac43\pi G\rho$, so the shortest day is
+$$T_{\min} = \frac{2\pi}{\omega} = \sqrt{\frac{3\pi}{G\rho}}$$`,
+              prompt: r`With density $\rho = 2{,}000$ kg/m³ and $G = 6.67 \times 10^{-11}$, what is the shortest spin period such an asteroid can have, in hours? (1 decimal place.)`,
               unit: 'h',
               answer: Math.sqrt((3 * Math.PI) / (6.674e-11 * 2000)) / 3600,
               tol: 0.1,

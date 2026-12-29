@@ -73,7 +73,7 @@ function inline(s, stash) {
     .replace(/`([^`]+)`/g, (_, c) => stash(`<code>${escapeHtml(c)}</code>`))
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, '$1<em>$2</em>')
-    .replace(/\{(blue|coral|teal|amber|violet|pink|green|red):([^{}]+)\}/g, '<span class="c-$1">$2</span>');
+    .replace(/\{(blue|coral|teal|amber|violet|pink|green|red|ink):([^{}]+)\}/g, '<span class="c-$1">$2</span>');
 }
 
 export function md(src) {

@@ -36,7 +36,9 @@ export default {
             {
               type: 'explain',
               title: 'Seven base units',
-              body: r`Science uses the **International System of Units (SI)**. Every unit is built from seven base units:
+              body: r`Imagine inventing units from scratch. You need one for length and one for time. But you don't need one for speed: it comes free, as **metres per second**. Area is metres times metres. Force is mass times acceleration, so its unit is $\text{kg·m/s}^2$, which got the nickname *newton*. Energy is force times distance, $\text{N·m}$, nicknamed *joule*.
+
+Keep going and almost everything in science turns out to be a combination of a few quantities that can't be built from each other. The **International System of Units (SI)** picks seven of them:
 
 | Quantity | Unit | Symbol |
 |---|---|---|
@@ -48,7 +50,7 @@ export default {
 | amount of substance | mole | mol |
 | luminous intensity | candela | cd |
 
-Since 2019, all seven are defined by fixing exact values of constants of nature. The metre, for example, is the distance light travels in $\tfrac{1}{299\,792\,458}$ of a second. Other units are combinations: a newton is $\text{kg·m/s}^2$, and a joule is $\text{N·m}$.`,
+How long is a metre, exactly? It used to be the length of a metal bar kept in Paris, which could be scratched or lost. Since 2019, all seven units are defined by constants of nature, the same for everyone, everywhere. A metre is the distance light travels in $\tfrac{1}{299\,792\,458}$ of a second.`,
             },
             {
               type: 'mcq',
@@ -327,13 +329,16 @@ So $T \propto \sqrt{L/g}$. The full formula is $T = 2\pi\sqrt{L/g}$: only the $2
             {
               type: 'explain',
               title: 'Three scales',
-              body: r`Temperature scales are defined by reference points:
+              body: r`To make a temperature scale, pick two events anyone can reproduce and give them numbers.
 
-- **Celsius**: water freezes at 0 °C and boils at 100 °C (at sea level).
-- **Fahrenheit**: water freezes at 32 °F and boils at 212 °F, so 180 Fahrenheit degrees span what 100 Celsius degrees do.
-- **Kelvin**: the SI scale. It uses Celsius-sized steps but starts at **absolute zero**, the coldest possible temperature: $0\ \text{K} = -273.15$ °C.
+- **Celsius** calls freezing water 0 and boiling water 100 (at sea level).
+- **Fahrenheit** calls the same two events 32 and 212.
 
-Converting: $F = \tfrac95 C + 32$ and $K = C + 273.15$.`,
+So the same stretch of warming is 100 steps on one scale and $212 - 32 = 180$ on the other. One Celsius step is $\tfrac{180}{100} = \tfrac95$ of a Fahrenheit step. Now convert: count your Celsius steps up from freezing, make each one $\tfrac95$ as many, and start from 32 instead of 0:
+$$F = \tfrac95 C + 32$$
+
+**Kelvin**, the SI scale, keeps the Celsius-sized steps but starts from the coldest temperature there is, **absolute zero**, at $-273.15$ °C. No resizing this time, only a new starting point:
+$$K = C + 273.15$$`,
             },
             {
               type: 'numeric',
@@ -416,7 +421,9 @@ Converting: $F = \tfrac95 C + 32$ and $K = C + 273.15$.`,
               type: 'explain',
               kicker: 'Explore',
               title: 'Areas lag behind volumes',
-              body: r`Scale any shape up by a factor $k$. Every area grows like $\blue{k^2}$, but every volume, and so the **weight**, grows like $\coral{k^3}$.`,
+              body: r`Cut a square into small tiles and double its size: every row has twice as many tiles, and there are twice as many rows, so $2 \times 2 = 4$ times the area. A cube also gets twice as many layers: $2 \times 2 \times 2 = 8$ times the volume.
+
+Scale any shape up by a factor $k$. Every area grows like $\blue{k^2}$, but every volume, and so the **weight**, grows like $\coral{k^3}$.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 5.2, ymin: 0, ymax: 64, grid: 1, gridY: 8, height: 340, axes: { xlabel: 'scale factor k', ylabel: '×' },
                 params: { k: { min: 1, max: 4, step: 0.5, value: 2, label: '$k$', color: 'violet', format: (v) => `${fix(v, 1)}×` } },
@@ -531,11 +538,11 @@ Converting: $F = \tfrac95 C + 32$ and $K = C + 273.15$.`,
               title: 'Digits that mean something',
               body: r`A calculator happily reports $8.0\ \text{m} \div 3.0\ \text{s} = 2.6666667$ m/s, but the inputs were only known to 2 digits. The extra digits are fiction.
 
-**Significant figures** are the digits that carry real information:
-- Non-zero digits always count: $4.56$ has 3.
-- Zeros between them count: $4.06$ has 3.
-- Leading zeros don't count (they just place the decimal point): $0.0045$ has 2.
-- Trailing zeros after a decimal point do count: $4.50$ has 3, claiming precision to the hundredth.`,
+**Significant figures** are the digits that carry real information. Which ones do? Here's a test you can use on any zero: *would the measurement lose anything without it?*
+
+- **$0.0045$ m** is the same length as $4.5$ mm. Change the unit and the leading zeros vanish, so they never told you anything about the measurement. They only place the decimal point. That's **2** significant figures.
+- **$4.06$ m**: drop this zero and you get $4.6$ m, a different length. It counts: **3** figures.
+- **$4.50$ m**: this looks as if you could drop the zero. But $4.5$ says "I measured to the nearest tenth", while $4.50$ says "I checked the hundredths, and there were none". That's real information, so it counts: **3** figures.`,
             },
             {
               type: 'mcq',
@@ -579,8 +586,11 @@ Converting: $F = \tfrac95 C + 32$ and $K = C + 273.15$.`,
             {
               type: 'explain',
               title: 'Rules for calculations',
-              body: r`- **Multiplying or dividing:** give the answer to the **fewest** significant figures among the inputs. $8.0 \div 3.0 = 2.7$ (2 s.f.).
-- **Adding or subtracting:** give the answer to the **fewest decimal places**. $12.1 + 0.37 = 12.5$.
+              body: r`What happens to the fiction when you calculate? Write a **?** for every digit you don't know.
+
+**Adding.** $12.1 + 0.37$ is really $12.1? + 0.37$. In the hundredths you'd add an unknown digit to 7, and the result is unknown. So the sum is only good to one decimal place: $12.5$. Adding lines up **decimal places**, so the answer keeps the **fewest decimal places**.
+
+**Multiplying.** $8.0 \times 3.15$. The $8.0$ could be anything from $7.95$ to $8.05$, so the product could be anything from about $25.0$ to $25.4$. Writing $25.2$ would claim too much; $25$ is honest. The loosest input sets the *relative* precision of the whole product, so the answer keeps the **fewest significant figures**.
 
 These are rules of thumb. Proper uncertainty analysis (next lesson) is more exact, but significant figures keep you honest quickly.`,
             },
@@ -641,13 +651,13 @@ A measuring tool that is precise but not accurate usually has a **systematic err
             {
               type: 'explain',
               title: 'Writing uncertainty',
-              body: r`A measurement is reported as **value ± uncertainty**: $12.3 \pm 0.1$ cm means "probably between 12.2 and 12.4 cm".
+              body: r`A measurement is reported as **value ± uncertainty**: $12.3 \pm 0.1$ cm means "probably between 12.2 and 12.4 cm". What happens to the uncertainty when you combine two measurements? Look at the worst case.
 
-Two simple rules for combining (worst-case) uncertainties:
-- **Adding or subtracting:** add the **absolute** uncertainties.
-- **Multiplying or dividing:** add the **percentage** uncertainties.
+**Adding.** Join $20 \pm 1$ cm to $10 \pm 1$ cm. At most the total is $21 + 11 = 32$, at least $19 + 9 = 28$. That's $30 \pm 2$ cm: the uncertainties simply **add**. (Subtracting too: the errors can push in opposite directions, so the worst case still adds them.)
 
-The **percentage uncertainty** is the uncertainty as a percentage of the value: $\pm 0.5$ on a value of 20 is $\frac{0.5}{20} = 2.5\%$.`,
+**Multiplying.** Now make a rectangle, $20 \pm 1$ by $10 \pm 1$ cm. The extra strips are $20 \times 1$ along one side and $10 \times 1$ along the other: 30 cm² on top of 200. Compare in percentages: the sides were uncertain by $\frac{1}{20} = 5\%$ and $\frac{1}{10} = 10\%$, and the area by $\frac{30}{200} = 15\%$. The **percentage uncertainties** add! (Dividing works the same way.)
+
+(The tiny $1 \times 1$ corner is left out: it hardly matters when the uncertainties are small.)`,
             },
             {
               type: 'explain',

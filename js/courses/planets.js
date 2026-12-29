@@ -40,7 +40,8 @@ For icy bodies the changeover happens at a few hundred kilometres across: Saturn
             {
               type: 'numeric',
               title: 'Pressure grows fast',
-              prompt: r`For a body of uniform density, the pressure at its centre is proportional to $R^2$. If one moon has twice the radius of another (same material), how many times greater is its central pressure?`,
+              body: r`What presses on the centre of a moon? The weight of the column of rock above it. Double the radius and that column is **twice as tall**. And every piece of it weighs about **twice as much**, because a bigger moon of the same material has a stronger pull. So for a given material the central pressure grows as $R \times R = R^2$.`,
+              prompt: r`If one moon has twice the radius of another (same material), how many times greater is its central pressure?`,
               unit: '×',
               answer: 4,
               wrong: [{ v: 2, why: r`Central pressure goes as $R^2$: $2^2$.` }, { v: 8, why: r`That's how its mass grows ($R^3$). Pressure goes as $R^2$.` }],
@@ -109,7 +110,9 @@ For icy bodies the changeover happens at a few hundred kilometres across: Saturn
             {
               type: 'explain',
               title: 'Too close for comfort',
-              body: r`A moon is held together by its own gravity, while the planet's **tidal force** stretches it, pulling harder on the near side than the far side. Tidal force grows as $\frac{1}{d^3}$, so close enough to the planet it wins. In 1848, Édouard Roche calculated the critical distance for a fluid moon:
+              body: r`A moon is held together by its own gravity, while the planet's **tidal force** stretches it, pulling harder on the near side than the far side. Which one wins? Write each of them with densities instead of masses. The moon's own pull on its surface goes as $\rho_{\text{moon}}\, r$, where $r$ is its radius. The stretching goes as $\frac{M}{d^3}\,r$, and the planet's mass $M$ is proportional to $\rho_{\text{planet}} R^3$. Set the two equal: the moon's radius $r$ cancels, and
+$$\rho_{\text{moon}} \propto \rho_{\text{planet}}\,\frac{R^3}{d^3} \quad\Rightarrow\quad d \propto R\left(\frac{\rho_{\text{planet}}}{\rho_{\text{moon}}}\right)^{1/3}$$
+So the size of the moon doesn't matter, only how dense it is. In 1848, Édouard Roche worked out the number in front for a fluid moon, which stretches into an egg before it breaks:
 $$d \approx 2.44\, R \left(\frac{\rho_{\text{planet}}}{\rho_{\text{moon}}}\right)^{1/3}$$
 where $R$ is the planet's radius. Inside this **Roche limit**, a fluid moon can't hold together, and loose debris can't clump into a moon.`,
             },
@@ -385,7 +388,7 @@ The repeated tugs keep Io's orbit slightly elliptical, so Jupiter's tides flex i
             {
               type: 'explain',
               title: 'A race against gravity',
-              body: r`Gas molecules zip around at speeds set by temperature: the typical (root-mean-square) speed is
+              body: r`Temperature **is** the energy of jiggling molecules. In a gas, every molecule has on average $\tfrac32 kT$ of kinetic energy, whatever it is made of. Set $\tfrac12 mv^2 = \tfrac32 kT$ and solve for the typical (root-mean-square) speed:
 $$v_{\text{rms}} = \sqrt{\frac{3kT}{m}}$$
 Light molecules move fastest. A few always have much more than the average speed, so if the average is more than about **one-sixth of the escape velocity**, a planet loses that gas over billions of years.`,
             },
@@ -502,6 +505,8 @@ Light molecules move fastest. A few always have much more than the average speed
             {
               type: 'numeric',
               title: 'The cube-root rule',
+              body: r`Where does L2 lie? At a distance $r$ beyond Earth, two effects compete. Earth pulls the craft in with $\frac{Gm}{r^2}$. But the craft is too far out to keep pace with Earth on the Sun's pull alone. It's short by about $\frac{3GM r}{R^3}$: two parts because the Sun's gravity is weaker out there, and one part because a wider circle at the same rate needs more pull. Earth must fill exactly that gap:
+$$\frac{Gm}{r^2} = \frac{3GM r}{R^3} \quad\Rightarrow\quad r = R\left(\frac{m}{3M}\right)^{1/3}$$`,
               prompt: r`Estimate L1/L2's distance from Earth with $r \approx R\left(\frac{m}{3M}\right)^{1/3}$, using $R = 1.5 \times 10^8$ km and $\frac{m}{M} = 3 \times 10^{-6}$. (Millions of km, 1 decimal place.)`,
               unit: 'million km',
               answer: 150 * (1e-6) ** (1 / 3),
@@ -546,7 +551,7 @@ Light molecules move fastest. A few always have much more than the average speed
             {
               type: 'explain',
               title: 'A tug of war with the Sun',
-              body: r`A moon orbits its planet, but the Sun is pulling on it too. Close to the planet, the planet wins; far away, the Sun’s tidal pull drags the moon off into its own orbit around the Sun. The boundary is the **Hill sphere**, with radius
+              body: r`A moon orbits its planet, but the Sun is pulling on it too. Close to the planet, the planet wins; far away, the Sun’s tidal pull drags the moon off into its own orbit around the Sun. Where do they balance? You've met this fight before: it's the same balance that puts L1 and L2 where they are. The planet's pull $\frac{Gm}{r^2}$ fades with distance, while the Sun's disturbance, about $\frac{3GMr}{a^3}$, grows with it. The two are equal at the edge of the **Hill sphere**, with radius
 $$r_H \approx a\left(\frac{m}{3M}\right)^{1/3},$$
 where $a$ is the planet’s distance from the Sun, $m$ the planet’s mass and $M$ the Sun’s.`,
             },

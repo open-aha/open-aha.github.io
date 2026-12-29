@@ -1,3 +1,4 @@
+import { label, box, seg } from '../lib/draw.js';
 import { fix } from '../lib/svg.js';
 
 const r = String.raw;
@@ -13,6 +14,21 @@ const nearest = (n) => SCALE.reduce((a, b) => (Math.abs(b[0] - n) < Math.abs(a[0
 // Babylonian (Heron's) method for √50: replace a rectangle a × 50/a by one whose side is the average of a and 50/a
 const HERON = (() => { const out = [5]; for (let i = 0; i < 4; i++) { const a = out[out.length - 1]; out.push((a + 50 / a) / 2); } return out; })();
 const heronAt = (t) => { const k = Math.min(3, Math.floor(t / 3.2)), u = Math.min(1, Math.max(0, ((t - 3.2 * k) - 1.4) / 1.4)), e = u * u * (3 - 2 * u); return { k, a: HERON[k] + (HERON[k + 1] - HERON[k]) * e }; };
+
+// a row of n tiles showing n copies of a number, joined by dots; struck tiles are crossed out
+const TW = 46;
+const tiles = (x, y, n, text, color, { struck = 0, gap = 12 } = {}) => {
+  const els = [];
+  for (let i = 0; i < n; i++) {
+    const X = x + i * (TW + gap), off = i < struck;
+    els.push(box(X, y, TW, TW, color, { soft: true, stroke: off ? 'ink-3' : color, rx: 8 }));
+    els.push(label(X + TW / 2, y + TW / 2 + 7, String(text), { size: 20, weight: 700, halo: false, color: off ? 'ink-3' : null }));
+    if (i < n - 1) els.push(label(X + TW + gap / 2, y + TW / 2 + 6, '·', { size: 20, weight: 700 }));
+    if (off) els.push(seg([X + 6, y + TW - 6], [X + TW - 6, y + 6], { color: 'coral', width: 3.5 }));
+  }
+  return els;
+};
+const rowW = (n, gap = 12) => n * TW + (n - 1) * gap;
 
 export default {
   id: 'powers',
@@ -35,17 +51,16 @@ export default {
           steps: [
             {
               type: 'explain',
-              title: 'The rules',
-              body: r`$a^n$ means $n$ copies of $a$ multiplied together. Counting copies gives every rule:
-
-| Rule | Example | Why |
-|---|---|---|
-| $a^m \cdot a^n = a^{m+n}$ | $10^2 \cdot 10^3 = 10^5$ | the copies add up |
-| $\dfrac{a^m}{a^n} = a^{m-n}$ | $\dfrac{3^5}{3^2} = 3^3$ | copies cancel |
-| $(a^m)^n = a^{mn}$ | $(2^3)^2 = 2^6$ | $n$ groups of $m$ copies |
-| $(ab)^n = a^n b^n$ | $(2 \cdot 5)^3 = 2^3 \cdot 5^3$ | rearrange the copies |
-| $a^0 = 1$ | $7^0 = 1$ | $\dfrac{a^n}{a^n} = 1$ |
-| $a^{-n} = \dfrac{1}{a^n}$ | $2^{-3} = \dfrac18$ | keep dividing by $a$ |`,
+              title: 'A power counts copies',
+              body: r`$a^n$ is shorthand for $n$ copies of $a$ multiplied together. That is all it means: $10^3$ is $10 \cdot 10 \cdot 10$.`,
+              widget: {
+                kind: 'figure', h: 170, label: 'Two to the power 3 is three tiles, two to the power 4 is four tiles',
+                draw: () => [
+                  label(120, 53, '2³  =', { size: 22, weight: 700, anchor: 'end' }), ...tiles(140, 22, 3, 2, 'blue'),
+                  label(120, 128, '2⁴  =', { size: 22, weight: 700, anchor: 'end' }), ...tiles(140, 97, 4, 2, 'coral'),
+                ],
+              },
+              after: r`There are rules for multiplying powers, dividing them and stacking them, and most people try to memorise the list. You won't have to. Every one of those rules is just **counting copies**, so let's find them one at a time.`,
             },
             {
               type: 'numeric',
@@ -54,13 +69,46 @@ export default {
               lhs: r`$2^{?}$, $\; ? =$`,
               answer: 7,
               wrong: [{ v: 12, why: r`Write it out: $(2 \cdot 2 \cdot 2) \times (2 \cdot 2 \cdot 2 \cdot 2)$. That's seven 2s multiplied together, so the exponents add.` }],
-              explain: r`$2^3 \times 2^4 = (2 \cdot 2 \cdot 2)(2 \cdot 2 \cdot 2 \cdot 2) = 2^7$. Count the 2s: the exponents **add**.`,
+              explain: r`$2^3 \times 2^4 = (2 \cdot 2 \cdot 2)(2 \cdot 2 \cdot 2 \cdot 2) = 2^7$. Three copies and four more copies make seven. Nothing here depends on the 2, or on 3 and 4, so there's your first rule: $a^m \cdot a^n = a^{m+n}$.`,
+            },
+            {
+              type: 'numeric',
+              title: 'Divide powers',
+              prompt: r`Now divide: $\dfrac{3^5}{3^2}$. A 3 on the bottom cancels a 3 on the top. Written as a power of 3, what is left? Enter the exponent.`,
+              widget: {
+                kind: 'figure', h: 170, label: 'Five 3s on top of a fraction bar, two 3s below it',
+                draw: () => [
+                  ...tiles((600 - rowW(5)) / 2, 18, 5, 3, 'blue'),
+                  seg([(600 - rowW(5)) / 2 - 12, 82], [(600 + rowW(5)) / 2 + 12, 82], { width: 3 }),
+                  ...tiles((600 - rowW(2)) / 2, 100, 2, 3, 'coral'),
+                ],
+              },
+              lhs: r`$3^{?}$, $\; ? =$`,
+              answer: 3,
+              wrong: [{ v: 2.5, why: r`The exponents aren't divided. Cross out one 3 on top for each 3 below, and count what's left.` }, { v: 7, why: r`That's multiplying. Dividing takes copies away.` }],
+              explain: r`Two of the five 3s cancel, and three are left: $\dfrac{3 \cdot 3 \cdot 3 \cdot 3 \cdot 3}{3 \cdot 3} = 3^3$. Dividing removes copies, so the exponents **subtract**: $\dfrac{a^m}{a^n} = a^{m-n}$.`,
+            },
+            {
+              type: 'numeric',
+              title: 'A power of a power',
+              prompt: r`$(2^3)^2$ means two copies of $2^3$ multiplied together. As a single power of 2, what is the exponent?`,
+              widget: {
+                kind: 'figure', h: 160, label: 'Two rows, each with three 2s',
+                draw: () => [
+                  ...tiles((600 - rowW(3)) / 2, 18, 3, 2, 'blue'), label((600 + rowW(3)) / 2 + 26, 48, '2³', { size: 20, weight: 700, anchor: 'start' }),
+                  ...tiles((600 - rowW(3)) / 2, 88, 3, 2, 'blue'), label((600 + rowW(3)) / 2 + 26, 118, '2³', { size: 20, weight: 700, anchor: 'start' }),
+                ],
+              },
+              lhs: r`$2^{?}$, $\; ? =$`,
+              answer: 6,
+              wrong: [{ v: 5, why: r`Count the tiles: two rows of three.` }, { v: 9, why: r`That's $3^2$. There are 2 rows of 3 copies, so $2 \times 3$.` }],
+              explain: r`Two rows of three copies: $2 \times 3 = 6$, so $(2^3)^2 = 2^6 = 64$. With $n$ rows of $m$ copies the exponents **multiply**: $(a^m)^n = a^{mn}$.`,
             },
             {
               type: 'explain',
               kicker: 'Explore',
               title: 'Walking down the powers',
-              body: r`Each step to the left divides by 2. Move the exponent below zero and watch what happens.`,
+              body: r`What could $2^0$ or $2^{-1}$ mean? You can't write zero copies of a number, let alone minus one. But look at the powers you know: each step to the left takes one copy away, so it **divides by 2**. Keep walking past zero and see where that takes you.`,
               widget: {
                 kind: 'graph', xmin: -4.6, xmax: 5.6, ymin: 0, ymax: 34, grid: false, axes: false, height: 240,
                 params: { n: { min: -4, max: 5, step: 1, value: 3, label: 'exponent n', color: 'violet' } },
@@ -75,7 +123,7 @@ export default {
                 },
                 readout: (p) => (p.n >= 0 ? r`$2^{${p.n}} = ${2 ** p.n}$` : r`$2^{${p.n}} = \dfrac{1}{2^{${-p.n}}} = \dfrac{1}{${2 ** -p.n}} = ${fix(2 ** p.n, 4)}$`),
               },
-              after: r`The pattern never hits zero or goes negative: it keeps halving. $2^0 = 1$, $2^{-1} = \tfrac12$, $2^{-2} = \tfrac14$, … A negative exponent means "divide", not "negative".`,
+              after: r`The pattern never hits zero or goes negative: it keeps halving. $2^0 = 1$, $2^{-1} = \tfrac12$, $2^{-2} = \tfrac14$, … The subtraction rule agrees: $\dfrac{2^3}{2^3}$ is $1$, and it is also $2^{3-3} = 2^0$. A negative exponent means "divide", not "negative": $a^{-n} = \dfrac{1}{a^n}$.`,
             },
             {
               type: 'mcq',
@@ -101,8 +149,25 @@ export default {
               title: 'Clever products',
               prompt: r`Without a calculator: what is $2^5 \times 5^5$?`,
               answer: 100000,
-              wrong: [{ v: 1e10, relTol: 0.01, why: r`Use $(ab)^n = a^n b^n$ backwards: $2^5 \times 5^5 = (2 \times 5)^5$.` }],
-              explain: r`$2^5 \times 5^5 = (2 \times 5)^5 = 10^5 = 100{,}000$. Pairing 2s with 5s to make 10s is a powerful mental-maths trick.`,
+              wrong: [{ v: 1e10, relTol: 0.01, why: r`Adding the exponents only works when the copies are all the same number. Here, pair each 2 with a 5: how many tens is that?` }],
+              explain: r`Write out the copies and pair each 2 with a 5: $(2 \cdot 5)(2 \cdot 5)(2 \cdot 5)(2 \cdot 5)(2 \cdot 5) = 10^5 = 100{,}000$. The order of multiplying doesn't matter, so you can always regroup like this: $a^n b^n = (ab)^n$. Pairing 2s with 5s to make 10s is a powerful mental-maths trick.`,
+              hint: r`Five 2s and five 5s are all multiplied together, in any order you like. What does one 2 times one 5 make, and how many such pairs are there?`,
+            },
+            {
+              type: 'explain',
+              title: 'The rules you found',
+              body: r`Here is everything so far in one place. You've already worked out every line, just by counting copies:
+
+| Rule | Example | Why |
+|---|---|---|
+| $a^m \cdot a^n = a^{m+n}$ | $2^3 \cdot 2^4 = 2^7$ | 3 copies and 4 more |
+| $\dfrac{a^m}{a^n} = a^{m-n}$ | $\dfrac{3^5}{3^2} = 3^3$ | 2 of the 5 copies cancel |
+| $(a^m)^n = a^{mn}$ | $(2^3)^2 = 2^6$ | 2 rows of 3 copies |
+| $(ab)^n = a^n b^n$ | $10^5 = 2^5 \cdot 5^5$ | pair up the copies |
+| $a^0 = 1$ | $5^0 = 1$ | one step below $5^1$ |
+| $a^{-n} = \dfrac{1}{a^n}$ | $2^{-3} = \dfrac18$ | keep dividing |
+
+Don't learn the table. If you ever forget a line, write out a small example and count.`,
             },
             {
               type: 'numeric',
@@ -250,16 +315,10 @@ The king laughed and agreed. Square $n$ gets $2^{n-1}$ grains. The first row is 
           steps: [
             {
               type: 'explain',
-              title: 'Roots as fractional powers',
-              body: r`The **square root** $\sqrt{a}$ is the non-negative number whose square is $a$. The **cube root** $\sqrt[3]{a}$ cubes to $a$.
+              title: 'Running a power backwards',
+              body: r`Squaring turns the side of a square into its area: a side of 5 gives $5^2 = 25$. Often you know the area and want the side. The **square root** goes back: $\sqrt{25} = 5$, the non-negative number whose square is 25.
 
-Roots fit into the exponent rules as fractional powers:
-$$\sqrt{a} = a^{1/2}, \qquad \sqrt[3]{a} = a^{1/3}$$
-Why? Because $(a^{1/2})^2 = a^{1/2 \cdot 2} = a^1 = a$.
-
-A power like $a^{2/3}$ combines both: the bottom of the fraction is the root, the top is the power. Take the cube root, then square: $27^{2/3} = \left(\sqrt[3]{27}\right)^2 = 3^2 = 9$.
-
-Useful rule: $\sqrt{ab} = \sqrt a \sqrt b$, so $\sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt2$. To simplify a root, look for the biggest **square number** (4, 9, 16, 25, 36, …) that divides into it.`,
+A cube works the same way. An edge of 4 gives a volume of $4^3 = 64$, so the **cube root** of 64 is 4: $\sqrt[3]{64} = 4$.`,
             },
             {
               type: 'numeric',
@@ -280,12 +339,38 @@ Useful rule: $\sqrt{ab} = \sqrt a \sqrt b$, so $\sqrt{50} = \sqrt{25 \cdot 2} = 
               explain: r`$\sqrt[3]{8} = 2$, because $2 \times 2 \times 2 = 8$. A 1000-litre tank (1 m³) has 1 m edges; to hold 8 times as much, the edges only need to double.`,
             },
             {
+              type: 'explain',
+              kicker: 'Discover',
+              title: 'Half a copy?',
+              body: r`$a^3$ is three copies of $a$. Could there be such a thing as $a^{1/2}$, **half** a copy? Click through and let the exponent rules decide.`,
+              widget: {
+                kind: 'walk',
+                steps: [
+                  r`Whatever $a^{1/2}$ is, we want the rules to keep working. So multiply two of them, and add the exponents: $$a^{1/2} \cdot a^{1/2} = a^{1/2 + 1/2} = a^1 = a$$`,
+                  r`So $a^{1/2}$ is a number that gives $a$ when multiplied by itself. We already have a name for that: it's the **square root**. $$a^{1/2} = \sqrt{a}$$`,
+                  r`Three thirds make a whole too: $a^{1/3} \cdot a^{1/3} \cdot a^{1/3} = a$. So a third of a copy is the **cube root**: $$a^{1/3} = \sqrt[3]{a}$$`,
+                  r`And $a^{2/3}$ is two of those thirds: take the cube root, then square it. $$27^{2/3} = \left(\sqrt[3]{27}\right)^2 = 3^2 = 9$$ The bottom of the fraction is the root, the top is the power.`,
+                ],
+              },
+            },
+            {
               type: 'numeric',
               title: 'Fractional power',
               prompt: r`What is $8^{2/3}$?`,
               answer: 4,
               wrong: [{ v: 5.33, tol: 0.01, why: r`$8^{2/3}$ means cube root first (2), then square: $2^2$.` }, { v: 16, why: r`$8^{2/3} = (8^{1/3})^2 = 2^2$.` }],
               explain: r`$8^{2/3} = \left(8^{1/3}\right)^2 = 2^2 = 4$.`,
+            },
+            {
+              type: 'explain',
+              title: 'Splitting a root in two',
+              body: r`Is $\sqrt{4 \cdot 9}$ the same as $\sqrt4 \cdot \sqrt9$? Here, yes: $\sqrt{36} = 6$ and $2 \cdot 3 = 6$. To see that it always works, square $\sqrt a \cdot \sqrt b$ and regroup:
+$$(\sqrt a \cdot \sqrt b)(\sqrt a \cdot \sqrt b) = (\sqrt a \cdot \sqrt a)(\sqrt b \cdot \sqrt b) = ab$$
+Its square is $ab$, so it **is** the square root of $ab$: $\;\sqrt{ab} = \sqrt a\,\sqrt b$.
+
+This lets you pull whole numbers out of a root. In $\sqrt{50}$ hides a **square number**, 25, and its root comes out cleanly:
+$$\sqrt{50} = \sqrt{25 \cdot 2} = \sqrt{25}\,\sqrt2 = 5\sqrt2$$
+Look for the biggest square number (4, 9, 16, 25, 36, …) that divides in.`,
             },
             {
               type: 'mcq',
@@ -383,12 +468,28 @@ So we estimate. Since $7^2 = 49$ and $8^2 = 64$, $\sqrt{50}$ lies between 7 and 
               explain: r`$\sqrt{200} = \sqrt{100 \times 2} = 10\sqrt2 \approx 14.14$. Check: $14^2 = 196$, so it's just over 14 ✓.`,
             },
             {
+              type: 'explain',
+              title: 'Growing a square',
+              body: r`You know $7 \times 7 = 49$, and you want a square of area 50. So grow the $7 \times 7$ square a tiny bit, by $e$ on two of its sides, until it has gained 1 more unit of area.`,
+              widget: {
+                kind: 'figure', w: 600, h: 290, label: 'A 7 by 7 square with a thin strip added along the top and the right side',
+                draw: () => [
+                  box(200, 60, 196, 196, 'blue', { soft: true, stroke: 'blue', rx: 0 }), label(298, 164, '7 × 7 = 49', { size: 18, weight: 700, halo: false }),
+                  box(200, 34, 196, 26, 'coral', { soft: true, stroke: 'coral', rx: 0 }), label(298, 24, 'strip: 7 × e', { size: 14, weight: 700 }),
+                  box(396, 60, 26, 196, 'coral', { soft: true, stroke: 'coral', rx: 0 }), label(434, 164, 'strip: 7 × e', { size: 14, weight: 700, anchor: 'start' }),
+                  box(396, 34, 26, 26, 'amber', { soft: true, stroke: 'amber', rx: 0 }), label(434, 50, 'corner: e × e, tiny', { size: 14, weight: 700, anchor: 'start' }),
+                  label(298, 277, '7', { size: 15, weight: 700 }), label(186, 164, '7', { size: 15, weight: 700 }),
+                ],
+              },
+              after: r`The two strips add $7e + 7e = 14e$. The corner adds only $e \times e$, far too small to matter. So $14e$ must be about 1, which makes $e \approx \tfrac{1}{14}$. (The strips are drawn much too wide, so you can see them.)`,
+            },
+            {
               type: 'numeric',
               title: 'Root of 50',
-              prompt: r`Since $\sqrt{49} = 7$, a good estimate is $\sqrt{50} \approx 7 + \frac{1}{2 \times 7}$. What does that give? (3 decimal places.)`,
+              prompt: r`So the side of the grown square is $\sqrt{50} \approx 7 + \frac{1}{2 \times 7}$: the old side, plus the missing area shared between two strips of length 7. What does that give? (3 decimal places.)`,
               answer: 7 + 1 / 14,
               tol: 0.001,
-              explain: r`$7 + \frac{1}{14} \approx 7.071$, and the true value is $7.0711$. Nudging the root up by a small $\epsilon$ raises the square by about $2 \times 7 \times \epsilon$: $(7 + \epsilon)^2 \approx 49 + 14\epsilon$, so $\epsilon \approx \frac{1}{14}$.`,
+              explain: r`$7 + \frac{1}{14} \approx 7.071$, and the true value is $7.0711$. It's a hair too big, because we ignored the tiny corner, which fills a bit of the missing area by itself.`,
             },
             { /*anim2:powers*/
               type: 'explain',
@@ -413,10 +514,10 @@ So we estimate. Since $7^2 = 49$ and $8^2 = 64$, $\sqrt{50}$ lies between 7 and 
             {
               type: 'numeric',
               title: 'A cube root',
-              prompt: r`Since $3^3 = 27$, a good estimate is $\sqrt[3]{30} \approx 3 + \frac{30 - 27}{3 \times 3^2}$. What does that give? (3 decimal places.)`,
+              prompt: r`Do the same with a cube. A $3 \times 3 \times 3$ cube has volume 27, and we want 30. Thicken three of its faces by a thin layer $e$: each layer adds $3 \times 3 \times e$. So $3 \times 3^2 \times e \approx 30 - 27$, and $\sqrt[3]{30} \approx 3 + \frac{30 - 27}{3 \times 3^2}$. What does that give? (3 decimal places.)`,
               answer: 3 + 3 / 27,
               tol: 0.001,
-              explain: r`$3 + \frac{3}{27} \approx 3.111$; the true value is 3.107. The same trick as for square roots: the cube grows by about $3a^2$ for each unit increase near $a$.`,
+              explain: r`$3 + \frac{3}{27} \approx 3.111$; the true value is 3.107. Again slightly too big: the thin edges and the corner between the three layers were left out.`,
             },
             {
               type: 'mcq',
@@ -459,8 +560,8 @@ So we estimate. Since $7^2 = 49$ and $8^2 = 64$, $\sqrt{50}$ lies between 7 and 
 - A red blood cell: $8 \times 10^{-6}$ m across
 - A hydrogen atom: about $10^{-10}$ m
 
-Multiplying is easy: multiply the front numbers and add the exponents.
-$$(3 \times 10^4)(2 \times 10^5) = 6 \times 10^9$$`,
+It makes multiplying easy too. The order of multiplying doesn't matter, so put the front numbers together and the tens together. Four 10s and five more make nine:
+$$(3 \times 10^4)(2 \times 10^5) = (3 \times 2) \times (10^4 \times 10^5) = 6 \times 10^9$$`,
             },
             {
               type: 'mcq',

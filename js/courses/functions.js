@@ -688,11 +688,13 @@ The vertex of a parabola is halfway between its roots.
             {
               type: 'explain',
               title: 'Standard form',
-              body: r`Expanding gives the **standard form**: $(x - 2)(x + 4) = x^2 + 2x - 8$.
+              body: r`Expanding gives the **standard form**: $(x - 2)(x + 4) = x^2 + 2x - 8$. Can you find the vertex without factoring first? Look at $y = ax^2 + bx + c$ in two steps.
 
-For any $y = ax^2 + bx + c$, the vertex is at
+**Leave out the $c$.** What's left factors easily: $ax^2 + bx = x(ax + b)$. It is zero at $x = 0$ and at $x = -\frac{b}{a}$, so its vertex is halfway between them, at $-\frac{b}{2a}$.
+
+**Put the $c$ back.** That only lifts or lowers the whole curve. The vertex moves straight up or down, so its $x$ stays the same:
 $$x = -\frac{b}{2a}$$
-Check: $-\frac{2}{2 \cdot 1} = -1$. ✓ (This comes from the halfway-between-the-roots idea.)`,
+Check with $x^2 + 2x - 8$: $\;-\frac{2}{2 \cdot 1} = -1$. ✓ That's halfway between the roots $2$ and $-4$.`,
             },
             {
               type: 'numeric',

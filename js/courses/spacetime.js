@@ -83,7 +83,7 @@ Measure time in years and distance in light-years. Then light travels 1 light-ye
             {
               type: 'interactive',
               title: 'A moving observer’s axes',
-              body: r`A rocket observer moving at speed $\beta$ draws their own axes: their time axis $t'$ is their worldline (solid coral), and their space axis $x'$ (dashed coral) is their line of "now". As $\beta$ grows, the axes close in on the light ray like scissors. Find the speed at which the event E happens **at the rocket's own location** ($x' = 0$).`,
+              body: r`A rocket observer moving at speed $\beta$ draws their own axes: their time axis $t'$ is their worldline (solid coral), and their space axis $x'$ (dashed coral) is their line of "now". As $\beta$ grows, the axes close in on the light ray like scissors. They must close in **equally**: the rocket also measures light moving 1 light-year per year, so the light ray has to stay exactly halfway between its two axes. Find the speed at which the event E happens **at the rocket's own location** ($x' = 0$).`,
               widget: {
                 kind: 'graph', xmin: -1, xmax: 5, ymin: -0.5, ymax: 5, grid: 1, equal: true, maxWidth: 480, axes: { xlabel: 'x (ly)', ylabel: 't (yr)', xAt: 0 },
                 params: { b: { min: 0, max: 0.9, step: 0.01, value: 0.2, label: 'rocket speed', color: 'coral', format: (v) => `${v.toFixed(2)}c` } },
@@ -104,7 +104,9 @@ Measure time in years and distance in light-years. Then light travels 1 light-ye
             {
               type: 'numeric',
               title: 'Reading the rocket’s clock',
-              prompt: r`The rocket's clock reads $t' = \gamma\,(t - \beta x)$ for an event at $(x, t)$. For E $= (2, 4)$ and $\beta = 0.5$ ($\gamma \approx 1.155$), what is $t'$? (2 decimal places.)`,
+              body: r`What time does the rocket give to an event at $(x, t)$? Its "now" lines have slope $\beta$, so all the events on one line share the same $t - \beta x$. The time must be some multiple of that. Which one? Follow the rocket itself, at $x = \beta t$: there $t - \beta x = t(1 - \beta^2) = \frac{t}{\gamma^2}$, while its own clock shows $\frac t\gamma$. So the multiple is $\gamma$:
+$$t' = \gamma\,(t - \beta x)$$`,
+              prompt: r`For E $= (2, 4)$ and $\beta = 0.5$ ($\gamma \approx 1.155$), what is $t'$? (2 decimal places.)`,
               unit: 'years',
               answer: Math.sqrt(12),
               tol: 0.01,
@@ -139,9 +141,13 @@ Measure time in years and distance in light-years. Then light travels 1 light-ye
             {
               type: 'explain',
               title: 'A new kind of distance',
-              body: r`Observers moving relative to one another disagree about time gaps (time dilation) and distances (length contraction) between two events. But they all agree on one combination, the **spacetime interval**:
-$$s^2 = (c\,\Delta t)^2 - \Delta x^2$$
-It's like Pythagoras, but with a **minus** sign. For a clock moving directly from one event to the other, $s/c$ is exactly the time that clock measures: its **proper time**.`,
+              body: r`Observers moving relative to one another disagree about the time gap and the distance between two events. Is there **anything** they agree on?
+
+Send a traveller from one event to the other, carrying a **light clock**: a pulse of light bouncing straight up and down. For the traveller, the pulse covers $c\tau$, where $\tau$ is the time on their own clock. Anyone else sees the pulse slant along a longer path $c\,\Delta t$, while the traveller moves $\Delta x$ sideways. That's a right triangle:
+$$(c\,\Delta t)^2 = (c\tau)^2 + \Delta x^2$$
+Each observer has their own $\Delta t$ and $\Delta x$. But $\tau$ is simply what one clock shows on arrival, and everybody can read it. So they all agree on
+$$s^2 = (c\,\Delta t)^2 - \Delta x^2 = (c\tau)^2$$
+This is the **spacetime interval**: like Pythagoras, but with a **minus** sign. The traveller's own time, $\tau = s/c$, is called the **proper time**.`,
             },
             {
               type: 'numeric',
@@ -326,12 +332,66 @@ Different observers can disagree on the time order of two "elsewhere" events, bu
           icon: 'right',
           steps: [
             {
-              type: 'explain',
-              title: 'Not simply adding',
-              body: r`A train moves at speed $v$ and a passenger throws a ball forward at speed $u$ relative to the train. Everyday intuition says the ball moves at $u + v$ relative to the ground. Relativity says:
+  type: 'explain',
+  title: 'Not simply adding',
+  body: r`A train moves at speed $v$, and a passenger throws a ball forward at speed $u$ relative to the train. Everyday intuition says the ball moves at $u + v$ relative to the ground.
+
+But adding speeds means adding the passenger's metres per second to the ground's metres per second. And the passenger's metres **and** seconds are different from the ground's! We need a way to compare the two views that doesn't depend on anyone's rulers or clocks.
+
+Here's a clever one, found by the physicist David Mermin: let the ball **race a flash of light**.`,
+},
+            {
+  type: 'explain',
+  kicker: 'Discover',
+  title: 'A race against light',
+  widget: {
+    kind: 'walk', h: 280, label: 'A ball and a flash of light race along a train carriage; the light bounces off the front wall and meets the ball',
+    draw: ({ k }) => {
+      const els = [];
+      const car = (x, y, w, h) => Dw.box(x, y, w, h, 'blue', { soft: true, stroke: 'blue' });
+      if (k <= 1 || k === 4) {
+        const x0 = 90, W = 420, y = 60, h = 130, m = x0 + (W * 2) / 3;
+        els.push(car(x0, y, W, h));
+        if (k === 0) els.push(Dw.dot(x0 + 18, 156, 'coral', 10), Dw.pointer(x0 + 34, 156, x0 + 130, 156, 'coral', 5), Dw.label(x0 + 82, 142, 'ball', { size: 16, color: 'coral', weight: 700 }), Dw.pointer(x0 + 14, 96, x0 + 250, 96, 'amber', 5), Dw.label(x0 + 130, 84, 'light', { size: 16, weight: 700 }));
+        else {
+          els.push(Dw.pointer(x0 + 8, 92, x0 + W - 4, 92, 'amber', 5), Dw.pointer(x0 + W - 4, 118, m + 4, 118, 'amber', 5), Dw.label(x0 + 130, 82, 'light', { size: 16, weight: 700 }));
+          els.push(Dw.seg([x0 + 18, 156], [m, 156], { color: 'coral', width: 4 }), Dw.dot(m, 156, 'coral', 10), Dw.label(x0 + 130, 146, 'ball', { size: 16, color: 'coral', weight: 700 }));
+          els.push(Dw.seg([m, 124], [m, 212], { color: 'ink-3', width: 2, dash: '5 5' }), Dw.seg([m, 212], [x0 + W, 212], { color: 'violet', width: 5 }), Dw.label((m + x0 + W) / 2, 238, 'fraction f', { size: 17, color: 'violet', weight: 700 }));
+        }
+        if (k === 0) els.push(Dw.pointer(x0 + W + 8, 125, x0 + W + 62, 125, 'blue', 5), Dw.label(x0 + W + 34, 112, 'v', { size: 18, color: 'blue', weight: 700 }));
+      } else {
+        // the view from the ground: v = 0.4c, u = 0.5c, w = 0.75c
+        const S = 280, X = (q) => 40 + q * S, out = 1 / 0.6, back = 1 / 3 / 1.4, w = 0.75, v = 0.4;
+        [[0, 24, 'start'], [out, 108, 'light at the front'], [out + back, 192, 'they meet']].forEach(([t, y, name], i) => {
+          els.push(car(X(v * t), y, S, 52));
+          const lx = i < 2 ? t : out - back;
+          els.push(Dw.dot(X(lx) + (i ? (i === 1 ? -10 : 0) : 12), y + 15, 'amber', 8), Dw.dot(X(w * t) + (i ? 0 : 12), y + 37, 'coral', 8));
+          if (i < 2) els.push(Dw.label(X(v * t) + (i ? 60 : S / 2 + 20), y + 32, i ? '' : name, { size: 15, color: 'ink-2' }));
+        });
+        els.push(Dw.label(X(v * out) - 12, 140, 'light at front', { size: 15, color: 'ink-2', anchor: 'end' }));
+        els.push(Dw.label(X(v * (out + back)) - 12, 224, 'they meet', { size: 15, color: 'ink-2', anchor: 'end' }));
+      }
+      return els;
+    },
+    steps: [
+      r`From the back wall of the carriage, a ball and a flash of light set off for the front together. The ball's speed is $u$ as seen on the train, and $w$ as seen from the ground. We want to find $w$.`,
+      r`The light wins, bounces off the front wall, and meets the ball on the way back. They meet at some mark on the floor, a **fraction** $\violet{f}$ of the carriage from the front. A mark on the floor is something everyone agrees on!`,
+      r`Now watch from the ground. Going out, the light gains on the front wall at only $c - v$. Coming back, it and the floor rush past each other at $c + v$. So $\dfrac{t_{\text{back}}}{t_{\text{out}}} = \violet{f}\,\dfrac{c - v}{c + v}$.`,
+      r`The ball starts and ends with the light: $w\,(t_{\text{out}} + t_{\text{back}}) = c\,(t_{\text{out}} - t_{\text{back}})$. Solved for the same ratio, that's $\dfrac{t_{\text{back}}}{t_{\text{out}}} = \dfrac{c - w}{c + w}$.`,
+      r`On the train it's the same story, but the walls stand still ($v = 0$) and the ball moves at $u$. There the two steps give simply $\violet{f} = \dfrac{c - u}{c + u}$.`,
+      r`Same mark, same $\violet{f}$. Put it into the ground's version, and the three speeds are tied together: $\dfrac{c - w}{c + w} = \dfrac{c - u}{c + u} \times \dfrac{c - v}{c + v}$.`,
+    ],
+  },
+},
+            {
+  type: 'explain',
+  title: 'The rule for adding speeds',
+  body: r`The race gave us
+$$\frac{c - w}{c + w} = \frac{c - u}{c + u} \times \frac{c - v}{c + v}$$
+Solve it for $w$. Multiply out and tidy up, and almost everything cancels:
 $$w = \frac{u + v}{1 + \dfrac{uv}{c^2}}$$
-For everyday speeds, $\frac{uv}{c^2}$ is tiny and the formula is just $u + v$. Near light speed, it changes everything.`,
-            },
+For everyday speeds, $\frac{uv}{c^2}$ is tiny and the formula is just $u + v$. Near light speed, it changes everything. And look at the first form: if the "ball" is itself light, $u = c$, the right side is 0, so $w = c$. Light is light for everyone.`,
+},
             {
               type: 'numeric',
               title: 'Half plus half',
@@ -345,9 +405,11 @@ For everyday speeds, $\frac{uv}{c^2}$ is tiny and the formula is just $u + v$. N
             {
               type: 'explain',
               title: 'Rapidity',
-              body: r`There's a hidden way to make relativistic speeds add simply. Define the **rapidity** $\phi$ of a speed $\beta$ by
-$$\beta = \tanh\phi$$
-(the hyperbolic tangent). Then rapidities simply **add**: combining speeds with rapidities $\phi_1$ and $\phi_2$ gives rapidity $\phi_1 + \phi_2$. That's exactly the velocity-addition formula, in disguise: it's the identity $\tanh(a + b) = \frac{\tanh a + \tanh b}{1 + \tanh a \tanh b}$.`,
+              body: r`In the race, each speed $\beta$ came with a number, $\frac{1 - \beta}{1 + \beta}$, and combining speeds **multiplied** the numbers. There's a tool that turns multiplying into adding: the logarithm. So give every speed a **rapidity**
+$$\phi = \tfrac12 \ln\frac{1 + \beta}{1 - \beta}$$
+and rapidities simply **add**: combining speeds with rapidities $\phi_1$ and $\phi_2$ gives rapidity $\phi_1 + \phi_2$. (The $\frac12$ is there so that for small speeds, $\phi \approx \beta$.)
+
+Turned round, this is $\beta = \tanh\phi$, the hyperbolic tangent. Rapidity can grow for ever, but $\tanh$ never reaches 1.`,
             },
             {
               type: 'interactive',
@@ -378,6 +440,7 @@ $$\beta = \tanh\phi$$
               type: 'numeric',
               kicker: 'Challenge',
               title: 'A year at 1 g',
+              body: r`At any moment, the crew can treat themselves as at rest. In the next second they gain the same small speed as in every other second, which is also the same small **rapidity**. And rapidities just add up.`,
               prompt: r`A rocket accelerating at a constant 1 g (as felt by the crew) gains rapidity at a steady rate: about $1.03$ per year of the crew's time. After one year of the crew's time, starting from rest, what's its speed? (As a fraction of $c$, 2 decimal places.)`,
               unit: 'c',
               answer: Math.tanh(1.0327),
@@ -495,7 +558,7 @@ $$\beta = \tanh\phi$$
               title: 'One g, forever',
               body: r`Imagine a rocket that accelerates at a steady $1\,g$, so the crew feels normal Earth gravity, for the first half of the trip, then flips around and decelerates at $1\,g$ for the second half. Its rapidity grows steadily, so its speed creeps ever closer to $c$, and time dilation grows enormous.
 
-For a trip of distance $d$, the crew's time is
+How long does it take the crew? After a time $\tau$ on board, the rapidity is $\phi = \frac{a\tau}{c}$ and the speed is $c\tanh\phi$. Each second on board lasts $\gamma = \cosh\phi$ seconds back home, so in that second the rocket covers $c\tanh\phi \times \cosh\phi = c\sinh\phi$ of the map. Adding up all the seconds gives a distance of $\frac{c^2}{a}(\cosh\phi - 1)$. Set that equal to half the trip, $\frac d2$, solve for $\tau$, and double it for the second half:
 $$\tau = \frac{2c}{a}\,\cosh^{-1}\!\left(1 + \frac{a d}{2c^2}\right)$$
 With $a = 1\,g$, the handy numbers are $\frac{c}{a} \approx 0.97$ years and $\frac{a}{c^2} \approx 1.03$ per light-year.`,
             },
@@ -540,7 +603,7 @@ With $a = 1\,g$, the handy numbers are $\frac{c}{a} \approx 0.97$ years and $\fr
             {
               type: 'numeric',
               title: 'Two years at 1 g',
-              prompt: r`A rocket accelerates at $1g$ (as felt by the crew) for **two** years of ship time. Its speed is then $c\tanh\left(\frac{g\tau}{c}\right)$, with $\frac{g\tau}{c} \approx 2.06$. What fraction of light speed is that? (2 decimal places.)`,
+              prompt: r`A rocket accelerates at $1g$ (as felt by the crew) for **two** years of ship time. Its rapidity grows steadily, to $\frac{g\tau}{c} \approx 2.06$, so its speed is $c\tanh(2.06)$. What fraction of light speed is that? (2 decimal places.)`,
               answer: Math.tanh(2 * 9.81 * 3.156e7 / 3e8),
               tol: 0.01,
               wrong: [{ v: 1.54, tol: 0.02, why: r`Doubling the 0.77 reached after one year breaks the speed limit. Double the rapidity instead, then take tanh.` }],

@@ -127,7 +127,7 @@ Move the absorption band and watch the solution.`,
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Energy of a colour',
-              prompt: r`A dye absorbs at 600 nm. What energy, in electronvolts, does each absorbed photon carry? ($E \approx 1240 / \lambda$ eV with $\lambda$ in nm.)`,
+              prompt: r`A dye absorbs at 600 nm. What energy, in electronvolts, does each absorbed photon carry? (A photon's energy is $E = hc/\lambda$, and in these units $hc \approx 1240$: so $E \approx 1240 / \lambda$ eV with $\lambda$ in nm.)`,
               unit: 'eV',
               answer: 2.07,
               tol: 0.01,
@@ -385,9 +385,9 @@ Ethene (one C=C) absorbs only in the far ultraviolet. Add double bonds and the a
             {
               type: 'explain',
               title: 'Ligands split the levels',
-              body: r`A transition-metal ion in solution is surrounded by molecules or ions called **ligands** (water, ammonia, chloride...). Their electrons push on the metal's five d orbitals unevenly, splitting them into two groups separated by an energy $\Delta$. An electron jumping across that gap absorbs light of wavelength $\lambda = hc/\Delta$, and the complex is coloured.
+              body: r`A transition-metal ion in solution is surrounded by molecules or ions called **ligands** (water, ammonia, chloride...). Six of them sit at the corners of an octahedron: left and right, front and back, above and below. Their electrons repel the electrons in the metal's five d orbitals, but not equally. Two of the five point straight **at** the ligands and get pushed up a lot. The other three point **between** them and are pushed less. So the levels split into two groups, separated by an energy $\Delta$. An electron jumping across that gap absorbs light of wavelength $\lambda = hc/\Delta$, and the complex is coloured.
 
-Different ligands split the levels by different amounts (the **spectrochemical series**): roughly $\mathrm{I^- < Cl^- < H_2O < NH_3 < CN^-}$.`,
+The more firmly a ligand holds on to the metal, the harder it pushes, and the bigger the split. Measured in order (the **spectrochemical series**): roughly $\mathrm{I^- < Cl^- < H_2O < NH_3 < CN^-}$.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 10, ymin: 0, ymax: 5, grid: false, axes: false, height: 260,
                 params: { L: { min: 0, max: 3, step: 1, value: 1, label: 'Ligand', format: (v) => LIGANDS[v][0] } },
@@ -578,7 +578,7 @@ Different ligands split the levels by different amounts (the **spectrochemical s
                   return u < 0.2 ? 'A blue photon lifts an electron, and the molecule starts shaking.' : u < 0.65 ? 'Within picoseconds the shaking is passed on as heat.' : u < 0.85 ? 'A few nanoseconds later: a green photon, smaller than the blue one.' : 'Back in the ground state, shaking a little; that heat goes too.';
                 },
               },
-              after: r`The {blue:absorption arrow} is longer than the {success:emission arrow}: some energy leaks away as vibration (heat) at both ends, so the light that comes out always has less energy, and a longer wavelength, than the light that went in. That difference is the Stokes shift (drawn much bigger here than fluorescein's 5% so you can see the steps). It is what makes fluorescence so useful: filters can block the blue light shining in and pass only the green glow coming out.`,
+              after: r`The {blue:absorption arrow} is longer than the {green:emission arrow}: some energy leaks away as vibration (heat) at both ends, so the light that comes out always has less energy, and a longer wavelength, than the light that went in. That difference is the Stokes shift (drawn much bigger here than fluorescein's 5% so you can see the steps). It is what makes fluorescence so useful: filters can block the blue light shining in and pass only the green glow coming out.`,
             },
             {
               type: 'numeric',
@@ -627,7 +627,7 @@ Different ligands split the levels by different amounts (the **spectrochemical s
             {
               type: 'explain',
               title: 'Photons that break bonds',
-              body: r`A photon can break a bond if it carries at least the bond energy. A C–C bond takes 348 kJ/mol; per photon that corresponds to a wavelength of $119{,}600/348 \approx 344$ nm. Ultraviolet below that (UVB, 280–315 nm, and part of UVA, 315–400 nm) can damage the molecules in skin, including DNA.`,
+              body: r`A photon can break a bond if it carries at least the bond energy. A mole of photons carries $\frac{119{,}600}{\lambda}$ kJ (with $\lambda$ in nm): shorter waves, more energy. A C–C bond takes 348 kJ/mol, so the photons need a wavelength of $119{,}600/348 \approx 344$ nm or shorter. Ultraviolet below that (UVB, 280–315 nm, and part of UVA, 315–400 nm) can damage the molecules in skin, including DNA.`,
             },
             {
               type: 'numeric',

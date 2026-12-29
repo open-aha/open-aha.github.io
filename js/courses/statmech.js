@@ -92,9 +92,9 @@ If every microstate is equally likely, the macrostate with the **most** microsta
             {
               type: 'explain',
               title: 'Boltzmann’s entropy',
-              body: r`Ludwig Boltzmann defined the **entropy** of a macrostate as
+              body: r`How should you measure how many ways $W$ there are? Put two boxes of gas side by side. For every arrangement of the first, the second can be in any of its own, so the numbers of ways **multiply**: $W = W_1 \times W_2$. But for a property of matter, like energy or volume, you'd want the two boxes together to have the **sum**. There's a function that turns multiplying into adding: the logarithm. That's why Ludwig Boltzmann defined the **entropy** of a macrostate as
 $$S = k_B \ln W$$
-where $W$ is its number of microstates and $k_B = 1.38 \times 10^{-23}$ J/K is **Boltzmann's constant**. (This formula is engraved on his tombstone in Vienna.)
+where $W$ is its number of microstates. The factor $k_B = 1.38 \times 10^{-23}$ J/K, **Boltzmann's constant**, only sets the units. (This formula is engraved on his tombstone in Vienna.)
 
 The second law of thermodynamics ("entropy increases") is then just overwhelming probability: systems wander into the macrostates with the most microstates, because there are so many more ways to be there.`,
             },
@@ -136,7 +136,9 @@ The second law of thermodynamics ("entropy increases") is then just overwhelming
             {
               type: 'explain',
               title: 'How likely is high energy?',
-              body: r`In a system at temperature $T$, the probability of finding a molecule in a state of energy $E$ is proportional to the **Boltzmann factor**:
+              body: r`Take two molecules that hardly notice each other, sharing heat with the same surroundings. The chance that the first has energy $E_1$ **and** the second $E_2$ is the product $P(E_1) \times P(E_2)$. But the surroundings only care how much energy they had to hand over in total. So the product may depend only on the **sum** $E_1 + E_2$. Which function turns a sum into a product? The exponential. (And it must fall, because a lot of energy in one molecule leaves the surroundings with fewer arrangements.)
+
+At temperature $T$, the probability of finding a molecule in a state of energy $E$ is proportional to the **Boltzmann factor**:
 $$P(E) \propto e^{-E / k_B T}$$
 High-energy states are exponentially rare, unless the temperature is high. The key comparison is $E$ versus the thermal energy $k_B T$. At room temperature (300 K), $k_B T \approx 0.026$ eV.`,
             },

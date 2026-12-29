@@ -252,7 +252,11 @@ Between the two bows, the sky is noticeably darker. No light from one or two ref
             {
               type: 'numeric',
               title: 'Minimum deviation',
-              prompt: r`For a prism with apex angle $A$, the minimum deviation $\delta$ satisfies $n\sin\tfrac{A}{2} = \sin\tfrac{A + \delta}{2}$. For ice ($n = 1.31$) and $A = 60°$, find $\delta$ in degrees. (Nearest degree.)`,
+              body: r`A ray is bent **least** when it crosses the prism symmetrically, with the same bend going in and coming out. (If some lopsided path were the best, then the same path run backwards would be just as good, and there'd be two winners.)
+
+Inside, the ray then makes an angle of $\frac A2$ with the normal at each face, where $A$ is the prism's apex angle. Each face turns it by half of the total deviation $\delta$, so outside, the angle is $\frac A2 + \frac\delta2$. Snell's law at one face gives
+$$n\sin\tfrac{A}{2} = \sin\tfrac{A + \delta}{2}$$`,
+              prompt: r`For ice ($n = 1.31$) and $A = 60°$, find $\delta$ in degrees. (Nearest degree.)`,
               unit: '°',
               answer: 22,
               tol: 0.5,
@@ -408,7 +412,8 @@ Between the two bows, the sky is noticeably darker. No light from one or two ref
             {
               type: 'explain',
               title: 'Scattering by molecules',
-              body: r`Air molecules are far smaller than the wavelength of light. When light passes, it sets their electrons oscillating, and they re-radiate light in all directions: **scattering**. Lord Rayleigh showed in 1871 that the strength of this scattering goes as
+              body: r`Air molecules are far smaller than the wavelength of light. When light passes, it sets their electrons oscillating, and they re-radiate light in all directions: **scattering**.
+Why does colour matter? A shaken charge sends out waves in proportion to its **acceleration**. Shake it twice as fast over the same distance and the acceleration is $2^2 = 4$ times as big, so the scattered wave is 4 times as strong. Brightness goes as the square of that: $4^2 = 16$ times. So scattering grows as the **fourth** power of the frequency. Lord Rayleigh showed this in 1871. In terms of wavelength:
 $$\text{scattering} \propto \frac{1}{\lambda^4}$$
 Short wavelengths (blue) scatter far more than long ones (red). The blue sky is sunlight scattered sideways towards us from all over the atmosphere.`,
             },
@@ -573,7 +578,8 @@ where $d$ is the droplet diameter. Smaller droplets give bigger coronas.`,
             {
               type: 'explain',
               title: 'Scattered light is sorted',
-              body: r`When sunlight scatters off air molecules, the scattered light is **polarised**: its electric field vibrates mostly in one direction. The effect depends on the angle $\theta$ between the sunlight and the direction you look. For ideal Rayleigh scattering, the **degree of polarisation** is
+              body: r`When sunlight scatters off air molecules, the scattered light is **polarised**: its electric field vibrates mostly in one direction. The effect depends on the angle $\theta$ between the sunlight and the direction you look.
+Sunlight shakes the electrons in a molecule in the two directions **across** its path. Look at the molecule from the side, at an angle $\theta$ from the sunlight. One of the two shaking directions is square to your line of sight, so you see it in full: brightness 1. The other one is tilted away from you, and you only see the part $\cos\theta$ of it: brightness $\cos^2\theta$. At $90°$ it points straight at you and disappears, leaving pure one-way light. Compare the two brightnesses, difference over sum, $\frac{1 - \cos^2\theta}{1 + \cos^2\theta}$, and you have the **degree of polarisation** for ideal Rayleigh scattering:
 $$P = \frac{\sin^2\theta}{1 + \cos^2\theta},$$
 zero looking towards (or directly away from) the Sun, and greatest at $90°$ from it.`,
             },

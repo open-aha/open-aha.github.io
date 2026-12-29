@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 import { fix } from '../lib/svg.js';
 import { r, FS, build, view, transfer, pick, row, bars } from './_chem.js';
 
@@ -90,6 +91,8 @@ A **Lewis symbol** draws each valence electron as a dot around the element's sym
               type: 'explain',
               title: 'Full shells are content',
               body: r`The **noble gases** (helium, neon, argon and the rest) almost never react. Their outer shells are full: two electrons for helium, eight for the others.
+
+Why eight? An outer shell has one round **s** orbital and three **p** orbitals (one for each direction in space), and each orbital has room for 2 electrons: $2 + 6 = 8$. Once it's full, the atom has nothing to gain. A ninth electron would have to go into a new shell, far out, where the nucleus hardly holds it. And pulling one of the eight away is expensive, because the nucleus holds them all tightly.
 
 Other atoms bond in ways that leave every atom with a full outer shell like a noble gas's: eight electrons, the **octet rule**, or two for hydrogen. There are two main ways to get there:
 - **hand electrons over**, from an atom with a few spare ones to an atom that is nearly full (ionic bonding), or
@@ -457,12 +460,46 @@ In the builder, tap a bond to cycle it from single to double to triple. Or tap o
           icon: 'pencil',
           steps: [
             {
+  type: 'explain',
+  kicker: 'Discover',
+  title: 'Work out CO₂',
+  body: r`For bigger molecules, guessing gets hard. Let's work one out from scratch, spending its electrons one step at a time.`,
+  widget: {
+    kind: 'walk', h: 220, label: 'Building the Lewis structure of carbon dioxide: atoms with dots, then bonds, then lone pairs',
+    draw: ({ k }) => {
+      const X = [130, 300, 470], y = 100, N = ['O', 'C', 'O'], col = ['coral', 'ink', 'coral'], els = [];
+      const pair = (x, deg, two = true) => { const [px, py] = Dw.onCircle([x, y], 38, deg), t = ((deg + 90) * Math.PI) / 180, dx = 7 * Math.cos(t), dy = -7 * Math.sin(t); return two ? [Dw.dot(px + dx, py + dy, 'amber', 5.5), Dw.dot(px - dx, py - dy, 'amber', 5.5)] : [Dw.dot(px, py, 'amber', 5.5)]; };
+      if (k === 0) {
+        els.push(...pair(X[0], 90), ...pair(X[0], 180), ...pair(X[0], 0, false), ...pair(X[0], 270, false));
+        els.push(...pair(X[1], 90, false), ...pair(X[1], 180, false), ...pair(X[1], 0, false), ...pair(X[1], 270, false));
+        els.push(...pair(X[2], 90), ...pair(X[2], 0), ...pair(X[2], 180, false), ...pair(X[2], 270, false));
+      } else {
+        const off = k >= 3 ? [-7, 7] : [0];
+        for (const o of off) els.push(Dw.seg([X[0] + 26, y + o], [X[1] - 26, y + o], { color: 'blue', width: 5 }), Dw.seg([X[1] + 26, y + o], [X[2] - 26, y + o], { color: 'blue', width: 5 }));
+        if (k === 2) for (const d of [90, 180, 270]) els.push(...pair(X[0], d), ...pair(X[2], d === 180 ? 0 : d));
+        if (k >= 3) for (const d of [120, 240]) els.push(...pair(X[0], d), ...pair(X[2], 180 - d));
+      }
+      X.forEach((x, i) => els.push(Dw.label(x, y + 11, N[i], { size: 32, weight: 700, color: col[i] })));
+      const T = ['6 + 4 + 6 = 16 electrons', '4 spent, 12 left', 'all 16 spent, but carbon has only 4', '8 round every atom', '4 bonds + 4 pairs = 16'][k];
+      els.push(Dw.label(300, 200, T, { size: 18, weight: 700, color: k === 2 ? 'coral' : 'violet' }));
+      return els;
+    },
+    steps: [
+      r`First, how many electrons are there to spend? Each oxygen brings 6 and carbon brings 4. That makes **16**, and the finished drawing must use exactly these.`,
+      r`The atoms have to hold together, so join them. Carbon can make the most bonds, so it goes in the middle. Each bond is a pair: 4 electrons spent.`,
+      r`Give the rest to the outer atoms first: oxygen pulls harder on electrons than carbon. Three pairs each, and both have 8. But now we've run out, and carbon is short.`,
+      r`The electrons are all there, so nothing can be added. But they can be **shared**: slide one pair from each oxygen into the bond. Oxygen still counts it, and now carbon does too.`,
+      r`Everyone has 8, and the budget is exactly 16. O=C=O: carbon dioxide has two double bonds, and you found it without any guessing.`,
+    ],
+  },
+},
+            {
               type: 'explain',
               title: 'An electron budget',
-              body: r`For bigger molecules, guessing gets hard. A **Lewis structure** shows every valence electron, and there's a recipe for drawing one:
+              body: r`A drawing that shows every valence electron like this is a **Lewis structure**. What you just did for $\mathrm{CO_2}$ works for almost any molecule:
 1. **Count** all the valence electrons (add one for each negative charge, take one away for each positive charge).
 2. **Connect** the atoms with single bonds. Hydrogen always goes on the outside; the atom that makes the most bonds usually goes in the middle.
-3. **Spend** the remaining electrons as lone pairs, outer atoms first, until each has eight.
+3. **Spend** the remaining electrons as lone pairs, outer atoms first (they usually pull harder), until each has eight.
 4. If the middle atom is still short, turn a lone pair from a neighbour into an extra shared pair (a double bond).`,
             },
             {
@@ -533,9 +570,9 @@ In the builder, tap a bond to cycle it from single to double to triple. Or tap o
             {
               type: 'explain',
               title: 'Electrons an atom can call its own',
-              body: r`In a Lewis structure, give each atom its own lone-pair electrons plus **half** of each shared pair. If that adds up to more or fewer than the atom's valence electrons, it carries a **formal charge**:
+              body: r`Is an atom in a molecule better or worse off than it was on its own? Count what it owns: all its lone-pair electrons, and one electron, **half** of the pair, from each bond. If that adds up to more or fewer than the atom's valence electrons, it carries a **formal charge**:
 $$\text{formal charge} = \text{valence electrons} - \text{lone-pair electrons} - \text{bonds}$$
-Formal charges must add up to the charge of the whole molecule or ion. When there's a choice of structures, the best one usually has formal charges as small as possible, with any negative charge on the most electronegative atom.`,
+Formal charges must add up to the charge of the whole molecule or ion. When there's a choice of structures, the best one usually has formal charges as small as possible, because pulling plus and minus apart costs energy. If there must be a negative charge, it's best off on the most electronegative atom, the one that pulls hardest on electrons.`,
             },
             {
               type: 'numeric',

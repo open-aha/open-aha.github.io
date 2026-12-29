@@ -216,12 +216,15 @@ Replace $e, R, R^2$ with $0, 1, 2$ and this is exactly **addition mod 3**: $2 + 
             {
               type: 'explain',
               title: 'The rules',
-              body: r`A **group** is a set with a way of combining two elements (write it $a \ast b$) that obeys four rules:
+              body: r`Look back at the symmetries of the square. What makes them such a tidy system? You can do one after another and never leave the collection. There's a "do nothing". And every move can be undone. Mathematicians asked: what if we keep only these features and forget the square?
 
-1. **Closure:** combining two elements gives another element of the set.
-2. **Associativity:** $(a \ast b) \ast c = a \ast (b \ast c)$.
-3. **Identity:** there's an element $e$ with $e \ast a = a \ast e = a$.
-4. **Inverses:** every $a$ has an $a^{-1}$ with $a \ast a^{-1} = a^{-1} \ast a = e$.
+A **group** is a set with a way of combining two elements (write it $a \ast b$) that obeys four rules:
+1. **Closure:** combining two elements gives another element of the set. You never fall out of the system.
+2. **Associativity:** $(a \ast b) \ast c = a \ast (b \ast c)$. In a chain of moves you may group them as you like.
+3. **Identity:** there's an element $e$ with $e \ast a = a \ast e = a$: doing nothing.
+4. **Inverses:** every $a$ has an $a^{-1}$ with $a \ast a^{-1} = a^{-1} \ast a = e$: every move can be undone.
+
+Why just these four? They are exactly what you need to **solve equations**. To solve $a \ast x = b$, undo $a$ on both sides (4), regroup (2), let the "nothing" disappear (3), and find $x = a^{-1} \ast b$ still in the set (1).
 
 The symmetries of any shape form a group. But so do many things that have nothing to do with shapes.`,
             },
@@ -299,7 +302,11 @@ The symmetries of any shape form a group. But so do many things that have nothin
               title: 'Lagrange’s theorem',
               body: r`The **order** of a group is how many elements it has. The **order of an element** is how many times you apply it to get back to the identity.
 
-A remarkable fact, **Lagrange's theorem**: if a smaller group sits inside a bigger one (a **subgroup**), its order divides the bigger group's order. One consequence:
+A remarkable fact, **Lagrange's theorem**: if a smaller group sits inside a bigger one (a **subgroup**), its order divides the bigger group's order.
+
+Here's why, on a 12-hour clock. The hours $\{0, 3, 6, 9\}$ form a subgroup of 4. Shift the whole subgroup by 1: $\{1, 4, 7, 10\}$. Shift it by 2: $\{2, 5, 8, 11\}$. Each shifted copy has the same size, because shifting can be undone. Two copies never overlap partly: if they share one element, you can step from it through the subgroup to all the others, so they are the same copy. The copies tile the whole clock with no gaps and no overlaps, so 12 must be a multiple of 4. Nothing here was special to clocks.
+
+Adding an element to itself over and over also builds a subgroup, as big as the element's order. So:
 
 ::: key
 In a finite group, the order of every element divides the order of the group.
@@ -388,6 +395,10 @@ For example, the square's group has 8 elements, and its elements have orders 1, 
               type: 'explain',
               title: 'Noether’s theorem',
               body: r`In 1918, Emmy Noether proved one of the most beautiful results in physics: **every continuous symmetry of the laws of nature gives a conservation law.**
+
+How can sameness make something last? Imagine that the laws did change: gravity is a little weaker on Tuesdays. Lift a weight on Tuesday, cheaply, and let it fall on Wednesday. You'd gain energy from nothing, week after week. If energy is **not** to be created, the laws must be the same at every time.
+
+The same works for space. Two magnets pull on each other with a strength that depends only on where they are **relative** to each other. Shift the whole experiment to the side and nothing changes. So there can be no leftover force pushing the pair as a whole in some direction, and its total momentum stays the same.
 
 | If the laws are the same… | then this is conserved |
 |---|---|
@@ -597,7 +608,9 @@ For 6-bead necklaces and the 6 rotations:
 - rotating by 0: fixes all $2^6 = 64$ patterns;
 - by 1 or 5 places: only the 2 single-colour necklaces;
 - by 2 or 4 places: patterns repeating every 2 beads: $2^2 = 4$ each;
-- by 3 places: patterns repeating every 3 beads: $2^3 = 8$.`,
+- by 3 places: patterns repeating every 3 beads: $2^3 = 8$.
+
+Why does an average count the necklaces? You saw that (orbit size) × (number of rotations that fix a pattern) is always 6. So in an orbit of 3 patterns, each is fixed by 2 rotations, and in an orbit of 6, each is fixed by 1. Add up the "fixings" within one orbit and you always get 6, big orbit or small. So the total number of fixings is $6 \times$ (number of orbits). Divide by the 6 rotations, and you've counted the orbits.`,
             },
             {
               type: 'numeric',

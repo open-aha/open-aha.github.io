@@ -622,7 +622,11 @@ In maths language: every continuous tangent vector field on a sphere has a zero 
                 extra: (ctx) => fieldExtra(ctx, FIELDS[ctx.p.kind].f, ctx.p.cx, 0.9),
                 readout: (p) => { const i = fieldIndex(FIELDS[p.kind].f, p.cx, 0, 0.9); return Math.abs(p.cx) > 0.9 ? `The loop misses the tuft: index **${Math.abs(i)}**` : `${FIELDS[p.kind].name}: the arrows turn ${i < 0 ? 'clockwise' : 'anticlockwise'} ${Math.abs(i)} time${Math.abs(i) === 1 ? '' : 's'}, index **${i > 0 ? '+' : i < 0 ? '−' : ''}${Math.abs(i)}**`; },
               },
-              after: r`Sources, sinks and vortices have index $+1$; a **saddle** (hair flowing in from two sides and out the other two) has index $-1$; the dipole $+2$ and the monkey saddle $-2$. A loop around no tuft always gives 0, because the field turns smoothly and returns to where it began.`,
+              after: r`Sources, sinks and vortices have index $+1$; a **saddle** (hair flowing in from two sides and out the other two) has index $-1$; the dipole $+2$ and the monkey saddle $-2$. A loop around no tuft always gives 0, because the field turns smoothly and returns to where it began.
+
+That's the key to the theorem. Suppose a ball had **no** tuft at all. Walk round a tiny loop near the South Pole, and count how the hair turns **compared with the way you're walking**. The hair hardly changes, while you make one full turn, so compared with you it turns once backwards: $-1$.
+
+Now let the loop grow, over the equator, until it's a tiny loop round the North Pole. With no tuft to cross, the count can't jump. But a loop that has slipped over the ball runs the **other way round** as seen from above, so there the count must be $+1$. That's a contradiction: something has to supply the difference of 2. So there must be tufts, and their indices must add up to 2.`,
             },
             {
               type: 'numeric',

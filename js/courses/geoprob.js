@@ -220,7 +220,8 @@ So $\pi$ can be estimated by dropping needles: $\pi \approx \dfrac{2 \times \tex
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Buffon’s noodle',
-              prompt: r`Amazingly, the **average number** of crossings for any bent needle (a "noodle") of length $\ell$ is $\frac{2\ell}{\pi t}$, whatever its shape. A circular hoop of diameter $t$ always crosses the lines exactly twice. Check: what does the formula give for the hoop?`,
+              body: r`Bend the needle into any shape you like: a "noodle". Cut it, in your mind, into tiny straight pieces. Each piece crosses a line with its own small chance, and those chances only depend on its length. Averages always add up, so the **average number of crossings** is proportional to the noodle's length $\ell$, whatever its shape. For a straight needle it's $\frac{2\ell}{\pi t}$, so it must be the same for every noodle.`,
+              prompt: r`A circular hoop of diameter $t$ always crosses the lines exactly twice. Check: what does the formula give for the hoop?`,
               answer: 2,
               wrong: [{ v: 2 / Math.PI, tol: 0.001, why: r`The hoop's length is its circumference, $\pi t$.` }, { v: 1, why: r`$\ell = \pi t$, so $\frac{2\pi t}{\pi t} = 2$.` }],
               explain: r`$\ell = \pi t$, so $\frac{2\pi t}{\pi t} = 2$ ✓. This gives a slick proof of Buffon's result: average crossings are proportional to length (cut the noodle into tiny pieces), and the hoop fixes the constant at $\frac{2}{\pi t}$.`,
@@ -509,9 +510,11 @@ Plot one arrival time $x$ across and the other $y$ up: every possible pair is a 
               title: 'Buses every 10 minutes',
               body: r`Buses arrive at a stop on average every 10 minutes, and you turn up at a random time. If they run like clockwork, your average wait is 5 minutes.
 
-But if the gaps are uneven, you're **more likely to arrive during a long gap**, simply because long gaps take up more of the timeline. The average wait for a random arrival is
-$$\frac{\text{average of } (\text{gap}^2)}{2 \times \text{average gap}}$$
-which is always at least half the average gap.`,
+Now let the gaps be uneven: 5 minutes, then 15, then 5, then 15. Still 10 on average. But you don't land in each kind of gap equally often. The long gaps fill three quarters of the timeline, so three times out of four you arrive in a **long** one, and wait 7.5 minutes on average. Only one time in four do you get the short gap and wait 2.5. Your average wait is $\frac34 \times 7.5 + \frac14 \times 2.5 = 6.25$ minutes, not 5.
+
+In general, your chance of landing in a gap is proportional to its length, and then you wait half that length. Length times half the length brings in the **square** of the gap:
+$$\text{average wait} = \frac{\text{average of } (\text{gap}^2)}{2 \times \text{average gap}}$$
+Uneven gaps always push this above half the average gap.`,
             },
             {
               type: 'interactive',

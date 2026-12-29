@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 import { fix, sig } from '../lib/svg.js';
 import { r, FS, view, pick, bars } from './_chem.js';
 
@@ -165,10 +166,12 @@ export default {
               title: 'Between, not within',
               body: r`The covalent bonds **inside** a molecule are strong: hundreds of kJ per mole. The attractions **between** molecules, called **intermolecular forces**, are typically ten to a hundred times weaker. Yet they decide whether a substance is a gas, a liquid or a solid, because boiling and melting only pull molecules **apart**; they don't break molecules up.
 
-There are three main kinds, from weakest to strongest:
-- **London dispersion forces** between all molecules,
-- **dipole–dipole forces** between polar molecules,
-- **hydrogen bonds**, a specially strong dipole attraction involving H on N, O or F.`,
+Underneath, they're all the same thing: plus attracts minus. What differs is where a neutral molecule gets a plus side and a minus side from.
+- Its electrons never sit still, so for an instant one side is a little negative. That happens in **every** molecule: **London dispersion forces**.
+- In a polar molecule, one side is negative **all the time**. That adds **dipole–dipole forces**.
+- When H is bonded to N, O or F, its electron is pulled almost completely away. And H is tiny, so a neighbour can come very close to that bare plus. These are **hydrogen bonds**.
+
+So between molecules of similar size, that's also the order from weakest to strongest.`,
             },
             {
               type: 'mcq',
@@ -697,11 +700,39 @@ Oil doesn't dissolve in water because water molecules would have to give up thei
           icon: 'sun',
           steps: [
             {
+  type: 'explain',
+  kicker: 'Discover',
+  title: 'A tug of war at the ice',
+  body: r`Why does salt melt ice? Zoom in on the place where ice meets water. Molecules are crossing in both directions all the time.`,
+  widget: {
+    kind: 'walk', h: 260, label: 'Ice on the left, water on the right, with arrows for molecules joining and leaving the ice',
+    draw: ({ k }) => {
+      const els = [Dw.box(20, 40, 200, 170, 'blue', { soft: true, stroke: 'blue', rx: 10 }), Dw.label(120, 28, 'ice', { size: 17, color: 'blue', weight: 700 }), Dw.label(410, 28, 'water', { size: 17, color: 'teal', weight: 700 })];
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) els.push(Dw.dot(44 + c * 38, 64 + r * 41, 'blue', 11));
+      const W = [[250, 62], [292, 98], [250, 143], [296, 186], [338, 66], [352, 140], [398, 100], [404, 182], [446, 62], [462, 140], [508, 96], [514, 188], [556, 58], [560, 146]];
+      const solute = k === 0 ? [] : k === 3 ? [2, 0, 6, 9, 11, 4] : [2, 6, 11];
+      W.forEach(([x, y], i) => els.push(Dw.dot(x, y, solute.includes(i) ? 'coral' : 'teal', solute.includes(i) ? 15 : 11)));
+      const join = [4, 3, 3, 2][k] ?? 3, leave = [4, 4, 3, 2][k] ?? 3;
+      els.push(Dw.pointer(344, 228, 344 - join * 22, 228, 'teal', 7), Dw.label(354, 234, `${join} join`, { size: 17, color: 'teal', weight: 700, anchor: 'start' }));
+      els.push(Dw.pointer(120, 228, 120 + leave * 22, 228, 'blue', 7), Dw.label(110, 234, `${leave} leave`, { size: 17, color: 'blue', weight: 700, anchor: 'end' }));
+      return els;
+    },
+    steps: [
+      r`Pure water at 0 °C. Molecules shake loose from the ice, and water molecules settle onto it. At 0 °C just as many join as leave, so the ice neither grows nor melts.`,
+      r`Now dissolve something ({coral:coral}). It can't fit into the ice, but it takes up places next to it. So fewer **water** molecules get to join, while just as many leave. The ice melts!`,
+      r`Can the ice ever hold its own? Yes: cool it down. In colder ice, molecules shake loose less often. At some lower temperature the two are equal again. That's the new freezing point.`,
+      r`Twice as many particles block twice as many places, and you have to cool twice as far. What the particles **are** doesn't matter, only that they're in the way.`,
+    ],
+  },
+},
+            {
               type: 'explain',
               title: 'Counting particles',
-              body: r`Dissolve something in water and it freezes at a lower temperature and boils at a higher one. Remarkably, the size of the shift depends only on **how many** dissolved particles there are, not what they are. For water,
+              body: r`So the drop in freezing point depends only on **how many** dissolved particles there are, not what they are, and it grows in step with their number. For water, one mole of particles per kilogram lowers it by 1.86 °C. So
 $$\Delta T_{\text{freeze}} = 1.86\ ^\circ\text{C} \times m \times i$$
-where $m$ is moles of solute per kilogram of water and $i$ is the number of particles each unit splits into: 1 for sugar, 2 for NaCl ($\mathrm{Na^+}$ and $\mathrm{Cl^-}$), 3 for $\mathrm{CaCl_2}$.`,
+where $m$ is moles of solute per kilogram of water and $i$ is the number of particles each unit splits into: 1 for sugar, 2 for NaCl ($\mathrm{Na^+}$ and $\mathrm{Cl^-}$), 3 for $\mathrm{CaCl_2}$.
+
+Boiling shifts the other way, for the same reason: particles in the way at the surface let fewer water molecules escape, so the water has to get hotter before it boils.`,
             },
             {
               type: 'numeric',
@@ -739,13 +770,6 @@ where $m$ is moles of solute per kilogram of water and $i$ is the number of part
                 { t: 'It stops the water evaporating in the radiator cap', why: 'The main benefit is a wider liquid range: lower freezing and higher boiling.' },
               ],
               explain: r`Dissolved particles widen the liquid range at both ends: they make it harder for the water molecules to line up into ice and harder for them to escape as vapour.`,
-            },
-            {
-              type: 'explain',
-              title: 'Osmosis',
-              body: r`Particles also pull water through membranes. If a membrane lets water through but not the dissolved particles, water flows towards the side with more particles, building up an **osmotic pressure**:
-$$\Pi = i\,c\,R\,T$$
-That's why salted cucumbers shrivel into pickles, why drinking seawater dehydrates you, and why hospital drips must match the particle concentration of blood.`,
             },
             { /*chemanim:imf.colligative*/
               type: 'explain',
@@ -787,7 +811,16 @@ That's why salted cucumbers shrivel into pickles, why drinking seawater dehydrat
                 },
                 readout: (p) => (p.t < 0.6 ? 'Both sides start at the same level.' : p.t < 9 ? 'More water crosses into the sugar side than comes back: its level rises.' : 'The extra height pushes back; now water crosses equally both ways.'),
               },
-              after: r`Water keeps flowing into the sugar side until the weight of the extra column (the {coral:coral bar}) pushes water back through the membrane as fast as it arrives. The pressure needed to stop the flow is the **osmotic pressure**, $\Pi = icRT$. Notice that it depends only on how many dissolved particles there are, not what they are: that's why it belongs with the freezing-point drop.`,
+              after: r`Water keeps flowing into the sugar side until the weight of the extra column (the {coral:coral bar}) pushes water back through the membrane as fast as it arrives. The pressure needed to stop the flow is the **osmotic pressure**. Once again it's only the number of dissolved particles that counts, not what they are.`,
+            },
+            {
+              type: 'explain',
+              title: 'Osmosis',
+              body: r`How big is the osmotic pressure? Jacobus van 't Hoff noticed something lovely in 1886. The sugar can't get through the membrane, so its molecules bounce off it, just like gas molecules bouncing off the walls of a box. The water passes freely and doesn't count.
+
+So the pressure is what a **gas** would have with the same number of particles in the same space: $\frac{nRT}{V}$. With $c$ moles per litre, each splitting into $i$ particles, that's
+$$\Pi = i\,c\,R\,T$$
+That's why salted cucumbers shrivel into pickles, why drinking seawater dehydrates you, and why hospital drips must match the particle concentration of blood.`,
             },
             {
               type: 'numeric',

@@ -109,15 +109,19 @@ export default {
             {
               type: 'explain',
               title: 'The agreed order',
-              body: r`To work out an expression:
-1. **Brackets** first (innermost first).
+              body: r`You have 5 loose pens and 2 packs of 6. How many pens? You'd write $5 + 2 \times 6$ and mean $5 + 12 = 17$. Nobody would add the 5 and the 2 first.
+
+There's a reason this order feels natural. $2 \times 6$ is **shorthand** for $6 + 6$, a bundle of additions. And $6^2$ is shorthand for $6 \times 6$, a bundle of multiplications. Unpack the bundles before you use them, and the strongest shorthand goes first:
+
+1. **Brackets**, because they're how a writer says "do this first".
 2. **Powers** (and roots), like $3^2$.
 3. **Multiplication and division**, from left to right.
 4. **Addition and subtraction**, from left to right.
 
-Many people remember this as **BIDMAS** or **PEMDAS**. Watch out for one trap: multiplication does **not** come before division. They have equal rank and are done in the order they appear, left to right. The same goes for addition and subtraction.
+Why do multiplication and division share a rank? Because dividing by 2 *is* multiplying by $\tfrac12$: they're the same kind of step, so neither can go first. You take them in the order they come. Adding and subtracting pair up the same way.
+$$20 - 6 \div 2 \times 3 = 20 - 3 \times 3 = 20 - 9 = 11$$
 
-$$20 - 6 \div 2 \times 3 = 20 - 3 \times 3 = 20 - 9 = 11$$`,
+Many people remember the list as **BIDMAS** or **PEMDAS**, but those words hide the ties: multiplication does **not** come before division.`,
             },
             {
               type: 'mcq',

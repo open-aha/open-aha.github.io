@@ -88,7 +88,7 @@ $$\text{dip} \approx \left(\frac{R_{\text{planet}}}{R_{\text{star}}}\right)^2$$`
             {
               type: 'numeric',
               title: 'Transit odds',
-              body: r`For a randomly tilted orbit, the chance that we see a transit is about $\dfrac{R_\text{star}}{a}$, where $a$ is the orbit's radius.`,
+              body: r`From where in space can a transit be seen? As the planet goes round, its shadow sweeps a thin band around the whole sky. The band reaches an angle of about $\frac{R_\text{star}}{a}$ (in radians) above and below the plane of the orbit, where $a$ is the orbit's radius. A narrow band like that, reaching $\theta$ either side of the "equator", covers a fraction $\theta$ of the sphere. So for a randomly tilted orbit, the chance that we happen to be inside the band is about $\dfrac{R_\text{star}}{a}$.`,
               prompt: r`The Sun's radius is $696{,}000$ km and Earth's orbit is $150$ million km. What is the chance (as a percentage) that a distant alien astronomer sees Earth transit the Sun?`,
               unit: '%',
               answer: 696000 / 150e6 * 100,
@@ -280,7 +280,7 @@ where $L$ is the star's luminosity and $d$ the distance. Brighter stars have far
             {
               type: 'interactive',
               title: 'Planet thermostat',
-              body: r`A planet's **equilibrium temperature** balances the starlight it absorbs (here 70% of it, like Earth) against the heat it radiates: $T \approx 255\text{ K} \times \dfrac{(L/L_\odot)^{1/4}}{\sqrt{d / 1\text{ AU}}}$. Earth's is 255 K; its atmosphere's greenhouse effect warms it to 288 K. Choose a dim **red dwarf** (at most 1% of the Sun's luminosity), then find an orbit where the planet is between 230 K and 280 K.`,
+              body: r`A planet's **equilibrium temperature** balances the starlight it absorbs (here 70% of it, like Earth) against the heat it radiates. The starlight goes as $\frac{L}{d^2}$, and the radiated heat goes as $T^4$. So $T^4 \propto \frac{L}{d^2}$, and compared with Earth: $T \approx 255\text{ K} \times \dfrac{(L/L_\odot)^{1/4}}{\sqrt{d / 1\text{ AU}}}$. Earth's is 255 K; its atmosphere's greenhouse effect warms it to 288 K. Choose a dim **red dwarf** (at most 1% of the Sun's luminosity), then find an orbit where the planet is between 230 K and 280 K.`,
               widget: {
                 kind: 'graph', xmin: -2.05, xmax: 0.75, ymin: 0, ymax: 700, grid: false, height: 280, padL: 50,
                 axes: { xlabel: 'distance (AU, log scale)', ylabel: 'temperature (K)', xticks: 1, yticks: 100, xfmt: (v) => String(10 ** v) },
@@ -558,7 +558,10 @@ Big planets squeeze their own insides, so real compositions need careful models,
             {
               type: 'numeric',
               title: 'At the Einstein radius',
-              prompt: r`The magnification is $A = \dfrac{u^2 + 2}{u\sqrt{u^2 + 4}}$. What is it when the background star is exactly one Einstein radius away ($u = 1$)? (3 decimal places.)`,
+              body: r`The lens shows the star **twice**, once on each side, and stretches both images. A stretched image is no brighter per patch, but there's more of it. Adding up the sizes of the two images gives
+$$A = \dfrac{u^2 + 2}{u\sqrt{u^2 + 4}}$$
+Check that it makes sense. Far from the lens, $u$ is huge and $A$ goes to 1: nothing happens. Very close, $u$ is tiny and $A \approx \frac{2}{2u} = \frac1u$, the rule from the last question.`,
+              prompt: r`What is the magnification when the background star is exactly one Einstein radius away ($u = 1$)? (3 decimal places.)`,
               answer: magnif(1),
               tol: 0.002,
               wrong: [{ v: 1, why: 'There is still some brightening at u = 1.' }, { v: 1.5, tol: 0.002, why: r`$\sqrt{1 + 4} = \sqrt5 \approx 2.236$, so $A = \frac{3}{2.236}$.` }],

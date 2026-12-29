@@ -877,6 +877,8 @@
   color: var(--ink-3);
   border-bottom: 2px solid var(--line-2);
 }
+/* formulas keep their own case: Cl, not CL */
+.md-table th .katex { text-transform: none; letter-spacing: normal; }
 
 /* back to the previous step */
 .actionbar .back-btn {

@@ -598,13 +598,13 @@ Totals answer "how much?"; rates answer "how likely?".`,
             {
               type: 'explain',
               title: 'Different charts, different jobs',
-              body: r`- **Bar chart:** compare amounts across categories.
-- **Line chart:** show change over time.
-- **Scatter plot:** show the relationship between two variables.
-- **Histogram:** show how one variable is distributed.
-- **Pie chart:** show parts of a whole, but only with a few, clearly different slices.
+              body: r`A good chart answers one question at a glance. Which chart does that depends on what your eye has to do:
 
-A good chart answers one question at a glance.`,
+- **Comparing amounts?** Eyes are excellent at comparing lengths that start from the same line. That's a **bar chart**.
+- **Following a change over time?** A connected line makes you see its slope: up, down, faster, slower. That's a **line chart**. (Joining categories like "apples" and "pears" with a line would suggest a change that doesn't exist.)
+- **Do two things go together?** Give each case a dot, one variable across and the other up, and a link shows up as a slanted cloud. That's a **scatter plot**.
+- **What's typical, and how spread out?** Sort the values into ranges and stack them, and you see where they pile up. That's a **histogram**.
+- **What share of the whole?** A full circle says "this is everything", so a slice reads as a share: a **pie chart**. But eyes are poor at comparing angles, so it only works with a few, clearly different slices.`,
             },
             {
               type: 'mcq',

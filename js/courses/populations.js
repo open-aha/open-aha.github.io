@@ -154,7 +154,10 @@ Prey multiply on their own ($\alpha x$) but are eaten when they meet predators (
               type: 'numeric',
               kicker: 'Challenge',
               title: 'The rhythm',
-              prompt: r`Small cycles near the equilibrium have period $T \approx \dfrac{2\pi}{\sqrt{\alpha\gamma}}$. With $\alpha = 1$ and $\gamma = 0.5$, what is the period? (1 decimal place.)`,
+              body: r`Close to the balance point $x^* = \frac\gamma\delta$, $y^* = \frac\alpha\beta$, each population only reacts to the **other** one's surplus. Extra predators $q$ make the prey fall at a rate $\beta x^* q$, and extra prey $p$ make the predators grow at a rate $\delta y^* p$.
+
+That's how a mass on a spring behaves: speed and displacement drive each other in turn. The product of the two rates is $\beta x^* \times \delta y^* = \gamma\alpha$, and it plays the part of $\frac km = \omega^2$. So small cycles have period $T \approx \dfrac{2\pi}{\sqrt{\alpha\gamma}}$.`,
+              prompt: r`With $\alpha = 1$ and $\gamma = 0.5$, what is the period? (1 decimal place.)`,
               answer: (2 * Math.PI) / Math.sqrt(0.5),
               tol: 0.05,
               wrong: [{ v: 2 * Math.PI * Math.sqrt(0.5), tol: 0.05, why: r`Divide by $\sqrt{\alpha\gamma} = \sqrt{0.5} \approx 0.707$, don't multiply.` }, { v: 4 * Math.PI, tol: 0.05, why: r`$\sqrt{1 \times 0.5} = 0.707$, not 0.5.` }],
@@ -496,7 +499,8 @@ Whatever the starting mix, after a few years the population settles into a fixed
             {
               type: 'numeric',
               title: 'The growth factor',
-              body: r`The long-run growth factor of this model is $\lambda = \dfrac{p + \sqrt{p^2 + 4fs}}{2}$.`,
+              body: r`How fast does it grow in the long run? Once the mix has settled, everything is simply multiplied by $\lambda$ each year. So next year's juveniles are $\lambda J = fA$ and next year's adults are $\lambda A = sJ + pA$. Put $J = \frac{fA}{\lambda}$ from the first into the second, and $A$ cancels:
+$$\lambda^2 = p\lambda + fs \quad\Rightarrow\quad \lambda = \dfrac{p + \sqrt{p^2 + 4fs}}{2}$$`,
               prompt: r`What is $\lambda$ for $f = 3$, $s = 0.5$, $p = 0.5$?`,
               answer: 1.5,
               tol: 0.001,

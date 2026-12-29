@@ -162,7 +162,7 @@ export default {
             {
               type: 'explain',
               title: 'Follow the tangent line',
-              body: r`From a guess $x_n$, draw the tangent line to $f$ and see where it hits zero. That's the next guess:
+              body: r`From a guess $x_n$, draw the tangent line to $f$ and see where it hits zero. That's the next guess. How far do you have to go? The curve is at height $f(x_n)$ and the tangent has slope $f'(x_n)$. Slope is height ÷ distance, so the distance is height ÷ slope:
 $$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$$
 For $f(x) = x^2 - 2$, with $f'(x) = 2x$, this becomes $x_{n+1} = \frac12\left(x_n + \frac{2}{x_n}\right)$: "average your guess with 2 divided by your guess". This square-root recipe was known in antiquity and is often called Heron's method.`,
             },
@@ -271,7 +271,7 @@ For $f(x) = x^2 - 2$, with $f'(x) = 2x$, this becomes $x_{n+1} = \frac12\left(x_
             {
               type: 'explain',
               title: 'Trapezoids',
-              body: r`Many integrals have no formula, so we add up simple shapes. The **trapezoidal rule** splits $[a, b]$ into $n$ strips of width $h$ and replaces the curve on each strip with a straight line:
+              body: r`Many integrals have no formula, so we add up simple shapes. The **trapezoidal rule** splits $[a, b]$ into $n$ strips of width $h$ and replaces the curve on each strip with a straight line. A strip then has the average of its two edge heights, $\tfrac12(f_{\text{left}} + f_{\text{right}})$. Every inner edge belongs to two strips, so it gets two halves, a full share. Only the two outermost edges count half:
 $$\int_a^b f(x)\,dx \approx h\left(\tfrac12 f(x_0) + f(x_1) + \dots + f(x_{n-1}) + \tfrac12 f(x_n)\right)$$
 Doubling $n$ makes the error about **4 times** smaller.`,
             },
@@ -302,7 +302,14 @@ Doubling $n$ makes the error about **4 times** smaller.`,
             {
               type: 'numeric',
               title: 'Simpson’s rule',
-              prompt: r`**Simpson's rule** fits parabolas instead of straight lines: with two strips of width $h$, $\int_a^b f \approx \frac{h}{3}\big(f(x_0) + 4f(x_1) + f(x_2)\big)$. Use it for $\int_0^2 x^2\,dx$ with $h = 1$. (3 decimal places.)`,
+              body: r`**Simpson's rule** fits a parabola through three points instead of straight lines. It needs a weight $p$ for the two outer heights and $q$ for the middle one. Which weights? They must be right for every parabola, so test them on the two simplest, over $-h$ to $h$:
+
+- $f = 1$ has area $2h$, so $2p + q = 2h$.
+- $f = x^2$ has area $\frac23h^3$ and is 0 in the middle, so $2p\,h^2 = \frac23h^3$, which gives $p = \frac h3$.
+
+Then $q = \frac{4h}{3}$, and the rule is
+$$\int_a^b f \approx \frac{h}{3}\big(f(x_0) + 4f(x_1) + f(x_2)\big)$$`,
+              prompt: r`Use Simpson's rule for $\int_0^2 x^2\,dx$ with $h = 1$. (3 decimal places.)`,
               answer: 8 / 3,
               tol: 0.0006,
               wrong: [{ v: 3, why: 'That’s the trapezoidal rule. Simpson uses weights 1, 4, 1 and the factor h/3.' }],

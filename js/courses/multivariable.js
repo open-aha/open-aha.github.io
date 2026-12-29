@@ -257,7 +257,9 @@ Drag the point and watch the gradient arrow.`,
                   return r`$\nabla f = (${f2(gx)}, ${f2(gy)})$, $\;|\nabla f| = ${f2(Math.hypot(gx, gy))}$`;
                 },
               },
-              after: r`The gradient always points in the direction of **steepest ascent**, straight up the hill and **perpendicular to the contour lines**. Its length is the steepness. At a hilltop (or any flat point) it shrinks to zero.`,
+              after: r`The gradient always points in the direction of **steepest ascent**, straight up the hill and **perpendicular to the contour lines**. Its length is the steepness. At a hilltop (or any flat point) it shrinks to zero.
+
+Why does it know the way up? Take a short step $(\Delta x, \Delta y)$. The height changes by $\frac{\partial f}{\partial x}\Delta x + \frac{\partial f}{\partial y}\Delta y$, which is the **dot product** of the gradient with your step. A dot product is biggest when the two arrows point the same way, so stepping along the gradient climbs fastest. And it's zero when they are perpendicular: step across the gradient and you stay level, on a contour line.`,
             },
             {
               type: 'mcq',
@@ -604,11 +606,12 @@ $$\int_0^1 \!\! \int_0^1 (x^2 + y^2)\,dy\,dx = \int_0^1 \left[x^2 y + \tfrac{y^3
             {
               type: 'explain',
               title: 'Flat isn’t enough',
-              body: r`At a peak, a pit or a mountain pass (a **saddle**), the gradient is zero: the surface is momentarily flat. To tell them apart, look at the second derivatives and compute
-$$D = f_{xx}\,f_{yy} - f_{xy}^2.$$
-- $D > 0$ and $f_{xx} > 0$: a **minimum** (curving up in every direction);
-- $D > 0$ and $f_{xx} < 0$: a **maximum**;
-- $D < 0$: a **saddle** (up in some directions, down in others);
+              body: r`At a peak, a pit or a mountain pass (a **saddle**), the gradient is zero: the surface is momentarily flat. To tell them apart, take a small step $(h, k)$ away and see whether you go up or down. With no slope left, the change in height comes from the second derivatives:
+$$\tfrac12\left(f_{xx}\,h^2 + 2f_{xy}\,hk + f_{yy}\,k^2\right)$$
+Is this always positive, always negative, or sometimes one and sometimes the other? That's a question about a quadratic: does it have roots, directions in which it is zero? If it has, the surface goes up on one side of them and down on the other. The discriminant decides. Written the usual way round:
+$$D = f_{xx}\,f_{yy} - f_{xy}^2$$
+- $D < 0$: there are such directions, so it's a **saddle** (up in some directions, down in others).
+- $D > 0$: there are none, so all directions agree. If $f_{xx} > 0$ they all curve up, a **minimum**; if $f_{xx} < 0$ they all curve down, a **maximum**.
 - $D = 0$: the test can’t decide.`,
             },
             {

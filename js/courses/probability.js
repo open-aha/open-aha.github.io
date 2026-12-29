@@ -237,10 +237,34 @@ Flip a coin many times. The lower chart tracks the **proportion** of heads so fa
           steps: [
             {
               type: 'explain',
-              title: 'Three rules',
-              body: r`- **And (independent events): multiply.** $P(A \text{ and } B) = P(A) \times P(B)$.
-- **Not: subtract from 1.** $P(\text{not } A) = 1 - P(A)$.
-- **Or (events that can't both happen): add.** $P(A \text{ or } B) = P(A) + P(B)$.
+              kicker: 'Discover',
+              title: 'Three rules, one picture',
+              body: r`Roll two dice. Here are all 36 equally likely results: the first die picks the row, the second picks the column. A probability is just a **share of the squares**.`,
+              widget: {
+                kind: 'walk', h: 300, label: 'A 6 by 6 grid of dice results',
+                draw: ({ k }) => {
+                  const q = 42, x0 = 190, y0 = 36, els = [];
+                  for (let i = 1; i <= 6; i++) for (let j = 1; j <= 6; j++) {
+                    const row = i >= 5, col = j % 2 === 0, t = i + j;
+                    const c = k === 0 ? (row ? 'blue' : null) : k === 1 ? (row && col ? 'violet' : row ? 'blue' : null) : k === 2 ? (row && col ? null : 'teal') : t === 7 ? 'coral' : t === 11 ? 'amber' : null;
+                    els.push(Dw.box(x0 + (j - 1) * q, y0 + (i - 1) * q, q - 3, q - 3, c || 'surface', { soft: !!c && !(k === 1 && c === 'violet'), rx: 5, stroke: 'line-2' }));
+                    if (k === 3 && c) els.push(Dw.label(x0 + (j - 0.5) * q - 1, y0 + (i - 0.5) * q + 5, String(t), { size: 15, weight: 700, halo: false }));
+                  }
+                  for (let n = 1; n <= 6; n++) els.push(Dw.label(x0 + (n - 0.5) * q, y0 - 9, String(n), { size: 14, color: 'ink-2' }), Dw.label(x0 - 12, y0 + (n - 0.5) * q + 5, String(n), { size: 14, color: 'ink-2' }));
+                  els.push(Dw.label(x0 - 34, y0 + 3 * q + 5, 'first die', { size: 14, anchor: 'end' }), Dw.label(x0 + 6 * q + 14, y0 - 9, 'second die', { size: 14, anchor: 'start' }));
+                  return els;
+                },
+                steps: [
+                  r`"The first die shows 5 or 6" is 2 of the 6 rows: a share of $\tfrac26$.`,
+                  r`**And.** Now also ask for an even number on the second die. That keeps 3 of the 6 columns, so $\tfrac36$ **of** those rows: $\tfrac26 \times \tfrac36 = \tfrac{6}{36}$. A part of a part means **multiply**.`,
+                  r`**Not.** Everything else is all the squares minus those 6: $1 - \tfrac{6}{36} = \tfrac{30}{36}$. So **subtract from 1**.`,
+                  r`**Or.** Total 7 (6 squares) or total 11 (2 squares)? No square is in both groups, so just put them together: $\tfrac{6}{36} + \tfrac{2}{36} = \tfrac{8}{36}$. **Add**.`,
+                ],
+              },
+              after: r`In symbols:
+- **And**, when the events are independent (one doesn't affect the other): $P(A \text{ and } B) = P(A) \times P(B)$.
+- **Not:** $P(\text{not } A) = 1 - P(A)$.
+- **Or**, when the events can't both happen: $P(A \text{ or } B) = P(A) + P(B)$.
 
 "At least one" questions are usually easiest using **not**: work out the chance of *none*, then subtract it from 1.`,
             },
@@ -323,7 +347,7 @@ Flip a coin many times. The lower chart tracks the **proportion** of heads so fa
 - First draw: red with probability $\frac35$, blue with $\frac25$.
 - If the first was red, the bag now holds 2 red and 2 blue, so the second is red with probability $\frac24$.
 
-**Multiply along a branch** to get the probability of that whole path. **Add across branches** when several paths lead to the outcome you want.`,
+Picture doing this 20 times. You'd start with red about 12 times ($\frac35$ of 20), and in $\frac24$ of **those** 12, so 6 times, the second is red too. A share of a share again: **multiply along a branch** to get the probability of that whole path. Different paths are different runs, with no overlap, so **add across branches** when several paths lead to the outcome you want.`,
               widget: {
                 kind: 'figure', h: 280, label: 'Tree diagram for drawing two marbles from 3 red and 2 blue',
                 draw: () => {
@@ -425,9 +449,10 @@ Flip a coin many times. The lower chart tracks the **proportion** of heads so fa
             {
               type: 'explain',
               title: 'Expected value',
-              body: r`The **expected value** of a random quantity is the average you'd get over many repeats. Multiply each possible value by its probability, then add:
-$$E = \sum (\text{value}) \times (\text{probability})$$
-For a die: $1 \cdot \tfrac16 + 2 \cdot \tfrac16 + \cdots + 6 \cdot \tfrac16 = 3.5$.`,
+              body: r`Roll a die 600 times and average the results. You don't need to do it to know roughly what happens: each face comes up about 100 times. So the average is about
+$$\frac{100 \cdot 1 + 100 \cdot 2 + \cdots + 100 \cdot 6}{600} = 1 \cdot \tfrac16 + 2 \cdot \tfrac16 + \cdots + 6 \cdot \tfrac16$$
+The 600 has disappeared! Each value is simply multiplied by its share of the rolls, which is its probability. This long-run average is called the **expected value**:
+$$E = \sum (\text{value}) \times (\text{probability})$$`,
             },
             {
               type: 'numeric',
@@ -505,7 +530,7 @@ Good decisions weigh both the average **and** the risk.`,
               prompt: 'On average, how many rolls of a die does it take to get your first six?',
               answer: 6,
               wrong: [{ v: 3.5, why: r`That's the average value of one roll. Here you're counting rolls until the first six.` }],
-              explain: r`If something has probability $p$ per try, the expected number of tries until it first happens is $\frac{1}{p}$. Here that's $\frac{1}{1/6} = 6$ rolls.`,
+              explain: r`Roll 6000 times and about 1000 of the rolls are sixes. So on average the sixes are $6000 \div 1000 = 6$ rolls apart. In general, if something has probability $p$ per try, the expected wait is $\frac{1}{p}$ tries.`,
             },
           ],
           recap: [
@@ -678,7 +703,9 @@ The disease is rare, so the 10% false positives among the many healthy people ou
             {
               type: 'explain',
               title: 'Bayes’ theorem',
-              body: r`The counting method is captured by **Bayes' theorem**:
+              body: r`Look at the 18 people who are sick **and** test positive. You can reach them in two ways. Start from everyone: 2% are sick, and 90% of those test positive. Or start from the positives: 116 people, and an unknown share of them is sick. It's the same 18 people either way, so
+$$P(\text{positive}) \times P(\text{sick} \mid \text{positive}) = P(\text{sick}) \times P(\text{positive} \mid \text{sick})$$
+Divide by $P(\text{positive})$, and you have **Bayes' theorem**. For any events $A$ and $B$:
 $$P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}$$
 For the rare disease: $\frac{0.9 \times 0.02}{0.116} \approx 0.155$, where $P(B) = 0.9 \times 0.02 + 0.1 \times 0.98 = 0.116$ is the overall chance of testing positive.
 
@@ -901,7 +928,8 @@ Then $P(\text{a shared birthday}) = 1 - P(\text{all different})$.`,
             {
               type: 'numeric',
               title: 'How long a streak?',
-              prompt: r`A good rule of thumb: in $n$ flips, the longest run of heads is typically about $\log_2 n$. Roughly how long is the longest run of heads in 1,024 flips?`,
+              body: r`A run of $k$ heads starting at one given flip has probability $\frac{1}{2^k}$. In $n$ flips there are about $n$ places where it could start, so you expect about $\frac{n}{2^k}$ such runs. That stays above 1 as long as $2^k$ is less than $n$. So the longest run is typically about the $k$ for which $2^k = n$, which is $\log_2 n$.`,
+              prompt: r`Roughly how long is the longest run of heads in 1,024 flips?`,
               answer: 10,
               tol: 0.5,
               wrong: [{ v: 512, why: r`It's $\log_2 1024$: the power of 2 that gives 1024.` }, { v: 32, why: r`That's $\sqrt{1024}$. Use $\log_2$.` }],

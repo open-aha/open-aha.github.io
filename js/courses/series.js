@@ -82,9 +82,12 @@ $$1 + 2 + \cdots + n = \frac{n(n+1)}{2}$$`,
               title: 'Arithmetic sequences',
               body: r`A sequence that goes up by the same amount $d$ each time is **arithmetic**: $a, a + d, a + 2d, \ldots$
 
-- The $n$th term is $a_n = a + (n - 1)d$.
-- The sum of the first $n$ terms is $n \times$ (the average of the first and last terms):
-$$S_n = \frac{n\,(a_1 + a_n)}{2}$$`,
+**The $n$th term.** To get from the first term to the $n$th you take $n - 1$ steps (one fewer than the number of terms, like fence posts and gaps):
+$$a_n = a + (n - 1)d$$
+
+**The sum.** Use the upside-down copy again. Write the sequence forwards, and underneath it backwards. As you move along, the top row goes up by $d$ and the bottom row goes down by $d$, so every column has the same total: first + last. There are $n$ columns, and you've counted everything twice:
+$$S_n = \frac{n\,(a_1 + a_n)}{2}$$
+In words: the number of terms times the average of the first and the last.`,
             },
             {
               type: 'numeric',
@@ -143,13 +146,12 @@ $$S_n = \frac{n\,(a_1 + a_n)}{2}$$`,
             {
               type: 'explain',
               title: 'Geometric sequences',
-              body: r`Multiply by the same **ratio** $r$ each time: $a, ar, ar^2, ar^3, \ldots$ This is a **geometric** sequence.
+              body: r`Multiply by the same **ratio** $r$ each time: $a, ar, ar^2, ar^3, \ldots$ This is a **geometric** sequence. The $n$th term has been multiplied $n - 1$ times: $a_n = a\,r^{n-1}$.
 
-- The $n$th term is $a_n = a\,r^{n-1}$.
-- The sum of the first $n$ terms is
-$$S_n = a\,\frac{r^n - 1}{r - 1}$$
-
-Here's why: $S - rS$ cancels every term except the first and the last.`,
+How do you add up the first $n$ terms? Use a trick: multiply the whole sum by $r$. Every term turns into its neighbour!
+$$\begin{aligned} S &= a + ar + ar^2 + \cdots + ar^{n-1} \\ rS &= \phantom{a + {}} ar + ar^2 + \cdots + ar^{n-1} + ar^n \end{aligned}$$
+The two lines are nearly the same. Subtract, and everything in the middle disappears. Only the ends are left: $rS - S = ar^n - a$. So
+$$S_n = a\,\frac{r^n - 1}{r - 1}$$`,
             },
             {
               type: 'numeric',
@@ -671,7 +673,9 @@ $$100\left[1 + (1 + r) + (1 + r)^2 + \cdots + (1 + r)^{n-1}\right] = 100 \cdot \
               title: 'An astonishing sum',
               body: r`In 1673, Gottfried Leibniz found (and Madhava, in India, had found around 1400) that
 $$1 - \frac13 + \frac15 - \frac17 + \frac19 - \cdots = \frac{\pi}{4}$$
-A circle hidden in the odd numbers! The terms alternate in sign and shrink towards zero, so the partial sums zig-zag ever closer to the limit.`,
+A circle hidden in the odd numbers! The terms alternate in sign and shrink towards zero, so the partial sums zig-zag ever closer to the limit.
+
+Where is the circle? Take the geometric series with ratio $-x^2$: $\;1 - x^2 + x^4 - x^6 + \cdots = \frac{1}{1 + x^2}$. Now measure the area under both sides from 0 to 1. On the left, the pieces have areas $1, \frac13, \frac15, \frac17, \dots$ with alternating signs: Leibniz's sum. On the right, $\frac{1}{1 + x^2}$ is the curve that measures **angles**: its area up to $x$ is the angle whose tangent is $x$. At $x = 1$ that's $45°$, an eighth of a circle, or $\frac\pi4$ radians. (The Integrals course shows how such areas are found.)`,
             },
             {
               type: 'interactive',

@@ -174,9 +174,13 @@ Each good match lowers the **binding free energy** $\Delta G$; each clash raises
             {
               type: 'explain',
               title: 'How tight?',
-              body: r`For a drug L binding a protein P, the **dissociation constant** $K_d = [\mathrm P][\mathrm L]/[\mathrm{PL}]$ is the drug concentration at which **half** of the protein molecules are occupied. Smaller $K_d$ means tighter binding. The fraction occupied is
+              body: r`A drug L and a protein P keep joining and letting go: $\mathrm{PL \rightleftharpoons P + L}$. Like every equilibrium it has a fixed ratio, the **dissociation constant** $K_d = [\mathrm P][\mathrm L]/[\mathrm{PL}]$.
+
+Turn that round: $\frac{[\mathrm{PL}]}{[\mathrm P]} = \frac{[\mathrm L]}{K_d}$. So for every $K_d$ empty proteins there are $[\mathrm L]$ occupied ones, and the fraction occupied is
 $$\theta = \frac{[\mathrm L]}{[\mathrm L] + K_d}$$
-and the binding free energy is $\Delta G = RT\ln K_d$ (with $K_d$ in mol/L).`,
+When $[\mathrm L] = K_d$ that's exactly **half**. So $K_d$ is the drug concentration that fills half of the proteins, and a smaller $K_d$ means tighter binding.
+
+What about energy? Each $RT$ of binding energy makes staying together $e \approx 2.7$ times more likely, so $K_d = e^{\Delta G/RT}$, or $\Delta G = RT\ln K_d$ (with $K_d$ in mol/L).`,
             },
             { /*chemanim:drugs.affinity*/
               type: 'explain',
@@ -340,16 +344,16 @@ and the binding free energy is $\Delta G = RT\ln K_d$ (with $K_d$ in mol/L).`,
           icon: 'flag',
           steps: [
             {
-              type: 'explain',
-              title: 'The rule of five',
-              body: r`A pill must dissolve in the gut, then slip through the oily membranes of the gut wall. Christopher Lipinski (1997) noticed that most oral drugs obey four limits, all multiples of five:
-- molar mass under **500** g/mol,
-- **logP** (how much it prefers oil to water, log scale) under **5**,
-- no more than **5** hydrogen-bond donors (OH and NH),
-- no more than **10** hydrogen-bond acceptors (N and O atoms).
+  type: 'explain',
+  title: 'The rule of five',
+  body: r`A pill has two hurdles to clear. First it must dissolve in the watery gut. Then it must slip through the **oily** membranes of the gut wall. Think what each hurdle asks for:
 
-Too big, too greasy or too polar, and a molecule usually isn't absorbed well.`,
-            },
+- **Not too big.** A large molecule has to push a lot of membrane aside: molar mass under **500** g/mol.
+- **Not too greasy.** It would never dissolve in the gut, or it would get stuck in the oil: **logP** (how much it prefers oil to water, on a log scale) under **5**.
+- **Not too fond of water.** Water clings to every OH and NH, and to every N and O, and has to be stripped off before the molecule can enter the oil. So no more than **5** hydrogen-bond donors (OH and NH) and no more than **10** acceptors (N and O atoms).
+
+Christopher Lipinski found these limits in 1997 by comparing thousands of drugs that work as pills. They're all multiples of five, which is how the rule got its name.`,
+},
             {
               type: 'interactive',
               title: 'Count the donors',
@@ -372,7 +376,8 @@ Too big, too greasy or too polar, and a molecule usually isn't absorbed well.`,
             {
               type: 'numeric',
               title: 'Aspirin in the stomach',
-              prompt: r`Aspirin is a weak acid (pKa 3.5). In stomach acid (pH 1.5), what percentage is in the neutral, un-ionised form that crosses membranes? (Fraction neutral $= 1/(1 + 10^{\mathrm{pH} - \mathrm pK_a})$; one decimal place.)`,
+              body: r`Only the neutral form HA slips through oil easily; the charged form $\mathrm{A^-}$ is held back by water. How much is neutral depends on the pH. By Henderson–Hasselbalch (see Acids, Bases & Buffers), there are $10^{\mathrm{pH} - \mathrm pK_a}$ charged molecules for every neutral one. So the fraction that's neutral is $\dfrac{1}{1 + 10^{\mathrm{pH} - \mathrm pK_a}}$.`,
+              prompt: r`Aspirin is a weak acid (pKa 3.5). In stomach acid (pH 1.5), what percentage is in the neutral, un-ionised form that crosses membranes? (One decimal place.)`,
               unit: '%',
               answer: 99,
               tol: 0.1,
@@ -499,9 +504,10 @@ Repeated doses stack up until each dose just replaces what was cleared since the
             {
               type: 'explain',
               title: 'Jam the machine',
-              body: r`Many drugs are enzyme **inhibitors**. A **competitive** inhibitor looks like the substrate and occupies the active site; it can be outcompeted by lots of substrate, so it raises the apparent $K_m$:
-$$K_m^{\text{apparent}} = K_m\left(1 + \frac{[\mathrm I]}{K_i}\right)$$
-where $K_i$ is the inhibitor's dissociation constant. Statins (cholesterol), ACE inhibitors (blood pressure) and many antivirals work this way. Others bind **irreversibly**, forming a covalent bond: aspirin and penicillin.`,
+              body: r`Many drugs are enzyme **inhibitors**. A **competitive** inhibitor looks like the substrate and occupies the active site; it can be outcompeted by lots of substrate.
+
+How much does it slow things down? For every free enzyme, $\frac{[\mathrm I]}{K_i}$ others have the inhibitor in their pocket (where $K_i$ is its dissociation constant). So only 1 in $1 + \frac{[\mathrm I]}{K_i}$ of the waiting enzymes is open for business. To find one as easily as before, you need that many times more substrate, and so $K_m$ seems to go up:
+$$K_m^{\text{apparent}} = K_m\left(1 + \frac{[\mathrm I]}{K_i}\right)$$ Statins (cholesterol), ACE inhibitors (blood pressure) and many antivirals work this way. Others bind **irreversibly**, forming a covalent bond: aspirin and penicillin.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 20, ymin: 0, ymax: 11, height: 300, grid: false,
                 axes: { xticks: 5, yticks: 2, xlabel: 'substrate (mM)', ylabel: 'rate', yAt: 0, xAt: 0 },

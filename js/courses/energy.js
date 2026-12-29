@@ -52,7 +52,7 @@ export default {
             {
               type: 'explain',
               title: 'What work means',
-              body: r`When a force $F$ pushes something a distance $d$ in the direction of the force, it does **work**
+              body: r`Lift one brick onto a shelf. Two bricks take twice the effort, and so does one brick onto a shelf twice as high. So a fair measure of the effort should double when the **force** doubles, and double when the **distance** doubles. The simplest thing that does both is to multiply them. When a force $F$ pushes something a distance $d$ in the direction of the force, it does **work**
 $$W = F\,d$$
 Work is measured in **joules**: $1\text{ J} = 1\text{ N} \times 1\text{ m}$. Lifting an apple (about 1 N) up by 1 m takes about 1 J.
 

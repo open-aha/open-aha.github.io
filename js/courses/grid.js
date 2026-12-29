@@ -532,7 +532,8 @@ Grids must keep the nadir above a safety limit, typically around 49.5 Hz in Brit
             {
               type: 'numeric',
               title: 'How fast does it fall?',
-              body: r`Right after a loss, the frequency falls at a rate $\frac{df}{dt} = -\frac{f_0\,\Delta P}{2H}$, where $f_0 = 50$ Hz, $\Delta P$ is the lost fraction of supply and $H$ is the inertia in seconds.`,
+              body: r`The inertia $H$ is measured in seconds, because it says how long the spinning machines could supply the whole grid from their motion alone. If a fraction $\Delta P$ of the supply is lost, that part has to come out of their motion, which drains a fraction $\frac{\Delta P}{H}$ of the energy every second. Energy goes as speed **squared**, so the speed drops by only half that fraction. With $f_0 = 50$ Hz:
+$$\frac{df}{dt} = -\frac{f_0\,\Delta P}{2H}$$`,
               prompt: r`With $\Delta P = 0.05$ (5% lost) and $H = 4$ s, how fast does the frequency start to fall, in Hz per second? (2 decimal places.)`,
               unit: 'Hz/s',
               answer: (50 * 0.05) / (2 * 4),

@@ -321,8 +321,11 @@ Bet too little and you grow slowly. Bet everything and one tails wipes you out. 
             {
               type: 'explain',
               title: 'Kelly’s formula',
-              body: r`For a bet that pays $b$ times your stake if you win (probability $p$) and loses your stake otherwise ($q = 1 - p$), the growth-maximising fraction is
-$$f^* = p - \frac{q}{b}$$
+              body: r`For a bet that pays $b$ times your stake if you win (probability $p$) and loses your stake otherwise ($q = 1 - p$), the growth rate per bet is $g(f) = p\ln(1 + bf) + q\ln(1 - f)$. Betting a little more helps on the wins and hurts on the losses. At the peak, the two effects exactly balance (the slope of $g$ is zero):
+$$\frac{pb}{1 + bf} = \frac{q}{1 - f}$$
+Multiply out, use $p + q = 1$, and solve for $f$:
+$$f^* = \frac{pb - q}{b} = p - \frac{q}{b}$$
+The top, $pb - q$, is what you gain on average per £1 staked: your **edge**. So Kelly says: bet your edge divided by the odds.
 For our coin, $b = 1$: $f^* = 0.6 - 0.4 = 0.2$ ✓. If the edge is zero or negative, $f^* \le 0$: don't bet at all.`,
             },
             { /*anim:decisions*/
@@ -423,6 +426,26 @@ A natural strategy: **look** at the first $r - 1$ candidates without hiring anyo
                 { t: 'It’s not bad: earlier is always better', why: 'Too early sets a low bar; too late risks having already rejected the best. The optimum is in between.' },
               ],
               explain: r`Look too briefly and your benchmark is weak; look too long and the best has probably already gone by. The 37% rule balances the two. The same mathematics applies to flat-hunting, parking spaces and, somewhat less romantically, dating.`,
+            },
+            {
+              type: 'explain',
+              title: 'Where 37% comes from',
+              body: r`Say you only look at the first fraction $x$ of the candidates, and the very best one turns up later, at position $t$ (also as a fraction of the queue). When do you succeed?
+
+Only if nobody tempted you before $t$. That means the best of everyone **before** $t$ must have been in your look phase, so that they set the bar and nobody else beat it. That person is equally likely to be anywhere in the first $t$, so the chance is $\frac{x}{t}$.
+
+The best candidate is equally likely to be at any position $t$, so average $\frac xt$ over all $t$ from $x$ to 1. The result is
+$$P(\text{success}) = \int_x^1 \frac{x}{t}\,dt = x \ln\frac1x$$
+
+| Look at the first | Chance of success |
+|---|---|
+| 10% | 23% |
+| 25% | 35% |
+| **37%** | **37%** |
+| 50% | 35% |
+| 75% | 22% |
+
+The peak is at $x = \frac1e \approx 0.37$, and the value there is $\frac1e$ as well. (Calculus finds it by setting the slope, $\ln\frac1x - 1$, to zero.)`,
             },
             {
               type: 'numeric',

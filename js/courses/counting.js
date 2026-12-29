@@ -116,9 +116,11 @@ Picture a tree: 3 branches, each splitting into 4, each splitting into 2, gives 
             {
               type: 'explain',
               title: 'Factorials',
-              body: r`The number of ways to arrange $n$ distinct things in a row is
+              body: r`In how many orders can you put 3 books on a shelf? For the first place you have **3** choices. Whichever you pick, **2** books are left for the second place, and then just **1** for the last. By the multiplication principle that's $3 \times 2 \times 1 = 6$ orders.
+
+With $n$ things the same thing happens, one fewer choice each time:
 $$n! = n \times (n-1) \times \cdots \times 2 \times 1$$
-(read "$n$ factorial"). By convention, $0! = 1$.
+(read "$n$ factorial"). What about $0!$? An empty shelf can be arranged in exactly one way: leave it empty. So $0! = 1$. That also fits the pattern $3! = 3 \times 2!$, $2! = 2 \times 1!$, $1! = 1 \times 0!$.
 
 Factorials grow astonishingly fast: $10! = 3{,}628{,}800$, and a shuffled deck of cards has $52! \approx 8 \times 10^{67}$ possible orders. Almost certainly, no two well-shuffled decks in history have ever been in the same order.`,
             },
@@ -133,7 +135,7 @@ Factorials grow astonishingly fast: $10! = 3{,}628{,}800$, and a shuffled deck o
             {
               type: 'numeric',
               title: 'Podium',
-              body: r`When you only arrange $k$ out of $n$ things, there are $n \times (n-1) \times \cdots$ ($k$ factors) $= \frac{n!}{(n-k)!}$ ways.`,
+              body: r`Sometimes you only fill the first few places. Then simply stop multiplying early: arranging $k$ out of $n$ things gives $n \times (n-1) \times \cdots$ with just $k$ factors. (In factorials, you've left out the last $n - k$ factors, so it's $\frac{n!}{(n-k)!}$.)`,
               prompt: 'Eight runners race. How many different ways can the gold, silver and bronze medals be awarded?',
               answer: 336,
               wrong: [{ v: 512, why: r`The same runner can't win two medals: $8 \times 7 \times 6$.` }, { v: 56, why: r`Order matters here (gold ≠ silver), so it's $8 \times 7 \times 6$, not $\binom{8}{3}$.` }],
@@ -201,9 +203,11 @@ Factorials grow astonishingly fast: $10! = 3{,}628{,}800$, and a shuffled deck o
             {
               type: 'explain',
               title: 'n choose k',
-              body: r`The number of ways to choose $k$ items from $n$, when order doesn't matter, is
-$$\binom{n}{k} = \frac{n!}{k!\,(n-k)!}$$
-read "$n$ choose $k$". It's the ordered count divided by the $k!$ orderings of each group.`,
+              body: r`Pick a team of 3 from 5 friends. If you pick them one after another, you have $5 \times 4 \times 3 = 60$ ways. But that counts Ana–Ben–Cy, Ben–Cy–Ana, Cy–Ana–Ben and so on as different, and they're all the same team. Every team shows up once for each order of its 3 members, which is $3! = 6$ times. So there are really $60 \div 6 = 10$ teams.
+
+That's the whole idea: **count with order, then divide by the number of orders.** To choose $k$ things from $n$:
+$$\binom{n}{k} = \frac{\overbrace{n \times (n-1) \times \cdots}^{k \text{ factors}}}{k!} = \frac{n!}{k!\,(n-k)!}$$
+Read it as "$n$ choose $k$".`,
             },
             {
               type: 'mcq',
@@ -398,17 +402,54 @@ For example, $(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$, using row 3: 1, 3, 3, 1. E
           steps: [
             {
               type: 'explain',
+              kicker: 'Discover',
               title: 'Stars and bars',
-              body: r`To split $n$ identical items among $k$ people (any number each, including zero), arrange $n$ stars and $k - 1$ bars in a row:
+              body: r`You have 4 identical sweets for 3 children. How many ways are there to share them out? Listing them all gets messy. So draw them instead.`,
+              widget: {
+                kind: 'walk', h: 130, label: 'Four stars and two bars in a row',
+                draw: ({ k }) => {
+                  const rows = [['s', 's', '|', 's', '|', 's'], ['|', 's', 's', 's', 's', '|'], ['s', '|', 's', 's', 's', '|']][Math.min(k, 2)] || [], els = [], w = 62, x0 = 300 - (5 * w) / 2;
+                  let child = 0;
+                  rows.forEach((c, i) => {
+                    const x = x0 + i * w;
+                    if (k === 3) els.push(Dw.box(x - 25, 26, 50, 56, 'surface', { stroke: 'line-2', rx: 8 }));
+                    if (c === '|') { els.push(Dw.seg([x, 28], [x, 80], { width: 6 })); child++; } else els.push(Dw.label(x, 68, '★', { size: 38, color: ['blue', 'coral', 'teal'][child], halo: false }));
+                  });
+                  els.push(Dw.label(300, 114, ['2 for Ana, 1 for Ben, 1 for Cat', 'nothing for Ana, 4 for Ben, nothing for Cat', '1 for Ana, 3 for Ben, nothing for Cat', '6 places: choose 2 of them for the bars'][k], { size: 15 }));
+                  return els;
+                },
+                steps: [
+                  r`Lay the sweets in a row and put **bars** between the children. Stars before the first bar go to Ana, between the bars to Ben, after the second bar to Cat.`,
+                  r`A bar at the very start means Ana gets nothing. That's fine: every arrangement of the row is one way to share.`,
+                  r`And every way to share gives exactly one row. So instead of counting sharings, count **rows** of 4 stars and 2 bars.`,
+                  r`A row has $4 + 2 = 6$ places, and it's fixed as soon as you choose which 2 hold the bars: $\binom62 = 15$ ways.`,
+                ],
+              },
+              after: r`With $n$ identical items and $k$ people you need $k - 1$ bars, so there are $n + k - 1$ places:
 $$\binom{n + k - 1}{k - 1}$$
 If everyone must get at least one, hand out one each first, then share out the remaining $n - k$.`,
+            },
+            {
+              type: 'interactive',
+              title: 'Place the bars',
+              body: r`Seven identical sweets go to three children. Two bars cut the row of stars into three groups: stars before the first bar go to Ana, between the bars to Ben, after the second bar to Cat. Place the bars so that **Ana gets 2, Ben gets 0 and Cat gets 5**.`,
+              widget: {
+                kind: 'graph', xmin: 0, xmax: 9, ymin: 0, ymax: 2, grid: false, axes: false, maxWidth: 520, height: 140,
+                params: { b1: { min: 0, max: 7, step: 1, value: 3, label: 'first bar', color: 'ink', format: (v) => `after ${v} stars` }, b2: { min: 0, max: 7, step: 1, value: 5, label: 'second bar', color: 'ink', format: (v) => `after ${v} stars` } },
+                extra: ({ plot, p, s }) => { const lo = Math.min(p.b1, p.b2), hi = Math.max(p.b1, p.b2), seq = []; for (let k = 0; k < 7; k++) { if (k === lo) seq.push('|'); if (k === hi) seq.push('|'); seq.push(k < lo ? 'coral' : k < hi ? 'teal' : 'violet'); } while (seq.length < 9) seq.push('|'); return seq.map((c, i) => c === '|' ? s('line', { x1: plot.X(i + 0.5), x2: plot.X(i + 0.5), y1: plot.Y(0.3), y2: plot.Y(1.7), stroke: 'var(--ink)', 'stroke-width': 5, 'stroke-linecap': 'round' }) : s('text', { x: plot.X(i + 0.5), y: plot.Y(1) + 14, 'text-anchor': 'middle', style: 'font-size:40px', fill: `var(--${c})`, text: '★' })); },
+                readout: (p) => { const lo = Math.min(p.b1, p.b2), hi = Math.max(p.b1, p.b2); return `Ana **${lo}** · Ben **${hi - lo}** · Cat **${7 - hi}**`; },
+                goal: (p) => Math.min(p.b1, p.b2) === 2 && Math.max(p.b1, p.b2) === 2,
+                hint: 'Ben gets nothing, so the two bars must sit side by side.',
+                solution: { b1: 2, b2: 2 },
+              },
+              explain: r`Two bars next to each other give Ben nothing. Every row of 7 stars and 2 bars is one way to share the sweets, and every sharing is one row, so the count is the number of ways to choose where the 2 bars go among 9 places: $\binom{9}{2} = 36$.`,
             },
             {
               type: 'numeric',
               title: 'Sweets',
               prompt: 'In how many ways can you give 5 identical sweets to 3 children (some children may get none)?',
               answer: 21,
-              wrong: [{ v: 243, why: r`$3^5$ treats the sweets as different. They're identical: only how many each child gets matters.` }, { v: 10, why: r`Try the stars and bars idea on the next screen. The answer is $\binom{7}{2}$.` }],
+              wrong: [{ v: 243, why: r`$3^5$ treats the sweets as different. They're identical: only how many each child gets matters.` }, { v: 10, why: r`Use stars and bars: 5 stars and 2 bars make 7 places, and you choose 2 of them for the bars.` }],
               hint: 'Line up the 5 sweets and place 2 dividers to split them into 3 groups.',
               explain: r`Line up 5 stars (sweets) and 2 bars (dividers): for example ★★|★|★★ means 2, 1, 2. Every arrangement of 5 stars and 2 bars is one way to share them out. Choose positions for the 2 bars among 7 spots: $\binom{7}{2} = 21$.`,
             },
@@ -439,21 +480,6 @@ If everyone must get at least one, hand out one each first, then share out the r
                 { t: 'Counting solutions of a + b + c = 5 in whole numbers ≥ 0', why: 'This is the same as sharing 5 identical sweets.' },
               ],
               explain: r`Stars and bars needs **identical** items. Different prizes can each go to any of 3 people independently: $3^5 = 243$ ways, by the multiplication principle.`,
-            },
-            {
-              type: 'interactive',
-              title: 'Place the bars',
-              body: r`Seven identical sweets go to three children. Two bars cut the row of stars into three groups: stars before the first bar go to Ana, between the bars to Ben, after the second bar to Cat. Place the bars so that **Ana gets 2, Ben gets 0 and Cat gets 5**.`,
-              widget: {
-                kind: 'graph', xmin: 0, xmax: 9, ymin: 0, ymax: 2, grid: false, axes: false, maxWidth: 520, height: 140,
-                params: { b1: { min: 0, max: 7, step: 1, value: 3, label: 'first bar', color: 'ink', format: (v) => `after ${v} stars` }, b2: { min: 0, max: 7, step: 1, value: 5, label: 'second bar', color: 'ink', format: (v) => `after ${v} stars` } },
-                extra: ({ plot, p, s }) => { const lo = Math.min(p.b1, p.b2), hi = Math.max(p.b1, p.b2), seq = []; for (let k = 0; k < 7; k++) { if (k === lo) seq.push('|'); if (k === hi) seq.push('|'); seq.push(k < lo ? 'coral' : k < hi ? 'teal' : 'violet'); } while (seq.length < 9) seq.push('|'); return seq.map((c, i) => c === '|' ? s('line', { x1: plot.X(i + 0.5), x2: plot.X(i + 0.5), y1: plot.Y(0.3), y2: plot.Y(1.7), stroke: 'var(--ink)', 'stroke-width': 5, 'stroke-linecap': 'round' }) : s('text', { x: plot.X(i + 0.5), y: plot.Y(1) + 14, 'text-anchor': 'middle', style: 'font-size:40px', fill: `var(--${c})`, text: '★' })); },
-                readout: (p) => { const lo = Math.min(p.b1, p.b2), hi = Math.max(p.b1, p.b2); return `Ana **${lo}** · Ben **${hi - lo}** · Cat **${7 - hi}**`; },
-                goal: (p) => Math.min(p.b1, p.b2) === 2 && Math.max(p.b1, p.b2) === 2,
-                hint: 'Ben gets nothing, so the two bars must sit side by side.',
-                solution: { b1: 2, b2: 2 },
-              },
-              explain: r`Two bars next to each other give Ben nothing. Every row of 7 stars and 2 bars is one way to share the sweets, and every sharing is one row, so the count is the number of ways to choose where the 2 bars go among 9 places: $\binom{9}{2} = 36$.`,
             },
             {
               type: 'numeric',
@@ -526,7 +552,8 @@ The pattern of alternating signs continues for any number of sets.`,
             {
               type: 'explain',
               title: 'Secret Santa',
-              body: r`Everyone at a party puts their name in a hat and draws one. A **derangement** is a draw in which **nobody** gets their own name. Inclusion–exclusion counts them:
+              body: r`Everyone at a party puts their name in a hat and draws one. A **derangement** is a draw in which **nobody** gets their own name.
+Start with all $n!$ draws and take away those in which somebody gets their own name. If one **particular** person does, the others can draw in $(n-1)!$ ways, and there are $n$ such people: $n \times (n-1)! = n!$. That takes away too much, so add back the pairs. For two particular people the rest draw in $(n-2)!$ ways, and there are $\binom n2$ pairs: $\binom n2 (n-2)! = \frac{n!}{2!}$. Then subtract the triples, $\frac{n!}{3!}$, and so on. The factorials cancel beautifully every time, and inclusion–exclusion gives
 $$D(n) = n!\left(1 - \frac{1}{1!} + \frac{1}{2!} - \frac{1}{3!} + \cdots \pm \frac{1}{n!}\right)$$
 For 3 people: $D(3) = 6\left(1 - 1 + \frac12 - \frac16\right) = 2$.`,
             },

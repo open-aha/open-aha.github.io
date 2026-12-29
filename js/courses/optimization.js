@@ -198,14 +198,18 @@ Each inequality allows one side of a line. The points satisfying **all** of them
             {
               type: 'explain',
               title: 'The corner principle',
-              body: r`For a **linear** objective (like $3x + 5y$) over a region bounded by straight lines, the maximum (and the minimum) always occurs at a **corner** (vertex) of the feasible region. So you only need to check the corners:
+              body: r`Why did the best plan land on a corner? Think of the dashed line as a ruler: every plan along it earns the same profit. Slide the ruler outward to raise the profit. As long as it still cuts through the region, there's room to go further. You have to stop at the moment it's about to leave, and the last thing a sliding ruler touches on a shape with straight sides is a **corner**. (If the ruler is parallel to a side, it touches the whole side at once, and that includes two corners.)
+
+So for a **linear** goal like $3x + 5y$, out of infinitely many plans you only need to check the corners:
 
 | Corner | Profit $3x + 5y$ |
 |---|---|
 | (0, 0) | \$0 |
 | (50, 0) | \$150 |
 | (0, 50) | \$250 |
-| (30, 40) | **\$290** |`,
+| (30, 40) | **\$290** |
+
+The smallest value sits at a corner too: slide the ruler the other way.`,
             },
             {
               type: 'interactive',

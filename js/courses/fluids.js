@@ -239,7 +239,7 @@ Pressure depends only on depth, not on the shape or width of the container. That
               title: 'Archimedes’ principle',
               body: r`An object in a fluid feels an upward **buoyant force** equal to the **weight of the fluid it displaces**:
 $$F_b = \rho_\text{fluid}\, V_\text{displaced}\, g$$
-This comes from pressure: the bottom of an object is deeper than its top, so the fluid pushes up harder than it pushes down.
+The push comes from pressure: the bottom of an object is deeper than its top, so the fluid pushes up harder than it pushes down. But why exactly the weight of the displaced fluid? Do a swap in your head. Take the object out and fill the hole with **water**, in exactly the same shape. That lump of water neither sinks nor rises, so the water around it must be pushing up with just the lump's weight. The surrounding water can't tell what is inside the shape, so it pushes on your object with the same force.
 
 A floating object sinks until it has displaced its own weight of fluid. So the fraction underwater equals the density ratio:
 $$\frac{V_\text{under}}{V} = \frac{\rho_\text{object}}{\rho_\text{fluid}}$$`,
@@ -353,9 +353,11 @@ Halve the area and the speed doubles. Rivers speed up through narrow gorges, for
             {
               type: 'explain',
               title: 'Bernoulli’s principle',
-              body: r`When a fluid speeds up, its pressure **drops**. Along a streamline, energy is conserved:
+              body: r`Follow a small lump of water as it enters a narrow section. It has to **speed up**, so something must push it forward. What pushes it? The pressure of the water behind it has to be higher than the pressure ahead. So where a fluid has become faster, its pressure has **dropped**.
+
+How much? The work done by the pressure becomes kinetic energy, and height costs energy as well. Per cubic metre of fluid, that bookkeeping reads
 $$P + \tfrac12 \rho v^2 + \rho g h = \text{constant}$$
-Faster flow means more kinetic energy per volume, so there's less "pressure energy".
+along a streamline.
 
 You can see this with a shower curtain that billows inward when the shower runs, or two sheets of paper that move **together** when you blow between them.`,
             },

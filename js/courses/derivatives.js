@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 import { fix } from '../lib/svg.js';
 
 const r = String.raw;
@@ -274,15 +275,31 @@ Drag the point. The {coral:tangent slope} at each $x$ gets plotted as the height
             },
             {
               type: 'explain',
+              kicker: 'Discover',
               title: 'The power rule',
-              body: r`::: key
+              body: r`Why does the power come down in front, and why does it drop by one? Go back to the picture of a square, and let it grow by a tiny $h$.`,
+              widget: {
+                kind: 'walk', h: 270, label: 'A square of side x growing by two thin strips and a tiny corner',
+                draw: ({ k }) => {
+                  const a = 176, e = 26, x = 212, y = 60, els = [Dw.box(x, y, a, a, 'blue', { soft: true, stroke: 'blue', rx: 0 }), Dw.label(x + a / 2, y + a / 2 + 6, 'x²', { size: 24, weight: 700, halo: false })];
+                  els.push(Dw.label(x + a / 2, y + a + 24, 'x', { size: 17, weight: 700 }), Dw.label(x - 16, y + a / 2 + 6, 'x', { size: 17, weight: 700 }));
+                  els.push(Dw.box(x, y - e, a, e, 'coral', { soft: k !== 1, stroke: 'coral', rx: 0 }), Dw.box(x + a, y, e, a, 'coral', { soft: k !== 1, stroke: 'coral', rx: 0 }), Dw.box(x + a, y - e, e, e, 'amber', { soft: true, stroke: 'amber', rx: 0 }));
+                  els.push(Dw.label(x + a / 2, y - e - 10, 'x · h', { size: 16, weight: 700 }), Dw.label(x + a + e + 12, y + a / 2 + 6, 'x · h', { size: 16, weight: 700, anchor: 'start' }), Dw.label(x + a + e + 12, y - 8, 'h²', { size: 16, weight: 700, anchor: 'start' }));
+                  return els;
+                },
+                steps: [
+                  r`The square grows from $x^2$ to $(x + h)^2$. It gains two strips and a tiny corner.`,
+                  r`Two sides move outwards, and each one sweeps out a strip of length $x$. That's $2 \times x \times h$. The corner $h^2$ is so small that it doesn't count in the limit. So the area grows at the rate $2x$.`,
+                  r`A **cube** $x^3$ has three faces that move outwards, each of area $x^2$. So its volume grows at the rate $3x^2$.`,
+                  r`In general, $(x + h)^n$ is $n$ brackets multiplied together. To get a piece with just one $h$, take the $h$ from **one** of the $n$ brackets and $x$ from the other $n - 1$. That's $n$ pieces of size $x^{n-1}h$.`,
+                ],
+              },
+              after: r`::: key
 $$\frac{d}{dx}\, x^n = n\,x^{n-1}$$
 :::
-
-This works for **any** power $n$: negative ones and fractions too. Two more rules make it powerful:
-
-- **Constants multiply through:** $(c\,f)' = c\,f'$. For example, $(5x^3)' = 15x^2$.
-- **Sums split up:** $(f + g)' = f' + g'$. Differentiate term by term.
+The $n$ in front counts the "faces" that move; $x^{n-1}$ is the size of each. The rule turns out to hold for **any** power $n$: negative ones and fractions too. Two more rules make it powerful:
+- **Constants multiply through:** $(c\,f)' = c\,f'$. A graph stretched to 5 times the height is 5 times as steep everywhere: $(5x^3)' = 15x^2$.
+- **Sums split up:** $(f + g)' = f' + g'$. If two heights are added, so are their changes. Differentiate term by term.
 
 The notation $\frac{d}{dx}$ means "the derivative with respect to $x$". It's the limit of $\frac{\Delta y}{\Delta x}$.`,
             },
@@ -716,7 +733,9 @@ The equations from the Motion course are calculus in disguise. Newton invented c
               },
               after: r`The slope of $\sin x$ traces out $\cos x$:
 $$\frac{d}{dx}\sin x = \cos x, \qquad \frac{d}{dx}\cos x = -\sin x.$$
-(Only in **radians**! In degrees an awkward factor of $\frac{\pi}{180}$ appears, one reason mathematicians love radians.)`,
+(Only in **radians**! In degrees an awkward factor of $\frac{\pi}{180}$ appears, one reason mathematicians love radians.)
+
+Why cosine? Picture a dot going round the unit circle at speed 1. After a time $x$ it is at $(\cos x, \sin x)$. It always moves at right angles to its radius, so its velocity is the position arrow turned by a quarter turn: $(-\sin x, \cos x)$. The second coordinate says how fast the **height** changes, and the height is $\sin x$. So the slope of sine is cosine. The first coordinate gives you the slope of cosine for free.`,
             },
             {
               type: 'numeric',

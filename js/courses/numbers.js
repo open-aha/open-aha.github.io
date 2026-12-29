@@ -1,3 +1,4 @@
+import { label, box, pointer } from '../lib/draw.js';
 import { fix } from '../lib/svg.js';
 const r = String.raw;
 const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
@@ -388,7 +389,8 @@ Geometrically: keep cutting the largest possible squares off a rectangle. The la
             {
               type: 'numeric',
               title: 'Least common multiple',
-              body: r`The **least common multiple** satisfies $\text{lcm}(a, b) = \dfrac{a \times b}{\gcd(a, b)}$.`,
+              body: r`Two buses run every $a$ and every $b$ minutes. After $a \times b$ minutes they certainly meet, but if $a$ and $b$ share a common factor, that's later than necessary. Take 4 and 6: $4 = 2 \cdot 2$ and $6 = 2 \cdot 3$. The product $4 \times 6 = 2 \cdot 2 \cdot 2 \cdot 3$ uses the shared 2 **twice**, when once is enough: $2 \cdot 2 \cdot 3 = 12$ is already a multiple of both. So divide out whatever is shared, which is the gcd:
+$$\text{lcm}(a, b) = \dfrac{a \times b}{\gcd(a, b)}$$`,
               prompt: 'One bus comes every 12 minutes, another every 18 minutes. They both leave now. In how many minutes will they next leave together?',
               unit: 'min',
               answer: 36,
@@ -472,7 +474,18 @@ Paying $n$ pence means finding whole numbers $a, b \ge 0$ with $3a + 5b = n$. Eq
             {
               type: 'numeric',
               title: 'A formula',
-              prompt: r`For two coin values $a$ and $b$ with no common factor, the largest amount you can't make is $ab - a - b$ (the **Frobenius number**). What is it for 5p and 8p?`,
+              body: r`Can you predict the last gap? Go back to 3p and 5p coins. Once you can pay some amount, you can also pay 3 more, 6 more and so on, just by adding 3s. So sort all amounts into three columns, by their remainder when divided by 3:
+
+| remainder 0 | remainder 1 | remainder 2 |
+|---|---|---|
+| **0**, 3, 6, 9, … | 1, 4, 7, **10**, 13, … | 2, **5**, 8, 11, … |
+
+Bold marks where each column starts working: 0, one 5 and two 5s. The last column to start is the one that needs **two** 5s, at 10. Just before it, at $10 - 3 = 7$, is the last gap.
+
+With coins $a$ and $b$ (no common factor) there are $a$ columns, and the last one starts at $(a - 1) \times b$. So the largest amount you can't pay is
+$$(a - 1)\,b - a = ab - a - b,$$
+called the **Frobenius number**.`,
+              prompt: r`What is the largest amount you can't pay with 5p and 8p coins?`,
               unit: 'p',
               answer: 27,
               wrong: [{ v: 40, why: r`Subtract both values: $40 - 5 - 8$.` }],
@@ -524,7 +537,7 @@ Paying $n$ pence means finding whole numbers $a, b \ge 0$ with $3a + 5b = n$. Eq
 $$a \equiv b \pmod n$$
 ("$a$ is congruent to $b$ mod $n$") when $a$ and $b$ leave the same remainder after dividing by $n$. For example, $59 \equiv 11 \pmod{12}$.
 
-You can add, subtract and multiply first and reduce later, or reduce first. You get the same answer either way. That makes huge calculations easy.`,
+Why throw the rest away? Because whole turns of a clock never matter. Each number is some multiple of 12 plus its remainder, like $59 = 4 \cdot 12 + 11$. When you add or multiply such numbers, the multiples of 12 only ever produce more multiples of 12. So you can reduce **first** and calculate with the small remainders: the final remainder comes out the same. That makes huge calculations easy.`,
             },
             {
               type: 'numeric',
@@ -610,9 +623,37 @@ You can add, subtract and multiply first and reduce later, or reduce first. You 
             {
               type: 'explain',
               title: 'A surprising pattern',
-              body: r`Work mod 7 and take powers of 3: $3, 9 \equiv 2, 6, 18 \equiv 4, 12 \equiv 5, 15 \equiv 1$. After six steps you're back at 1, and the cycle repeats.
+              body: r`Work mod 7 and keep multiplying by 3: $3, \; 9 \equiv 2, \; 6, \; 18 \equiv 4, \; 12 \equiv 5, \; 15 \equiv 1$. After six steps you're back at 1, and the cycle repeats. So $3^6 \equiv 1$.
 
-In 1640, Pierre de Fermat noticed that this always happens with a prime modulus:
+Try another start: $5^6 = 15625 = 7 \times 2232 + 1$. Again 1! And $2^6 = 64 = 7 \times 9 + 1$. In 1640, Pierre de Fermat noticed that this always happens when you work modulo a **prime**. Why should six be such a magic number for 7?`,
+            },
+            {
+              type: 'explain',
+              kicker: 'Discover',
+              title: 'A shuffle in disguise',
+              body: r`Forget powers for a moment. Take **all** the nonzero remainders mod 7 and multiply each of them by 3, just once.`,
+              widget: {
+                kind: 'walk', h: 210, label: 'The numbers 1 to 6 and their triples mod 7',
+                draw: ({ k }) => {
+                  const xs = [1, 2, 3, 4, 5, 6].map((i) => 70 + (i - 1) * 92), els = [];
+                  xs.forEach((x, i) => {
+                    const v = ((i + 1) * 3) % 7;
+                    els.push(box(x - 28, 20, 56, 50, 'blue', { soft: true, stroke: 'blue' }), label(x, 53, String(i + 1), { size: 22, weight: 700, halo: false }));
+                    els.push(pointer(x, 76, x, 126, 'ink-3', 2.5), label(x + 10, 106, '×3', { size: 13, anchor: 'start', color: 'ink-2' }));
+                    els.push(box(x - 28, 132, 56, 50, 'coral', { soft: true, stroke: 'coral' }), label(x, 165, String(v), { size: 22, weight: 700, halo: false }));
+                    if (k >= 2 && i < 5) els.push(label(x + 46, 52, '·', { size: 24, weight: 700 }), label(x + 46, 164, '·', { size: 24, weight: 700 }));
+                  });
+                  return els;
+                },
+                steps: [
+                  r`$3 \times 1 = 3$, $\;3 \times 2 = 6$, $\;3 \times 3 = 9 \equiv 2$, and so on. Compare the two rows.`,
+                  r`The bottom row is the **same six numbers**, shuffled! Two of them can't collide: if $3x$ and $3y$ left the same remainder, 7 would divide $3(x - y)$. But 7 is prime, and it divides neither 3 nor the small difference $x - y$.`,
+                  r`So multiplying up either row gives the same result: $$1 \cdot 2 \cdots 6 \;\equiv\; (3 \cdot 1)(3 \cdot 2) \cdots (3 \cdot 6)$$`,
+                  r`Pull the six 3s out to the front: $$1 \cdot 2 \cdots 6 \;\equiv\; 3^6 \times (1 \cdot 2 \cdots 6)$$ Both sides contain the same product, so $3^6$ must act like 1: $\;3^6 \equiv 1$.`,
+                ],
+              },
+              after: r`Nothing was special about 3 or 7. A prime $p$ has $p - 1$ nonzero remainders, so the same shuffle collects $p - 1$ copies of any multiplier:
+
 ::: key
 **Fermat's little theorem:** if $p$ is prime and $a$ isn't a multiple of $p$, then $a^{p-1} \equiv 1 \pmod p$.
 :::`,
@@ -817,6 +858,10 @@ In 1977, Rivest, Shamir and Adleman published **RSA**: a **public-key** system. 
               body: r`1. Pick two primes, say $p = 5$ and $q = 11$. Their product $n = 55$ is public.
 2. Pick a public exponent, $e = 3$. To send the message $m$, compute $c = m^e \bmod n$.
 3. The private exponent $d = 27$ satisfies $e \cdot d \equiv 1 \pmod{(p-1)(q-1)}$, which here is $\pmod{40}$. Then $c^d \bmod n = m$, recovering the message.
+
+Why does the message come back? Locking and unlocking raises $m$ to the power $3 \times 27 = 81$. A close cousin of Fermat's little theorem says that $m^{40} \equiv 1 \pmod{55}$ (for any $m$ that shares no factor with 55), where $40 = (p - 1)(q - 1)$. So
+$$m^{81} = m^{40} \cdot m^{40} \cdot m \equiv 1 \cdot 1 \cdot m = m.$$
+That's why $d$ was chosen so that $e \cdot d$ is one more than a multiple of 40.
 
 Finding $d$ requires knowing $p$ and $q$. With primes hundreds of digits long, nobody knows how to factor $n$ in any reasonable time. That's the lock.`,
             },

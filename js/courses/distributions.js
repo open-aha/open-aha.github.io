@@ -76,7 +76,7 @@ export default {
             {
               type: 'explain',
               title: 'A number decided by chance',
-              body: r`A **random variable** is a number whose value depends on chance, like the number of heads in 3 flips. Its **distribution** lists each possible value with its probability:
+              body: r`A **random variable** is a number whose value depends on chance, like the number of heads in 3 flips. There are 8 equally likely results of 3 flips. One has no heads (TTT), three have one (HTT, THT, TTH), three have two, and one has three. Sort them into a list of each possible value with its probability, and you have the **distribution**:
 
 | heads | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
@@ -171,7 +171,8 @@ Two summaries matter most:
               title: 'n trials, probability p',
               body: r`Repeat an experiment $n$ times independently, each with success probability $p$. The number of successes $X$ has a **binomial distribution**:
 $$P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}$$
-$\binom nk$ counts the **orderings** (which trials succeed), and $p^k(1 - p)^{n - k}$ is the probability of any one of them. Its mean is $np$ and its standard deviation is $\sqrt{np(1 - p)}$.`,
+$\binom nk$ counts the **orderings** (which trials succeed), and $p^k(1 - p)^{n - k}$ is the probability of any one of them.
+For the mean and the spread, look at one trial at a time. A single trial counts 1 with probability $p$ and 0 otherwise. Its average is $p$, and its variance is $p(1 - p)$. Averages always add up, and so do the variances of **independent** trials. So $n$ trials have mean $np$ and variance $np(1 - p)$, and the standard deviation is $\sqrt{np(1 - p)}$.`,
             },
             {
               type: 'explain',
@@ -258,9 +259,13 @@ $\binom nk$ counts the **orderings** (which trials succeed), and $p^k(1 - p)^{n 
             {
               type: 'explain',
               title: 'Many chances, each tiny',
-              body: r`Some events have countless chances to happen, each very unlikely: calls to a help desk in an hour, typos on a page, radioactive decays in a second. If they happen independently at an average rate of $\lambda$ per interval, the count $X$ in one interval follows a **Poisson distribution**:
+              body: r`Some events have countless chances to happen, each very unlikely: calls to a help desk in an hour, typos on a page, radioactive decays in a second. Suppose they happen independently at an average rate of $\lambda$ per interval.
+
+**The chance of none.** Cut the interval into $n$ tiny slots, each with a chance $\frac\lambda n$. All of them must stay empty: $\left(1 - \frac\lambda n\right)^n$, which tends to $e^{-\lambda}$ as the slots shrink.
+
+**From none to one, two, three.** To go from $k - 1$ events to $k$, turn one more empty slot into a full one. There are about $n$ slots to choose from, each worth a factor of $\frac\lambda n$, but every group of $k$ gets built $k$ times over (once for each member that could have come last). So each count is $\frac\lambda k$ times as likely as the one before. Start at $e^{-\lambda}$ and multiply by $\frac\lambda1, \frac\lambda2, \frac\lambda3, \dots$:
 $$P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!}$$
-It's the limit of a binomial with huge $n$ and tiny $p$, keeping $np = \lambda$. Both its mean and its variance equal $\lambda$.`,
+This is the **Poisson distribution**, the limit of a binomial with huge $n$ and tiny $p$, keeping $np = \lambda$. Both its mean and its variance equal $\lambda$.`,
             },
             {
               type: 'explain',
@@ -594,6 +599,7 @@ This is the **coupon collector's problem**. The first toy is always new; the las
               type: 'numeric',
               kicker: 'Challenge',
               title: 'A hundred stickers',
+              body: r`Adding up $1 + \frac12 + \cdots + \frac{1}{100}$ by hand is slow. Picture each term as a bar of width 1. Together the bars fill almost the same area as the smooth curve $y = \frac1x$ from 1 to $n$, which is $\ln n$. Their corners stick out a little, and all those corners together come to about 0.577. So $H_n \approx \ln n + 0.577$.`,
               prompt: r`Use $H_n \approx \ln n + 0.577$ to estimate the average number of single-sticker packs needed to fill a 100-sticker album. ($\ln 100 \approx 4.605$.)`,
               hint: r`The average number of packs is $n \times H_n$, with $H_{100} \approx 4.605 + 0.577$.`,
               unit: 'packs',

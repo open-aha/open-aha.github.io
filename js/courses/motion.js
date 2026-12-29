@@ -477,15 +477,38 @@ $$\Delta x = v_0 t + \tfrac12 a t^2$$`,
             },
             {
               type: 'explain',
+              kicker: 'Discover',
               title: 'The time-free equation',
-              body: r`Often you don't know the time. Solve $v = v_0 + at$ for $t$ and substitute it into the displacement equation. After some algebra, $t$ disappears:
-$$v^2 = v_0^2 + 2a\,\Delta x$$
+              body: r`Often you don't know the time, only the speeds and the distance. Can you do without it? Watch $t$ disappear.`,
+              widget: {
+                kind: 'walk', h: 250, label: 'Velocity against time, rising steadily from v0 to v',
+                draw: ({ k }) => {
+                  const X0 = 150, X1 = 450, Y0 = 210, a = 150, b = 50, m = (a + b) / 2;
+                  return [
+                    k >= 2 ? box(X0, m, X1 - X0, Y0 - m, 'amber', { soft: true, rx: 0 }) : poly([[X0, Y0], [X0, a], [X1, b], [X1, Y0]], { fill: 'blue', stroke: null }),
+                    seg([X0, Y0], [X1 + 50, Y0], { width: 2.5 }), seg([X0, Y0], [X0, 26], { width: 2.5 }),
+                    seg([X0, a], [X1, b], { color: 'blue', width: 4 }), seg([X1, b], [X1, Y0], { color: 'ink-3', width: 2, dash: '5 5' }),
+                    k >= 1 ? seg([X0, m], [X1, m], { color: 'amber', width: 3.5, dash: '8 6' }) : null,
+                    k >= 1 ? label(X0 + 12, m - 10, 'average velocity', { size: 14, anchor: 'start', weight: 700 }) : null,
+                    label(X0 - 12, a + 5, 'v₀', { size: 17, anchor: 'end', weight: 700 }), label(X1 + 12, b + 5, 'v', { size: 17, anchor: 'start', weight: 700 }),
+                    label((X0 + X1) / 2, Y0 + 26, k >= 0 ? 'time t' : '', { size: 15 }), label(X0, 18, 'velocity', { size: 14 }),
+                  ];
+                },
+                steps: [
+                  r`**How long does it take?** The velocity changes by $v - v_0$, at a rate of $a$ every second. So $$t = \frac{v - v_0}{a}$$`,
+                  r`**How fast on average?** The velocity rises steadily, so the average is exactly halfway between start and finish: $$\frac{v + v_0}{2}$$`,
+                  r`**How far?** Average velocity times time. (The amber rectangle has the same area as the slope-topped shape under the graph.) $$\Delta x = \frac{v + v_0}{2} \times \frac{v - v_0}{a}$$`,
+                  r`The top is a difference of two squares: $(v + v_0)(v - v_0) = v^2 - v_0^2$. So $$\Delta x = \frac{v^2 - v_0^2}{2a}$$`,
+                  r`Multiply by $2a$ and add $v_0^2$. No $t$ anywhere: $$v^2 = v_0^2 + 2a\,\Delta x$$`,
+                ],
+              },
+              after: r`Now you have three equations, and each one leaves something out. Pick the one that skips what you don't know:
 
-Together these are the three equations of constant acceleration:
+- $v = v_0 + at$ doesn't mention the distance,
+- $\Delta x = v_0 t + \tfrac12 a t^2$ doesn't mention the final velocity,
+- $v^2 = v_0^2 + 2a\,\Delta x$ doesn't mention the time.
 
-$$\begin{aligned} v &= v_0 + at \\ \Delta x &= v_0 t + \tfrac12 a t^2 \\ v^2 &= v_0^2 + 2a\,\Delta x \end{aligned}$$
-
-They only work when the acceleration is **constant**.`,
+All three used the straight-line graph, so they only work when the acceleration is **constant**.`,
             },
             {
               type: 'mcq',
@@ -792,7 +815,7 @@ Horizontal and vertical motion are independent. Horizontally: constant velocity.
             {
               type: 'explain',
               title: 'Splitting the launch velocity',
-              body: r`When you launch at speed $v$ and angle $\theta$ above the horizontal, split the velocity into two parts:
+              body: r`A ball launched at speed $v$ and angle $\theta$ above the horizontal is moving sideways and upwards at once. The launch arrow is the long side (the hypotenuse) of a right triangle whose other two sides are the horizontal and the vertical part. The horizontal side lies next to the angle, so it's the cosine; the vertical side is opposite, so it's the sine:
 $$v_x = v\cos\theta, \qquad v_y = v\sin\theta$$
 
 Press **Launch** and watch the arrows. The {blue:horizontal arrow} never changes. The {teal:vertical arrow} shrinks, flips, and grows downward, just like a ball thrown straight up.`,
@@ -921,9 +944,10 @@ Too low, and the ball hits the ground before it gets far. Too high, and it spend
             {
               type: 'explain',
               title: 'Two parts',
-              body: r`When a hazard appears, a driver needs time to notice and react: typically about 0.7 s for an alert driver, longer if tired or distracted. During that **thinking distance**, the car keeps going at full speed. Only then do the brakes start the **braking distance**:
-$$d = \underbrace{v\,t_r}_{\text{thinking}} + \underbrace{\frac{v^2}{2a}}_{\text{braking}}$$
-where $v$ is the speed, $t_r$ the reaction time and $a$ the braking deceleration (about 7 m/s² on a dry road).`,
+              body: r`When a hazard appears, nothing happens at first. A driver needs time to notice and react: about $t_r = 0.7$ s when alert, longer when tired or distracted. All that time the car keeps going at full speed $v$, so it covers a **thinking distance** of speed × time, $v\,t_r$.
+
+Only then do the brakes bite, with a deceleration $a$ (about 7 m/s² on a dry road). How far is the **braking distance**? You know the speeds, $v$ at the start and 0 at the end, but not the time. That's a job for the time-free equation: $0 = v^2 - 2a\,\Delta x$, so $\Delta x = \dfrac{v^2}{2a}$. Put the two parts together:
+$$d = \underbrace{v\,t_r}_{\text{thinking}} + \underbrace{\frac{v^2}{2a}}_{\text{braking}}$$`,
             },
             {
               type: 'interactive',

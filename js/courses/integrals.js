@@ -408,7 +408,9 @@ $$\int_a^b f(x)\,dx = F(b) - F(a)$$
 
 To find an area, you don't need infinitely many rectangles. Find an antiderivative and subtract its values at the two ends. We often write this as $\Big[F(x)\Big]_a^b$.
 
-This theorem, worked out by Newton and Leibniz in the 1600s, links the two halves of calculus: slopes and areas are inverse operations.`,
+This theorem, worked out by Newton and Leibniz in the 1600s, links the two halves of calculus: slopes and areas are inverse operations.
+
+Why does it work with **any** antiderivative? You've just seen that the area function $A(x)$, measured from $a$, has derivative $f$. If $F$ has the same derivative, the two graphs have the same slope everywhere, so they can only differ by a constant height. Subtracting $F(a)$ from $F(b)$ removes that constant, and what's left is the area.`,
             },
             {
               type: 'numeric',
@@ -636,7 +638,7 @@ For a spring, $F = kx$, so stretching it by $x$ takes $\int_0^x kx'\,dx' = \tfra
               body: r`The same idea handles many shapes:
 
 - **Washers**: if the solid has a hole down the middle, each slice is a ring: $A = \pi(R^2 - r^2)$.
-- **Shells**: spin a region around the $y$-axis and slice it into thin cylindrical shells instead: $V = \int 2\pi x\,h(x)\,dx$.
+- **Shells**: spin a region around the $y$-axis and slice it into thin cylindrical shells instead. Cut a shell open and unroll it, like the label of a can: it's a thin sheet $2\pi x$ long, $h(x)$ high and $dx$ thick. So $V = \int 2\pi x\,h(x)\,dx$.
 - **Any cross-section**: a solid whose slices are squares, triangles or anything else still has $V = \int A(x)\,dx$.
 
 Archimedes used slicing arguments 2000 years before calculus. Integration made them routine.`,
@@ -756,7 +758,11 @@ Archimedes used slicing arguments 2000 years before calculus. Integration made t
             {
               type: 'explain',
               title: 'The dividing line',
-              body: r`For the family $\frac{1}{x^p}$:
+              body: r`Where exactly is the line between finite and infinite? Work out the area up to $b$ with the reverse power rule:
+$$\int_1^b x^{-p}\,dx = \frac{1 - b^{\,1 - p}}{p - 1}$$
+Now let $b$ grow. If $p > 1$, the power $b^{\,1-p}$ is one over something huge, and it vanishes. If $p < 1$, it grows without limit. (At $p = 1$ the rule fails, and the area is $\ln b$, which also grows forever.)
+
+For the family $\frac{1}{x^p}$:
 
 ::: key
 $\displaystyle\int_1^\infty \frac{dx}{x^p}$ is finite (equal to $\frac{1}{p - 1}$) when $p > 1$, and infinite when $p \le 1$.

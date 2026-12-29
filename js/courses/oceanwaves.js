@@ -100,7 +100,8 @@ The circles shrink rapidly with depth: about half a wavelength down, the motion 
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Swell timing',
-              prompt: r`For deep-water waves, the period and wavelength are linked by $T = \sqrt{\frac{2\pi\lambda}{g}}$. What's the period of a swell with a 100 m wavelength? (1 decimal place.)`,
+              body: r`A deep-water wave travels at $v = \sqrt{\frac{g\lambda}{2\pi}}$. (The next lesson shows where that comes from.) In one period it moves on by exactly one wavelength, so $T = \frac\lambda v = \sqrt{\frac{2\pi\lambda}{g}}$.`,
+              prompt: r`What's the period of a swell with a 100 m wavelength? (1 decimal place.)`,
               unit: 's',
               answer: Math.sqrt((2 * Math.PI * 100) / G),
               tol: 0.05,
@@ -125,10 +126,12 @@ The circles shrink rapidly with depth: about half a wavelength down, the motion 
               type: 'explain',
               kicker: 'Explore',
               title: 'Two regimes',
-              body: r`Water waves are unusual: their speed depends on wavelength **and** depth. The full formula is $v = \sqrt{\frac{g\lambda}{2\pi}\tanh\frac{2\pi d}{\lambda}}$, but it has two simple limits:
+              body: r`What can the speed of a water wave depend on? Gravity $g$ pulls the crests down, so that's in. For the rest, think about which length the water can "feel".
 
-- **Deep water** ($d \gg \lambda$): $v = \sqrt{\dfrac{g\lambda}{2\pi}}$. Longer waves travel faster.
-- **Shallow water** ($d \ll \lambda$): $v = \sqrt{g d}$. All waves travel at the same speed, set only by the depth.
+- **Deep water.** The motion dies out half a wavelength down, so the wave never notices the bottom. The only length left is the wavelength $\lambda$. And there's only one way to make a speed out of $g$ (m/s²) and $\lambda$ (m): $\sqrt{g\lambda}$, up to a number. The full theory supplies it: $v = \sqrt{\dfrac{g\lambda}{2\pi}}$. Longer waves travel faster.
+- **Shallow water.** Now the wave is much longer than the water is deep, and all the water moves together, right down to the bottom. What matters is the depth $d$, and the only possible speed is $v = \sqrt{gd}$. All waves travel at the same speed, whatever their length.
+
+One formula covers both and everything in between: $v = \sqrt{\frac{g\lambda}{2\pi}\tanh\frac{2\pi d}{\lambda}}$.
 
 Change the wavelength.`,
               widget: {
@@ -165,7 +168,9 @@ Change the wavelength.`,
             {
               type: 'numeric',
               title: 'Speed from period',
-              prompt: r`In deep water, a wave's speed can also be written $v = \frac{gT}{2\pi}$. How fast does a 10-second swell travel? (1 decimal place.)`,
+              body: r`From a beach you can't see the wavelength, but you can time the waves. In one period $T$ a wave moves on by one wavelength, so $\lambda = vT$. Put that into the deep-water rule $v^2 = \frac{g\lambda}{2\pi}$ and one $v$ cancels:
+$$v = \frac{gT}{2\pi}$$`,
+              prompt: r`How fast does a 10-second swell travel? (1 decimal place.)`,
               unit: 'm/s',
               answer: (G * 10) / (2 * Math.PI),
               tol: 0.05,
@@ -175,7 +180,7 @@ Change the wavelength.`,
             {
               type: 'numeric',
               title: 'How long are swells?',
-              prompt: r`In deep water, a wave of period $T$ has wavelength $\lambda = \frac{gT^2}{2\pi}$. How long are 10-second ocean swells, in metres? (Nearest metre.)`,
+              prompt: r`In one period $T$, a wave travelling at $v = \frac{gT}{2\pi}$ moves on by one wavelength: $\lambda = vT = \frac{gT^2}{2\pi}$. How long are 10-second ocean swells, in metres? (Nearest metre.)`,
               unit: 'm',
               answer: 9.8 * 100 / (2 * Math.PI),
               tol: 1,
@@ -223,9 +228,9 @@ Change the wavelength.`,
             {
               type: 'explain',
               title: 'Slowing down, piling up',
-              body: r`As a wave moves into shallower water, it slows down. The back of the wave catches up with the front, the wavelength shortens, and the same energy is squeezed into a smaller volume of water, so the wave grows **taller**. This is **shoaling**. For shallow-water waves, the height grows roughly as
-$$H \propto d^{-1/4}$$
-(Green's law). Eventually, when the height reaches about 0.8 of the depth, the crest outruns the base and the wave **breaks**.`,
+              body: r`As a wave moves into shallower water, it slows down. The back of the wave catches up with the front, the wavelength shortens, and the same energy is squeezed into a smaller volume of water, so the wave grows **taller**. This is **shoaling**.
+By how much? The same energy has to pass through every second, all the way to the shore. A wave's energy goes as its height squared, and it's carried along at the wave's speed $\sqrt{gd}$. So $H^2 \times \sqrt d$ stays the same. If the speed halves, $H^2$ must double. Solving for the height gives **Green's law**:
+$$H \propto d^{-1/4}$$ Eventually, when the height reaches about 0.8 of the depth, the crest outruns the base and the wave **breaks**.`,
             },
             {
               type: 'numeric',
@@ -397,6 +402,8 @@ $$H \propto d^{-1/4}$$
               title: 'Wave groups',
               body: r`Waves travel in **groups**: sets of larger waves with calmer gaps between them. Surfers wait for the sets. In deep water, the individual crests move at the phase speed $v = \frac{gT}{2\pi}$, but the **group**, and the energy, moves at only **half** that:
 $$c_g = \frac{gT}{4\pi}$$
+Why half? A group is made of waves with slightly different wavelengths, and its middle is where they are all in step. In deep water long waves are faster than short ones, so the in-step spot keeps slipping backwards through the crests. For these waves the frequency goes as the square root of the crowding (crests per metre): crowd the crests 2% more and the frequency rises only 1%. That "half as much" is exactly the half in the group speed.
+
 Watch a group closely and you'll see crests appear at its back, move forward through it, and fade out at its front.`,
             },
             { /*anim:oceanwaves*/
@@ -499,7 +506,12 @@ Watch a group closely and you'll see crests appear at its back, move forward thr
             {
               type: 'explain',
               title: 'Energy in a wave',
-              body: r`A wave's energy grows as the **square** of its height, and the energy moves at the group speed, which grows with the period. In deep water, the power carried per metre of wave crest is about
+              body: r`How much power does a wave bring to the shore? Two things decide it.
+
+- **How much energy it holds.** Make the waves twice as high and you lift twice as much water, twice as far. So the energy in each square metre of sea grows as the **square** of the height: about $\frac{1}{16}\rho gH^2$ for a real, mixed sea.
+- **How fast the energy arrives.** It moves at the group speed, half the wave's own speed: $\frac{gT}{4\pi}$ in deep water. A longer period brings it in faster.
+
+Multiply the two and put in the density of sea water. In deep water, the power carried per metre of wave crest is about
 $$P \approx 0.49\, H^2 T \text{ kW per metre}$$
 with the wave height $H$ in metres (the "significant height", typical of the largest third) and the period $T$ in seconds.`,
             },

@@ -78,7 +78,7 @@ export default {
             {
               type: 'interactive',
               title: 'Twice the glow',
-              body: r`Every surface radiates heat at a rate proportional to the **fourth power** of its absolute temperature: $P = \sigma T^4$ per square metre. A wall at 20 °C radiates about 420 W/m². Find the temperature at which a surface radiates **twice** as much.`,
+              body: r`Every surface radiates heat at a rate proportional to the **fourth power** of its absolute temperature: $P = \sigma T^4$ per square metre. (Why so steep? A surface twice as hot sends out photons with twice the energy each, and $2^3 = 8$ times as many of them. That's 16 times the heat.) A wall at 20 °C radiates about 420 W/m². Find the temperature at which a surface radiates **twice** as much.`,
               widget: {
                 kind: 'graph', xmin: -20, xmax: 150, ymin: 0, ymax: 1600, grid: false, height: 260, axes: { xlabel: 'temperature (°C)', ylabel: 'radiated power (W/m²)', xticks: 20, yticks: 400, xAt: -20 },
                 params: { T: { min: -20, max: 150, step: 0.5, value: 40, label: 'temperature', color: 'coral', format: (v) => `${v.toFixed(1)} °C` } },
@@ -118,20 +118,23 @@ export default {
             {
               type: 'explain',
               title: 'Fourier’s law',
-              body: r`The rate of heat flow through a slab is
+              body: r`How fast does heat leak through a wall? You can work out the law with a bit of common sense.
+- **Twice the area** $A$ is two walls side by side: twice the heat.
+- **Twice the temperature difference** $\Delta T$ is twice the push: twice the heat.
+- **Twice the thickness** $d$ stretches the same drop over twice the distance. The temperature falls half as steeply, so heat flows half as fast.
+
+What's left over depends only on the material, its **thermal conductivity** $k$. Together that's **Fourier's law**:
 $$P = \frac{kA\,\Delta T}{d}$$
-where $A$ is the area, $d$ the thickness, $\Delta T$ the temperature difference, and $k$ the material's **thermal conductivity**:
 
-| Material | $k$ (W/m·K) |
-|---|---|
-| Copper | about 400 |
-| Glass | about 1 |
-| Brick | about 0.7 |
-| Wood | about 0.15 |
-| Fibreglass insulation | about 0.04 |
-| Still air | about 0.025 |
+| Material | $k$ (W/m·K) | How heat gets through |
+|---|---|---|
+| Copper | about 400 | free electrons race through |
+| Glass, brick | about 1 | atoms nudge their neighbours |
+| Wood | about 0.15 | nudging, with many tiny gaps |
+| Fibreglass | about 0.04 | mostly trapped air |
+| Still air | about 0.025 | few molecules, far apart |
 
-Metals conduct heat well because their free electrons carry energy quickly.`,
+Look at the bottom two rows: a good insulator is a clever way to hold air still.`,
             },
             { /*anim:heat*/
               type: 'explain',
@@ -323,7 +326,9 @@ Surfaces differ: dark, matt surfaces absorb and emit well, while white or shiny 
 
 The **colour** of the glow depends on temperature too. It peaks at the wavelength
 $$\lambda_{\max} = \frac{2898\ \mu\text{m·K}}{T}$$
-(**Wien's law**): hotter objects peak at shorter wavelengths.`,
+(**Wien's law**): hotter objects peak at shorter wavelengths.
+
+Both laws have the same cause. Light comes in packets, **photons**, and in a hot body the typical photon carries an energy proportional to $T$. Twice as hot means photons with twice the energy, and so half the wavelength: that's Wien's law. There are also more of them, in proportion to $T^3$. More photons, each with more energy: $T^3 \times T = T^4$.`,
             },
             {
               type: 'mcq',
@@ -421,7 +426,10 @@ $$\lambda_{\max} = \frac{2898\ \mu\text{m·K}}{T}$$
               title: 'Blackbody radiation',
               body: r`Everything gives off electromagnetic radiation according to its temperature. A perfect emitter (a "blackbody") radiates a total power per square metre of $\sigma T^4$ (the **Stefan–Boltzmann law**), with a spectrum that peaks at a wavelength
 $$\lambda_{\text{peak}} = \frac{2.9 \times 10^{-3}\ \text{m·K}}{T}$$
-(**Wien's law**). Hotter objects glow brighter and bluer: a stove ring glows dull red, a lamp filament yellowish-white.`,
+(**Wien's law**).
+Both rules come from one idea: the heat shakes the atoms, so a typical photon's energy is proportional to $T$. More energy per photon means a shorter wavelength, and that's Wien's law: twice as hot, half the wavelength. And waves half as long fit $2 \times 2 \times 2 = 8$ times as densely into the same space. Eight times the photons, each with twice the energy: $16 = 2^4$, and that's the $T^4$.
+
+So hotter objects glow brighter and bluer: a stove ring glows dull red, a lamp filament yellowish-white.`,
             },
             {
               type: 'interactive',

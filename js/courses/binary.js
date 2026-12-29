@@ -116,14 +116,18 @@ Each binary digit is called a **bit**. Computers use binary because a switch, a 
               title: 'Text as numbers',
               body: r`First, how many different patterns can a row of bits make? Each extra bit **doubles** the count: 1 bit gives 2 patterns (0, 1), 2 bits give 4 (00, 01, 10, 11), 3 bits give 8, and $n$ bits give $2^n$.
 
-To store text, computers give every character a number. The classic **ASCII** code (1963) uses 7 bits, enough for $2^7 = 128$ characters: letters, digits, punctuation and control codes.
+To store text, computers give every character a number. The classic **ASCII** code (1963) uses 7 bits, enough for $2^7 = 128$ characters. The numbers look random at first: A is 65, a is 97, 0 is 48. Write them in binary, and you can see what the designers were up to:
 
-| Character | Decimal | Binary |
+| Character | Number | Binary |
 |---|---|---|
-| A | 65 | 1000001 |
-| B | 66 | 1000010 |
-| a | 97 | 1100001 |
-| 0 | 48 | 0110000 |
+| A | 65 | 10 **00001** |
+| B | 66 | 10 **00010** |
+| a | 97 | 11 **00001** |
+| b | 98 | 11 **00010** |
+| 0 | 48 | 011 **0000** |
+| 5 | 53 | 011 **0101** |
+
+The last five bits of a letter are its place in the alphabet: A is 1, B is 2. Capital and small letters differ in a **single bit**, so switching between them is one flip. And a digit ends in its own value in binary. Nothing to memorise: it's a filing system.
 
 Today, **Unicode** extends this to well over 100,000 characters, covering the world's writing systems and emoji. Bits are grouped in eights, called **bytes**.`,
             },
@@ -188,7 +192,7 @@ Today, **Unicode** extends this to well over 100,000 characters, covering the wo
               title: 'Base 16',
               body: r`Long binary strings are hard to read, so programmers use **hexadecimal** (base 16). It needs 16 digits: $0$–$9$, then $\text{A} = 10$, $\text{B} = 11$, up to $\text{F} = 15$.
 
-The trick: one hex digit is exactly **4 bits**, so conversion is easy:
+Why 16, of all numbers? Because 4 bits make exactly $2^4 = 16$ patterns. So each hex digit stands for one group of **4 bits**, and you can convert a long number piece by piece, without any arithmetic:
 $$\underbrace{1101}_{\text{D}}\ \underbrace{0110}_{6}{}_2 = \text{D6}_{16} = 13 \times 16 + 6 = 214$$`,
             },
             {
@@ -278,7 +282,7 @@ $$\underbrace{1101}_{\text{D}}\ \underbrace{0110}_{6}{}_2 = \text{D6}_{16} = 13 
             {
               type: 'explain',
               title: 'Information is surprise',
-              body: r`In 1948, **Claude Shannon** defined information precisely. One **bit** is the information in the answer to a fair yes/no question. More generally, learning that an event of probability $p$ happened gives
+              body: r`In 1948, **Claude Shannon** defined information precisely. One **bit** is the information in the answer to a fair yes/no question. Finding one card among 8 takes 3 such questions, because each answer halves what's left: $8 \to 4 \to 2 \to 1$. So learning which of 8 equally likely things happened is worth 3 bits, and 3 is $\log_2 8$. An event with probability $p$ is like one possibility among $\frac1p$, so learning that it happened gives
 $$I = \log_2 \frac{1}{p}\ \text{bits}$$
 Unlikely events are **surprising**, so they carry more information. "The sun rose today" tells you almost nothing ($p \approx 1$, so $I \approx 0$).`,
             },
@@ -373,15 +377,23 @@ The simplest is a **parity bit**: add one bit so that the total number of 1s is 
             {
               type: 'explain',
               title: 'Hamming’s trick',
-              body: r`In 1950, Richard Hamming found a way to **locate** and fix any single error. Send 7 bits: 4 data bits plus 3 parity bits, at positions 1, 2 and 4. Each parity bit makes a different group of positions even:
+              body: r`A parity bit tells you **that** a bit flipped, but not **which** one. In 1950, Richard Hamming found a way to do both. His idea: number the 7 positions and let the binary digits do the pointing.
 
-| Check | Positions |
-|---|---|
-| A | 1, 3, 5, 7 |
-| B | 2, 3, 6, 7 |
-| C | 4, 5, 6, 7 |
+Every number from 1 to 7 is a sum of 4, 2 and 1 in just one way: that's its binary code. So set up three parity checks, one for each of these parts. A position joins a check if its number contains that part:
 
-Every position belongs to a **different combination** of checks. So when one bit flips, the pattern of failed checks pinpoints it: **add up the failed checks' first positions** (A = 1, B = 2, C = 4) to get the position of the bad bit.`,
+| Bit | Made of | A: 1 | B: 2 | C: 4 |
+|---|---|---|---|---|
+| 1 | 1 | ✓ | | |
+| 2 | 2 | | ✓ | |
+| 3 | 2 + 1 | ✓ | ✓ | |
+| 4 | 4 | | | ✓ |
+| 5 | 4 + 1 | ✓ | | ✓ |
+| 6 | 4 + 2 | | ✓ | ✓ |
+| 7 | 4 + 2 + 1 | ✓ | ✓ | ✓ |
+
+Suppose bit 5 flips. Checks A and C fail, B is fine. Add up the failed ones: $1 + 4 = 5$. They **spell out the position** of the bad bit!
+
+Positions 1, 2 and 4 belong to one check each, so they serve as the parity bits, and the other four carry data.`,
             },
             {
               type: 'numeric',
@@ -456,7 +468,9 @@ So $11111111_2 = -128 + 127 = -1$, and $10000000_2 = -128$. Positive numbers fro
                 { t: 'It saves memory', why: 'It uses the same 8 bits as other schemes. Its advantage is in the arithmetic.' },
                 { t: 'It has two zeros, which is useful', why: 'It has only one zero, unlike "sign and magnitude", which wastefully has +0 and −0.' },
               ],
-              explain: r`Add $5 + (-5)$: $00000101 + 11111011 = 1\,00000000$, and the 9th bit falls off the end, leaving 0. No special rules for signs: subtraction is just adding the negation.`,
+              explain: r`Add $5 + (-5)$: $00000101 + 11111011 = 1\,00000000$, and the 9th bit falls off the end, leaving 0. No special rules for signs: subtraction is just adding the negation.
+
+And why does "flip and add 1" give the negative? A number and its flipped version have a 1 in every place between them, so together they make $11111111_2$, which is $-1$. One more makes 0. So the flipped number plus 1 is exactly what you must add to get back to 0.`,
             },
             {
               type: 'numeric',

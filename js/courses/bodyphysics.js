@@ -201,7 +201,8 @@ A pump's power is **pressure × volume flow rate**. At rest, the heart pumps abo
               title: 'Poiseuille’s law',
               body: r`Blood vessels and airways are tubes, and smooth flow through a tube obeys **Poiseuille's law**:
 $$Q = \frac{\pi r^4\, \Delta p}{8 \eta L}$$
-where $Q$ is the volume flow rate, $r$ the radius, $\Delta p$ the pressure difference along a length $L$, and $\eta$ the viscosity. The striking part is the **fourth power** of the radius.`,
+where $Q$ is the volume flow rate, $r$ the radius, $\Delta p$ the pressure difference along a length $L$, and $\eta$ the viscosity.
+Most of it is common sense: push harder and more flows; a longer tube or a thicker liquid slows it down. The striking part is the **fourth power** of the radius. It comes from two separate effects. A tube twice as wide has $2^2 = 4$ times the cross-section to flow through. And the liquid also moves faster: right at the wall it sticks, and each layer drags on the next, so the middle of a wide tube is farther from the brakes and runs $2^2 = 4$ times as fast. Four times the area at four times the speed: $4 \times 4 = 2^4$ times the flow.`,
             },
             {
               type: 'numeric',
@@ -251,7 +252,7 @@ where $Q$ is the volume flow rate, $r$ the radius, $\Delta p$ the pressure diffe
               type: 'mcq',
               kicker: 'Challenge',
               title: 'Bubbles in the lungs',
-              prompt: r`The lungs contain about 500 million tiny air sacs (alveoli), lined with a thin film of water. The pressure inside a bubble is $p = \frac{2\gamma}{r}$ ($\gamma$: surface tension). What problem does this cause, and how does the body solve it?`,
+              prompt: r`The lungs contain about 500 million tiny air sacs (alveoli), lined with a thin film of water. Surface tension $\gamma$ makes the film pull itself tight, squeezing the air inside. Cut a bubble in half in your mind: the film pulls along the rim with $\gamma \times 2\pi r$, and the pressure pushes back on the circle with $p \times \pi r^2$. So $p = \frac{2\gamma}{r}$: the **smaller** the bubble, the higher the pressure. What problem does this cause, and how does the body solve it?`,
               choices: [
                 { t: 'Small sacs would have higher pressure and collapse into big ones; a soap-like surfactant lowers the surface tension', ok: true },
                 { t: 'Big sacs would burst; the body adds extra water', why: r`Pressure grows as $r$ **shrinks**, so it's small bubbles that are unstable.` },
@@ -390,7 +391,9 @@ Slide from a mouse to an elephant.`,
                   return r`${fmtMass(m)}: resting power $\approx ${fix(kleiber(m), 1)}$ W, $\;$ or $${fix(kleiber(m) / m, 1)}$ W per kg`;
                 },
               },
-              after: r`A big animal uses more energy in total, but much **less per kilogram**: a mouse burns energy roughly 8 times faster per kilogram than a human. That's why small animals must eat almost constantly, breathe fast and have racing heartbeats.`,
+              after: r`A big animal uses more energy in total, but much **less per kilogram**: a mouse burns energy roughly 8 times faster per kilogram than a human. That's why small animals must eat almost constantly, breathe fast and have racing heartbeats.
+
+Why isn't it simply proportional to mass? Double an animal's size in every direction and it has 8 times the body to heat, but only 4 times the skin to lose heat through. If it burned energy in proportion to its mass, it would cook. Skin area alone would predict a power of $\tfrac23$. The measured value is a little higher, close to $\tfrac34$, and the leading explanation is the branching network of blood vessels that has to feed every cell. Exactly how it leads to $\tfrac34$ is still debated.`,
             },
             {
               type: 'numeric',

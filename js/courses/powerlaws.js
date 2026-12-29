@@ -436,7 +436,9 @@ So plotting $\log y$ against $\log x$ gives a **straight line** with slope $k$. 
               title: 'Averages usually settle',
               body: r`The law of large numbers says that the average of many independent samples settles down to the true mean. But it needs the true mean to **exist**.
 
-For a Pareto distribution with tail index $\alpha$, the mean is $\frac{\alpha}{\alpha - 1}$ (times the minimum value) when $\alpha > 1$. When $\alpha \le 1$, the tail is so heavy that the mean is **infinite**.`,
+For a Pareto distribution with tail index $\alpha$, the mean is $\frac{\alpha}{\alpha - 1}$ (times the minimum value) when $\alpha > 1$. When $\alpha \le 1$, the tail is so heavy that the mean is **infinite**.
+
+How can an average be infinite? Go up the scale in doublings. With $\alpha = 1$, each time the values double, there are half as many of them. Half as many, each twice as big: every doubling adds the **same** amount to the total. There are endlessly many doublings, so the total never stops growing. With $\alpha > 1$ the numbers thin out faster than the values grow, each doubling adds less than the one before, and the mean settles.`,
             },
             {
               type: 'explain',

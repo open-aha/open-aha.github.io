@@ -46,7 +46,13 @@ export default {
             {
               type: 'explain',
               title: 'Truth tables',
-              body: r`A **truth table** lists every combination of true (T) and false (F):
+              body: r`A friend says: "I'll bring cake **and** juice to the party." Four things can happen on the day: both turn up, only the cake, only the juice, or neither. The promise is kept in just one of those cases, when **both** are there.
+
+If your friend had said "cake **or** juice", any of the first three would do. The promise is only broken when neither turns up. (In logic, "or" always allows both.)
+
+And **not** simply flips a statement: "I won't bring cake" is true exactly when "I'll bring cake" is false.
+
+A **truth table** writes this down for every case at once. Read $P$ as "there's cake" and $Q$ as "there's juice", and check each row against the promises:
 
 | P | Q | P and Q | P or Q | not P |
 |---|---|---|---|---|
@@ -54,11 +60,6 @@ export default {
 | T | F | F | T | F |
 | F | T | F | T | T |
 | F | F | F | F | T |
-
-Read each column as a rule:
-- **P and Q** is true only when **both** are true.
-- **P or Q** is true when **at least one** is true, including when both are. (Everyday "soup or salad" usually means just one, but in logic "or" always allows both.)
-- **not P** flips true and false.
 
 The **negation** (opposite) of a statement is whatever is true exactly when the statement is false.`,
             },
@@ -144,13 +145,21 @@ and likewise, $\text{not}(P \text{ or } Q) = (\text{not } P) \text{ and } (\text
             {
               type: 'explain',
               title: 'Implication',
-              body: r`"If P then Q" (written $P \Rightarrow Q$) is false in exactly one case: P true and Q false.
+              body: r`"**If** it rains, I'll bring an umbrella." When have I broken my promise?
 
-Related statements:
-- **Converse:** $Q \Rightarrow P$. Not equivalent to the original!
-- **Contrapositive:** $\text{not } Q \Rightarrow \text{not } P$. Always equivalent.
+| Weather | Umbrella? | Promise |
+|---|---|---|
+| rain | yes | kept |
+| rain | no | **broken** |
+| dry | yes | kept |
+| dry | no | kept |
 
-"If it's raining, the ground is wet" is true. Its converse ("if the ground is wet, it's raining") isn't: maybe a sprinkler is on. Its contrapositive ("if the ground is dry, it isn't raining") is true.`,
+Only one case breaks it: rain and no umbrella. On a dry day I promised nothing, so whatever I do is fine. That's exactly how logic treats "if P then Q" (written $P \Rightarrow Q$): it is false only when P is true and Q is false.
+
+Now compare two rearranged versions, by asking what would break *them*:
+
+- **Contrapositive**, $\text{not } Q \Rightarrow \text{not } P$: "If I have no umbrella, it isn't raining." Broken by no umbrella in the rain: the **same** case. So it says the same thing as the original, always.
+- **Converse**, $Q \Rightarrow P$: "If I have an umbrella, it's raining." Broken by an umbrella on a dry day: a **different** case. So it's a different claim, and it can be false when the original is true.`,
             },
             {
               type: 'mcq',
@@ -623,19 +632,6 @@ Legend says the ancient Pythagoreans were so disturbed by this discovery that th
           icon: 'layers',
           steps: [
             {
-              type: 'explain',
-              title: 'Proof by induction',
-              body: r`To prove a statement $S(n)$ for every $n \ge 1$:
-1. **Base case:** prove $S(1)$.
-2. **Inductive step:** prove that **if** $S(k)$ is true, then $S(k + 1)$ is true.
-
-**Example:** $1 + 2 + \cdots + n = \frac{n(n+1)}{2}$.
-- Base: $1 = \frac{1 \cdot 2}{2}$. ✓
-- Step: assume it holds for $k$. Add $k + 1$ to both sides:
-$$\frac{k(k+1)}{2} + (k + 1) = \frac{(k+1)(k+2)}{2}.$$
-That's the formula for $k + 1$. ✓ So it holds for every $n$.`,
-            },
-            {
               type: 'mcq',
               title: 'Dominoes',
               body: r`An infinite line of dominoes stands upright.`,
@@ -646,6 +642,20 @@ That's the formula for $k + 1$. ✓ So it holds for every $n$.`,
                 { t: 'Each domino knocks over the next', why: 'If none of them ever starts falling, nothing happens.' },
               ],
               explain: r`You need **both**: a start (the first one falls) and a chain (each one topples the next). This is **mathematical induction**.`,
+            },
+            {
+              type: 'explain',
+              title: 'Proof by induction',
+              body: r`Suppose you want to prove a formula for **every** whole number $n$. You can't check them one by one: there are infinitely many. So line up the statements like dominoes, $S(1), S(2), S(3), \dots$, where domino number $n$ falls when $S(n)$ is proved. Just as before, two things are enough:
+
+1. **Base case:** the first domino falls. Prove $S(1)$.
+2. **Inductive step:** each domino knocks over the next. Prove that **if** $S(k)$ is true, then $S(k + 1)$ is true.
+
+**Example:** $1 + 2 + \cdots + n = \frac{n(n+1)}{2}$.
+- Base: $1 = \frac{1 \cdot 2}{2}$. ✓
+- Step: assume it holds for $k$. Add $k + 1$ to both sides:
+$$\frac{k(k+1)}{2} + (k + 1) = \frac{(k+1)(k+2)}{2}.$$
+That's the formula for $k + 1$. ✓ The first domino falls and each one topples the next, so the formula holds for every $n$.`,
             },
             {
               type: 'explain',
@@ -693,7 +703,9 @@ That's the formula for $k + 1$. ✓ So it holds for every $n$.`,
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Use the pattern',
-              body: r`By induction, one can prove that $1^3 + 2^3 + \cdots + n^3 = \left(\frac{n(n+1)}{2}\right)^2$.`,
+              body: r`The cubes have a pattern too: $1^3 + 2^3 + \cdots + n^3 = \left(\frac{n(n+1)}{2}\right)^2$. It's true for $n = 1$. For the step, add the next cube and take out a factor $(n+1)^2$:
+$$(n+1)^2\left(\frac{n^2}{4} + n + 1\right) = (n+1)^2\left(\frac{n + 2}{2}\right)^2$$
+That's the same formula for $n + 1$, so it holds for ever.`,
               prompt: r`What is $1^3 + 2^3 + \cdots + 10^3$?`,
               answer: 3025,
               wrong: [{ v: 55, why: r`That's $1 + 2 + \cdots + 10$. Square it.` }],
@@ -719,7 +731,7 @@ That's the formula for $k + 1$. ✓ So it holds for every $n$.`,
 If $n + 1$ pigeons fly into $n$ holes, at least one hole contains two or more pigeons.
 :::
 
-It sounds obvious, but it proves surprising things, often without telling you **which** hole is crowded.`,
+Why? If every hole held at most one pigeon, there could be at most $n$ pigeons altogether, and you have one more than that. It sounds obvious, but it proves surprising things, often without telling you **which** hole is crowded.`,
             },
             {
               type: 'numeric',

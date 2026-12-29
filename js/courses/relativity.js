@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 import { fix } from '../lib/svg.js';
 
 const r = String.raw;
@@ -47,6 +48,8 @@ export default {
               body: r`1. The laws of physics are the same for everyone moving at a constant velocity. No experiment can tell whether you're "really" moving.
 2. The speed of light in a vacuum, $c$, is the same for all such observers.
 
+The first is everyday experience: on a smooth train you can pour tea as if you were at home. The second is what every experiment since the 1880s has found, however hard people looked for a difference.
+
 Both sound harmless. But together they force space and time themselves to behave in strange ways. If everyone must agree on the speed of light, they must **disagree** about distances and durations.`,
             },
             {
@@ -64,7 +67,8 @@ Both sound harmless. But together they force space and time themselves to behave
               type: 'mcq',
               title: 'The speed limit',
               body: r`At high speeds, velocities don't simply add. Instead they combine like this:
-$$u = \frac{v + w}{1 + vw/c^2}$$`,
+$$u = \frac{v + w}{1 + vw/c^2}$$
+You can test the formula yourself. Put in $w = c$ and it gives $\frac{v + c}{1 + v/c} = c$: light moves at $c$ for everyone, as it must. Put in two small speeds and the bottom is almost exactly 1, so you get ordinary addition back. (The course *Spacetime* works the whole formula out, from a race between a ball and a flash of light.)`,
               prompt: 'A spaceship moving at 0.8c fires a probe forward at 0.8c (relative to the ship). How fast is the probe moving, as measured from Earth?',
               choices: [
                 { t: 'About 0.98c', ok: true },
@@ -227,9 +231,14 @@ The **Lorentz factor** $\gamma = \frac{1}{\sqrt{1 - v^2/c^2}}$ is always at leas
             {
               type: 'explain',
               title: 'Length contraction',
-              body: r`An object moving at speed $v$ is shorter in its direction of motion, by the Lorentz factor:
+              body: r`A spaceship flies past a flagpole at speed $v$. How long is the ship? Time how long it takes to pass the pole, then multiply by $v$.
+
+- **At the pole**, one clock reads a time $t$ from nose to tail. So the length is $L = vt$.
+- **On board**, it's the pole that flies past, with its clock. A moving clock runs slow, so while it counts $t$, the crew count $\gamma t$. Their length is $L_0 = v\gamma t$.
+
+Both are right, and they differ by the Lorentz factor:
 $$L = \frac{L_0}{\gamma}$$
-where $L_0$ is its length measured at rest (its **proper length**). Only the length along the direction of motion shrinks. Widths and heights stay the same.`,
+$L_0$, the length measured at rest, is the **proper length**. Widths don't shrink. (If they did, two equal hoops flying at each other would each claim to slip **inside** the other, and they can't both be right.)`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 10, ymin: 0, ymax: 3, grid: false, axes: false, height: 200,
                 params: { b: { min: 0, max: 0.99, step: 0.01, value: 0.8, label: r`$\beta$`, color: 'coral', format: (v) => `${v.toFixed(2)}c` } },
@@ -388,7 +397,7 @@ This **relativity of simultaneity** is the key to all the "paradoxes" of relativ
             {
               type: 'interactive',
               title: 'Tilting “now”',
-              body: r`Event A happens at $x = 0$, $t = 0$; event B at $x = 2$ light-seconds, $t = 1$ s (Earth's frame). For an observer moving at speed $\beta$, the line of events happening "now", at the same time as A, tilts with slope $\beta$ (dashed). Find the speed for which A and B are **simultaneous**.`,
+              body: r`Event A happens at $x = 0$, $t = 0$; event B at $x = 2$ light-seconds, $t = 1$ s (Earth's frame). For an observer moving at speed $\beta$, the line of events happening "now", at the same time as A, tilts with slope $\beta$ (dashed). It has to: their path leans towards the light ray by $\beta$, and since light moves at $c$ for them too, their "now" must lean towards the ray by just as much from the other side. Find the speed for which A and B are **simultaneous**.`,
               widget: {
                 kind: 'graph', equal: true, xmin: -1, xmax: 3.5, ymin: -1, ymax: 2.5, grid: 1, height: 340, axes: { xlabel: 'x (light-seconds)', ylabel: 't (s)' },
                 params: { b: { min: 0, max: 0.9, step: 0.01, value: 0.2, label: 'observer speed', color: 'coral', format: (v) => `${v.toFixed(2)}c` } },
@@ -405,6 +414,7 @@ This **relativity of simultaneity** is the key to all the "paradoxes" of relativ
             {
               type: 'numeric',
               title: 'How much disagreement?',
+              body: r`The ship's "now" line has slope $\beta$. So where the second event happened, 1 light-second away, the ship's "now" is $\beta$ seconds later on Earth's clocks. To the ship those Earth clocks run slow, so it counts $\gamma$ times as long.`,
               prompt: r`Two events are simultaneous in Earth's frame and 1 light-second apart. A ship flies along the line joining them at $0.6c$ ($\gamma = 1.25$). The time between them in the ship's frame is $\gamma \beta \times$ (distance in light-seconds). How many seconds is that?`,
               unit: 's',
               answer: 0.75,
@@ -448,12 +458,50 @@ This **relativity of simultaneity** is the key to all the "paradoxes" of relativ
                 { t: 'Nowhere: the push stops working', why: 'The force still does work. The energy goes in, but the speed hardly changes.' },
               ],
               hint: 'Energy never just vanishes. In empty space nothing carries it away as heat, and the force is still pushing the ship along, so it is still doing work on it. Where must that energy end up?',
-              explain: r`The ship's energy is $E = \gamma m c^2$, which grows without limit as $v \to c$. Even an infinite amount of energy can't quite reach $c$. And when $v = 0$, the energy doesn't vanish: $E = mc^2$.`,
+              explain: r`The ship's energy grows without limit as $v \to c$, so no amount of pushing gets it all the way to $c$. But then something must be growing that isn't speed. The next slides show what: energy itself has **mass**, so the more energy the ship has, the harder it is to speed up.`,
             },
+            {
+  type: 'explain',
+  kicker: 'Discover',
+  title: 'Light carries mass away',
+  body: r`Light pushes on whatever it hits, very gently: a flash of energy $E$ has momentum $\frac{E}{c}$. From that one fact, Einstein found the most famous equation in the world.`,
+  widget: {
+    kind: 'walk', h: 270, label: 'A box sending out two equal flashes of light, seen at rest and seen moving upwards',
+    draw: ({ k }) => {
+      const up = k >= 1, c = [300, 160];
+      const L = up ? [110, 90] : [110, 160], R = up ? [490, 90] : [490, 160];
+      const els = [
+        Dw.pointer(262, up ? 146 : 160, L[0], L[1], 'amber', 5),
+        Dw.pointer(338, up ? 146 : 160, R[0], R[1], 'amber', 5),
+        Dw.box(262, 122, 76, 76, 'blue', { soft: true, stroke: 'blue' }),
+        Dw.label(300, 166, k >= 4 ? 'lighter' : 'box', { size: 16, weight: 700 }),
+        Dw.label(L[0] + 10, L[1] - 16, 'E/2', { size: 16, weight: 700 }),
+        Dw.label(R[0] - 10, R[1] - 16, 'E/2', { size: 16, weight: 700 }),
+      ];
+      if (up) els.push(Dw.pointer(300, 116, 300, 56, 'blue', 5), Dw.label(316, 74, 'v', { size: 18, anchor: 'start', color: 'blue', weight: 700 }));
+      if (k >= 2) {
+        els.push(
+          Dw.seg([338, 146], [490, 146], { color: 'ink-3', width: 2, dash: '5 5' }),
+          Dw.seg([110, 146], [262, 146], { color: 'ink-3', width: 2, dash: '5 5' }),
+          Dw.pointer(490, 146, 490, 98, 'coral', 5), Dw.pointer(110, 146, 110, 98, 'coral', 5),
+          Dw.label(502, 128, 'up', { size: 15, anchor: 'start', color: 'coral', weight: 700 }), Dw.label(98, 128, 'up', { size: 15, anchor: 'end', color: 'coral', weight: 700 }));
+      }
+      els.push(Dw.label(300, 240, up ? 'seen by someone moving down past it' : 'seen by someone at rest beside it', { size: 15, color: 'ink-2' }));
+      return els;
+    },
+    steps: [
+      r`A box at rest sends out two equal flashes, one left and one right. Together they carry energy $E$. The two pushes cancel, so the box **stays put**.`,
+      r`Now watch while you move **down** past it at speed $v$. To you, the box and its light all drift **up** at $v$, both before and after the flashes.`,
+      r`So each flash now slants a little upwards. Out of its speed $c$, a part $v$ points up, so out of its momentum $\frac{E/2}{c}$, a fraction $\frac vc$ points up.`,
+      r`Both flashes together carry off an upward momentum of $\frac Ec \times \frac vc = \frac{Ev}{c^2}$. That momentum must have come from the box.`,
+      r`But the box still drifts up at the same $v$! Momentum is mass × speed, so if the speed didn't change, the **mass** did. It dropped by $\frac{E}{c^2}$.`,
+    ],
+  },
+},
             {
               type: 'explain',
               title: 'Rest energy',
-              body: r`Einstein's most famous equation says that an object at rest contains energy:
+              body: r`So whatever gives away energy $E$ loses mass $\frac{E}{c^2}$. Nothing in the argument cared **what** was inside the box. Einstein drew the bold conclusion: mass and energy are the same thing, and even an object at rest contains an energy of
 $$E = mc^2$$
 Since $c^2 = 9 \times 10^{16}$ m²/s² is enormous, a tiny amount of mass corresponds to a vast amount of energy.
 
@@ -482,7 +530,7 @@ In nuclear reactions, the products weigh slightly **less** than what went in. Th
             {
               type: 'interactive',
               title: 'When Newton breaks down',
-              body: r`Newton’s kinetic energy is $\frac12 mv^2$. Einstein’s is $(\gamma - 1)mc^2$, with $\gamma = 1/\sqrt{1 - v^2/c^2}$. They agree at low speed. Find the speed at which Einstein’s value is **twice** Newton’s.`,
+              body: r`Newton’s kinetic energy is $\frac12 mv^2$. Einstein’s is $(\gamma - 1)mc^2$, with $\gamma = 1/\sqrt{1 - v^2/c^2}$. (The lesson *Energy at High Speed* shows where this comes from.) They agree at low speed. Find the speed at which Einstein’s value is **twice** Newton’s.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 1, ymin: 0, ymax: 3, grid: false, height: 260, axes: { xlabel: 'speed (fraction of c)', ylabel: 'kinetic energy (units of mc²)', xticks: 0.2, yticks: 0.5 },
                 params: { b: { min: 0.01, max: 0.95, step: 0.001, value: 0.5, label: 'speed', color: 'coral', format: (v) => `${v.toFixed(3)} c` } },
@@ -529,8 +577,13 @@ In nuclear reactions, the products weigh slightly **less** than what went in. Th
             {
               type: 'explain',
               title: 'Light from a moving source',
-              body: r`Head toward a light source and its waves arrive squeezed together: higher frequency, bluer light. Relativity adds time dilation to the ordinary Doppler effect, giving a neat formula for approaching at speed $\beta c$:
-$$\frac{f_{\text{seen}}}{f_{\text{emitted}}} = \sqrt{\frac{1 + \beta}{1 - \beta}}$$
+              body: r`Head toward a light source and its waves arrive squeezed together: higher frequency, bluer light. How much bluer, if you approach at speed $\beta c$?
+
+- **You run into the waves.** The wave crests come at $c$ and you rush to meet them at $\beta c$, so you meet $1 + \beta$ times as many each second. That's the ordinary Doppler effect.
+- **Your clock runs slow.** Each of your seconds lasts $\gamma$ of the star's, so you count $\gamma$ times as many again.
+
+Multiply the two, using $\gamma = \frac{1}{\sqrt{(1 - \beta)(1 + \beta)}}$:
+$$\frac{f_{\text{seen}}}{f_{\text{emitted}}} = \gamma(1 + \beta) = \sqrt{\frac{1 + \beta}{1 - \beta}}$$
 Moving away, flip the fraction. Wavelengths change by the reciprocal factor.`,
             },
             {
@@ -561,6 +614,7 @@ Moving away, flip the fraction. Wavelengths change by the reciprocal factor.`,
             {
               type: 'numeric',
               title: 'A sideways star',
+              body: r`In the star's frame, its light comes at you exactly sideways, with no forward or backward part. But you're moving at $\beta c$, so to you the light also streams **backwards** at $\beta c$. Its total speed must still be $c$, so the part along your path is a fraction $\beta$ of the whole. That fraction is a cosine.`,
               prompt: r`A star lies exactly sideways (90° from your direction of travel) in the frame where it's at rest. Moving at speed $\beta c$, you see it at an angle $\theta'$ from straight ahead with $\cos\theta' = \beta$. At $0.8c$, what is $\theta'$? (Nearest degree.)`,
               hint: r`$\theta' = \arccos 0.8$.`,
               unit: '°',
@@ -606,9 +660,36 @@ Moving away, flip the fraction. Wavelengths change by the reciprocal factor.`,
           icon: 'atom',
           steps: [
             {
+  type: 'explain',
+  kicker: 'Discover',
+  title: 'A right triangle of energy',
+  body: r`How does an object's energy grow as you push it faster and faster? Energy has mass, $\frac{E}{c^2}$, and that's all you need.`,
+  widget: {
+    kind: 'walk', h: 280, label: 'A right triangle with sides mc², pc and E. Pushing makes the side pc longer.',
+    draw: ({ k }) => {
+      const A = [190, 40], B = [190, 230], w = [90, 170, 240, 290, 290, 290][k] ?? 290, C = [190 + w, 230];
+      const els = [Dw.poly([A, B, C], { fill: k >= 3 ? 'blue' : null, stroke: 'ink-3', width: 2 }), Dw.rightAngle(B, A, C, 16)];
+      els.push(Dw.seg(B, C, { color: 'coral', width: 6 }), Dw.seg(A, C, { color: 'blue', width: 6 }), Dw.seg(A, B, { color: 'ink', width: 6 }));
+      els.push(Dw.label((B[0] + C[0]) / 2, 260, 'pc', { size: 19, color: 'coral', weight: 700 }));
+      els.push(Dw.label((A[0] + C[0]) / 2 + 16, 118, 'E', { size: 19, color: 'blue', weight: 700, anchor: 'start' }));
+      els.push(Dw.label(174, 142, k >= 4 ? 'mc²' : 'fixed', { size: 18, weight: 700, anchor: 'end' }));
+      if (k === 1 || k === 2) els.push(Dw.pointer(C[0] + 14, 230, C[0] + 62, 230, 'coral', 4), Dw.label(C[0] + 40, 214, 'push', { size: 15, color: 'coral', weight: 700 }));
+      return els;
+    },
+    steps: [
+      r`Something with energy $\blue{E}$ has mass $\frac{E}{c^2}$. So if it moves at speed $v$, its momentum is $\coral{p} = \frac{E}{c^2}\,v$. Turn that round: $v = \frac{pc^2}{E}$.`,
+      r`Give it a push. Momentum gained is force × **time**, energy gained is force × **distance**, and distance is $v$ × time. So $\Delta E = v\,\Delta p$.`,
+      r`Put in the $v$ from before: $E\,\Delta E = c^2\,p\,\Delta p$. But a small change in $E$ changes $E^2$ by $2E\,\Delta E$, and likewise for $p^2$.`,
+      r`So with every push, $E^2$ and $(pc)^2$ grow by the **same amount**. Their difference never changes. That's Pythagoras: a right triangle with one fixed side.`,
+      r`How long is the fixed side? Before the first push, $p = 0$ and $E = mc^2$. So for ever after, $\blue{E}^2 = (\coral{pc})^2 + (mc^2)^2$.`,
+      r`Finally put $p = \frac{Ev}{c^2}$ back in: $E^2\left(1 - \frac{v^2}{c^2}\right) = (mc^2)^2$. That gives $E = \gamma mc^2$, with the same $\gamma$ as in time dilation!`,
+    ],
+  },
+},
+            {
               type: 'explain',
               title: 'Kinetic energy, corrected',
-              body: r`An object's total energy is $E = \gamma mc^2$. Subtract the rest energy to get the energy of motion:
+              body: r`So an object's total energy is $E = \gamma mc^2$. At rest $\gamma = 1$ and it's just $mc^2$. Subtract the rest energy to get the energy of motion:
 $$K = (\gamma - 1)\,mc^2$$
 At low speeds, $\gamma \approx 1 + \tfrac12\beta^2$, so $K \approx \tfrac12 mv^2$: Newton's formula is the slow-speed approximation.`,
             },
@@ -651,7 +732,7 @@ At low speeds, $\gamma \approx 1 + \tfrac12\beta^2$, so $K \approx \tfrac12 mv^2
             {
               type: 'mcq',
               title: 'Light has momentum',
-              body: r`In relativity, energy, momentum $p$ and mass are linked by
+              body: r`Remember the right triangle that links energy, momentum $p$ and mass:
 $$E^2 = (pc)^2 + (mc^2)^2$$`,
               prompt: r`A photon has no mass. What does the formula say about it?`,
               choices: [
@@ -665,7 +746,8 @@ $$E^2 = (pc)^2 + (mc^2)^2$$`,
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Almost light',
-              prompt: r`For large $\gamma$, an object's speed falls short of light by about $\dfrac{c}{2\gamma^2}$. How much slower than light (in m/s) is an LHC proton with $\gamma \approx 7250$? ($c = 3.0 \times 10^8$ m/s; 1 decimal place.)`,
+              body: r`From $\gamma = \frac{1}{\sqrt{1 - \beta^2}}$ you get $\frac{1}{\gamma^2} = 1 - \beta^2 = (1 - \beta)(1 + \beta)$. Very close to light speed, $1 + \beta$ is almost exactly 2. So the speed falls short of light by about $(1 - \beta)\,c \approx \dfrac{c}{2\gamma^2}$.`,
+              prompt: r`How much slower than light (in m/s) is an LHC proton with $\gamma \approx 7250$? ($c = 3.0 \times 10^8$ m/s; 1 decimal place.)`,
               unit: 'm/s',
               answer: 2.998e8 / (2 * 7247.4 ** 2),
               tol: 0.1,

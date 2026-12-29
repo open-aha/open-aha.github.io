@@ -28,12 +28,15 @@ export default {
             {
               type: 'explain',
               title: 'Fair comparisons',
-              body: r`A thick rope holds more than a thin thread of the same material, so "how strong is it?" needs care. Engineers use two ratios:
+              body: r`A thick rope holds more than a thin thread of the same material, so "how strong is it?" needs care. How do you compare **materials** instead of objects?
 
-- **Stress** $\sigma = \dfrac{F}{A}$: force per unit cross-sectional area, measured in pascals (N/m²).
-- **Strain** $\varepsilon = \dfrac{\Delta L}{L}$: fractional change in length (no units).
+**Force.** Two threads side by side each carry half the load. What each bit of material feels is the force shared over the area:
+- **Stress** $\sigma = \dfrac{F}{A}$, measured in pascals (N/m²).
 
-For small loads, stress is proportional to strain (Hooke's law), and the ratio is the material's **Young's modulus**, its stiffness:
+**Stretch.** A 2 m wire is two 1 m wires end to end, and each half stretches, so it stretches twice as much under the same load. To be fair, divide by the length:
+- **Strain** $\varepsilon = \dfrac{\Delta L}{L}$, the fractional change in length (no units).
+
+Now size and shape are gone. For small loads, double the stress and you double the strain (Hooke's law), so their ratio is one number that belongs to the material itself, its stiffness, or **Young's modulus**:
 $$E = \frac{\sigma}{\varepsilon}$$
 Steel: about 200 GPa. Bone: about 18 GPa. Wood (along the grain): about 10 GPa. Rubber: around 0.01 GPa.`,
             },
@@ -210,9 +213,13 @@ Steel: about 200 GPa. Bone: about 18 GPa. Wood (along the grain): about 10 GPa. 
               title: 'Squeezed and stretched',
               body: r`When a beam bends under a load, its top surface is **compressed** and its bottom surface is **stretched**. Somewhere in between lies the **neutral axis**, which neither stretches nor shrinks.
 
-The further material sits from the neutral axis, the more it resists bending. For a rectangular beam of width $b$ and height $h$, the stiffness is proportional to
-$$b\,h^3$$
-Doubling the width doubles the stiffness, but doubling the height multiplies it by **eight**.`,
+Now make the beam **twice as tall** and bend it by the same amount. Three things happen to the fibres at the edge:
+- they are twice as far from the neutral axis, so they stretch **twice** as much and pull back twice as hard;
+- they pull at twice the distance, so they have **twice** the leverage;
+- there are **twice** as many layers of them.
+
+Together that's $2 \times 2 \times 2 = 8$ times as stiff. Doubling the **width** just puts two beams side by side: only 2 times. So for a rectangular beam of width $b$ and height $h$, the stiffness is proportional to
+$$b\,h^3$$`,
             },
             {
               type: 'explain',
@@ -302,9 +309,13 @@ Doubling the width doubles the stiffness, but doubling the height multiplies it 
               title: 'Failing sideways',
               body: r`Press down on a strand of dry spaghetti. It doesn't crush; it suddenly bows sideways and snaps. That's **buckling**, and for long, thin columns it happens at loads far below what the material could take in pure compression.
 
-In 1744, Leonhard Euler found the critical load for a slender column with pinned ends:
+Why so suddenly? Nudge a loaded column sideways by a tiny amount $s$. Two effects now compete:
+- the load $P$ acts off-centre by $s$, so it tries to bend the column further, with a turning effect $P \times s$;
+- the stiffness tries to straighten it. A bow of size $s$ is a gentle curve in a long column and a sharp one in a short column: the curvature goes like $\frac{s}{L^2}$.
+
+Both grow in step with $s$, so $s$ cancels, and only the load decides who wins. Below a critical load every nudge dies out. Above it, every nudge grows. In 1744, Leonhard Euler found that load for a slender column with pinned ends:
 $$P_{\text{cr}} = \frac{\pi^2 E I}{L^2}$$
-where $L$ is the length and $I$ measures how the cross-section resists bending (like $bh^3$ for beams).`,
+Here $L$ is the length, $E$ the material's stiffness, and $I$ measures how the cross-section resists bending (like $bh^3$ for beams). The $\pi^2$ comes from the shape of the bow, half a sine wave.`,
             },
             {
               type: 'interactive',
@@ -422,7 +433,10 @@ In 1675, Robert Hooke summed up the ideal shape: *as hangs the flexible line, so
             {
               type: 'interactive',
               title: 'Rise versus thrust',
-              body: r`A parabolic arch spans 20 m and carries 10 kN per metre. Its outward thrust is $H = \frac{wL^2}{8h}$. Make the arch tall enough that the thrust is no more than **50 kN**.`,
+              body: r`How hard does an arch push sideways? Look at just the left half, from its foot to the top, a height $h$ above. It carries half the load, $\frac{wL}{2}$, centred a quarter of the span from the foot, so it wants to tip inwards with a turning effect $\frac{wL}{2} \times \frac L4$. What stops it is the other half leaning against its top with a sideways push $H$, acting $h$ above the foot. Balance the two:
+$$H \times h = \frac{wL^2}{8} \quad\Rightarrow\quad H = \frac{wL^2}{8h}$$
+
+A parabolic arch spans 20 m and carries 10 kN per metre. Make the arch tall enough that the thrust is no more than **50 kN**.`,
               widget: {
                 kind: 'graph', equal: true, xmin: -12, xmax: 12, ymin: -1, ymax: 13, grid: false, axes: false, maxWidth: 460,
                 params: { h: { min: 2, max: 12, step: 0.5, value: 4, label: 'rise', color: 'violet', format: (v) => `${fix(v, 1)} m` } },
@@ -593,7 +607,8 @@ That's why bridges, cranes, roofs and bicycle frames are built from triangles: *
             {
               type: 'numeric',
               title: 'How many bars?',
-              prompt: r`A flat framework with $j$ joints needs at least $2j - 3$ bars to be rigid. How many bars does a rigid truss with 6 joints need?`,
+              body: r`Build a rigid frame one joint at a time. Start with a triangle: 3 joints, 3 bars. To pin down each new joint you need **2** more bars, making another triangle. (One bar would let it swing.) So a frame with $j$ joints needs $3 + 2(j - 3) = 2j - 3$ bars.`,
+              prompt: r`How many bars does a rigid truss with 6 joints need?`,
               unit: 'bars',
               answer: 9,
               wrong: [{ v: 12, why: r`$2 \times 6 - 3 = 9$.` }, { v: 6, why: 'Too few: a 6-sided ring of bars would wobble freely.' }],

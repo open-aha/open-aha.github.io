@@ -345,7 +345,11 @@ New points appear only where lines and circles cross. Everything in this course 
             {
               type: 'numeric',
               title: 'Distance to a line',
-              prompt: r`The perpendicular distance from a point $(x_0, y_0)$ to the line $ax + by = c$ is $\frac{|ax_0 + by_0 - c|}{\sqrt{a^2 + b^2}}$. How far is $(3, 4)$ from the line $x + y = 1$? (2 decimal places.)`,
+              body: r`On the line $ax + by = c$, the arrow $(a, b)$ points straight across the line, at right angles to it. Walk from the point $(x_0, y_0)$ along that arrow, one arrow at a time, until you hit the line.
+
+You start with $ax_0 + by_0$ and need $c$, so you are $ax_0 + by_0 - c$ away. Each arrow changes $ax + by$ by $a \cdot a + b \cdot b = a^2 + b^2$. So you need $\frac{ax_0 + by_0 - c}{a^2 + b^2}$ arrows, each $\sqrt{a^2 + b^2}$ long:
+$$\text{distance} = \frac{|ax_0 + by_0 - c|}{\sqrt{a^2 + b^2}}$$`,
+              prompt: r`How far is $(3, 4)$ from the line $x + y = 1$? (2 decimal places.)`,
               answer: 6 / Math.sqrt(2),
               tol: 0.01,
               explain: r`$\frac{|3 + 4 - 1|}{\sqrt2} = \frac{6}{\sqrt2} \approx 4.24$. The formula measures along the perpendicular you would construct with compass and straightedge.`,
@@ -521,10 +525,35 @@ From a point $P$ **outside** the circle it's trickier: where does the tangent to
             },
             {
               type: 'explain',
+              kicker: 'Discover',
               title: 'The pentagon',
-              body: r`The regular pentagon is harder, but the Greeks managed it too (Euclid, Book IV). The key is that the ratio of a regular pentagon's diagonal to its side is the **golden ratio**:
-$$\varphi = \frac{1 + \sqrt5}{2}$$
-And $\sqrt5$ is constructible: it's the diagonal of a $1 \times 2$ rectangle, by Pythagoras. So a compass and straightedge can produce the right proportions.`,
+              body: r`The regular pentagon is harder, but the Greeks managed it too (Euclid, Book IV). The key is a hidden number: how long is a diagonal compared with a side? Take sides of length 1 and call the diagonal $d$.`,
+              widget: {
+                kind: 'walk', h: 300, label: 'A regular pentagon with two crossing diagonals',
+                draw: ({ k }) => {
+                  const c = [300, 160], R = 128, V = [90, 18, -54, -126, 162].map((a) => Dw.onCircle(c, R, a)), [A, B, C, D, E] = V;
+                  // P = AC x BE
+                  const t = (() => { const [x1, y1] = A, [x2, y2] = C, [x3, y3] = B, [x4, y4] = E; const den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4); return ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den; })();
+                  const Q = [A[0] + (C[0] - A[0]) * t, A[1] + (C[1] - A[1]) * t];
+                  const els = [];
+                  if (k === 1) els.push(Dw.poly([Q, C, D, E], { fill: 'teal', stroke: null }));
+                  if (k >= 2) els.push(Dw.poly([A, B, Q], { fill: 'coral', stroke: null }), Dw.poly([C, E, Q], { fill: 'blue', stroke: null }));
+                  els.push(Dw.poly(V, { width: 3 }), Dw.seg(A, C, { color: 'violet', width: 3 }), Dw.seg(B, E, { color: 'violet', width: 3 }));
+                  if (k >= 2) els.push(Dw.seg(C, E, { color: 'violet', width: 2.5, dash: '6 5' }));
+                  V.forEach((v, i) => els.push(Dw.point(v, 'ABCDE'[i], { dx: (v[0] - c[0]) * 0.13, dy: (v[1] - c[1]) * 0.13 + 5 })));
+                  els.push(Dw.point(Q, 'P', { dx: 12, dy: -12 }));
+                  if (k >= 1) els.push(Dw.sideLabel(Q, C, '1', { off: k === 1 ? 16 : 16, size: 15 }));
+                  if (k >= 1) els.push(Dw.label((A[0] + Q[0]) / 2 - 12, (A[1] + Q[1]) / 2 + 8, 'd − 1', { size: 14, weight: 700, anchor: 'end', color: 'ink-2' }));
+                  return els;
+                },
+                steps: [
+                  r`Draw two diagonals, $AC$ and $BE$. They cross at $P$. In a regular pentagon each diagonal is parallel to the side facing it.`,
+                  r`So $PCDE$ has two pairs of parallel sides, and $CD = DE = 1$: it's a rhombus, and $PC = 1$ too. The diagonal $AC$ is split into $1$ and $d - 1$.`,
+                  r`$AB$ is parallel to the diagonal $EC$, so the coral and blue triangles have the same angles. They are **similar**: $$\frac{AB}{EC} = \frac{PA}{PC} \quad\Rightarrow\quad \frac{1}{d} = \frac{d - 1}{1}$$`,
+                  r`So $d^2 - d - 1 = 0$, and the quadratic formula gives the **golden ratio**: $$d = \varphi = \frac{1 + \sqrt5}{2} \approx 1.618$$`,
+                ],
+              },
+              after: r`Can a compass make $\sqrt5$? Yes: it's the diagonal of a $1 \times 2$ rectangle, by Pythagoras. So a compass and straightedge can produce exactly the right proportions.`,
             },
             { /*anim:constructions*/
               type: 'explain',
@@ -696,6 +725,12 @@ And $\sqrt5$ is constructible: it's the diagonal of a $1 \times 2$ rectangle, by
 
 Gauss found that a regular $n$-gon can be constructed when $n$ is a power of 2 times a product of **distinct Fermat primes**: primes of the form $2^{2^k} + 1$. The known Fermat primes are
 $$3, \; 5, \; 17, \; 257, \; 65537.$$
+Why such strange numbers? For a prime number of sides $p$, finding the corners comes down to an equation of degree $p - 1$. Each circle you draw can take one square root, and each square root cuts the degree **in half**. So you only get to the end if $p - 1$ halves neatly all the way to 1, which means $p - 1$ is a power of 2:
+
+- $5 - 1 = 4 \to 2 \to 1$ ✓
+- $17 - 1 = 16 \to 8 \to 4 \to 2 \to 1$ ✓
+- $7 - 1 = 6 \to 3$, and you're stuck.
+
 In 1837, Pierre Wantzel proved that no other regular polygons are constructible.`,
             },
             {

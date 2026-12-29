@@ -183,7 +183,7 @@ Each step is a **generation** of infection, so the number of new cases grows lik
               title: 'Above or below 1',
               body: r`If each case causes **more** than one new case ($R > 1$), cases grow. If **fewer** than one ($R < 1$), the outbreak shrinks and dies out. $R = 1$ is the tipping point.
 
-As people become immune (by recovering or through vaccination), fewer contacts lead to infection. If a fraction $s$ of the population is still susceptible, the **effective** reproduction number is
+As people become immune (by recovering or through vaccination), fewer contacts lead to infection. Say each case would pass the infection to 4 people. If half of the people they meet are immune, only 2 of those 4 actually catch it. So if a fraction $s$ of the population is still susceptible, the **effective** reproduction number is
 $$R_{\text{eff}} = R_0 \times s$$`,
             },
             {
@@ -270,9 +270,15 @@ $$R_{\text{eff}} = R_0 \times s$$`,
             {
               type: 'explain',
               title: 'Three groups',
-              body: r`In 1927, William Kermack and Anderson McKendrick split a population into three groups: **S**usceptible, **I**nfected and **R**ecovered (immune). People move from S to I when infected, and from I to R when they recover:
+              body: r`In 1927, William Kermack and Anderson McKendrick split a population into three groups: **S**usceptible, **I**nfected and **R**ecovered (immune). You can work out the traffic between them yourself.
+
+**From S to I.** An infection needs a meeting between a susceptible and an infected person. Twice as many of either means twice as many such meetings, so new infections happen at a rate proportional to $S \times I$: call it $\beta SI$.
+
+**From I to R.** Every infected person has the same chance of recovering each day, so recoveries happen at a rate $\gamma I$.
+
+Now write down what each group gains and loses:
 $$\frac{dS}{dt} = -\beta S I, \qquad \frac{dI}{dt} = \beta S I - \gamma I, \qquad \frac{dR}{dt} = \gamma I$$
-$\beta$ measures how easily the infection spreads, and $\gamma$ is the recovery rate. Their ratio is $R_0 = \beta/\gamma$.`,
+An infected person stays infectious for about $\frac1\gamma$ days, and passes it on $\beta$ times a day while everyone else is susceptible. That's $\beta \times \frac1\gamma$ people in all, so $R_0 = \beta/\gamma$.`,
             },
             {
               type: 'explain',
@@ -328,7 +334,11 @@ $\beta$ measures how easily the infection spreads, and $\gamma$ is the recovery 
             {
               type: 'numeric',
               title: 'How high the peak',
-              prompt: r`Use the peak formula $I_{\max} = 1 - \frac{1}{R_0} - \frac{\ln R_0}{R_0}$. For $R_0 = 2.5$, what percentage of the population is infected at the same time at the peak? (Nearest whole percent.)`,
+              body: r`How high is the peak? Compare the two equations directly: divide $\frac{dI}{dt}$ by $\frac{dS}{dt}$ and the time disappears,
+$$\frac{dI}{dS} = -1 + \frac{1}{R_0 S}.$$
+This says that $I + S - \frac{\ln S}{R_0}$ never changes during the epidemic. At the start $S \approx 1$ and $I \approx 0$, so it always equals 1. At the peak you know $S = \frac{1}{R_0}$. Put that in and solve for $I$:
+$$I_{\max} = 1 - \frac{1}{R_0} - \frac{\ln R_0}{R_0}$$`,
+              prompt: r`For $R_0 = 2.5$, what percentage of the population is infected at the same time at the peak? (Nearest whole percent.)`,
               unit: '%',
               answer: 100 * (1 - 1 / 2.5 - Math.log(2.5) / 2.5),
               tol: 0.6,
@@ -339,7 +349,9 @@ $\beta$ measures how easily the infection spreads, and $\gamma$ is the recovery 
               type: 'numeric',
               kicker: 'Challenge',
               title: 'The final size',
-              prompt: r`The fraction $z$ eventually infected satisfies $z = 1 - e^{-R_0 z}$. For $R_0 = 2$, what percentage is eventually infected? (Try $z = 0.8$ and adjust; nearest whole percent.)`,
+              body: r`How many people catch it in the end? Suppose a fraction $z$ of everyone is infected at some point. Each of them would infect $R_0$ people, spread at random, so by the end the average person has been exposed $R_0 z$ times. The chance of being missed every single time is $e^{-R_0 z}$. But the people who were missed are exactly the ones who never caught it, $1 - z$. So $1 - z = e^{-R_0 z}$, or
+$$z = 1 - e^{-R_0 z}$$`,
+              prompt: r`For $R_0 = 2$, what percentage is eventually infected? (Try $z = 0.8$ and adjust; nearest whole percent.)`,
               unit: '%',
               answer: 80,
               tol: 0.6,
@@ -568,8 +580,10 @@ Instead of burning out, the infection can settle at a steady level: it becomes *
               title: 'A branching process',
               body: r`Early in an outbreak, numbers are tiny, and **chance** dominates. One infected person might, by luck, infect nobody, even if $R = 2$ on average. If that happens, the chain stops.
 
-Treating each case as independently infecting a random number of others (with average $R$) is called a **branching process**. The probability $q$ that a chain eventually dies out satisfies an equation; for typical random spreading it's
-$$q = e^{R(q - 1)}$$`,
+Treating each case as independently infecting a random number of others (with average $R$) is called a **branching process**.
+What's the probability $q$ that a chain eventually dies out? Here's a neat trick: ask what happens **after the first case**. If it infects 3 people, each of them starts a chain of their own, and all three have to die out, which happens with probability $q^3$. If it infects nobody, the chain is already over ($q^0 = 1$). So $q$ is the average of $q^k$ over all the numbers $k$ of people the first case might infect. For typical random spreading that average comes out as
+$$q = e^{R(q - 1)}$$
+An equation with $q$ on both sides, because every branch is a copy of the whole tree.`,
             },
             { /*anim:epidemics*/
               type: 'explain',

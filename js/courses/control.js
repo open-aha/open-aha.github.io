@@ -650,7 +650,9 @@ As long as any error remains, the integral keeps growing, pushing harder and har
                 solution: { Kd: 4 },
                 hint: r`For $\ddot z = K_p(10 - z) - K_d\dot z$, the boundary between bouncing and creeping is $K_d = 2\sqrt{K_p}$.`,
               },
-              explain: r`$K_d = 2\sqrt{K_p} = 2\sqrt4 = 4$: **critical damping**, the fastest response with no overshoot. Less damping bounces (underdamped); more damping creeps (overdamped). Car suspensions, door closers and measuring needles are all designed near this sweet spot.`,
+              explain: r`$K_d = 2\sqrt{K_p} = 2\sqrt4 = 4$: **critical damping**, the fastest response with no overshoot. Less damping bounces (underdamped); more damping creeps (overdamped). Car suspensions, door closers and measuring needles are all designed near this sweet spot.
+
+Where does $2\sqrt{K_p}$ come from? Suppose the distance left to go shrinks like $e^{-st}$. Put that into the controller's equation and $s$ must satisfy $s^2 - K_d s + K_p = 0$. If $K_d^2 < 4K_p$, this quadratic has no real solution: a smooth approach is impossible, so the drone bounces. The first $K_d$ that allows one is exactly $K_d = 2\sqrt{K_p}$.`,
             },
             {
               type: 'numeric',
@@ -686,7 +688,10 @@ PID loops run in thermostats, cruise control, drones, hard-drive heads, chemical
               type: 'numeric',
               kicker: 'Challenge',
               title: 'How much bounce?',
-              prompt: r`The **damping ratio** is $\zeta = \frac{K_d}{2\sqrt{K_p}}$ ($\zeta = 1$ is critical damping). For $\zeta < 1$, the overshoot as a percentage of the step is $100\,e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$. What is the overshoot for $K_p = 16$, $K_d = 4$? (Nearest whole percent.)`,
+              body: r`How strongly a system is damped is measured by the **damping ratio** $\zeta = \frac{K_d}{2\sqrt{K_p}}$, where $\zeta = 1$ is critical damping. Below that, it swings with frequency $\omega\sqrt{1 - \zeta^2}$, inside an envelope that shrinks like $e^{-\zeta\omega t}$.
+
+The highest point comes after **half a swing**, at $t = \frac{\pi}{\omega\sqrt{1 - \zeta^2}}$. The overshoot is what's left of the envelope by then: as a percentage of the step, $100\,e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$.`,
+              prompt: r`What is the overshoot for $K_p = 16$, $K_d = 4$? (Nearest whole percent.)`,
               unit: '%',
               answer: 100 * Math.exp((-Math.PI * 0.5) / Math.sqrt(0.75)),
               tol: 0.6,

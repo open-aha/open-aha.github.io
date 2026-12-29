@@ -244,10 +244,20 @@ This **vertex form** shows the lowest point at once: $(-3, -4)$.`,
           steps: [
             {
               type: 'explain',
+              kicker: 'Discover',
               title: 'One formula for every quadratic',
-              body: r`Completing the square on $ax^2 + bx + c = 0$ gives the **quadratic formula**:
-$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
-The expression under the root, $\Delta = b^2 - 4ac$, is the **discriminant**. It tells you how many real solutions there are, before you solve anything.`,
+              body: r`Completing the square solves any quadratic, but the steps are always the same. So do them **once**, with letters, and keep the result. Start from $ax^2 + bx + c = 0$.`,
+              widget: {
+                kind: 'walk',
+                steps: [
+                  r`Move $c$ across and divide everything by $a$, so the square stands alone: $$x^2 + \frac{b}{a}x = -\frac{c}{a}$$`,
+                  r`**Complete the square.** The strip is $\frac ba$ wide, so half of it is $\frac{b}{2a}$. Add the missing corner, $\left(\frac{b}{2a}\right)^2$, to both sides: $$\left(x + \frac{b}{2a}\right)^2 = \frac{b^2}{4a^2} - \frac{c}{a}$$`,
+                  r`Put the right side over one denominator: $$\left(x + \frac{b}{2a}\right)^2 = \frac{b^2 - 4ac}{4a^2}$$`,
+                  r`Undo the square. A positive and a negative number both have this square, which is where the $\pm$ comes from: $$x + \frac{b}{2a} = \pm\frac{\sqrt{b^2 - 4ac}}{2a}$$`,
+                  r`Subtract $\frac{b}{2a}$. That's the **quadratic formula**: $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$`,
+                ],
+              },
+              after: r`The formula has a story: $-\frac{b}{2a}$ is the middle of the parabola, and the root part is how far you step left and right from there to reach the axis. If the number under the root, the **discriminant** $\Delta = b^2 - 4ac$, is negative, there's no such step. So $\Delta$ tells you how many solutions there are before you solve anything.`,
             },
             {
               type: 'explain',
@@ -404,7 +414,9 @@ The expression under the root, $\Delta = b^2 - 4ac$, is the **discriminant**. It
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Remainder theorem',
-              body: r`The **remainder theorem**: when a polynomial $p(x)$ is divided by $(x - a)$, the remainder is $p(a)$. In particular, $p(a) = 0$ exactly when $(x - a)$ is a factor.`,
+              body: r`Dividing 17 by 5 gives 3, remainder 2, which means $17 = 5 \times 3 + 2$. Polynomials work the same way. Divide $p(x)$ by $(x - a)$ and you get some quotient $q(x)$ and a plain number $r$ left over:
+$$p(x) = (x - a)\,q(x) + r$$
+Now put $x = a$. The bracket becomes zero and wipes out the whole first part, so $p(a) = r$. That's the **remainder theorem**: the remainder is just $p(a)$. In particular, $p(a) = 0$ exactly when $(x - a)$ is a factor.`,
               prompt: r`What is the remainder when $x^3 - 2x^2 + 5$ is divided by $(x - 3)$?`,
               answer: 14,
               wrong: [{ v: 5, why: r`Substitute $x = 3$: $27 - 18 + 5$.` }, { v: 32, why: r`$3^3 = 27$ and $2 \times 3^2 = 18$, so $27 - 18 + 5$.` }],
@@ -578,7 +590,14 @@ These are **Vieta's formulas** (François Viète, 1590s). You can learn about th
               title: 'Differences of differences',
               body: r`Take a sequence and subtract each term from the next: these are the **first differences**. Do it again to get the **second differences**.
 
-For the squares $1, 4, 9, 16, 25$: first differences $3, 5, 7, 9$, second differences $2, 2, 2$. Constant second differences are the fingerprint of a quadratic. For $an^2 + bn + c$ the second difference is always $2a$, whatever $b$ and $c$ are.`,
+For the squares $1, 4, 9, 16, 25$ the first differences are $3, 5, 7, 9$ and the second differences are $2, 2, 2$. Why constant? Going from $n^2$ to $(n + 1)^2$ adds $2n + 1$. That's a straight-line rule, so it goes up by the same amount, 2, at every step.
+
+Now take any quadratic $an^2 + bn + c$ and look at each part:
+- $an^2$ is $a$ times the squares, so its second differences are $2a$;
+- $bn$ goes up by the same $b$ each time, so its second differences are 0;
+- $c$ never changes, so it disappears at the first subtraction.
+
+Together: the second difference is always $2a$. Constant second differences are the fingerprint of a quadratic, and they tell you $a$ straight away.`,
             },
             {
               type: 'numeric',

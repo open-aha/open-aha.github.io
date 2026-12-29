@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 import { fix } from '../lib/svg.js';
 
 const r = String.raw;
@@ -40,11 +41,49 @@ export default {
           icon: 'bolt',
           steps: [
             {
+              type: 'mcq',
+              title: 'Knocking out electrons',
+              body: r`Shining light on certain metals can knock electrons out of them. Physicists in the early 1900s found something puzzling: dim **blue** light ejects electrons, but even blindingly bright **red** light ejects none at all.`,
+              prompt: 'Which idea explains this?',
+              choices: [
+                { t: 'Light comes in packets whose energy depends on colour, and one packet frees one electron', ok: true },
+                { t: 'Red light is too weak to push electrons', why: 'Very bright red light carries plenty of total energy, yet still ejects no electrons. The energy must come in packets.' },
+                { t: 'Blue light heats the metal more', why: 'Heating would work for any colour, given enough brightness. It doesn’t.' },
+              ],
+              hint: 'Each electron absorbs one photon at a time. Blue light has a higher frequency than red light. Which colour’s photons carry more energy each?',
+              explain: r`This is Einstein's photon idea. Each photon's energy depends on its frequency (its colour), and an electron absorbs one photon at a time. A blue photon carries enough energy to free an electron; a red one doesn't, and making the light brighter only sends more red photons, none of which is enough on its own.`,
+            },
+            {
+  type: 'explain',
+  kicker: 'Discover',
+  title: 'Measure the electrons',
+  body: r`How much energy does one packet carry? Let the electrons tell you. Shine light of different **frequencies** on a metal, and measure the energy of the fastest electrons that fly out. Try two different metals.`,
+  widget: {
+    kind: 'graph', xmin: 0, xmax: 15, ymin: 0, ymax: 4.5, grid: 5, gridY: 1, height: 280, axes: { xlabel: 'frequency (10¹⁴ Hz)', ylabel: 'electron energy (eV)' },
+    params: { f: { min: 3, max: 14, step: 0.1, value: 9, label: r`$f$`, color: 'amber', format: (v) => `${v.toFixed(1)}` } },
+    curves: [
+      { f: (x) => (0.4136 * x >= 2.3 ? 0.4136 * x - 2.3 : NaN), color: 'blue', width: 3.5 },
+      { f: (x) => (0.4136 * x >= 4.3 ? 0.4136 * x - 4.3 : NaN), color: 'coral', width: 3.5 },
+    ],
+    points: [
+      { x: (p) => p.f, y: (p) => Math.max(0, 0.4136 * p.f - 2.3), color: 'blue' },
+      { x: (p) => p.f, y: (p) => Math.max(0, 0.4136 * p.f - 4.3), color: 'coral' },
+    ],
+    readout: (p) => {
+      const K = (W) => (0.4136 * p.f > W ? `**${(0.4136 * p.f - W).toFixed(2)} eV**` : '**no electrons**');
+      return `{blue:sodium}: ${K(2.3)} · {coral:zinc}: ${K(4.3)}`;
+    },
+  },
+  after: r`Both metals give a **straight line**, and the two lines are parallel. So each extra bit of frequency gives an electron the same extra energy, whatever the metal. The metals differ only in the toll an electron has to pay to get out.
+
+A straight line means that the energy of a packet is the frequency times a fixed number, the slope of the lines. That number belongs to light itself.`,
+},
+            {
               type: 'explain',
               title: 'Photon energy',
-              body: r`In 1905, Einstein proposed that light comes in tiny packets of energy called **photons**, and that an electron absorbs one photon at a time. A photon of frequency $f$ carries energy
+              body: r`Einstein proposed exactly this in 1905: light comes in tiny packets of energy called **photons**, and an electron absorbs one photon at a time. The slope you just saw is **Planck's constant**, $h = 6.63 \times 10^{-34}$ J·s, so a photon of frequency $f$ carries energy
 $$E = hf = \frac{hc}{\lambda}$$
-where $h = 6.63 \times 10^{-34}$ J·s is **Planck's constant**. Photon energies are tiny, so physicists use the **electronvolt**: $1 \text{ eV} = 1.6 \times 10^{-19}$ J. A handy shortcut: $E\,[\text{eV}] \approx \dfrac{1240}{\lambda\,[\text{nm}]}$.`,
+(Since the frequency is $f = \frac c\lambda$.) Photon energies are tiny, so physicists use the **electronvolt**: $1 \text{ eV} = 1.6 \times 10^{-19}$ J. A handy shortcut: $E\,[\text{eV}] \approx \dfrac{1240}{\lambda\,[\text{nm}]}$.`,
               widget: {
                 kind: 'graph', xmin: 380, xmax: 720, ymin: 1.5, ymax: 3.4, grid: 50, gridY: 0.5, height: 260, axes: { xlabel: 'wavelength (nm)', ylabel: 'E (eV)' },
                 params: { L: { min: 400, max: 700, step: 10, value: 550, label: r`$\lambda$`, color: 'teal', format: (v) => `${v} nm` } },
@@ -62,23 +101,10 @@ where $h = 6.63 \times 10^{-34}$ J·s is **Planck's constant**. Photon energies 
               },
             },
             {
-              type: 'mcq',
-              title: 'Knocking out electrons',
-              body: r`Shining light on certain metals can knock electrons out of them. Physicists in the early 1900s found something puzzling: dim **blue** light ejects electrons, but even blindingly bright **red** light ejects none at all.`,
-              prompt: 'Which idea explains this?',
-              choices: [
-                { t: 'Light comes in packets whose energy depends on colour, and one packet frees one electron', ok: true },
-                { t: 'Red light is too weak to push electrons', why: 'Very bright red light carries plenty of total energy, yet still ejects no electrons. The energy must come in packets.' },
-                { t: 'Blue light heats the metal more', why: 'Heating would work for any colour, given enough brightness. It doesn’t.' },
-              ],
-              hint: 'Each electron absorbs one photon at a time. Blue light has a higher frequency than red light. Which colour’s photons carry more energy each?',
-              explain: r`This is Einstein's photon idea. Each photon's energy depends on its frequency (its colour), and an electron absorbs one photon at a time. A blue photon carries enough energy to free an electron; a red one doesn't, and making the light brighter only sends more red photons, none of which is enough on its own.`,
-            },
-            {
               type: 'numeric',
               title: 'Violet photon',
               prompt: 'What is the energy of a 400 nm (violet) photon, in eV?',
-              hint: r`Use the shortcut from the first slide: $E\,[\text{eV}] \approx \frac{1240}{\lambda\,[\text{nm}]}$.`,
+              hint: r`Use the shortcut from the slide before: $E\,[\text{eV}] \approx \frac{1240}{\lambda\,[\text{nm}]}$.`,
               unit: 'eV',
               answer: 3.1,
               tol: 0.02,
@@ -145,11 +171,42 @@ where $h = 6.63 \times 10^{-34}$ J·s is **Planck's constant**. Photon energies 
               explain: r`Each element emits its own pattern of sharp lines, like a barcode. That's how we know what distant stars are made of. The lines reveal that electrons in atoms can only have certain **energy levels**.`,
             },
             {
+  type: 'explain',
+  kicker: 'Discover',
+  title: 'Read hydrogen’s barcode',
+  body: r`Glowing hydrogen shows four visible lines. Here they are, placed by the **energy** of their photons. Johann Balmer, a school teacher, cracked their pattern in 1885. You can too.`,
+  widget: {
+    kind: 'walk', h: 250, label: 'Hydrogen’s four visible lines on an energy axis: 1.89, 2.55, 2.86 and 3.02 electronvolts, crowding towards 3.40',
+    draw: ({ k }) => {
+      const X = (e) => 40 + ((e - 1.7) / 1.8) * 520;
+      const L = [[1.889, 'coral', '1.89', '1.51', '9'], [2.55, 'teal', '2.55', '0.85', '16'], [2.856, 'blue', '2.86', '0.54', '25'], [3.022, 'violet', '3.02', '0.38', '36']];
+      const els = [Dw.seg([30, 90], [570, 90], { color: 'ink-3', width: 2 })];
+      if (k >= 1) els.push(Dw.seg([X(3.4), 34], [X(3.4), 230], { color: 'ink', width: 3, dash: '6 6' }), Dw.label(X(3.4), 24, '3.40', { size: 17, weight: 700 }));
+      L.forEach(([e, c, t, gap, sq], i) => {
+        els.push(Dw.seg([X(e), 44], [X(e), 90], { color: c, width: 7 }), Dw.label(X(e) - (i === 2 ? 10 : 0), 32, t, { size: 17, color: c, weight: 700 }));
+        if (k >= 1) {
+          const y = 118 + i * 34;
+          els.push(Dw.seg([X(e), 90], [X(e), y], { color: c, width: 1.5, dash: '4 4' }), Dw.pointer(X(e), y, X(3.4) - 4, y, c, 4));
+          els.push(Dw.label(X(e) + (i ? -10 : 8), y + (i ? 6 : -7), k >= 2 ? `${gap} = 13.6 ÷ ${sq}` : gap, { size: 17, color: c, weight: 700, anchor: i ? 'end' : 'start', }));
+        }
+      });
+      return els.flat();
+    },
+    steps: [
+      r`Red, blue-green, blue and violet, at 1.89, 2.55, 2.86 and 3.02 eV. The gaps between them shrink. They're crowding up towards something. Where?`,
+      r`They crowd towards **3.40 eV**. So measure from there: the lines fall short by 1.51, 0.85, 0.54 and 0.38 eV. Do you see a pattern in those?`,
+      r`Multiply them by 9, 16, 25 and 36, the **square numbers**, and you get 13.6 every time! And the limit itself fits too: $3.40 = \frac{13.6}{4}$.`,
+      r`So every line is $\frac{13.6}{4} - \frac{13.6}{n^2}$ with $n = 3, 4, 5, 6$. Always a **difference** of two numbers of the same kind, $\frac{13.6}{\text{square}}$.`,
+      r`A photon carries away the energy an atom loses. So those numbers must be the atom's own energies, and each line is a **drop** from level 3, 4, 5 or 6 to level 2.`,
+    ],
+  },
+},
+            {
               type: 'explain',
               title: 'Energy levels',
-              body: r`An electron in an atom can only occupy certain energy levels. For hydrogen:
+              body: r`So an electron in an atom can only have certain energies, its **energy levels**. For hydrogen they are the numbers behind the barcode, counted below zero because the electron is **bound**: that's the energy you'd have to pay to free it.
 $$E_n = -\frac{13.6 \text{ eV}}{n^2}, \qquad n = 1, 2, 3, \ldots$$
-When an electron drops from a higher level to a lower one, it emits a photon carrying exactly the energy difference. Only those specific energies, and so specific colours, can come out.`,
+When an electron drops from a higher level to a lower one, it emits a photon carrying exactly the energy difference. Only those specific energies, and so specific colours, can come out. (Why $n^2$? The lesson *Why Atoms Are Stable* gives the reason.)`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 10, ymin: -14.5, ymax: 1, grid: false, axes: false, height: 340,
                 params: { u: { min: 3, max: 6, step: 1, value: 3, label: 'from n =', color: 'coral', format: (v) => `${v}` } },
@@ -270,8 +327,11 @@ When an electron drops from a higher level to a lower one, it emits a photon car
             {
               type: 'explain',
               title: 'Matter waves',
-              body: r`In 1924, Louis de Broglie proposed that every particle has a wavelength:
+              body: r`What wavelength does an electron have? Start with light, where both sides are known. A photon has energy $E = hf$, and light of energy $E$ has momentum $p = \frac Ec$. So its momentum is $p = \frac{hf}{c} = \frac{h}{\lambda}$.
+
+In 1924, Louis de Broglie made a daring guess: if light waves can act like particles, then perhaps particles are waves too, by the **same** rule. Turn it round:
 $$\lambda = \frac{h}{p} = \frac{h}{mv}$$
+Experiments soon showed electrons making exactly the stripes this predicts.
 Because $h$ is so tiny, only very light, slow particles have wavelengths big enough to notice.`,
             },
             {
@@ -353,7 +413,7 @@ Because $h$ is so tiny, only very light, slow particles have wavelengths big eno
             {
               type: 'explain',
               title: 'Heisenberg’s uncertainty principle',
-              body: r`In 1927, Werner Heisenberg showed that the uncertainties in position and momentum obey
+              body: r`You've seen that a short lump of wave needs a wide mix of wavelengths. For a particle, the wavelength **is** the momentum, $p = \frac h\lambda$. So a well-placed particle needs a wide mix of momenta. In 1927, Werner Heisenberg put a number on it: the uncertainties in position and momentum obey
 $$\Delta x \, \Delta p \ge \frac{\hbar}{2}, \qquad \hbar = \frac{h}{2\pi}$$
 This isn't a flaw in our instruments. It's built into nature, because particles are waves. The more precisely you pin down where something is, the less precisely its momentum can be defined.
 
@@ -444,7 +504,7 @@ It's also why atoms don't collapse: squeezing an electron into the nucleus would
               title: 'Standing waves',
               body: r`Why can an electron in an atom have only certain energies? The simplest model is an electron trapped in a box of width $L$. Its matter wave must vanish at both walls, so, like a guitar string, it can only form **standing waves** with a whole number of half-wavelengths: $\lambda_n = \frac{2L}{n}$.
 
-Using de Broglie's $p = h/\lambda$, each allowed wave has a definite energy:
+De Broglie's rule turns each wavelength into a momentum, $p = \frac{h}{\lambda_n} = \frac{nh}{2L}$. And a moving electron has kinetic energy $\frac12 mv^2 = \frac{p^2}{2m}$. So each allowed wave has a definite energy:
 $$E_n = \frac{n^2 h^2}{8 m L^2}, \qquad n = 1, 2, 3, \ldots$$
 Confinement **forces** quantisation.`,
             },
@@ -589,13 +649,28 @@ Find the radius where the energy is **lowest**: the size of a hydrogen atom.`,
             {
               type: 'numeric',
               title: 'The balance point',
-              prompt: r`Setting the slope of $E(r) = \frac{A}{r^2} - \frac{B}{r}$ to zero gives the minimum at $r = \frac{2A}{B}$. With $A = 0.0381$ eV·nm² and $B = 1.44$ eV·nm, what is $r$? (4 decimal places, in nm.)`,
+              body: r`At the lowest point of $E(r) = \frac{A}{r^2} - \frac{B}{r}$, the curve is flat: its slope is zero. The slope is $-\frac{2A}{r^3} + \frac{B}{r^2}$. Multiply by $r^3$ and set it to zero: $-2A + Br = 0$, so $r = \frac{2A}{B}$.`,
+              prompt: r`With $A = 0.0381$ eV·nm² and $B = 1.44$ eV·nm, what is $r$? (4 decimal places, in nm.)`,
               unit: 'nm',
               answer: (2 * 0.0381) / 1.44,
               tol: 0.0003,
               wrong: [{ v: 0.0381 / 1.44, tol: 0.0003, why: 'Don’t forget the factor of 2.' }],
               explain: r`$r = \frac{0.0762}{1.44} \approx 0.0529$ nm, the **Bohr radius**. Plugging back in, $E = -\frac{B^2}{4A} = -13.6$ eV.`,
             },
+            {
+  type: 'explain',
+  title: 'Where 13.6 ÷ n² comes from',
+  body: r`The barcode of hydrogen showed energies of $-\frac{13.6}{n^2}$ eV. Now you can see why.
+
+The electron is a wave, and round the nucleus it has to join up with itself: a **whole number** $n$ of wavelengths must fit round the circle, $n\lambda = 2\pi r$. By de Broglie's rule, that makes the momentum
+$$p = \frac h\lambda = \frac{n\hbar}{r}$$
+So the kinetic energy is $n^2$ times what it was for a single wave. In the balance, $A$ becomes $n^2 A$. Put that into the results you just found:
+
+- the size $r = \frac{2A}{B}$ becomes $n^2 \times 0.053$ nm,
+- the energy $-\frac{B^2}{4A}$ becomes $-\frac{13.6}{n^2}$ eV.
+
+Every line in the barcode is a jump between two of these fitting waves.`,
+},
             {
               type: 'mcq',
               title: 'Heavier electrons',
@@ -664,7 +739,11 @@ Instead they saw exactly **two** spots: "up" and "down". The atom’s **spin** a
               type: 'interactive',
               kicker: 'Try it',
               title: 'Tilt the second magnet',
-              prompt: r`Atoms prepared "up" along the vertical enter a magnet tilted by angle $\theta$. Quantum mechanics predicts they come out "up" (along the new axis) with probability $\cos^2\frac{\theta}{2}$. Find the tilt for which only **25%** come out up.`,
+              body: r`Each atom answers only "up" or "down". But a huge crowd of them must behave like one ordinary magnet, and an ordinary magnet tilted by $\theta$ has a strength of $\cos\theta$ along the new axis.
+
+Count "up" as $+1$ and "down" as $-1$. If a fraction $P$ comes out up, the average is $P - (1 - P) = 2P - 1$. Set that equal to $\cos\theta$, and
+$$P = \frac{1 + \cos\theta}{2} = \cos^2\frac\theta2$$`,
+              prompt: r`Atoms prepared "up" along the vertical enter a magnet tilted by angle $\theta$. Find the tilt for which only **25%** come out up.`,
               widget: {
                 kind: 'graph', equal: true, xmin: -2.2, xmax: 4.6, ymin: -1.6, ymax: 1.6, grid: false, axes: false, maxWidth: 520, pad: 6,
                 params: { th: { min: 0, max: 180, step: 0.5, value: 60, label: 'tilt θ', color: 'violet', format: (v) => `${fix(v, 1)}°` } },

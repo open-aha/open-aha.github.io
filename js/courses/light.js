@@ -173,7 +173,9 @@ export default {
               type: 'explain',
               title: 'The law of reflection',
               body: r`A ray hitting a mirror bounces off at the **same angle** it arrived at. Both angles are measured from the **normal**, the line perpendicular to the surface:
-$$\theta_\text{in} = \theta_\text{out}$$`,
+$$\theta_\text{in} = \theta_\text{out}$$
+
+Why the same angle? Light takes the shortest way. Suppose it has to get from $A$ to $B$ by touching the mirror. Picture $B$'s twin $B'$, just as far **behind** the mirror. Whatever point of the mirror you use, the rest of the path is as long to $B$ as to $B'$. And the shortest way from $A$ to $B'$ is a straight line. Fold it back at the mirror, and the two angles are equal.`,
               widget: {
                 kind: 'graph', equal: true, xmin: -4, xmax: 4, ymin: -0.6, ymax: 3.4, grid: false, axes: false, maxWidth: 520,
                 params: { a: { min: 5, max: 85, step: 1, value: 35, label: r`$\theta$`, color: 'amber', format: (v) => `${v}°` } },
@@ -546,10 +548,33 @@ It only happens going from a slower material to a faster one (from a larger $n$ 
             },
             {
               type: 'explain',
+              kicker: 'Discover',
               title: 'The thin lens equation',
-              body: r`The distances obey
-$$\frac{1}{f} = \frac{1}{d_o} + \frac{1}{d_i}$$
-and the magnification is $m = -\frac{d_i}{d_o}$. A negative $m$ means the image is upside down. A negative $d_i$ means a virtual image, on the same side as the object.`,
+              body: r`Where exactly does the image form, and how big is it? The two easy rays already contain the answer. Look for similar triangles. The object stands $d_o$ from the lens, the image $d_i$ on the other side.`,
+              widget: {
+                kind: 'walk', h: 250, label: 'A lens with an object on the left, an image on the right and two rays',
+                draw: ({ k }) => {
+                  const y = 130, L = 300, F = 390, ox = 60, ix = 444, ho = 70, hi = 42, els = [];
+                  if (k === 1) els.push(Dw.poly([[ox, y], [ox, y - ho], [L, y]], { fill: 'blue', stroke: null }), Dw.poly([[ix, y], [ix, y + hi], [L, y]], { fill: 'blue', stroke: null }));
+                  if (k >= 2) els.push(Dw.poly([[L, y], [L, y - ho], [F, y]], { fill: 'coral', stroke: null }), Dw.poly([[ix, y], [ix, y + hi], [F, y]], { fill: 'coral', stroke: null }));
+                  els.push(Dw.seg([20, y], [580, y], { color: 'ink-3', width: 1.8 }));
+                  els.push(Dw.wire(`M${L} ${y - 92} Q${L + 20} ${y} ${L} ${y + 92} Q${L - 20} ${y} ${L} ${y - 92} Z`, { color: 'teal', width: 2.5 }));
+                  els.push(Dw.curve([[ox, y - ho], [L, y], [ix, y + hi]], { color: 'blue', width: 2.8 }), Dw.curve([[ox, y - ho], [L, y - ho], [F, y], [ix, y + hi]], { color: 'coral', width: 2.8 }));
+                  els.push(Dw.pointer(ox, y, ox, y - ho, 'ink', 4.5), Dw.pointer(ix, y, ix, y + hi, 'ink', 4.5), Dw.dot(F, y, 'coral', 6), Dw.label(F + 6, y - 14, 'F', { size: 16, weight: 700 }));
+                  els.push(Dw.label(ox - 12, y - ho / 2 + 5, 'h', { size: 16, weight: 700, anchor: 'end' }), Dw.label(ix + 14, y + hi / 2 + 6, 'h′', { size: 16, weight: 700, anchor: 'start' }));
+                  const dim = (a, b, yy, t, c) => [Dw.seg([a, yy], [b, yy], { color: c, width: 2 }), Dw.seg([a, yy - 5], [a, yy + 5], { color: c, width: 2 }), Dw.seg([b, yy - 5], [b, yy + 5], { color: c, width: 2 }), Dw.label((a + b) / 2, yy + 19, t, { size: 15, weight: 700, color: c })];
+                  els.push(...dim(ox, L - 4, 214, 'dₒ', 'ink-2'), ...dim(L + 4, ix, 214, 'dᵢ', 'ink-2'));
+                  if (k >= 2) els.push(...dim(L + 4, F, 186, 'f', 'coral'));
+                  return els;
+                },
+                steps: [
+                  r`An object of height $h$ and its image of height $h'$. The blue ray goes straight through the centre, the coral one arrives parallel and goes through the focal point $F$.`,
+                  r`**Blue ray.** The two blue triangles have the same angle at the lens, so they are similar: $$\frac{h'}{h} = \frac{d_i}{d_o}$$`,
+                  r`**Coral ray.** It leaves the lens at height $h$, so the two coral triangles that meet at $F$ are similar too. Their bases are $f$ and $d_i - f$: $$\frac{h'}{h} = \frac{d_i - f}{f}$$`,
+                  r`Both say how much the image is magnified, so they are equal: $\dfrac{d_i}{d_o} = \dfrac{d_i}{f} - 1$. Divide by $d_i$ and tidy up: $$\frac1f = \frac{1}{d_o} + \frac{1}{d_i}$$`,
+                ],
+              },
+              after: r`The blue triangles also give the **magnification**, $m = -\frac{d_i}{d_o}$. The minus sign is a bookkeeping rule: a negative $m$ means the image is upside down. A negative $d_i$ means a virtual image, on the same side as the object.`,
             },
             {
               type: 'numeric',
@@ -692,7 +717,7 @@ Glass has a slightly different refractive index for each wavelength: violet bend
             {
               type: 'explain',
               title: 'Focusing by reflection',
-              body: r`A **concave** mirror (curved inwards, like a spoon's bowl) reflects parallel rays to a focal point $F$, halfway between the mirror and its centre of curvature: $f = \frac{R}{2}$. A **convex** mirror (curved outwards) spreads rays out, as if from a focal point behind it.
+              body: r`A **concave** mirror (curved inwards, like a spoon's bowl) reflects parallel rays to a focal point $F$. Where is it? The line from any point of the mirror to the centre of curvature $C$ is the normal there. A parallel ray makes some small angle with it and bounces off at the same angle on the other side, so it is turned by **twice** the angle at which the normal slopes to $C$. Twice the slope means it reaches the axis in half the distance: $F$ lies halfway between the mirror and $C$, and $f = \frac{R}{2}$. A **convex** mirror (curved outwards) spreads rays out, as if from a focal point behind it.
 
 Curved mirrors obey the same equation as lenses: $\frac{1}{d_o} + \frac{1}{d_i} = \frac{1}{f}$, with magnification $m = -\frac{d_i}{d_o}$.`,
             },
@@ -778,7 +803,8 @@ After one filter, the light is **polarised**: it wiggles in a single direction.`
               type: 'interactive',
               kicker: 'Try it',
               title: 'Malus’s law',
-              prompt: r`Polarised light meets a second filter turned at angle $\theta$ to the first. The fraction transmitted is $\cos^2\theta$ (Malus's law). Turn the second filter so only **25%** gets through.`,
+              body: r`Polarised light meets a second filter turned at angle $\theta$ to the first. The filter keeps only the part of the wiggle that lies along its own axis. Drop a perpendicular from the wiggle's arrow onto that axis, and what's left has length $\cos\theta$. Brightness goes as the wiggle **squared**, so the fraction transmitted is $\cos^2\theta$. That's **Malus's law**.`,
+              prompt: r`Turn the second filter so only **25%** gets through.`,
               widget: {
                 kind: 'graph', equal: true, xmin: -3.2, xmax: 3.2, ymin: -1.5, ymax: 1.5, grid: false, axes: false, maxWidth: 480,
                 params: { th: { min: 0, max: 90, step: 1, value: 20, label: 'angle θ', color: 'violet', format: (v) => `${v}°` } },

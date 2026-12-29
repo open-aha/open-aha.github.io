@@ -100,7 +100,8 @@ Imagine you're in a windowless room. If you feel pressed to the floor, you can't
             {
               type: 'numeric',
               title: 'Light climbing a tower',
-              prompt: r`By the equivalence principle, light climbing a height $h$ loses a fraction $gh/c^2$ of its frequency. In 1959, Pound and Rebka sent gamma rays up a 22.5 m tower at Harvard. What fractional shift did they need to detect? (Give the answer in units of $10^{-15}$; $g = 9.8$ m/s², $c = 3 \times 10^8$ m/s.)`,
+              body: r`Swap gravity for a rocket accelerating upwards at $g$. Light needs a time $\frac hc$ to climb from floor to ceiling, and by then the ceiling is moving faster, by $g \times \frac hc$. It's running away from the light, so the light arrives Doppler-shifted, by a fraction $\frac{\text{speed}}{c} = \frac{gh}{c^2}$. If gravity and acceleration can't be told apart, light climbing a tower must lose the same fraction of its frequency.`,
+              prompt: r`In 1959, Pound and Rebka sent gamma rays up a 22.5 m tower at Harvard. What fractional shift did they need to detect? (Give the answer in units of $10^{-15}$; $g = 9.8$ m/s², $c = 3 \times 10^8$ m/s.)`,
               unit: r`$\times 10^{-15}$`,
               answer: (9.8 * 22.5) / 9e16 / 1e-15,
               tol: 0.03,
@@ -148,7 +149,9 @@ Imagine you're in a windowless room. If you feel pressed to the floor, you can't
             {
               type: 'explain',
               title: 'Clocks run slower low down',
-              body: r`General relativity predicts that clocks run **slower** deeper in a gravitational field. A clock on the floor ticks slightly slower than one on a high shelf. The effect is tiny on Earth, about one part in $10^{16}$ per metre of height, but modern atomic clocks can detect a height difference of just a few centimetres.`,
+              body: r`Light that climbs a tower arrives with a lower frequency: fewer wave crests per second at the top than were sent at the bottom. But where could the missing crests have gone? None get lost on the way. The only way out is that the seconds themselves differ: what the ground calls one second, the top of the tower calls slightly **more** than one.
+
+So clocks run **slower** deeper in a gravitational field, by the same fraction $\frac{gh}{c^2}$. A clock on the floor ticks slightly slower than one on a high shelf. The effect is tiny on Earth, about one part in $10^{16}$ per metre of height, but modern atomic clocks can detect a height difference of just a few centimetres.`,
             },
             {
               type: 'numeric',
@@ -184,7 +187,7 @@ Imagine you're in a windowless room. If you feel pressed to the floor, you can't
             {
               type: 'interactive',
               title: 'Near a black hole',
-              body: r`Near a black hole the effect becomes enormous. A clock hovering at distance $r$ runs at $\sqrt{1 - r_s/r}$ times the rate of a distant clock. Find the radius where the hovering clock runs at **half** speed.`,
+              body: r`Near a black hole the effect becomes enormous. Picture space itself pouring into the hole like a river, faster and faster, at speed $v$ with $\frac{v^2}{c^2} = \frac{r_s}{r}$. A clock hovering at distance $r$ has to swim against it, and a clock moving at $v$ runs slow by $\sqrt{1 - v^2/c^2}$. So it runs at $\sqrt{1 - r_s/r}$ times the rate of a distant clock. Find the radius where the hovering clock runs at **half** speed.`,
               widget: {
                 kind: 'graph', xmin: 1, xmax: 6, ymin: 0, ymax: 1.05, grid: false, height: 280, axes: { xlabel: 'distance (Schwarzschild radii)', ylabel: 'clock rate', xticks: 1, yticks: 0.25, xAt: 1 },
                 params: { r: { min: 1.01, max: 6, step: 0.01, value: 3, label: 'distance', color: 'coral', format: (v) => `${v.toFixed(2)} $r_s$` } },
@@ -230,7 +233,7 @@ Planets orbiting the Sun aren't being pulled by a force. They're moving as strai
             {
               type: 'numeric',
               title: 'Bending starlight',
-              prompt: r`General relativity predicts that light grazing the Sun bends by an angle $\frac{4GM}{c^2R} = \frac{2r_s}{R}$ radians. With $r_s = 2.95$ km and the Sun's radius $R = 696{,}000$ km, what is the angle in arcseconds? (1 radian = 206,265 arcseconds; 2 decimal places.)`,
+              prompt: r`Light falls like everything else, which alone would bend it by $\frac{2GM}{c^2R}$. But near the Sun, space itself is curved too, and that bends the path by the same amount again. So general relativity predicts that light grazing the Sun bends by an angle $\frac{4GM}{c^2R} = \frac{2r_s}{R}$ radians. With $r_s = 2.95$ km and the Sun's radius $R = 696{,}000$ km, what is the angle in arcseconds? (1 radian = 206,265 arcseconds; 2 decimal places.)`,
               hint: r`Angle $= \frac{2 \times 2.95}{696{,}000}$ radians (both in km). Multiply by 206,265 for arcseconds.`,
               unit: '″',
               answer: ((2 * 2.953) / 696000) * 206265,
@@ -310,8 +313,9 @@ Planets orbiting the Sun aren't being pulled by a force. They're moving as strai
             {
               type: 'explain',
               title: 'No escape',
-              body: r`Squeeze a mass $M$ into a small enough ball and its escape velocity exceeds the speed of light: nothing, not even light, can get out. The boundary of no return is the **event horizon**, at the **Schwarzschild radius**:
+              body: r`To escape from a mass $M$, starting at distance $r$, you need a speed of $\sqrt{\frac{2GM}{r}}$. The closer in you start, the faster you must go. Squeeze the mass into a small enough ball, and the escape speed at its surface reaches the speed of light. Set $\frac{2GM}{r} = c^2$ and solve for the distance:
 $$r_s = \frac{2GM}{c^2}$$
+Inside this **Schwarzschild radius** nothing, not even light, can get out. The boundary of no return is the **event horizon**. (Newton's formula isn't really valid here, but Einstein's full theory gives exactly the same radius.)
 For the Sun, $r_s \approx 3$ km. The Sun is about 700,000 km in radius, so it's nowhere near being a black hole. But the collapsing core of a massive star can be squeezed that small.`,
             },
             {
@@ -379,7 +383,8 @@ For the Sun, $r_s \approx 3$ km. The Sun is about 700,000 km in radius, so it's 
               type: 'numeric',
               kicker: 'Challenge',
               title: 'A surprisingly thin giant',
-              prompt: r`A black hole's "average density" (mass divided by the volume inside its horizon) falls like $1/M^2$. A 10-solar-mass black hole has an average density of about $2 \times 10^{17}$ kg/m³, like an atomic nucleus. What is it for M87*, with about 6.5 billion solar masses? (In kg/m³; 1 significant figure.)`,
+              body: r`Double a black hole's mass and its radius doubles too, so its volume becomes $2^3 = 8$ times as big. Twice the mass in 8 times the space is a quarter of the "average density". In general the density goes like $\frac{M}{M^3} = \frac{1}{M^2}$.`,
+              prompt: r`A 10-solar-mass black hole has an average density of about $2 \times 10^{17}$ kg/m³, like an atomic nucleus. What is it for M87*, with about 6.5 billion solar masses? (In kg/m³; 1 significant figure.)`,
               unit: 'kg/m³',
               answer: 2e17 / (6.5e8) ** 2,
               relTol: 0.15,
@@ -588,7 +593,9 @@ On 14 September 2015, the LIGO detectors recorded waves from two black holes, ab
               title: 'A glowing horizon',
               body: r`In 1974, Stephen Hawking combined general relativity with quantum mechanics and found that black holes should glow faintly, like a hot object, with temperature
 $$T = \frac{\hbar c^3}{8\pi G M k_B} \approx 6.2 \times 10^{-8}\,\text{K} \times \frac{M_\odot}{M}$$
-Smaller black holes are **hotter**. As they radiate they lose mass, get hotter still, and radiate faster: eventually they **evaporate** completely, with a lifetime that grows like $M^3$.`,
+Smaller black holes are **hotter**. You can see why without the full calculation. The light that leaks out has a wavelength about as big as the hole itself: that's the only length around. A small hole makes short waves, which carry more energy per photon, and that means a higher temperature.
+
+As it radiates, a black hole loses mass, gets hotter still, and radiates faster, until it **evaporates** completely. How long does that take? The energy to get rid of is $Mc^2$. The glowing power is area × temperature⁴, which goes like $M^2 \times \frac{1}{M^4} = \frac{1}{M^2}$. Energy divided by power gives a lifetime that grows like $M^3$.`,
             },
             {
               type: 'interactive',

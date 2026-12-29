@@ -272,10 +272,34 @@ Around 1415, Filippo Brunelleschi demonstrated this with a painted panel of the 
           steps: [
             {
               type: 'explain',
+              kicker: 'Discover',
               title: 'What projection preserves',
-              body: r`Projection distorts lengths, and even ratios of lengths: equally spaced posts don't look equally spaced. But one quantity survives. For four points $A, B, C, D$ on a line (at positions $a, b, c, d$), the **cross-ratio** is
+              body: r`Projection distorts lengths, and even ratios of lengths: equally spaced posts don't look equally spaced in a photo. Does **anything** survive? Take four points $A, B, C, D$ on a line and look at them from an eye at $O$.`,
+              widget: {
+                kind: 'walk', h: 280, label: 'Four rays from an eye crossing two different lines',
+                draw: ({ k }) => {
+                  const O = [300, 24], xs = [110, 215, 330, 480], y = 250, els = [];
+                  const pts = xs.map((x) => [x, y]);
+                  if (k === 0) els.push(Dw.poly([O, pts[0], pts[2]], { fill: 'blue', stroke: null }));
+                  if (k === 1) els.push(Dw.poly([O, pts[0], pts[2]], { fill: 'blue', stroke: null }), Dw.angle(O, pts[0], pts[2], { r: 56, color: 'coral' }));
+                  // picture line: from (170,150) to (470,110)
+                  const M1 = [150, 178], M2 = [470, 118];
+                  const hit = (p) => { const [x1, y1] = O, [x2, y2] = p, [x3, y3] = M1, [x4, y4] = M2, den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4), t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den; return [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t]; };
+                  els.push(...pts.map((p) => Dw.seg(O, p, { color: 'ink-3', width: 2 })), Dw.seg([70, y], [530, y], { width: 3.5 }));
+                  if (k >= 3) els.push(Dw.seg(M1, M2, { color: 'coral', width: 3.5 }), ...pts.map((p, i) => { const q = hit(p); return Dw.point(q, 'ABCD'[i] + '′', { color: 'coral', dx: -14, dy: -8 }); }));
+                  els.push(...pts.map((p, i) => Dw.point(p, 'ABCD'[i], { dy: 24 })), Dw.point(O, 'eye O', { dx: 16, dy: 2, anchor: 'start' }));
+                  return els;
+                },
+                steps: [
+                  r`Turn lengths into areas. Triangles $OAC$, $OBD$, $OBC$, $OAD$ all have the same height, so each area is proportional to its base: $AC$, $BD$, $BC$ or $AD$.`,
+                  r`But an area can also be written with the angle at the eye: $\tfrac12 \cdot OA \cdot OC \cdot \sin(\angle AOC)$. So $AC$ is proportional to $OA \cdot OC \cdot \sin(\angle AOC)$, and the same for the others.`,
+                  r`Now build a fraction in which $OA$, $OB$, $OC$ and $OD$ each appear once on top and once below, so they **cancel**: $$\frac{AC \cdot BD}{BC \cdot AD} = \frac{\sin(\angle AOC)\,\sin(\angle BOD)}{\sin(\angle BOC)\,\sin(\angle AOD)}$$`,
+                  r`Only the **angles at the eye** are left. Any other line cut by the same four rays (coral) has the same angles, so it gives the same number!`,
+                ],
+              },
+              after: r`That number is the **cross-ratio**. With the points at positions $a, b, c, d$ along the line:
 $$(A, B; C, D) = \frac{(c - a)(d - b)}{(c - b)(d - a)}$$
-Any perspective projection from one line to another keeps the cross-ratio unchanged. For posts at positions 0, 1, 2, 3 along a road, it is $\frac{2 \times 2}{1 \times 3} = \frac43$.`,
+Every perspective picture keeps it unchanged. For posts at positions 0, 1, 2, 3 along a road, it is $\frac{2 \times 2}{1 \times 3} = \frac43$, in reality and in every photo.`,
             },
             {
               type: 'multi',
@@ -620,7 +644,7 @@ Street artists use the same trick for 3D pavement drawings, and roads use it for
               title: 'Two slightly different pictures',
               body: r`Your eyes are about 6.5 cm apart, so each sees the scene from a slightly different place. A nearby object appears shifted between the two views much more than a distant one. That shift is called **disparity**, and your brain turns it into a sense of depth.
 
-Two cameras a distance $B$ apart (the **baseline**), each with focal length $f$ (measured in pixels), see an object at depth $Z$ shifted by
+How big is the shift? Take two cameras a distance $B$ apart (the **baseline**), each with focal length $f$ (measured in pixels). From the pinhole picture, something at depth $Z$ is shrunk by the factor $\frac{f}{Z}$. Moving the camera sideways by $B$ is the same as moving the object sideways by $B$, and in the picture that sideways step is shrunk like everything else:
 $$d = \frac{fB}{Z} \quad\text{pixels, so}\quad Z = \frac{fB}{d}.$$`,
             },
             {

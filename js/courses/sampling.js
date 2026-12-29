@@ -257,6 +257,8 @@ A music CD uses 44,100 samples per second for each of its two stereo channels. P
               title: 'Twice the highest frequency',
               body: r`The **Nyquist–Shannon sampling theorem** (Harry Nyquist, 1928; Claude Shannon, 1949) says: if a signal contains no frequencies above $f_{\max}$, then sampling it at **more than** $2 f_{\max}$ captures it perfectly. The original smooth signal can be rebuilt exactly from the samples.
 
+Why twice? To notice a wiggle at all, you must catch it going up **and** coming down: at least two samples in every cycle. With fewer, it slips between your samples, and a slower wave fits the same dots just as well, as you saw with aliasing. At **exactly** two per cycle you could be unlucky and hit the zero crossing every time, so you need a little more.
+
 Half the sample rate is called the **Nyquist frequency**. Before sampling, an electronic **anti-aliasing filter** removes anything above it, so nothing can sneak in as an alias.`,
             },
             {

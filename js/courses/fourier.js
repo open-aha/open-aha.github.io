@@ -179,7 +179,9 @@ $$f(x) = b_1 \sin x + b_2 \sin 2x + b_3 \sin 3x + \dots$$`,
               title: 'More and more terms',
               body: r`The square wave jumps between $+1$ and $-1$. Fourier found its recipe: only **odd** harmonics, with amplitudes falling like $\tfrac1n$:
 $$\text{square}(x) = \frac{4}{\pi}\left(\sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \frac{\sin 7x}{7} + \dots\right)$$
-Add terms one by one.`,
+Add terms one by one.
+
+Where do these numbers come from? For now, trust your eyes and watch the sum. Two lessons from here you'll calculate each amplitude yourself.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 2 * PI, ymin: -1.5, ymax: 1.5, grid: PI / 2, gridY: 0.5, height: 300, axes: { xticksBelow: true, xlabelBelow: 'edge', ...XY, ...piTicks },
                 params: { n: { min: 1, max: 40, step: 1, value: 1, label: 'terms', color: 'violet', format: (v) => `${v}` } },
@@ -688,6 +690,8 @@ with $k = 0, \pm1, \pm2, \ldots$ (negative $k$ spin clockwise). Each arrow is at
 - **Corners** but no jumps (triangle): like $\frac{1}{n^2}$.
 - Each extra level of smoothness gains another power of $\frac1n$; perfectly smooth periodic functions have coefficients that fall faster than any power.
 :::
+
+Why does each level gain a power of $n$? Because integrating a wave makes it smoother: a jump becomes a corner, and a corner becomes a gentle bend. The triangle wave is the integral of the square wave. And integrating $\sin nx$ gives $-\frac{\cos nx}{n}$: every harmonic is divided by its own $n$. So one step smoother means one more factor of $\frac1n$.
 
 This is why compression works so well on smooth images and sounds, and why sharp edges are expensive to store.`,
             },

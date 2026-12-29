@@ -75,7 +75,7 @@ export default {
               title: 'Noon in two cities',
               body: r`Around 240 BC, Eratosthenes, the librarian of Alexandria, heard that at noon on midsummer's day in Syene (modern Aswan), the Sun shone straight down a deep well: it was directly overhead. At the same moment in Alexandria, further north, a vertical stick cast a shadow. The Sun's rays were about **7.2°** from vertical.
 
-The Sun is so far away that its rays arrive parallel. So the difference in shadow angle is the angle between the two cities **as seen from the centre of the Earth**.`,
+The Sun is so far away that its rays arrive parallel. So the stick at Alexandria, extended straight down to the Earth's centre, crosses two parallel lines: its own sunray and the one going down the well. A line crossing two parallels makes the same angle with both. So the shadow angle is also the angle between the two cities **as seen from the centre of the Earth**.`,
               widget: {
                 kind: 'figure', w: 560, h: 300, maxWidth: 520, label: 'Parallel sunlight striking two cities on a round Earth',
                 draw: ({ s, arrow }) => {
@@ -438,9 +438,13 @@ where $\theta$ is the angle (in radians) between the points as seen from the cen
             {
               type: 'explain',
               title: 'Distance between any two places',
-              body: r`For two places at latitudes $\varphi_1, \varphi_2$, with longitudes differing by $\Delta\lambda$, the **spherical law of cosines** gives the angle $\theta$ between them at the Earth's centre:
+              body: r`How do you turn two latitudes and longitudes into a distance? Go through the Earth's centre. Take $R = 1$ and draw an arrow from the centre to each place.
+
+An arrow to latitude $\varphi$ rises $\sin\varphi$ towards the pole and reaches out $\cos\varphi$ sideways, over the equator. (That's the radius of the parallel from an earlier lesson.) Now take the **dot product** of the two arrows. The upward parts multiply to $\sin\varphi_1\sin\varphi_2$. The sideways parts have lengths $\cos\varphi_1$ and $\cos\varphi_2$ with an angle $\Delta\lambda$ between them, the difference in longitude, so they give $\cos\varphi_1\cos\varphi_2\cos\Delta\lambda$.
+
+But the dot product of two arrows of length 1 is also just the cosine of the angle $\theta$ between them. So
 $$\cos\theta = \sin\varphi_1\sin\varphi_2 + \cos\varphi_1\cos\varphi_2\cos\Delta\lambda$$
-Then the distance is $d = R\theta$ ($\theta$ in radians). It's the dot product of the two position vectors.`,
+This is the **spherical law of cosines**, and the distance is $d = R\theta$ ($\theta$ in radians).`,
             },
             {
               type: 'numeric',
@@ -600,11 +604,50 @@ But the shortest route, the great circle, **starts off heading north of west** a
               after: r`You've walked a triangle made of three great-circle arcs, with **three right angles**. Its angles sum to $270°$, not $180°$. On a curved surface, Euclid's triangle rule no longer holds.`,
             },
             {
+              type: 'numeric',
+              title: 'A lune',
+              prompt: r`A **lune** is the slice of a sphere between two great semicircles meeting at angle $\theta$ (in radians). Widen it to a full turn, $\theta = 2\pi$, and it covers the whole sphere, whose area is $4\pi$ for radius 1. So its area is always $2\theta$. What is the area of a $60°$ lune? (3 decimal places.)`,
+              answer: 2 * Math.PI / 3,
+              tol: 0.001,
+              explain: r`$60° = \frac{\pi}{3}$, so the area is $\frac{2\pi}{3} \approx 2.094$, one sixth of the whole sphere ($4\pi$). Keep lunes in mind: they're about to reveal the area of any triangle.`,
+            },
+            {
               type: 'explain',
+              kicker: 'Discover',
               title: 'Girard’s theorem',
-              body: r`On a sphere of radius $R$, the amount by which a triangle's angles exceed $180°$, called the **spherical excess** $E$, measures its area:
+              body: r`On a sphere, a triangle's angles add up to more than $180°$. How much more? The answer turns out to **be** its area. Extend the triangle's sides into full great circles, and count lunes.`,
+              widget: {
+                kind: 'walk', h: 290, label: 'A sphere cut by three great circles',
+                draw: ({ s, k }) => {
+                  const c = [300, 145], R = 130, unit = (v) => { const n = Math.hypot(...v); return v.map((x) => x / n); }, X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+                  const A = unit([-0.05, 0.62, 0.78]), B = unit([-0.52, -0.3, 0.8]), C = unit([0.55, -0.22, 0.8]);
+                  const nA = X(B, C), nB = X(C, A), nC = X(A, B), els = [Dw.circle(c, R, { fill: null, width: 0.01 })], step = 4;
+                  const cls = (p) => { const a = dot(p, nA) * dot(A, nA) > 0, b = dot(p, nB) * dot(B, nB) > 0, g = dot(p, nC) * dot(C, nC) > 0; return a === b && b === g ? 'T' : b === g ? 'A' : a === g ? 'B' : 'C'; };
+                  const col = { A: 'var(--blue)', B: 'var(--coral)', C: 'var(--teal)', T: 'var(--violet)' };
+                  for (let y = -R + step / 2; y < R; y += step) {
+                    let run = null; const w = Math.sqrt(R * R - y * y);
+                    for (let x = -w; x <= w + step; x += step) {
+                      const xx = Math.min(x + step / 2, w), z = Math.sqrt(Math.max(0, R * R - y * y - xx * xx)), id = x < w ? cls([xx / R, -y / R, z / R]) : null;
+                      if (!run || run.id !== id) { if (run && run.id && (k > 0 || run.id === 'A' || run.id === 'T')) els.push(s('rect', { x: c[0] + run.x, y: c[1] + y - step / 2, width: Math.min(x, w) - run.x, height: step + 0.4, fill: col[k === 0 ? 'A' : k === 1 && run.id === 'T' ? 'A' : run.id], opacity: run.id === 'T' && k >= 2 ? 0.75 : 0.32 })); run = { id, x }; }
+                    }
+                  }
+                  const gc = (n, color) => { const u = unit(Math.abs(n[2]) < 0.9 ? X(n, [0, 0, 1]) : X(n, [1, 0, 0])), v = unit(X(unit(n), u)); const pts = []; for (let t = 0; t <= 360; t += 4) { const q = u.map((x, i) => x * Math.cos((t * Math.PI) / 180) + v[i] * Math.sin((t * Math.PI) / 180)); if (q[2] >= -0.001) pts.push([t, [c[0] + R * q[0], c[1] - R * q[1]]]); } const j = pts.findIndex((p, i) => i && p[0] - pts[i - 1][0] > 4); return Dw.curve((j > 0 ? [...pts.slice(j), ...pts.slice(0, j)] : pts).map((p) => p[1]), { width: 2.5, color }); };
+                  els.push(gc(nB, 'ink'), gc(nC, 'ink'), k >= 1 ? gc(nA, 'ink') : null, Dw.circle(c, R, { width: 3 }));
+                  const at = (p) => [c[0] + R * p[0], c[1] - R * p[1]];
+                  els.push(Dw.point(at(A), 'A', { dy: -14, size: 17 }), Dw.point(at(B), 'B', { dx: -14, dy: 20, size: 17 }), Dw.point(at(C), 'C', { dx: 16, dy: 20, size: 17 }));
+                  if (k === 0) els.push(Dw.label(at(A)[0] - 2, at(A)[1] + 40, 'α', { size: 18, weight: 700 }));
+                  return els;
+                },
+                steps: [
+                  r`The two great circles through $A$ cross at angle $\alpha$. Between them lies a lune, and an identical one on the far side. Each has area $2\alpha R^2$, so the pair has area $4\alpha R^2$.`,
+                  r`Do the same at $B$ and at $C$: two more pairs, with areas $4\beta R^2$ and $4\gamma R^2$. Together the three pairs cover the **whole sphere**, with no gaps.`,
+                  r`But the triangle itself (violet) lies in **all three** pairs, and so does its mirror twin on the far side. Both are counted three times instead of once: that's $2 + 2 = 4$ triangles $T$ too many.`,
+                  r`So $4(\alpha + \beta + \gamma)R^2 = 4\pi R^2 + 4T$. Divide by 4: $$T = (\alpha + \beta + \gamma - \pi)\,R^2$$`,
+                ],
+              },
+              after: r`The bracket is exactly how far the angle sum goes over $180° = \pi$. It's called the **spherical excess** $E$:
 $$\text{Area} = E \cdot R^2 \qquad (E \text{ in radians})$$
-Check it on our triangle: $E = 270° - 180° = 90° = \frac{\pi}{2}$, so the area is $\frac{\pi}{2}R^2$. The triangle covers one-eighth of the sphere, and $\frac18 \cdot 4\pi R^2 = \frac{\pi}{2}R^2$. ✓
+Check it on the walk with three right angles: $E = 270° - 180° = 90° = \frac{\pi}{2}$, so the area is $\frac{\pi}{2}R^2$, one-eighth of the sphere's $4\pi R^2$. ✓
 
 Small triangles have tiny excess, which is why geometry on a football pitch looks perfectly flat.`,
             },
@@ -645,14 +688,6 @@ Small triangles have tiny excess, which is why geometry on a football pitch look
               answer: 30,
               wrong: [{ v: 210, why: 'That’s the angle sum. The excess is how much it exceeds 180°.' }, { v: 0, why: 'On a sphere, angles add up to more than 180°.' }],
               explain: r`$80 + 70 + 60 = 210°$, so $E = 30° = \frac{\pi}{6}$. Its area is $\frac{\pi}{6}R^2$, which is $\frac{1}{24}$ of the sphere's surface.`,
-            },
-            {
-              type: 'numeric',
-              title: 'A lune',
-              prompt: r`A **lune** is the slice of a sphere between two great semicircles meeting at angle $\theta$ (in radians). On a sphere of radius 1 its area is $2\theta$. What is the area of a $60°$ lune? (3 decimal places.)`,
-              answer: 2 * Math.PI / 3,
-              tol: 0.001,
-              explain: r`$60° = \frac{\pi}{3}$, so the area is $\frac{2\pi}{3} \approx 2.094$, one sixth of the whole sphere ($4\pi$). Girard’s theorem is proved by adding up lunes.`,
             },
             {
               type: 'numeric',
@@ -825,6 +860,8 @@ In 1569, Gerardus Mercator designed a map for sailors. It preserves **angles and
               type: 'explain',
               title: 'Archimedes’ hat-box',
               body: r`Why does $y = \sin\varphi$ preserve area? Archimedes discovered, around 225 BC, that if you wrap a cylinder snugly around a sphere, then any slice between two parallel planes cuts **equal areas** from the sphere and from the cylinder.
+
+Take a thin slice at latitude $\varphi$. Compared with the cylinder's band, the sphere's band goes round a **smaller** circle: it is shorter by the factor $\cos\varphi$. But the sphere's surface leans inwards there, so between the same two planes its band is **wider**, and the slope makes it wider by exactly $\frac{1}{\cos\varphi}$. The two factors cancel, at every latitude.
 
 The band of sphere between latitudes $\varphi_1$ and $\varphi_2$ has area $2\pi R^2(\sin\varphi_2 - \sin\varphi_1)$. Lambert's map just unrolls the cylinder. Archimedes was so proud of the sphere–cylinder relationship that he asked for it to be carved on his tomb.`,
             },

@@ -109,8 +109,11 @@ A coin held at arm's length can cover the Moon, even though the Moon is 3,474 km
             {
               type: 'explain',
               title: 'Two lenses',
-              body: r`A simple refracting telescope has a large **objective** lens with a long focal length $f_o$, which forms an image of a distant object, and a small **eyepiece** with a short focal length $f_e$, which acts as a magnifier for that image. The angular magnification is
+              body: r`A simple refracting telescope has a large **objective** lens with a long focal length $f_o$, which forms an image of a distant object, and a small **eyepiece** with a short focal length $f_e$, which acts as a magnifier for that image.
+
+How much bigger does it look? Light from a star at a small angle $\theta$ is focused at a distance $f_o$ behind the objective, so its image sits $f_o \times \theta$ away from the axis. A long focal length spreads the picture out. Now you look at that picture through the eyepiece from only $f_e$ away, so the same distance covers the much bigger angle $\frac{f_o\,\theta}{f_e}$. The angle has grown by
 $$M = \frac{f_o}{f_e}$$
+That's the **angular magnification**.
 Big research telescopes use curved **mirrors** instead of a large objective lens, but the principle is the same.`,
             },
             { /*anim:telescopes*/
@@ -213,7 +216,8 @@ Big research telescopes use curved **mirrors** instead of a large objective lens
             {
               type: 'explain',
               title: 'Every lens blurs',
-              body: r`Light passing through an opening spreads out by **diffraction**. Even a perfect lens turns a point of light (like a distant star) into a small blurred spot. Two stars can be told apart only if their angular separation is at least about
+              body: r`Light passing through an opening spreads out by **diffraction**. Even a perfect lens turns a point of light (like a distant star) into a small blurred spot.
+How big is the spot? Straight ahead, the light from every part of the opening arrives in step. Go off to the side by an angle $\theta$, and light from one edge of an opening $D$ wide has about $D\,\theta$ farther to travel than light from the other edge. Once that difference reaches a whole wavelength, the light from one half cancels the light from the other half, and it's dark. That happens at $\theta = \frac{\lambda}{D}$. For a round opening, whose edges count for less, the number comes out a little bigger. So two stars can be told apart only if their angular separation is at least about
 $$\theta_{\min} \approx 1.22\,\frac{\lambda}{D}$$
 the **Rayleigh criterion**, where $\lambda$ is the wavelength and $D$ the aperture's diameter. Bigger apertures and shorter wavelengths give sharper images.`,
             },
@@ -297,7 +301,7 @@ the **Rayleigh criterion**, where $\lambda$ is the wavelength and $D$ the apertu
             {
               type: 'explain',
               title: 'The Abbe limit',
-              body: r`A microscope faces the same diffraction limit. In 1873, Ernst Abbe showed that an ordinary light microscope can't resolve details much smaller than about **half the wavelength** of the light it uses: around **200 nm** for visible light.
+              body: r`A microscope faces the same diffraction limit. In 1873, Ernst Abbe showed that an ordinary light microscope can't resolve details much smaller than about **half the wavelength** of the light it uses: around **200 nm** for visible light. Here's one way to see it. The finest pattern that light can draw at all is made by two beams from **opposite** directions. They add up to stripes, and the stripes are exactly half a wavelength apart. No arrangement of lenses can paint, or pass on, anything finer than that.
 
 Bacteria (about 1,000 nm) are easy to see. Viruses (about 20–300 nm) are mostly too small to resolve, and atoms (about 0.1 nm) are thousands of times beyond reach.`,
             },
@@ -315,7 +319,10 @@ Bacteria (about 1,000 nm) are easy to see. Viruses (about 20–300 nm) are mostl
             {
               type: 'numeric',
               title: 'Oil immersion',
-              prompt: r`A microscope's best resolution is $d = \frac{\lambda}{2\,\text{NA}}$, where the numerical aperture NA is about 1.4 for the best oil-immersion lenses. For 550 nm light, what's $d$? (Nearest nm.)`,
+              body: r`Two beams from exactly opposite sides would make stripes $\frac\lambda2$ apart. A real lens can't collect light from that far round. If its steepest beams come in at an angle $\theta$, only their sideways part counts, and the finest stripes are $\frac{\lambda}{2\sin\theta}$ apart. Fill the gap with oil of refractive index $n$, and the waves themselves get $n$ times shorter. So the best resolution is
+$$d = \frac{\lambda}{2\,n\sin\theta} = \frac{\lambda}{2\,\text{NA}}$$
+where $n\sin\theta$ is called the **numerical aperture**, NA.`,
+              prompt: r`The best oil-immersion lenses reach NA ≈ 1.4. For 550 nm light, what's $d$? (Nearest nm.)`,
               unit: 'nm',
               answer: Math.round(550 / 2.8),
               tol: 1,
@@ -536,7 +543,7 @@ Bacteria (about 1,000 nm) are easy to see. Viruses (about 20–300 nm) are mostl
               title: 'The f-number',
               body: r`A camera lens's **f-number** is its focal length divided by its aperture diameter: $N = \frac{f}{D}$. A 50 mm lens at f/2 has a 25 mm opening.
 
-The brightness of the image depends on $\frac{D^2}{f^2} = \frac{1}{N^2}$, so lenses with the same f-number give equally bright images, whatever their size. Each "stop" (f/2 → f/2.8 → f/4 …) multiplies $N$ by $\sqrt2$ and halves the light.`,
+Why is that ratio so useful? A wider opening collects more light, in proportion to its area, $D^2$. A longer focal length makes a bigger picture, so the same light is spread over more of the sensor, in proportion to $f^2$. Together the brightness of the image goes as $\frac{D^2}{f^2} = \frac{1}{N^2}$, so lenses with the same f-number give equally bright images, whatever their size. Each "stop" (f/2 → f/2.8 → f/4 …) multiplies $N$ by $\sqrt2$ and halves the light.`,
             },
             {
               type: 'interactive',
@@ -569,7 +576,10 @@ The brightness of the image depends on $\frac{D^2}{f^2} = \frac{1}{N^2}$, so len
             {
               type: 'numeric',
               title: 'The best pinhole',
-              prompt: r`A pinhole camera has no lens. Too big a hole gives a blurry image; too small, and diffraction blurs it. The sharpest pinhole diameter is about $1.9\sqrt{f\lambda}$. For a box 10 cm deep and 550 nm light, what's that, in mm? (2 decimal places.)`,
+              body: r`A pinhole camera has no lens. A hole of width $D$ blurs every point of the image in two ways: the light patch is at least as wide as the hole, $D$, and diffraction spreads it by about $\frac{\lambda}{D}$, which over the depth $f$ of the box makes $\frac{f\lambda}{D}$.
+
+A bigger hole makes the first worse, a smaller hole the second. The best is in between, where the two are about equal: $D \approx \frac{f\lambda}{D}$, so $D \approx \sqrt{f\lambda}$. A careful calculation puts a number in front: $1.9\sqrt{f\lambda}$.`,
+              prompt: r`For a box 10 cm deep and 550 nm light, what's that, in mm? (2 decimal places.)`,
               unit: 'mm',
               answer: 1.9 * Math.sqrt(0.1 * 550e-9) * 1000,
               tol: 0.01,

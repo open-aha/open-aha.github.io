@@ -141,18 +141,11 @@ The limit describes where the function is **heading**, not what happens exactly 
 $$\lim_{x \to 0} \frac{\sin x}{x} = 1$$
 This is the same fact as $\sin x \approx x$ for small angles (in radians). It's the key step in proving that the derivative of $\sin x$ is $\cos x$.`,
             },
-            {
-              type: 'explain',
-              title: 'The squeeze',
-              body: r`How can we be sure the limit is exactly 1? Geometry on the unit circle shows that for small $x > 0$:
-$$\cos x \le \frac{\sin x}{x} \le 1$$
-As $x \to 0$, $\cos x \to 1$. The middle is **squeezed** between two things that both approach 1, so it must approach 1 too. This is the **squeeze theorem**.`,
-            },
             { /*anim:limits*/
               type: 'explain',
               kicker: 'Explore',
               title: 'Three shapes, one limit',
-              body: r`On the unit circle, an angle $x$ makes three nested shapes: a {blue:small triangle} with area $\frac12\sin x$, a {amber:sector} with area $\frac12 x$, and a {coral:big triangle} with area $\frac12\tan x$. On the right, each area is divided by the sector's. Watch $x$ shrink.`,
+              body: r`How can we be sure the limit is exactly 1? Look for something to compare $\sin x$ with. On the unit circle, an angle $x$ makes three nested shapes: a {blue:small triangle} with area $\frac12\sin x$, a {amber:sector} with area $\frac12 x$, and a {coral:big triangle} with area $\frac12\tan x$. On the right, each area is divided by the sector's. Watch $x$ shrink.`,
               widget: {
                 kind: 'graph', equal: true, xmin: -0.15, xmax: 3.75, ymin: -0.3, ymax: 1.7, grid: false, axes: false,
                 animate: { param: 't', speed: 1, max: 8, autoplay: true },
@@ -177,7 +170,16 @@ As $x \to 0$, $\cos x \to 1$. The middle is **squeezed** between two things that
                 },
                 readout: (p) => { const u = Math.min(1, Math.max(0, (p.t - 0.7) / 5.5)), x = 1.0 * 0.04 ** u; return `$x = ${fix(x, 3)}$ · $\\dfrac{\\sin x}{x} = ${fix(Math.sin(x) / x, 4)}$ · $\\dfrac{\\tan x}{x} = ${fix(Math.tan(x) / x, 4)}$`; },
               },
-              after: r`The shapes are always nested, so $\sin x < x < \tan x$. Dividing by $\sin x$ and flipping gives $\cos x < \frac{\sin x}{x} < 1$, the squeeze from before. In the picture, the blue bar sits below 1 and the coral bar above it, and as $x$ shrinks both are pressed onto the line at 1: near zero the three shapes become indistinguishable.`,
+              after: r`The shapes are always nested, so their areas are in order: $\sin x < x < \tan x$. In the picture, the blue bar sits below 1 and the coral bar above it, and as $x$ shrinks both are pressed onto the line at 1: near zero the three shapes become indistinguishable.`,
+            },
+            {
+              type: 'explain',
+              title: 'The squeeze',
+              body: r`Turn the picture into a proof. You saw that $\sin x < x < \tan x$ for a small angle. Divide everything by $\sin x$:
+$$1 < \frac{x}{\sin x} < \frac{1}{\cos x}$$
+Flip all three (which turns the inequality signs round):
+$$\cos x < \frac{\sin x}{x} < 1$$
+As $x \to 0$, $\cos x \to 1$. The middle is **squeezed** between two things that both approach 1, so it has no choice: it must approach 1 too. This is the **squeeze theorem**.`,
             },
             {
               type: 'numeric',

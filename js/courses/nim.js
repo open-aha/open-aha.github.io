@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 const r = String.raw;
 const START = [3, 4, 5];
 const bin = (n) => n.toString(2).padStart(3, '0');
@@ -38,9 +39,9 @@ export default {
 - a **losing position** (L): whoever must move from here loses, if the opponent plays well;
 - a **winning position** (W): the player to move can win.
 
-The rules for telling them apart:
-- A position is **W** if **some** move leads to an L position.
-- A position is **L** if **every** move leads to a W position (including having no moves at all).`,
+To tell them apart, think about what you hand over. After your move, your opponent is the one who must move. So you want to hand them a losing position.
+- If **some** move leads to an L position, make it. You're in a **W** position.
+- If **every** move leads to a W position, whatever you do helps your opponent. You're in an **L** position. (The same goes if you have no moves at all: the last move has already been made.)`,
             },
             {
               type: 'numeric',
@@ -110,10 +111,38 @@ The rules for telling them apart:
               title: 'The game of Nim',
               body: r`**Nim** has several heaps of counters. On your turn, take **any number** of counters (at least one) from **one** heap. Whoever takes the last counter wins.
 
-In 1901, Charles Bouton found the complete solution. Write each heap size in **binary** and add them **without carrying**: in each column, an odd number of 1s gives 1, and an even number gives 0. This is the **nim-sum**, also known as XOR, written $\oplus$.
+Start with the simplest case: just **two equal heaps**, and it's your opponent's turn. Whatever they take from one heap, you take the same number from the other. The heaps are equal again. You can always copy, so you take the last counter. Two equal heaps are a **losing** position for whoever must move.
 
+Can you copy when there are three heaps, or ten? In 1901, Charles Bouton found out how.`,
+            },
+            {
+              type: 'explain',
+              kicker: 'Discover',
+              title: 'Everything in pairs',
+              body: r`Here are heaps of 2, 4 and 6. No two are equal, yet the player to move loses. Look **inside** the heaps.`,
+              widget: {
+                kind: 'walk', h: 270, label: 'Heaps cut into blocks of four, two and one',
+                draw: ({ k }) => {
+                  const u = 34, base = 236, col = { 4: 'violet', 2: 'coral', 1: 'blue' }, els = [];
+                  const H = k === 2 ? [[2], [2, 1], [4, 2]] : k === 3 ? [[2], [2, 1], [1]] : [[2], [4], [4, 2]];
+                  H.forEach((bl, i) => {
+                    const x = 130 + i * 140, n = bl.reduce((a, b) => a + b, 0); let y = base;
+                    if (k === 0) for (let j = 0; j < n; j++) els.push(Dw.box(x, base - (j + 1) * u + 3, 70, u - 5, 'ink-3', { rx: 8 }));
+                    else for (const b of bl) { y -= b * u; els.push(Dw.box(x, y + 3, 70, b * u - 5, col[b], { soft: true, stroke: col[b], rx: 8 }), Dw.label(x + 35, y + (b * u) / 2 + 6, String(b), { size: 19, weight: 700, halo: false })); }
+                    els.push(Dw.label(x + 35, base + 24, `heap of ${n}`, { size: 14 }));
+                  });
+                  return els;
+                },
+                steps: [
+                  r`Three heaps. Cut each one into blocks of size 4, 2 and 1, using each size at most once. (That's just the heap's number in binary.)`,
+                  r`$2$, $\;4$, $\;6 = 4 + 2$. Every block has a **partner** of the same size in another heap: 4 with 4, 2 with 2. It's two equal heaps in disguise.`,
+                  r`Any move changes one heap, so it must break a pair. Say your opponent takes 1 from the heap of 4, leaving $3 = 2 + 1$. Now there's a 4 without a partner, and a 1, and three 2s.`,
+                  r`You repair it: cut the heap of 6 down to 1. Blocks: $2$, $\;2 + 1$, $\;1$. All paired again! You can always do this, right down to the last counter.`,
+                ],
+              },
+              after: r`Checking for partners is easy in **binary**. Write the heap sizes under each other and look at each column: an even number of 1s means all those blocks are paired (write 0), an odd number means one is left over (write 1). The result is the **nim-sum**, also known as XOR, written $\oplus$.
 ::: key
-A position is **losing** for the player to move exactly when its nim-sum is **0**.
+A position is **losing** for the player to move exactly when its nim-sum is **0**: every block has a partner.
 :::`,
             },
             {
@@ -280,6 +309,8 @@ For most bar sizes, no one knows a winning strategy. Yet we can **prove** the fi
               body: r`In the 1930s, Roland Sprague and Patrick Grundy independently proved something remarkable: every game of this kind (two players, the same moves for both, last move wins) behaves exactly like a **single Nim heap** of some size, its **Grundy number**.
 
 To compute it: a position with no moves has Grundy number 0. Otherwise, take the **smallest non-negative number not among** the Grundy numbers of the positions you can move to (the "mex", minimum excluded value).
+
+Why the mex? A Nim heap of 3 is a position from which you can reach 0, 1 and 2, but not 3. So if a position of your game lets you reach positions worth 0, 1 and 2 but not 3, it offers the same choices, and it's worth 3 too. If it also lets you move to something bigger, say 5, that doesn't help: your opponent can always move back from 5 to 3, and nothing has changed.
 
 A position is losing exactly when its Grundy number is 0. And a sum of several games is solved by taking the nim-sum of their Grundy numbers.`,
             },
@@ -519,7 +550,11 @@ Losing positions, as always, are those from which every move reaches a winning p
               title: 'The golden ratio appears',
               body: r`The losing positions $(a_k, b_k)$ are
 $$(0, 0),\ (1, 2),\ (3, 5),\ (4, 7),\ (6, 10),\ (8, 13),\ (9, 15),\ \dots$$
-Each $b_k = a_k + k$, and amazingly, $a_k = \lfloor k\varphi \rfloor$ and $b_k = \lfloor k\varphi^2 \rfloor$, where $\varphi = \frac{1 + \sqrt5}{2} \approx 1.618$ is the **golden ratio**. Every positive whole number appears exactly once in the two lists combined.`,
+You saw why two things must be true: the gaps grow one at a time, so $b_k = a_k + k$, and every positive whole number appears exactly once in the two lists combined.
+
+That's enough to find the slopes. Suppose $a_k$ grows like $\alpha k$. Then $b_k = a_k + k$ grows like $(\alpha + 1)k$. Among the first $N$ whole numbers, about $\frac N\alpha$ are $a$'s and $\frac{N}{\alpha + 1}$ are $b$'s, and together they must account for all $N$:
+$$\frac1\alpha + \frac{1}{\alpha + 1} = 1 \quad\Rightarrow\quad \alpha^2 - \alpha - 1 = 0$$
+That's the equation of the **golden ratio**, $\varphi = \frac{1 + \sqrt5}{2} \approx 1.618$. Even better, you only need to round down: $a_k = \lfloor k\varphi \rfloor$ and $b_k = \lfloor k\varphi^2 \rfloor$.`,
             },
             {
               type: 'numeric',

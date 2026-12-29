@@ -19,8 +19,8 @@ export const courses = [
       "title": "Fractions",
       "summary": "Parts of a whole",
       "icon": "layers",
-      "nSteps": 10,
-      "minutes": 9
+      "nSteps": 11,
+      "minutes": 10
      },
      {
       "id": "ratios",
@@ -81,8 +81,8 @@ export const courses = [
       "title": "Interest & Compounding",
       "summary": "Money that grows on itself",
       "icon": "up",
-      "nSteps": 7,
-      "minutes": 6
+      "nSteps": 8,
+      "minutes": 7
      },
      {
       "id": "percent-traps",
@@ -114,8 +114,8 @@ export const courses = [
       "title": "Exponent Rules",
       "summary": "Why the rules work",
       "icon": "bolt",
-      "nSteps": 7,
-      "minutes": 6
+      "nSteps": 10,
+      "minutes": 9
      },
      {
       "id": "doubling",
@@ -130,16 +130,16 @@ export const courses = [
       "title": "Roots",
       "summary": "Undoing powers",
       "icon": "reset",
-      "nSteps": 7,
-      "minutes": 6
+      "nSteps": 9,
+      "minutes": 8
      },
      {
       "id": "estimate-roots",
       "title": "Estimating Roots",
       "summary": "Between the perfect squares",
       "icon": "target",
-      "nSteps": 7,
-      "minutes": 6
+      "nSteps": 8,
+      "minutes": 7
      }
     ]
    },
@@ -930,8 +930,8 @@ export const courses = [
       "title": "Fermat’s Little Theorem",
       "summary": "Powers that come back to 1",
       "icon": "sparkle",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "checkdigits",
@@ -1187,8 +1187,8 @@ export const courses = [
       "title": "Patterns Can Lie",
       "summary": "Test before you trust",
       "icon": "question",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "pictures",
@@ -1636,8 +1636,8 @@ export const courses = [
       "title": "The Rearrangement Inequality",
       "summary": "Big with big, small with small",
       "icon": "grip",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "bernoulli",
@@ -1692,8 +1692,8 @@ export const courses = [
       "title": "Cyclic Quadrilaterals",
       "summary": "Opposite angles add to 180°",
       "icon": "layers",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "tangents",
@@ -1860,8 +1860,8 @@ export const courses = [
       "title": "Folding Flat",
       "summary": "Maekawa and Kawasaki",
       "icon": "pencil",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "triangle-fold",
@@ -1876,8 +1876,8 @@ export const courses = [
       "title": "Haga’s Theorem",
       "summary": "Thirds without measuring",
       "icon": "grip",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    },
@@ -1890,8 +1890,8 @@ export const courses = [
       "title": "Trisecting with Paper",
       "summary": "A fold can solve a cubic",
       "icon": "target",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "engineering",
@@ -3147,8 +3147,8 @@ export const courses = [
       "title": "When to Stop Looking",
       "summary": "The 37% rule",
       "icon": "target",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    },
@@ -3281,7 +3281,7 @@ export const courses = [
       "title": "Stable Matchings",
       "summary": "No pair wants to run off",
       "icon": "hand",
-      "nSteps": 6,
+      "nSteps": 5,
       "minutes": 5
      },
      {
@@ -3289,8 +3289,8 @@ export const courses = [
       "title": "The Gale–Shapley Algorithm",
       "summary": "Propose, hold, reject",
       "icon": "layers",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    },
@@ -4424,8 +4424,8 @@ export const courses = [
       "title": "Nim",
       "summary": "The binary secret",
       "icon": "grip",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    },
@@ -5428,8 +5428,8 @@ export const courses = [
       "title": "Kepler’s Laws",
       "summary": "Ellipses, equal areas, and T² ∝ a³",
       "icon": "reset",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "escape",
@@ -6724,8 +6724,8 @@ export const courses = [
       "title": "The Mole",
       "summary": "Counting by weighing",
       "icon": "atom",
-      "nSteps": 7,
-      "minutes": 6
+      "nSteps": 8,
+      "minutes": 7
      },
      {
       "id": "recipes",
@@ -6848,8 +6848,8 @@ export const courses = [
       "title": "Drawing Lewis Structures",
       "summary": "A recipe that always works",
       "icon": "pencil",
-      "nSteps": 7,
-      "minutes": 6
+      "nSteps": 8,
+      "minutes": 7
      },
      {
       "id": "formal",
@@ -6912,8 +6912,8 @@ export const courses = [
       "title": "Pushing Apart",
       "summary": "The VSEPR idea",
       "icon": "atom",
-      "nSteps": 7,
-      "minutes": 6
+      "nSteps": 8,
+      "minutes": 7
      },
      {
       "id": "lone",
@@ -7066,8 +7066,8 @@ export const courses = [
       "title": "Salt on Ice",
       "summary": "Dissolved particles shift boiling and freezing",
       "icon": "sun",
-      "nSteps": 7,
-      "minutes": 6
+      "nSteps": 8,
+      "minutes": 7
      },
      {
       "id": "chromatography",
@@ -7168,7 +7168,7 @@ export const courses = [
       "title": "Gibbs Free Energy",
       "summary": "The deciding number",
       "icon": "target",
-      "nSteps": 5,
+      "nSteps": 6,
       "minutes": 5
      },
      {
@@ -7210,8 +7210,8 @@ export const courses = [
       "title": "The Equilibrium Constant",
       "summary": "Writing and reading K",
       "icon": "sigma",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "q",
@@ -7538,7 +7538,7 @@ export const courses = [
       "title": "Functional Groups",
       "summary": "Where the chemistry happens",
       "icon": "sparkle",
-      "nSteps": 5,
+      "nSteps": 6,
       "minutes": 5
      },
      {
@@ -7698,7 +7698,7 @@ export const courses = [
       "title": "Enzymes",
       "summary": "Catalysts made of protein",
       "icon": "bolt",
-      "nSteps": 5,
+      "nSteps": 6,
       "minutes": 5
      }
     ]
@@ -11405,8 +11405,8 @@ export const courses = [
       "title": "E = mc²",
       "summary": "Mass is energy",
       "icon": "sparkle",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    },
@@ -11427,8 +11427,8 @@ export const courses = [
       "title": "Energy at High Speed",
       "summary": "Kinetic energy, momentum and accelerators",
       "icon": "atom",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    }
@@ -11483,8 +11483,8 @@ export const courses = [
       "title": "Adding Velocities",
       "summary": "Rapidity: the hidden way speeds add",
       "icon": "right",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 8,
+      "minutes": 7
      },
      {
       "id": "twins",
@@ -11805,16 +11805,16 @@ export const courses = [
       "title": "Photons",
       "summary": "The photoelectric effect",
       "icon": "bolt",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "energy-levels",
       "title": "Atoms and Light",
       "summary": "Energy levels and spectra",
       "icon": "atom",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      }
     ]
    },
@@ -11857,8 +11857,8 @@ export const courses = [
       "title": "Why Atoms Are Stable",
       "summary": "The uncertainty principle sets the size of atoms",
       "icon": "atom",
-      "nSteps": 7,
-      "minutes": 6
+      "nSteps": 8,
+      "minutes": 7
      },
      {
       "id": "spin",
@@ -11899,8 +11899,8 @@ export const courses = [
       "title": "Shells & Subshells",
       "summary": "Quantum numbers and Pauli",
       "icon": "layers",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "filling",
@@ -12139,7 +12139,7 @@ export const courses = [
       "title": "Planning a Synthesis",
       "summary": "Chaining reactions together",
       "icon": "flag",
-      "nSteps": 4,
+      "nSteps": 5,
       "minutes": 5
      }
     ]
@@ -12513,8 +12513,8 @@ export const courses = [
       "title": "Radioactive Decay",
       "summary": "Alpha, beta, gamma",
       "icon": "bolt",
-      "nSteps": 7,
-      "minutes": 6
+      "nSteps": 8,
+      "minutes": 7
      },
      {
       "id": "half-life",
@@ -12613,8 +12613,8 @@ export const courses = [
       "title": "The Four Forces",
       "summary": "Strong, electromagnetic, weak, gravity",
       "icon": "bolt",
-      "nSteps": 6,
-      "minutes": 5
+      "nSteps": 7,
+      "minutes": 6
      },
      {
       "id": "antimatter",

@@ -467,7 +467,7 @@ Supernovae scatter the heavy elements made inside stars across space. The calciu
             {
               type: 'interactive',
               title: 'Live fast, die young',
-              body: r`A star’s lifetime is roughly $t \approx 10^{10}\ \text{years} \times M^{-2.5}$, with $M$ in solar masses: more fuel, but burned far faster. Find the mass of a star that lives only **10 million years**.`,
+              body: r`A star of $M$ solar masses has $M$ times the Sun's fuel, but it burns it about $M^{3.5}$ times as fast. Fuel divided by burn rate gives $\frac{M}{M^{3.5}} = M^{-2.5}$, so compared with the Sun's 10 billion years it lives for roughly $t \approx 10^{10}\ \text{years} \times M^{-2.5}$. Find the mass of a star that lives only **10 million years**.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 40, ymin: 6, ymax: 11.5, grid: false, height: 260, axes: { xlabel: 'mass (Suns)', ylabel: 'lifetime (log₁₀ years)', xticks: 5, yticks: 1, yAt: 0 },
                 params: { M: { min: 0.5, max: 40, step: 0.1, value: 5, label: 'mass', color: 'coral', format: (v) => `${v.toFixed(1)} Suns` } },

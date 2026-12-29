@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 import { wedge } from './_geo.js';
 import { fix } from '../lib/svg.js';
 const r = String.raw;
@@ -141,11 +142,39 @@ $$\sin^2\theta + \cos^2\theta = 1$$`,
             },
             {
               type: 'explain',
+              kicker: 'Discover',
               title: 'The addition formulas',
-              body: r`Rotating the point $(\cos A, \sin A)$ by a further angle $B$ (with the rotation matrix from the Vectors & Matrices course) lands it at $(\cos(A + B), \sin(A + B))$. Working it out gives:
-$$\sin(A + B) = \sin A\cos B + \cos A\sin B$$
+              body: r`Turn by an angle $A$, then by another angle $B$. The point you reach on the unit circle has height $\sin(A + B)$. Build that height out of two right triangles, stacked on top of each other.`,
+              widget: {
+                kind: 'walk', h: 300, label: 'Two right triangles stacked to reach the angle A plus B',
+                draw: ({ k }) => {
+                  const O = [120, 270], R = 250, a = 32, b = 36, cb = Math.cos((b * Math.PI) / 180);
+                  const T = Dw.onCircle(O, R, a + b), Q = Dw.onCircle(O, R * cb, a), F = [Q[0], O[1]], S = [Q[0], T[1]], G = [T[0], O[1]];
+                  const els = [];
+                  if (k >= 0) els.push(Dw.poly([O, Q, T], { fill: 'violet', stroke: null }));
+                  if (k >= 1) els.push(Dw.poly([O, F, Q], { fill: 'blue', stroke: null }));
+                  if (k >= 2) els.push(Dw.poly([Q, S, T], { fill: 'coral', stroke: null }));
+                  els.push(Dw.seg(O, [O[0] + 330, O[1]], { width: 2.5 }), Dw.seg(O, T, { width: 4 }), Dw.seg(O, Q, { color: 'violet', width: 3.5 }), Dw.seg(Q, T, { color: 'violet', width: 3.5 }), Dw.rightAngle(Q, O, T));
+                  els.push(Dw.angle(O, F, Q, { r: 46, text: 'A', color: 'blue', fill: false, size: 16 }), Dw.angle(O, Q, T, { r: 60, text: 'B', color: 'violet', fill: false, size: 16 }));
+                  els.push(Dw.label((O[0] + T[0]) / 2 - 14, (O[1] + T[1]) / 2, '1', { size: 18, weight: 700, anchor: 'end' }));
+                  els.push(Dw.label(O[0] + (Q[0] - O[0]) * 0.78 + 4, O[1] + (Q[1] - O[1]) * 0.78 + 25, 'cos B', { size: 15, weight: 700, color: 'violet' }));
+                  if (k < 2) els.push(Dw.label((T[0] + Q[0]) / 2 + 12, (T[1] + Q[1]) / 2 - 4, 'sin B', { size: 15, weight: 700, color: 'violet', anchor: 'start' }));
+                  if (k >= 1) els.push(Dw.seg(Q, F, { color: 'blue', width: 5 }), Dw.rightAngle(F, O, Q), Dw.label(F[0] + 12, (F[1] + Q[1]) / 2 + 5, 'sin A · cos B', { size: 15, weight: 700, color: 'blue', anchor: 'start' }));
+                  if (k >= 2) els.push(Dw.seg(Q, S, { color: 'coral', width: 5 }), Dw.seg(T, S, { color: 'ink-3', width: 2, dash: '5 5' }), Dw.angle(Q, S, T, { r: 34, text: 'A', color: 'coral', fill: false, size: 15 }), Dw.label(S[0] + 12, (S[1] + Q[1]) / 2 + 5, 'cos A · sin B', { size: 15, weight: 700, color: 'coral', anchor: 'start' }));
+                  if (k >= 3) els.push(Dw.seg(T, G, { width: 3, dash: '7 5' }));
+                  els.push(Dw.dot(T[0], T[1], 'ink', 7));
+                  return els;
+                },
+                steps: [
+                  r`The violet triangle has angle $B$ and long side 1, so its other sides are $\cos B$ and $\sin B$. It sits on a line that is already tilted by $A$.`,
+                  r`**First part of the height.** The blue triangle has long side $\cos B$ and angle $A$, so it rises $\sin A \cos B$.`,
+                  r`**The rest.** The side $\sin B$ stands square on the tilted line, so it leans away from the vertical by the same angle $A$. It rises $\cos A \sin B$.`,
+                  r`The whole height (dashed) is both parts together: $$\begin{aligned} \sin(A + B) &= \sin A\cos B \\ &+ \cos A\sin B \end{aligned}$$`,
+                ],
+              },
+              after: r`Do the same **sideways**. The blue triangle reaches $\cos A\cos B$ to the right, and the leaning side brings you back by $\sin A\sin B$:
 $$\cos(A + B) = \cos A\cos B - \sin A\sin B$$
-Replacing $B$ with $-B$ gives the subtraction versions, since $\sin(-B) = -\sin B$ and $\cos(-B) = \cos B$.`,
+Replacing $B$ with $-B$ gives the subtraction versions, since $\sin(-B) = -\sin B$ and $\cos(-B) = \cos B$. (If you know rotation matrices, multiplying the matrices for $A$ and $B$ gives the same two formulas for angles of any size.)`,
             },
             {
               type: 'explain',
@@ -251,10 +280,15 @@ Replacing $B$ with $-B$ gives the subtraction versions, since $\sin(-B) = -\sin 
             {
               type: 'explain',
               title: 'Three versions of cos 2x',
-              body: r`From the addition formulas with $A = B = x$:
-$$\sin 2x = 2\sin x\cos x$$
-$$\cos 2x = \cos^2 x - \sin^2 x = 1 - 2\sin^2 x = 2\cos^2 x - 1$$
-Rearranging the last two gives the **power-reduction** formulas, which turn squares into plain waves:
+              body: r`Doubling an angle is just adding it to itself, so put $A = B = x$ in the addition formulas:
+$$\sin 2x = \sin x\cos x + \cos x\sin x = 2\sin x\cos x$$
+$$\cos 2x = \cos x\cos x - \sin x\sin x = \cos^2 x - \sin^2 x$$
+
+The second one mixes both functions. But $\sin^2 x + \cos^2 x = 1$, so you can trade either square for the other:
+- swap $\cos^2 x$ for $1 - \sin^2 x$ and you get $\cos 2x = 1 - 2\sin^2 x$,
+- swap $\sin^2 x$ for $1 - \cos^2 x$ and you get $\cos 2x = 2\cos^2 x - 1$.
+
+Now solve each of these for the square. The result turns squares into plain waves, the **power-reduction** formulas:
 $$\sin^2 x = \frac{1 - \cos 2x}{2}, \qquad \cos^2 x = \frac{1 + \cos 2x}{2}$$`,
             },
             {
@@ -551,7 +585,9 @@ Before logarithms, astronomers used these to multiply large numbers using tables
             {
               type: 'explain',
               title: 'Sum to product',
-              body: r`Reading the formulas backwards turns a **sum** of waves into a **product**:
+              body: r`Now go the other way and turn a **sum** of waves into a **product**. Add $\sin(A + B)$ and $\sin(A - B)$, and the $\cos A\sin B$ terms cancel:
+$$\sin(A + B) + \sin(A - B) = 2\sin A\cos B$$
+Call the two angles on the left $P$ and $Q$. Then $A$ is halfway between them, $\frac{P + Q}{2}$, and $B$ is half the gap, $\frac{P - Q}{2}$:
 $$\sin P + \sin Q = 2\sin\frac{P + Q}{2}\cos\frac{P - Q}{2}$$
 Add two notes with nearly equal frequencies $f_1$ and $f_2$, and you get a wave at the average frequency whose loudness swells and fades as $\cos\left(\pi (f_1 - f_2) t\right)$. You hear the loudness pulse $|f_1 - f_2|$ times per second: **beats**.`,
             },

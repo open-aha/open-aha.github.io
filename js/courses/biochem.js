@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 import { fix } from '../lib/svg.js';
 import { r, FS, bars, view } from './_chem.js';
 
@@ -243,11 +244,43 @@ A classic toy model (the HP model) puts the chain on a grid: orange beads are oi
           icon: 'bolt',
           steps: [
             {
+  type: 'explain',
+  kicker: 'Discover',
+  title: 'A busy cashier',
+  body: r`An enzyme is like a cashier: it serves one molecule at a time. How fast can it get through them? Follow **one** enzyme for a while. {blue:Blue} is working, {amber:amber} is waiting for the next molecule to come along.`,
+  widget: {
+    kind: 'walk', h: 180, label: 'A timeline of one enzyme: blue blocks of work with amber waits between them',
+    draw: ({ k }) => {
+      const wait = [135, 67.5, 0, 45, 45][k] ?? 45, els = [];
+      let x = 30;
+      while (x < 569) {
+        const a = Math.min(wait, 570 - x);
+        if (a > 0) els.push(Dw.box(x, 62, a, 56, 'amber', { soft: true, rx: 0 }));
+        x += wait;
+        const b = Math.min(45, 570 - x);
+        if (b > 0.5) els.push(Dw.box(x + 1, 62, b - 2, 56, 'blue', { rx: 5 }));
+        x += 45;
+      }
+      els.push(Dw.poly([[30, 62], [570, 62], [570, 118], [30, 118]], { stroke: 'ink-3', width: 2 }));
+      els.push(Dw.label(300, 38, ['little substrate', 'twice as much substrate', 'plenty of substrate', 'waiting = working', 'waiting = working'][k] ?? '', { size: 18, weight: 700 }));
+      els.push(Dw.label(300, 156, ['3 served', 'almost 5 served', '12 served: top speed', '6 served: half of top speed', '6 served: half of top speed'][k] ?? '', { size: 18, weight: 700, color: 'violet' }));
+      return els;
+    },
+    steps: [
+      r`Working on a molecule always takes the same time. Then the pocket stands empty until the next one happens to bump into it. When substrate is scarce, the enzyme mostly **waits**.`,
+      r`Put in twice as much substrate, and the next molecule comes along twice as soon. The waits are only half as long, so more gets done.`,
+      r`With plenty of substrate, the next molecule is already at the door. No waiting, only working. More substrate can't help any more: this is the **top speed**, $V_{\max}$.`,
+      r`Somewhere in between, waiting takes exactly as long as working. Then the enzyme runs at **half** its top speed. The concentration where that happens is called $K_m$.`,
+      r`At any other concentration $[S]$, the waiting is $\frac{K_m}{[S]}$ times as long as the working. So the enzyme works for a share $\frac{1}{1 + K_m/[S]}$ of the time.`,
+    ],
+  },
+},
+            {
               type: 'explain',
               title: 'A pocket that fits',
               body: r`Enzymes are protein catalysts. Their folded shape leaves a pocket, the **active site**, that holds a particular molecule (the **substrate**) in just the right position and electric environment, lowering the activation energy of its reaction. Some speed reactions up by a factor of $10^{17}$ (see Chemical Reactions).
 
-As substrate concentration rises, the rate climbs and then levels off, once every enzyme molecule is busy. Michaelis and Menten (1913) described it as
+As you've seen, the rate climbs with the substrate concentration and then levels off, once every enzyme molecule is busy. It's the top speed times the share of time spent working, $\frac{1}{1 + K_m/[S]}$. Multiply top and bottom by $[S]$, and you have the equation of Michaelis and Menten (1913):
 $$v = \frac{V_{\max}[S]}{K_m + [S]}$$`,
             },
             {
@@ -322,7 +355,12 @@ $$v = \frac{V_{\max}[S]}{K_m + [S]}$$`,
             {
               type: 'explain',
               title: 'Two strands, four letters',
-              body: r`DNA is two long strands twisted into a double helix. Each strand is a chain of nucleotides carrying one of four bases: adenine (A), thymine (T), guanine (G) and cytosine (C). The strands are held together by hydrogen bonds between bases, and the shapes only fit in two ways: **A with T** (two hydrogen bonds) and **G with C** (three). So each strand fixes the other: the basis of copying genes.`,
+              body: r`DNA is two long strands twisted into a double helix. Each strand is a chain of nucleotides carrying one of four bases: adenine (A), thymine (T), guanine (G) and cytosine (C). The strands are held together by hydrogen bonds between bases. Which bases can pair up?
+
+- **They have to fit.** A and G are big (two rings), T and C are small (one ring). The helix has the same width all the way along, so every pair must be one big and one small.
+- **They have to match.** A hydrogen bond needs an H on one side facing a lone pair on the other. Line them up, and only two pairs work: **A with T**, with two hydrogen bonds, and **G with C**, with three.
+
+So each strand fixes the other: the basis of copying genes.`,
             },
             {
               type: 'interactive',

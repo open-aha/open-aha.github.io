@@ -101,7 +101,8 @@ Put them together: a changing E-field makes a changing B-field, which makes a ch
             {
               type: 'numeric',
               title: 'The magnetic part',
-              prompt: r`In an electromagnetic wave the magnetic field strength is $B = \frac{E}{c}$. A strong radio signal near a transmitter has $E = 300$ V/m. What is $B$, in microtesla? ($c = 3 \times 10^8$ m/s.)`,
+              body: r`How strong is the magnetic field compared with the electric one? Hold a wire frame of height $h$ in the wave's path. The front of the wave sweeps across it at speed $c$, so each second it fills $c \times h$ more of the frame with magnetic field $B$. By Faraday's law, that growing field makes a voltage of $Bch$ round the frame. And the voltage is just the electric field along the frame's edge, $E \times h$. So $E = cB$.`,
+              prompt: r`A strong radio signal near a transmitter has $E = 300$ V/m. What is $B$, in microtesla? ($c = 3 \times 10^8$ m/s.)`,
               hint: r`$B = \frac{300}{3 \times 10^8}$ tesla. One microtesla is $10^{-6}$ T.`,
               unit: 'µT',
               answer: 1,
@@ -134,7 +135,10 @@ Put them together: a changing E-field makes a changing B-field, which makes a ch
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Maxwell’s calculation',
-              prompt: r`Maxwell's theory predicts a speed $c = \dfrac{1}{\sqrt{\mu_0 \varepsilon_0}}$. With $\mu_0 = 1.257 \times 10^{-6}$ and $\varepsilon_0 = 8.854 \times 10^{-12}$ (SI units), what is $c$? Give it in units of $10^8$ m/s.`,
+              body: r`You saw that the moving magnetic field makes an electric one, $E = cB$. Maxwell's own law works the other way round, in the same manner: the moving electric field makes a magnetic one, $B = \mu_0\varepsilon_0\,c\,E$. The two constants come from simple lab experiments with magnets and charges.
+
+Each field has to keep the other going. Put one into the other: $E = c \times \mu_0\varepsilon_0\,c\,E$. The $E$ cancels, and only one speed is possible: $c^2 = \frac{1}{\mu_0\varepsilon_0}$.`,
+              prompt: r`With $\mu_0 = 1.257 \times 10^{-6}$ and $\varepsilon_0 = 8.854 \times 10^{-12}$ (SI units), what is $c$? Give it in units of $10^8$ m/s.`,
               unit: r`$\times 10^8$ m/s`,
               answer: 1 / Math.sqrt(1.257e-6 * 8.854e-12) / 1e8,
               tol: 0.01,
@@ -262,7 +266,7 @@ So high-frequency waves have high-energy photons. A single ultraviolet or X-ray 
               title: 'Which way does it wiggle?',
               body: r`The direction in which a wave's electric field oscillates is its **polarisation**. Ordinary light (from the Sun or a bulb) is a jumble of all directions: **unpolarised**.
 
-A **polariser** only lets through the component of the field along its axis. Unpolarised light loses **half** its intensity passing through. Light that is already polarised at an angle $\theta$ to the polariser's axis is reduced by **Malus's law**:
+A **polariser** only lets through the component of the field along its axis. Unpolarised light loses **half** its intensity passing through. Light that is already polarised at an angle $\theta$ to the polariser's axis keeps only the part of its field along that axis, a fraction $\cos\theta$. Intensity goes as the field squared, which gives **Malus's law**:
 $$I = I_0 \cos^2\theta$$`,
             },
             { /*anim:emwaves*/
@@ -446,7 +450,7 @@ Take out the turntable, put in a bar of chocolate, and run the oven for 20 secon
             {
               type: 'explain',
               title: 'Momentum without mass',
-              body: r`Electromagnetic waves carry **momentum** as well as energy. A beam of intensity $I$ (W/m²) that is fully absorbed pushes on a surface with pressure
+              body: r`Electromagnetic waves carry **momentum** as well as energy. How much? Every bit of light energy $E$ comes with a momentum of $\frac Ec$. (You can check it on a single photon: its energy is $hf$, its momentum $\frac h\lambda$, and the ratio is $f\lambda = c$.) A beam of intensity $I$ delivers $I$ joules to each square metre every second, so $\frac Ic$ of momentum every second. Momentum per second is force, so a surface that absorbs the light feels a pressure
 $$P = \frac{I}{c}$$
 A perfect mirror gets **twice** that push, $2I/c$, because the light bounces back (just as a ball bouncing off a wall gives it twice the impulse of a ball that sticks).`,
             },
@@ -464,7 +468,8 @@ A perfect mirror gets **twice** that push, $2I/c$, because the light bounces bac
             {
               type: 'numeric',
               title: 'One photon’s push',
-              prompt: r`A photon of wavelength $\lambda$ carries momentum $p = \frac{h}{\lambda}$, with $h = 6.63 \times 10^{-34}$ J·s. What is the momentum of a green photon ($\lambda = 500$ nm), in units of $10^{-27}$ kg·m/s? (2 decimal places.)`,
+              body: r`Light of energy $E$ carries momentum $\frac Ec$. One photon has energy $E = hf$, so its momentum is $p = \frac{hf}{c} = \frac{h}{\lambda}$, because $\frac cf$ is the wavelength.`,
+              prompt: r`What is the momentum of a green photon ($\lambda = 500$ nm, $h = 6.63 \times 10^{-34}$ J·s), in units of $10^{-27}$ kg·m/s? (2 decimal places.)`,
               unit: r`$\times 10^{-27}$ kg·m/s`,
               answer: 6.63e-34 / 500e-9 / 1e-27,
               tol: 0.01,
@@ -652,8 +657,9 @@ A modulated carrier is no longer a single frequency: it spreads over a narrow ba
               title: 'Delay to steer',
               body: r`Now give each antenna a slightly **later** start than its neighbour. The waves from the whole row now line up in a tilted direction: the beam swings to the side, with no moving parts.
 
-This is a **phased array**. With $N$ antennas spaced half a wavelength apart, a phase step of $\varphi$ between neighbours steers the beam to the angle $\theta$ where
-$$\pi \sin\theta = -\varphi.$$
+This is a **phased array**. Which direction? Take antennas half a wavelength apart. Seen from a direction $\theta$ to the side, each one is $\frac\lambda2\sin\theta$ closer than its neighbour. A whole wavelength is a phase of $2\pi$, so that head start is worth a phase of $\pi\sin\theta$. The waves line up where the delay $\varphi$ you built in exactly uses up the head start:
+$$\pi \sin\theta = -\varphi$$
+(The minus sign just says that the beam tilts towards the antennas that fire later.)
 More antennas make a narrower, more powerful beam.`,
             },
             {

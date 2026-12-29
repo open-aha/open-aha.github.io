@@ -405,7 +405,9 @@ $$\begin{array}{r} \scriptstyle 1\,1\,1\phantom{0} \\ 1011 \\ +\ 0111 \\ \hline 
               title: 'Feedback',
               body: r`Every circuit so far has been a one-way street: inputs flow to outputs, and the output depends only on the current inputs. To **remember**, a circuit needs **feedback**: outputs that loop back into its own inputs.
 
-The simplest memory is the **SR latch**: two NOR gates, each feeding its output into the other. It has two inputs: **Set** (store a 1) and **Reset** (store a 0).`,
+The simplest memory is the **SR latch**: two NOR gates, each feeding its output into the other. It has two inputs: **Set** (store a 1) and **Reset** (store a 0).
+
+How can a loop remember? Think of two people leaning back to back: each one is held up by the other, and they stay that way until somebody pushes. A NOR gate outputs 1 only when both its inputs are 0. So if the first gate says 1, it forces the second one to 0, and that 0 is exactly what lets the first gate go on saying 1. The state supports itself. There are two such states, "first gate on" and "second gate on", and that's one bit.`,
             },
             {
               type: 'interactive',

@@ -137,13 +137,13 @@ export default {
             {
               type: 'explain',
               title: 'A ladder of energies',
-              body: r`Light comes in photons of energy $E = hc/\lambda$. Molecules absorb a photon only if it matches the energy of some change they can make, and different regions of the spectrum match different changes:
-- **ultraviolet and visible** light lifts **electrons** to higher orbitals (colour),
-- **infrared** makes **bonds vibrate** (stretching and bending),
-- **microwaves** make molecules **rotate**,
-- **radio waves**, in a strong magnet, flip **nuclear spins** (NMR).
+              body: r`Light comes in photons of energy $E = hc/\lambda$. Molecules absorb a photon only if it matches the energy of some change they can make. What can change in a molecule? The lighter and the more tightly held a thing is, the more energy it takes:
+- **Electrons** are very light and tightly held. Lifting one to a higher orbital takes the most energy: **ultraviolet and visible** light. (That's where colour comes from.)
+- **Whole atoms** are thousands of times heavier, on springy bonds. They shake much more slowly, and **infrared** is enough.
+- The **whole molecule** can tumble round, with no spring holding it back at all. That takes only **microwaves**.
+- A nucleus is a feeble little magnet. Even in a very strong field, flipping its **spin** takes next to nothing: **radio waves** (NMR).
 
-Per mole of photons, $E \approx 119{,}600 / \lambda$ kJ/mol with $\lambda$ in nanometres.`,
+Put in the numbers for $h$ and $c$, and a whole mole of photons carries $E \approx 119{,}600 / \lambda$ kJ/mol, with $\lambda$ in nanometres.`,
             },
             {
               type: 'numeric',
@@ -189,24 +189,11 @@ Per mole of photons, $E \approx 119{,}600 / \lambda$ kJ/mol with $\lambda$ in na
           summary: 'The Beer–Lambert law',
           icon: 'eye',
           steps: [
-            {
-              type: 'explain',
-              title: 'Darker means more',
-              body: r`Shine light through a coloured solution and some is absorbed. The **absorbance** $A = \log_{10}(I_0/I)$ is proportional to the concentration $c$ and the path length $l$:
-$$A = \varepsilon\,c\,l$$
-where $\varepsilon$, the molar absorptivity, is a property of the substance at that wavelength. Every absorbance unit cuts the light tenfold.`,
-              widget: {
-                kind: 'graph', xmin: 0, xmax: 7, ymin: 0, ymax: 4.6, grid: false, axes: false, height: 200,
-                params: { c: { min: 0, max: 200, step: 5, value: 50, label: 'Concentration', color: 'blue', format: (v) => `${v} µM` } },
-                extra: ({ plot, p, s }) => cuvette(plot, s, (EPS * p.c * 1e-6)),
-                readout: (p) => { const A = EPS * p.c * 1e-6; return `A = ${fix(A, 2)} · ${fix(100 * 10 ** -A, 1)}% of the light gets through`; },
-              },
-            },
             { /*chemanim:spectroscopy.beer*/
               type: 'explain',
               kicker: 'Explore',
               title: 'Slice the cuvette',
-              body: r`Think of a thick sample as a stack of thin identical slices. Each slice absorbs the **same fraction** of whatever light reaches it (here 37%), not the same amount. Watch the beam as slices are added.`,
+              body: r`Shine light through a coloured solution and some is absorbed. How does it depend on the thickness? Think of a thick sample as a stack of thin identical slices. Each slice absorbs the **same fraction** of whatever light reaches it (here 37%), not the same amount. Watch the beam as slices are added.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 10, ymin: 0, ymax: 5.6, grid: false, axes: false, height: 290,
                 animate: { param: 't', speed: 1, max: 7.2, loop: false },
@@ -238,7 +225,20 @@ where $\varepsilon$, the molar absorptivity, is a property of the substance at t
                   return `slices: ${n} · light through: ${fix(100 * SLAB_T ** n, 0)}% · absorbance A = ${fix(0.2 * n, 2)}`;
                 },
               },
-              after: r`The light left goes 100% → 63% → 40% → 25% → 16% → 10%: each slice multiplies it by the same 0.63, so the intensity falls **exponentially** with thickness. Taking a logarithm turns that repeated multiplication into adding: each slice adds 0.20 to the absorbance. That is why $A = \log_{10}(I_0/I)$ grows in a straight line with path length, and with concentration (twice the molecules per slice is just like two slices).`,
+              after: r`The light left goes 100% → 63% → 40% → 25% → 16% → 10%: each slice multiplies it by the same 0.63, so the intensity falls **exponentially** with thickness. Taking a logarithm turns that repeated multiplication into adding: each slice adds the same 0.20. So the logarithm is the thing to measure, because it grows in a straight line with the thickness. It does so with the concentration too: twice the molecules per slice is just like two slices.`,
+            },
+            {
+              type: 'explain',
+              title: 'Darker means more',
+              body: r`If $I_0$ is the light going in and $I$ the light coming out, that logarithm is called the **absorbance**, $A = \log_{10}(I_0/I)$. You've just seen that it doubles when you double the path length $l$, and also when you double the concentration $c$. So
+$$A = \varepsilon\,c\,l$$
+This is the **Beer–Lambert law**. The factor $\varepsilon$, the molar absorptivity, is a property of the substance at that wavelength. Every absorbance unit cuts the light tenfold.`,
+              widget: {
+                kind: 'graph', xmin: 0, xmax: 7, ymin: 0, ymax: 4.6, grid: false, axes: false, height: 200,
+                params: { c: { min: 0, max: 200, step: 5, value: 50, label: 'Concentration', color: 'blue', format: (v) => `${v} µM` } },
+                extra: ({ plot, p, s }) => cuvette(plot, s, (EPS * p.c * 1e-6)),
+                readout: (p) => { const A = EPS * p.c * 1e-6; return `A = ${fix(A, 2)} · ${fix(100 * 10 ** -A, 1)}% of the light gets through`; },
+              },
             },
             {
               type: 'interactive',
@@ -299,8 +299,11 @@ where $\varepsilon$, the molar absorptivity, is a property of the substance at t
             {
               type: 'explain',
               title: 'Vibrating bonds',
-              body: r`A bond behaves like a spring between two balls. Its vibration frequency rises with the spring's stiffness $k$ and falls with the masses:
+              body: r`A bond behaves like a spring between two balls. A stiff spring snaps back quickly, and a heavy ball is slow to follow, so for one ball on a fixed spring the frequency goes as $\sqrt{k/m}$.
+
+With **two** balls, both move, and one point in between stays still: their balance point. So each ball swings on just its own piece of the spring, and a shorter piece is stiffer. Work that out, and the pair behaves like a single ball with the **reduced mass** $\mu$:
 $$\tilde\nu \propto \sqrt{\frac{k}{\mu}}, \qquad \mu = \frac{m_1 m_2}{m_1 + m_2}$$
+If one ball is much heavier, it hardly moves, and $\mu$ is nearly the mass of the light one.
 Light bonds to hydrogen (C–H, O–H, N–H) vibrate fastest, near 3000 cm⁻¹; stiff double bonds such as C=O come around 1700 cm⁻¹. Infrared spectra are plotted with wavenumber decreasing to the right, and absorptions as dips.`,
               widget: ir(IR_HEXANE),
               after: r`Hexane: only C–H stretches (2850–2960) and bends (about 1460 and 1380). No O–H, no C=O.`,
@@ -549,13 +552,14 @@ Hydrogens are equivalent if a symmetry of the molecule (or free rotation, as in 
               type: 'explain',
               title: 'The δ scale',
               body: r`Electrons around a nucleus shield it from the magnet. An electronegative neighbour pulls electrons away, **deshielding** the hydrogen, so it resonates at a higher **chemical shift**, $\delta$, measured in parts per million (ppm) and plotted increasing to the **left**:
-- C–H next to nothing special: 0.9–1.5
-- C–H next to C=O: about 2.1
-- C–H next to O (as in C–O–C or C–OH): 3.3–4.1
-- O–H: anywhere from 1 to 5, often broad
-- benzene ring H: about 7.3; aldehyde H: about 9.7
+- C–H with nothing special nearby: 0.9–1.5. The starting point.
+- C–H next to C=O: about 2.1. The oxygen pulls, but from two bonds away.
+- C–H on a carbon that holds an O: 3.3–4.1. Now the oxygen is right next door.
+- H on a benzene ring: about 7.3. The ring's π electrons circle in the magnetic field and make a little field of their own, which **adds** to it at the hydrogens.
+- H on the C=O itself (an aldehyde): about 9.7. It gets both effects at once.
+- O–H: anywhere from 1 to 5, often broad, because it depends on how much it's hydrogen-bonding.
 
-The **area** under each signal (its **integral**) is proportional to the number of hydrogens.`,
+The **area** under each signal (its **integral**) is proportional to the number of hydrogens: each one absorbs its share.`,
               widget: nmr([[3.7, 3, 0], [2.1, 3, 0]], { labels: [[3.7, 3.4, 'OCH₃'], [2.1, 3.4, 'C(=O)CH₃']], ymax: 3.9 }),
               after: r`Methyl acetate: two singlets of equal size (3 H each), at 2.1 (next to C=O) and 3.7 (next to O).`,
             },
@@ -601,19 +605,11 @@ The **area** under each signal (its **integral**) is proportional to the number 
           summary: 'The n + 1 rule',
           icon: 'sigma',
           steps: [
-            {
-              type: 'explain',
-              title: 'Neighbours’ magnets',
-              body: r`Each hydrogen feels the tiny magnets of hydrogens on the **neighbouring** carbon. Each neighbour can point with or against the field, and every combination shifts the signal slightly. A signal with $n$ equivalent neighbouring hydrogens splits into $n + 1$ lines, with heights from **Pascal's triangle**: 1:1, 1:2:1, 1:3:3:1...
-
-It's exactly like flipping $n$ coins: the middle outcomes have the most ways to happen.`,
-              widget: nmr((p) => [[3, 1, p.n]], { params: { n: { min: 0, max: 6, step: 1, value: 3, label: 'Neighbours', control: 'buttons' } }, ymax: 1.1, from: 4, to: 2, readout: (p) => `${p.n + 1} line${p.n ? 's' : ''}: ${Array.from({ length: p.n + 1 }, (_, k) => binom(p.n, k)).join(' : ')} · ${['singlet', 'doublet', 'triplet', 'quartet', 'quintet', 'sextet', 'septet'][p.n]}` }),
-            },
             { /*chemanim:spectroscopy.nmr-split*/
               type: 'explain',
               kicker: 'Explore',
               title: 'Flip three coins',
-              body: r`The $\mathrm{CH_2}$ protons in bromoethane have three neighbours, the $\mathrm{CH_3}$ protons. Each neighbour's tiny magnet points with the field (↑) or against it (↓), nudging the $\mathrm{CH_2}$ signal slightly one way or the other. In a sample of billions of molecules, every combination occurs equally often.`,
+              body: r`A hydrogen feels more than the big magnet. It also feels the tiny magnets of the hydrogens on the **neighbouring** carbon. The $\mathrm{CH_2}$ protons in bromoethane have three neighbours, the $\mathrm{CH_3}$ protons. Each neighbour's tiny magnet points with the field (↑) or against it (↓), nudging the $\mathrm{CH_2}$ signal slightly one way or the other. In a sample of billions of molecules, every combination occurs equally often.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 10, ymin: 0, ymax: 6, grid: false, axes: false, height: 320,
                 animate: { param: 't', speed: 1, max: 8 * SPLIT_STEP + 1.5, loop: false },
@@ -648,6 +644,12 @@ It's exactly like flipping $n$ coins: the middle outcomes have the most ways to 
                 },
               },
               after: r`Only the **number** of neighbours pointing up matters, not which ones. There is one way to have all three up, three ways to have two up, three ways to have one up, and one way to have none: 1 : 3 : 3 : 1, the row of Pascal's triangle for three coins. With $n$ neighbours there are $n + 1$ possible totals, hence $n + 1$ lines. The $\mathrm{CH_3}$ signal, with the two $\mathrm{CH_2}$ protons as neighbours, gets 1 : 2 : 1: a triplet.`,
+            },
+            {
+              type: 'explain',
+              title: 'Neighbours’ magnets',
+              body: r`The same coin-flipping works for any number of neighbours. With $n$ equivalent hydrogens next door, anywhere from 0 to $n$ of them can point up. So the signal splits into $n + 1$ lines, and the heights count the ways to get each total: 1:1, 1:2:1, 1:3:3:1... That's **Pascal's triangle**. The middle lines are the tallest, because the middle outcomes have the most ways to happen.`,
+              widget: nmr((p) => [[3, 1, p.n]], { params: { n: { min: 0, max: 6, step: 1, value: 3, label: 'Neighbours', control: 'buttons' } }, ymax: 1.1, from: 4, to: 2, readout: (p) => `${p.n + 1} line${p.n ? 's' : ''}: ${Array.from({ length: p.n + 1 }, (_, k) => binom(p.n, k)).join(' : ')} · ${['singlet', 'doublet', 'triplet', 'quartet', 'quintet', 'sextet', 'septet'][p.n]}` }),
             },
             {
               type: 'interactive',

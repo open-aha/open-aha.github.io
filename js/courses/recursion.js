@@ -393,9 +393,12 @@ The level climbs, but more slowly each day, levelling off at a **steady state** 
             {
               type: 'explain',
               title: 'The general rule',
-              body: r`For $a_n = k\,a_{n-1} + c$ with $|k| < 1$, the steady state is
-$$a^* = \frac{c}{1 - k}$$
-and the distance from it shrinks by a factor $k$ each step: $a_n - a^* = k^n(a_0 - a^*)$. If $|k| > 1$, the distance **grows**, and there's no settling down.`,
+              body: r`Take any rule of this type, $a_n = k\,a_{n-1} + c$. The steady state is the value that reproduces itself:
+$$a^* = k\,a^* + c \quad\Rightarrow\quad a^* = \frac{c}{1 - k}$$
+
+Will you ever get there? Subtract the steady-state line from the rule. The $c$ disappears:
+$$a_n - a^* = k\,(a_{n-1} - a^*)$$
+So forget about $a_n$ and watch its **distance** from the steady state: each step simply multiplies it by $k$. After $n$ steps, $a_n - a^* = k^n(a_0 - a^*)$. If $|k| < 1$, the distance shrinks to nothing. If $|k| > 1$, it **grows**, and there's no settling down.`,
             },
             {
               type: 'numeric',
@@ -605,7 +608,8 @@ The recursion: the turns after $n + 1$ folds are the turns after $n$ folds, then
               type: 'mcq',
               kicker: 'Challenge',
               title: 'Any single turn',
-              prompt: r`There’s a shortcut for the $k$-th turn: write $k = 2^j \times q$ with $q$ odd. The turn is **R** if $q$ leaves remainder 1 when divided by 4, and **L** if it leaves remainder 3. Which is turn number 12?`,
+              body: r`Fold the strip once more, and a new crease appears **between** all the old ones. So the new creases sit at the odd places, 1, 3, 5, …, and they simply take turns: R, L, R, L. The old creases move to the even places: old turn 1 is now turn 2, old turn 2 is now turn 4, and so on.`,
+              prompt: r`So to find any turn, halve its number until it's odd. The turn is **R** if that odd number is 1, 5, 9, … (remainder 1 when divided by 4), and **L** if it's 3, 7, 11, … Which is turn number 12?`,
               choices: [
                 { t: 'L', ok: true },
                 { t: 'R', why: r`$12 = 4 \times 3$, so $q = 3$, which leaves remainder 3 when divided by 4.` },

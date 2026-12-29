@@ -263,11 +263,17 @@ $$\vec v = \begin{pmatrix} v_x \\ v_y \end{pmatrix}$$`,
             {
               type: 'explain',
               title: 'The dot product',
-              body: r`The **dot product** of two vectors is a single number:
+              body: r`The **dot product** of two vectors is a single number: multiply matching components and add.
 $$\vec a \cdot \vec b = a_x b_x + a_y b_y$$
-Surprisingly, it equals
+What is it good for? Draw both arrows from the same point. The third side of the triangle is $\vec b - \vec a$. Work out its squared length in two ways.
+
+**From the components:** $(b_x - a_x)^2 + (b_y - a_y)^2 = |\vec a|^2 + |\vec b|^2 - 2(a_x b_x + a_y b_y)$.
+
+**From the law of cosines:** $|\vec a|^2 + |\vec b|^2 - 2|\vec a||\vec b|\cos\theta$, where $\theta$ is the angle between the arrows.
+
+It's the same side, so the last parts must be equal:
 $$\vec a \cdot \vec b = |\vec a|\,|\vec b|\cos\theta$$
-where $\theta$ is the angle between the vectors (this follows from the law of cosines). So the dot product measures how much two vectors **point the same way**.`,
+A little multiplying and adding tells you the **angle**. So the dot product measures how much two vectors point the same way.`,
               widget: {
                 ...PLANE,
                 params: { t: { min: 0, max: 360, step: 5, value: 60, slider: false } },
@@ -426,10 +432,31 @@ $$\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatri
             },
             {
               type: 'explain',
+              kicker: 'Discover',
               title: 'The determinant',
-              body: r`The **determinant** measures how much a transformation scales area:
+              body: r`By what factor does a matrix scale area? Follow the unit square, whose area is 1. It becomes a parallelogram on the two columns, $(a, c)$ and $(b, d)$. So we only need the area of that parallelogram. Put a box around it.`,
+              widget: {
+                kind: 'walk', h: 280, label: 'A parallelogram inside a rectangle of width a plus b and height c plus d',
+                draw: ({ k }) => {
+                  const u = 74, O = [150, 252], P = (x, y) => [O[0] + x * u, O[1] - y * u], els = [];
+                  const pl = [P(0, 0), P(3, 1), P(4, 3), P(1, 2)];
+                  if (k >= 1) els.push(Dw.poly([P(0, 0), P(3, 0), P(3, 1)], { fill: 'coral', stroke: 'coral', width: 1.5 }), Dw.poly([P(1, 2), P(1, 3), P(4, 3)], { fill: 'coral', stroke: 'coral', width: 1.5 }), Dw.poly([P(0, 0), P(0, 2), P(1, 2)], { fill: 'blue', stroke: 'blue', width: 1.5 }), Dw.poly([P(3, 1), P(4, 1), P(4, 3)], { fill: 'blue', stroke: 'blue', width: 1.5 }), Dw.poly([P(3, 0), P(4, 0), P(4, 1), P(3, 1)], { fill: 'teal', stroke: 'teal', width: 1.5 }), Dw.poly([P(0, 2), P(1, 2), P(1, 3), P(0, 3)], { fill: 'teal', stroke: 'teal', width: 1.5 }));
+                  els.push(Dw.poly([P(0, 0), P(4, 0), P(4, 3), P(0, 3)], { width: 2 }), Dw.poly(pl, { fill: 'amber', stroke: 'ink', width: 2.5 }));
+                  els.push(Dw.pointer(...P(0, 0), ...P(3, 1), 'coral', 4), Dw.pointer(...P(0, 0), ...P(1, 2), 'blue', 4));
+                  const L = (p, t, o = {}) => Dw.label(p[0], p[1], t, { size: 15, weight: 700, ...o });
+                  els.push(L(P(1.5, 0).map((v, i) => v + (i ? 20 : 0)), 'a'), L(P(3.5, 0).map((v, i) => v + (i ? 20 : 0)), 'b'), L(P(4, 0.5).map((v, i) => v + (i ? 5 : 14)), 'c'), L(P(4, 2).map((v, i) => v + (i ? 5 : 14)), 'd'));
+                  if (k >= 1) els.push(L(P(2.25, 0.22), '½ac'), L(P(1.75, 2.68), '½ac'), L(P(0.3, 1.3), '½bd'), L(P(3.7, 1.6), '½bd'), L(P(3.5, 0.44), 'bc'), L(P(0.5, 2.44), 'bc'));
+                  return els;
+                },
+                steps: [
+                  r`The box is $a + b$ wide and $c + d$ high, so its area is $(a + b)(c + d) = ac + ad + bc + bd$.`,
+                  r`Now cut away everything outside the parallelogram: two triangles of $\tfrac12 ac$, two of $\tfrac12 bd$, and two small rectangles of $bc$. Together: $ac + bd + 2bc$.`,
+                  r`Subtract. The $ac$ and the $bd$ disappear, and the box had only one $bc$ to pay for two. What's left is the parallelogram: $$ad - bc$$`,
+                ],
+              },
+              after: r`This number is the **determinant**:
 $$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$$
-A determinant of 3 makes every shape 3 times bigger. A determinant of 0 squashes the plane flat onto a line. A negative determinant also flips the plane over, like a mirror.`,
+Any shape can be tiled with tiny squares, and they are all scaled alike, so **every** area is multiplied by it. A determinant of 3 makes every shape 3 times bigger. A determinant of 0 squashes the plane flat onto a line. A negative determinant also flips the plane over, like a mirror.`,
             },
             {
               type: 'numeric',
@@ -506,6 +533,8 @@ The second form is the **determinant** of the matrix with columns $\mathbf a$ an
               title: 'In three dimensions',
               body: r`In 3D, the **cross product** $\mathbf a \times \mathbf b$ is a **vector**: its length is the parallelogram's area, and it points **perpendicular** to both $\mathbf a$ and $\mathbf b$, following the **right-hand rule** (curl your fingers from $\mathbf a$ to $\mathbf b$; your thumb points along $\mathbf a \times \mathbf b$). In components,
 $$\mathbf a \times \mathbf b = (a_y b_z - a_z b_y,\ a_z b_x - a_x b_z,\ a_x b_y - a_y b_x)$$
+It looks like something to learn by heart, but each part is an area you already know. Shine a light straight down the $z$-axis: the parallelogram's shadow on the floor is spanned by $(a_x, a_y)$ and $(b_x, b_y)$, with area $a_x b_y - a_y b_x$. That's the $z$-component. The other two are the shadows on the two walls.
+
 Unlike ordinary multiplication, the order matters: $\mathbf b \times \mathbf a = -\,\mathbf a \times \mathbf b$.`,
             },
             {

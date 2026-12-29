@@ -243,9 +243,9 @@ When you multiply complex numbers, their **lengths multiply** and their **angles
               title: 'Polar form',
               body: r`Any complex number can be written using its length $r = |z|$ and its angle $\theta$ (called the **argument**):
 $$z = r(\cos\theta + i\sin\theta)$$
-Multiplying two numbers in this form, the angle-addition formulas from trigonometry give
-$$r_1 r_2\big(\cos(\theta_1 + \theta_2) + i\sin(\theta_1 + \theta_2)\big)$$
-which is exactly "lengths multiply, angles add".`,
+Now multiply two of them and see why the angles add. The lengths come out in front as $r_1 r_2$. The brackets give four products, and $i \cdot i = -1$ moves one of them to the real part:
+$$\underbrace{(\cos\theta_1\cos\theta_2 - \sin\theta_1\sin\theta_2)}_{\cos(\theta_1 + \theta_2)} + i\,\underbrace{(\sin\theta_1\cos\theta_2 + \cos\theta_1\sin\theta_2)}_{\sin(\theta_1 + \theta_2)}$$
+Those are precisely the angle-addition formulas from trigonometry! So the product has length $r_1 r_2$ and angle $\theta_1 + \theta_2$: lengths multiply, angles add.`,
             },
             {
               type: 'numeric',
@@ -371,7 +371,7 @@ often called the most beautiful equation in mathematics. It links five fundament
               type: 'explain',
               kicker: 'Explore',
               title: 'The nth roots of 1',
-              body: r`The solutions of $z^n = 1$ are evenly spaced around the unit circle: angles $\frac{360°k}{n}$ for $k = 0, 1, \ldots, n - 1$. They form a regular polygon.`,
+              body: r`Which numbers give 1 when raised to the power $n$? Multiplying multiplies lengths and adds angles. So the length must be 1, and $n$ times the angle must be a whole number of full turns: $360°$, $720°$, and so on. That leaves the angles $\frac{360°k}{n}$ for $k = 0, 1, \ldots, n - 1$, evenly spaced around the unit circle. They form a regular polygon.`,
               widget: {
                 ...PLANE, xmin: -1.6, xmax: 1.6, ymin: -1.4, ymax: 1.4, grid: 0.5, maxWidth: 420,
                 params: { n: { min: 2, max: 12, step: 1, value: 5, label: '$n$', color: 'teal', format: (v) => `${v}` } },

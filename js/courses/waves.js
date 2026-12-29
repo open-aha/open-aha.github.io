@@ -123,12 +123,33 @@ export default {
             },
             {
               type: 'explain',
+              kicker: 'Discover',
               title: 'Simple harmonic motion',
-              body: r`A restoring force proportional to displacement, $F = -kx$, always produces this smooth, sinusoidal motion, called **simple harmonic motion**:
-$$x(t) = A\cos(\omega t), \qquad \omega = \sqrt{\frac{k}{m}}$$
-One full cycle takes the **period**
+              body: r`Why is the trace such a perfect wave, and how long does one bounce take? The answer is hiding in a circle. Compare the bouncing mass with the **shadow** of a dot going round.`,
+              widget: {
+                kind: 'walk', h: 270, label: 'A dot on a circle, its shadow on a wall, and a mass on a spring at the same height',
+                draw: ({ k }) => {
+                  const c = [150, 140], R = 100, P = Dw.onCircle(c, R, 40), els = [], wx = 320, mx = 480;
+                  els.push(Dw.circle(c, R, { width: 2.5, stroke: 'ink-3' }), Dw.seg([c[0] - R - 14, c[1]], [wx, c[1]], { color: 'ink-3', width: 1.5, dash: '4 5' }), Dw.seg([wx, 24], [wx, 256], { width: 4 }), Dw.label(wx, 16, 'wall', { size: 14 }));
+                  els.push(Dw.seg(P, [wx, P[1]], { color: 'amber', width: 2.5, dash: '7 5' }), Dw.seg(c, P, { color: 'blue', width: 3 }), Dw.label((c[0] + P[0]) / 2 - 8, (c[1] + P[1]) / 2 - 10, 'A', { size: 17, weight: 700, color: 'blue' }));
+                  if (k >= 1) { const q = [P[0], c[1]]; els.push(Dw.poly([c, q, P], { fill: 'blue', stroke: null }), Dw.seg(c, P, { color: 'blue', width: 3 }), Dw.label(q[0] + 10, (q[1] + P[1]) / 2 + 6, 'x', { size: 17, weight: 700, anchor: 'start' }), Dw.label((c[0] + q[0]) / 2, c[1] + 24, '√(A² − x²)', { size: 14, weight: 700 })); const d = 62; els.push(Dw.pointer(P[0], P[1], P[0] - d * Math.sin(40 * Math.PI / 180), P[1] - d * Math.cos(40 * Math.PI / 180), 'coral', 4), Dw.pointer(wx, P[1], wx, P[1] - d * Math.cos(40 * Math.PI / 180), 'coral', 4)); }
+                  els.push(Dw.dot(P[0], P[1], 'blue', 9), Dw.dot(wx, P[1], 'ink', 9));
+                  if (k >= 2) {
+                    const top = 14, n = 9, pts = [[mx, top]]; const y1 = P[1] - 20; for (let i = 0; i < n; i++) pts.push([mx + (i % 2 ? 14 : -14), top + ((i + 0.5) / n) * (y1 - top)]); pts.push([mx, y1]);
+                    els.push(Dw.seg([mx - 40, top], [mx + 40, top], { width: 4 }), Dw.curve(pts, { width: 2.5, color: 'ink-2' }), Dw.box(mx - 24, P[1] - 20, 48, 40, 'coral', { rx: 6 }), Dw.label(mx, P[1] + 6, 'm', { size: 16, weight: 700, halo: false }), Dw.seg([mx - 70, c[1]], [mx + 70, c[1]], { color: 'ink-3', width: 1.5, dash: '4 5' }), Dw.label(mx + 74, c[1] + 5, 'rest', { size: 13, anchor: 'start', color: 'ink-2' }));
+                  }
+                  return els;
+                },
+                steps: [
+                  r`A dot goes steadily round a circle of radius $A$, turning $\omega$ radians per second. Its shadow slides up and down the wall, at height $x$. (Radians: the dot's speed is simply $A\omega$.)`,
+                  r`How fast does the shadow move? Only the upward part of the dot's speed counts. From the triangle, that's $\omega\sqrt{A^2 - x^2}$: fastest in the middle, zero at the ends.`,
+                  r`Now the mass. Its energy stays constant: $\tfrac12 mv^2 + \tfrac12 kx^2 = \tfrac12 kA^2$. Solve for the speed: $$v = \sqrt{\tfrac km}\,\sqrt{A^2 - x^2}$$`,
+                  r`The same formula! If the dot turns at $\omega = \sqrt{\frac km}$, the mass and the shadow have the same speed at every height. They move **together**, forever.`,
+                ],
+              },
+              after: r`So the mass moves like the shadow of steady circular motion, $x(t) = A\cos(\omega t)$. That's called **simple harmonic motion**, and it happens whenever the restoring force is proportional to the displacement, $F = -kx$. One full cycle is one lap of the circle, $2\pi$ radians, so the **period** is
 $$T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{m}{k}}$$
-More mass makes it more sluggish (slower). A stiffer spring makes it snappier (faster). The amplitude doesn't appear at all.`,
+More mass makes it more sluggish (slower). A stiffer spring makes it snappier (faster). The amplitude doesn't appear at all: a bigger circle is a longer way round, but the dot also moves faster.`,
             },
             {
               type: 'numeric',
@@ -171,7 +192,7 @@ More mass makes it more sluggish (slower). A stiffer spring makes it snappier (f
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Top speed',
-              body: r`The maximum speed in simple harmonic motion is $v_\text{max} = A\omega$.`,
+              body: r`The shadow is fastest in the middle, where it moves at the full speed of the dot on the circle: $v_\text{max} = A\omega$.`,
               prompt: 'A 0.5 kg mass on a spring with k = 50 N/m oscillates with an amplitude of 0.1 m. What is its maximum speed?',
               unit: 'm/s',
               answer: 1,
@@ -225,9 +246,11 @@ Check with energy: $\tfrac12 kA^2 = \tfrac12 (50)(0.01) = 0.25$ J, and $\tfrac12
             {
               type: 'explain',
               title: 'The pendulum formula',
-              body: r`For small swings, a pendulum of length $L$ has period
+              body: r`Is a pendulum a kind of spring? Push the bob a distance $x$ to the side. Gravity $mg$ pulls straight down, but the string only lets the bob move along the arc, so only the part of gravity along the arc brings it back. For a small swing on a string of length $L$, that part is the fraction $\frac xL$ of the whole:
+$$F = -\frac{mg}{L}\,x$$
+A restoring force proportional to the displacement! So a pendulum **is** a spring, with stiffness $k = \frac{mg}{L}$. Put that into $T = 2\pi\sqrt{\frac mk}$, and the mass cancels:
 $$T = 2\pi\sqrt{\frac{L}{g}}$$
-Only the length matters (and $g$). The mass and the size of the swing don't appear.
+Only the length matters (and $g$). A heavier bob is pulled back harder, but it's also harder to move. The size of a small swing doesn't appear either.
 
 Legend has it that a young Galileo noticed this in 1583 by timing a swinging cathedral lamp against his pulse. Pendulum clocks, invented by Christiaan Huygens in 1656, were the world's most accurate timekeepers for nearly 300 years.`,
             },
@@ -484,7 +507,7 @@ Noise-cancelling headphones use destructive interference. A microphone listens t
             {
               type: 'explain',
               title: 'Beats',
-              body: r`Add two notes with **slightly different** frequencies, and they drift in and out of step. The loudness swells and fades: these are **beats**. The number of beats per second is the difference between the frequencies:
+              body: r`Add two notes with **slightly different** frequencies, and they drift in and out of step. The loudness swells and fades: these are **beats**. If one note makes 440 vibrations a second and the other 443, the second one gains 3 whole vibrations every second. Each time it has gained exactly one, the two are back in step and the sound is loud again. So the number of beats per second is the difference between the frequencies:
 $$f_\text{beat} = |f_1 - f_2|$$`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 2, ymin: -2.3, ymax: 2.3, grid: 0.25, gridY: 1, height: 260, axes: { xticksBelow: true, xlabelBelow: 'edge', xlabel: 't (s)', ylabel: 'y' },
@@ -675,8 +698,12 @@ The lowest frequency, $f_1$, is the **fundamental**. The others are whole-number
             {
               type: 'explain',
               title: 'The formula',
-              body: r`For a source moving at speed $v_s$ toward a stationary listener, in a medium where sound travels at speed $v$:
-$$f' = f\,\frac{v}{v - v_s} \quad\text{(approaching)}, \qquad f' = f\,\frac{v}{v + v_s} \quad\text{(moving away)}$$`,
+              body: r`You can read the formula straight off the picture. Say the source sends out one wavefront every $T$ seconds. While one front travels ahead by $vT$, the source follows it, covering $v_sT$ before it sends the next. So ahead of the source the fronts are only
+$$\lambda' = vT - v_sT = (v - v_s)\,T$$
+apart. They still arrive at the speed of sound $v$, so you hear $f' = \frac{v}{\lambda'}$ of them per second. With $T = \frac1f$:
+$$f' = f\,\frac{v}{v - v_s} \quad\text{(approaching)}$$
+Behind the source it's the other way round: it runs **away** from each front, the gaps grow to $(v + v_s)T$, and
+$$f' = f\,\frac{v}{v + v_s} \quad\text{(moving away)}$$`,
             },
             {
               type: 'numeric',
@@ -851,9 +878,13 @@ Each equal time interval removes the same **fraction** of the amplitude, just li
               title: 'Impedance',
               body: r`Most boundaries are in between: a light rope tied to a heavy one, sound going from air into water, ultrasound entering the body. What decides how much reflects is the **impedance** $Z$ of each medium (for a string, $Z = \sqrt{T\mu}$: tension times mass per length).
 
-The reflected amplitude, as a fraction of the incoming one, is
-$$\frac{Z_1 - Z_2}{Z_1 + Z_2}$$
-and the fraction of **energy** reflected is its square. Matched impedances ($Z_1 = Z_2$) mean no reflection at all.`,
+Impedance is how hard you must push a medium to make it move at a given speed: force = $Z$ × speed. Now send in a wave of size 1. A part $r$ bounces back and a part $t$ goes on. At the join, two things must match:
+- the two ropes stay tied together, so they move by the same amount: $1 + r = t$;
+- they pull on each other equally hard. The reflected wave travels the other way, so its pull counts negative: $Z_1(1 - r) = Z_2\,t$.
+
+Put the first into the second and solve:
+$$r = \frac{Z_1 - Z_2}{Z_1 + Z_2}$$
+A wall is $Z_2 = \infty$, giving $r = -1$: everything comes back, upside down. ✓ The fraction of **energy** reflected is $r^2$. Matched impedances ($Z_1 = Z_2$) mean no reflection at all.`,
             },
             {
               type: 'interactive',
@@ -918,7 +949,7 @@ In 1665, Christiaan Huygens noticed that two pendulum clocks hanging from the sa
               title: 'Normal modes',
               body: r`The motion is simple in terms of two **normal modes**, patterns in which both pendulums swing at a single frequency:
 - **In phase**: both swing together, the spring never stretches, so the frequency is the same as a lone pendulum's, $\omega_0$.
-- **Out of phase**: they swing in opposite directions; the spring adds a restoring force, so the frequency is higher, $\omega_0\sqrt{1 + 2\kappa}$, where $\kappa$ measures the spring's strength.
+- **Out of phase**: they swing in opposite directions; when each moves out by $x$, the spring is stretched at **both** ends, by $2x$, and pulls back twice as hard as it would for one. That extra restoring force raises the frequency to $\omega_0\sqrt{1 + 2\kappa}$, where $\kappa$ compares the spring's strength with gravity's pull.
 
 Starting one pendulum alone is a 50–50 mix of both modes. The two frequencies drift in and out of step, making **beats**: the energy moves from one pendulum to the other.`,
             },

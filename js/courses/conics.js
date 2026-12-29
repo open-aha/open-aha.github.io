@@ -163,9 +163,12 @@ The Greek mathematician Apollonius studied these "conic sections" over 2,000 yea
             {
               type: 'explain',
               title: 'The equation',
-              body: r`An ellipse centred at the origin, with semi-axes $a$ (along $x$) and $b$ (along $y$):
+              body: r`A circle of radius $a$ is $x^2 + Y^2 = a^2$, or $\frac{x^2}{a^2} + \frac{Y^2}{a^2} = 1$. Now squash it from above until its height is only $b$: every $Y$ shrinks to $y = \frac ba\,Y$, so $\frac{Y}{a}$ becomes $\frac yb$. The gardener's string draws exactly this squashed circle:
 $$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$$
-The foci sit at $(\pm c, 0)$, where $c^2 = a^2 - b^2$, and the eccentricity is $e = c/a$.`,
+
+**Where are the pins?** Pull the pencil to the very top. It's halfway between the pins, so the string of length $2a$ is split evenly: $a$ on each side. Now you have a right triangle: the pencil is $b$ high, a pin is $c$ to the side, and the string, of length $a$, is the long side. By Pythagoras $b^2 + c^2 = a^2$, so the foci sit at $(\pm c, 0)$ with
+$$c^2 = a^2 - b^2.$$
+The eccentricity is $e = c/a$: how far out the pins are, as a fraction of the way to the end.`,
             },
             { /*anim2:conics*/
               type: 'explain',
@@ -319,9 +322,11 @@ The foci sit at $(\pm c, 0)$, where $c^2 = a^2 - b^2$, and the eccentricity is $
                   return r`$y = \dfrac{x^2}{${fix(4 * p.f, 0)}}$: $\;\coral{\text{to focus} = ${fix(Math.hypot(p.x0, y - p.f), 2)}}$, $\;\teal{\text{to directrix} = ${fix(y + p.f, 2)}}$`;
                 },
               },
-              after: r`The two distances always match. With the focus at $(0, p)$ and the directrix $y = -p$, the parabola is
-$$y = \frac{x^2}{4p}$$
-And every ray coming in parallel to the axis reflects through the focus.`,
+              after: r`The two distances always match, and that's enough to find the equation. Put the focus at $(0, p)$ and the directrix at $y = -p$. A point $(x, y)$ is $y + p$ above the line, and by Pythagoras $\sqrt{x^2 + (y - p)^2}$ from the focus. Set the squares equal:
+$$x^2 + (y - p)^2 = (y + p)^2$$
+Expand, and almost everything cancels: $x^2 = 4py$, or $y = \dfrac{x^2}{4p}$.
+
+The equal distances explain the light, too. Imagine a flat wavefront coming straight down. Going on to the directrix or bouncing to the focus is the same distance from every point of the curve, so all the bounced light reaches the focus **at the same moment**. Every ray coming in parallel to the axis reflects through the focus.`,
             },
             {
               type: 'numeric',
@@ -506,7 +511,9 @@ One family, one dial.`,
               },
               after: r`The equation is
 $$\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1, \qquad c^2 = a^2 + b^2$$
-Far from the centre, the branches hug the dashed **asymptotes** $y = \pm\dfrac{b}{a}x$, getting closer and closer without ever touching them.`,
+Far from the centre, $x^2$ and $y^2$ are enormous and the 1 on the right hardly matters. Without it, $\frac{x^2}{a^2} = \frac{y^2}{b^2}$, which is the pair of lines $y = \pm\dfrac{b}{a}x$. So the branches hug these dashed **asymptotes**, getting closer and closer. They never touch, because the 1 never quite goes away.
+
+And why $c^2 = a^2 + b^2$? Go far out along an asymptote, which climbs at an angle $\theta$ with $\tan\theta = \frac ba$. From there, both foci lie in almost the same direction, and one is further by $2c\cos\theta$. That difference must be $2a$, so $\cos\theta = \frac ac$. Now draw a right triangle with angle $\theta$: the sides next to the right angle are $a$ and $b$, and the hypotenuse is $c$.`,
             },
             {
               type: 'numeric',
@@ -573,9 +580,15 @@ Far from the centre, the branches hug the dashed **asymptotes** $y = \pm\dfrac{b
             {
               type: 'explain',
               title: 'Read the squares',
-              body: r`When there's no $xy$ term, look at the squared terms:
+              body: r`You can tell a conic's shape from its equation without plotting a single point. Ask one question: **can $x$ and $y$ run off to infinity?**
 
-| Equation | Curve |
+- $x^2 + 4y^2 = 16$: two positive squares share a fixed budget of 16. Neither can get bigger than that, so the curve is trapped and has to close up: an **ellipse**. If both squares count equally, no direction is special, and it's a **circle**.
+- $x^2 - 4y^2 = 16$: now a big $x^2$ can be balanced by a big $y^2$, so the curve escapes. But $x = 0$ is impossible ($-4y^2$ is never 16), so there's a gap in the middle and two separate branches: a **hyperbola**.
+- $x^2 = 4y$: only one square. Each $x$ gives exactly one $y$, and it grows faster and faster: a **parabola**.
+
+So the squared terms tell you everything (as long as there's no $xy$ term):
+
+| Squared terms | Curve |
 |---|---|
 | $x^2$ and $y^2$, same coefficient | circle |
 | $x^2$ and $y^2$, same sign | ellipse |
@@ -657,7 +670,10 @@ If the centre isn't at the origin, **complete the square** to find it.`,
               title: 'The general equation',
               body: r`Every conic can be written as
 $$Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0.$$
-The cross term $Bxy$ is the sign of a **tilted** conic: its axes don’t line up with the $x$ and $y$ axes. Rotating the coordinate axes by the right angle $\theta$ makes the cross term vanish, revealing a standard ellipse, parabola or hyperbola. The right angle satisfies
+The cross term $Bxy$ is the sign of a **tilted** conic: its axes don’t line up with the $x$ and $y$ axes. Rotating the coordinate axes by the right angle $\theta$ makes the cross term vanish, revealing a standard ellipse, parabola or hyperbola.
+Which angle? Write the old coordinates in terms of the turned ones, $x = x'\cos\theta - y'\sin\theta$ and $y = x'\sin\theta + y'\cos\theta$, and multiply out. Collecting everything that contains $x'y'$ gives the new cross term:
+$$B' = B\,(\cos^2\theta - \sin^2\theta) - 2(A - C)\sin\theta\cos\theta = B\cos 2\theta - (A - C)\sin 2\theta$$
+We want it to be zero, so
 $$\tan 2\theta = \frac{B}{A - C}.$$`,
             },
             {
@@ -691,7 +707,10 @@ $$\tan 2\theta = \frac{B}{A - C}.$$`,
             {
               type: 'numeric',
               title: 'The discriminant',
-              prompt: r`Without rotating, the sign of $B^2 - 4AC$ tells you the type: negative for an ellipse, zero for a parabola, positive for a hyperbola. Compute it for $5x^2 + 4xy + 2y^2 = 6$.`,
+              body: r`You can find the type without rotating at all. Ask again whether the curve can run off to infinity. Far out, only the squared part matters, so look for a direction $y = mx$ along which it vanishes:
+$$Ax^2 + Bx(mx) + C(mx)^2 = 0 \quad\Rightarrow\quad Cm^2 + Bm + A = 0$$
+That's a quadratic in $m$, with discriminant $B^2 - 4AC$. Two directions of escape make a **hyperbola**, one makes a **parabola**, and none means the curve is trapped: an **ellipse**. So check the sign of $B^2 - 4AC$: positive, zero or negative.`,
+              prompt: r`Compute $B^2 - 4AC$ for $5x^2 + 4xy + 2y^2 = 6$.`,
               answer: -24,
               explain: r`$4^2 - 4 \times 5 \times 2 = 16 - 40 = -24 < 0$: an ellipse, as we found. Rotating the axes never changes $B^2 - 4AC$, which is why it can classify the conic.`,
             },

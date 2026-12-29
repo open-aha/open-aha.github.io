@@ -162,14 +162,65 @@ Subtracting works the same way: $\tfrac34 - \tfrac14 = \tfrac24 = \tfrac12$.`,
             },
             {
               type: 'explain',
-              title: 'Multiplying and dividing',
-              body: r`Multiplying fractions is easier than adding: multiply the tops and multiply the bottoms. $\tfrac23 \times \tfrac34 = \tfrac{6}{12} = \tfrac12$. Think of it as "$\tfrac23$ **of** $\tfrac34$".
+              kicker: 'Discover',
+              title: 'A part of a part',
+              body: r`What is $\tfrac23$ **of** $\tfrac34$? "Of" means multiply, so this is $\tfrac23 \times \tfrac34$. Cut up a rectangle and see.`,
+              widget: {
+                kind: 'walk', h: 250, label: 'Two thirds of three quarters of a rectangle',
+                draw: ({ k }) => {
+                  const x0 = 180, y0 = 20, w = 60, hh = 62, els = [];
+                  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) {
+                    const inA = i < 3, inB = inA && j < 2;
+                    const c = k >= 1 && inB ? 'violet' : inA ? 'blue' : null;
+                    els.push(box(x0 + i * w, y0 + j * hh, w, hh, c || 'surface', { soft: !!c, rx: 0 }));
+                  }
+                  for (let i = 0; i <= 4; i++) els.push(seg([x0 + i * w, y0], [x0 + i * w, y0 + 3 * hh], { width: 2 }));
+                  for (let j = 0; j <= 3; j++) if (k >= 1 || j === 0 || j === 3) els.push(seg([x0, y0 + j * hh], [x0 + 4 * w, y0 + j * hh], { width: 2 }));
+                  if (k >= 2) for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) els.push(label(x0 + (i + 0.5) * w, y0 + (j + 0.5) * hh + 6, i < 3 && j < 2 ? String(j * 3 + i + 1) : '', { size: 17, weight: 700, halo: false }));
+                  els.push(label(x0 + 1.5 * w, y0 + 3 * hh + 28, '¾ of the rectangle', { size: 15, color: 'blue' }));
+                  if (k >= 1) els.push(label(x0 - 14, y0 + hh + 5, '⅔ of that', { size: 15, color: 'violet', anchor: 'end' }));
+                  return els;
+                },
+                steps: [
+                  r`Start with $\tfrac34$: cut a rectangle into **4** columns and shade **3** of them.`,
+                  r`Now take $\tfrac23$ of the shaded part: cut across into **3** rows and keep **2** of them.`,
+                  r`How big is one little piece? There are 4 columns and 3 rows, so the whole is cut into $3 \times 4 = 12$ equal pieces. We kept 2 rows of 3 pieces: $2 \times 3 = 6$.`,
+                  r`So $\tfrac23 \times \tfrac34 = \dfrac{2 \times 3}{3 \times 4} = \tfrac{6}{12} = \tfrac12$. The bottoms multiply because the cuts cross; the tops multiply because the kept pieces form a small rectangle. **Tops times tops, bottoms times bottoms.**`,
+                ],
+              },
+            },
+            {
+              type: 'explain',
+              kicker: 'Discover',
+              title: 'How many fit?',
+              body: r`Dividing asks "how many of these fit into that?". Your scoop holds $\tfrac34$ of a cup. How many scoops fill **6** cups? That's $6 \div \tfrac34$.`,
+              widget: {
+                kind: 'walk', h: 210, label: 'Six cups cut into quarters and grouped into scoops of three quarters',
+                draw: ({ k }) => {
+                  const els = [], w = 84, q = 32;
+                  for (let c = 0; c < 6; c++) {
+                    const x = 24 + c * (w + 10);
+                    for (let j = 0; j < 4; j++) {
+                      const n = c * 4 + j, sc = Math.floor(n / 3);
+                      els.push(box(x, 20 + (3 - j) * q, w, q, k >= 2 ? ['blue', 'coral', 'teal', 'amber'][sc % 4] : 'blue', { soft: true, rx: 0 }));
+                      if (k >= 2) els.push(label(x + w / 2, 20 + (3 - j) * q + 22, String(sc + 1), { size: 16, weight: 700, halo: false }));
+                      if (k >= 1 && j) els.push(seg([x, 20 + j * q], [x + w, 20 + j * q], { width: 1.5, color: 'ink-3' }));
+                    }
+                    els.push(seg([x, 20], [x, 20 + 4 * q], { width: 2.5 }), seg([x + w, 20], [x + w, 20 + 4 * q], { width: 2.5 }), seg([x, 20 + 4 * q], [x + w, 20 + 4 * q], { width: 2.5 }));
+                  }
+                  els.push(label(300, 186, k === 0 ? '6 cups' : k === 1 ? '6 × 4 = 24 quarters' : '24 ÷ 3 = 8 scoops', { size: 17, weight: 700 }));
+                  return els;
+                },
+                steps: [
+                  r`Six cups of rice, and a scoop that takes three quarters of a cup.`,
+                  r`Cut every cup into quarters. Each cup gives 4 of them, so there are $6 \times \blue{4} = 24$ quarters.`,
+                  r`Each scoop uses up 3 quarters. The numbers show which scoop each quarter goes into: $24 \div \coral{3} = 8$ scoops.`,
+                  r`Look at what you did to the 6: **times 4, divided by 3**. That's the same as multiplying by $\tfrac43$: $$6 \div \tfrac34 = 6 \times \tfrac43 = 8$$`,
+                ],
+              },
+              after: r`So dividing by a fraction means multiplying by the fraction **flipped over** (its *reciprocal*). The bottom number says how many pieces each cup gives; the top says how many each scoop uses.
 
-Dividing asks "how many of these fit into that?". To divide by a fraction, multiply by its reciprocal (flip it upside down):
-$$6 \div \tfrac34 = 6 \times \tfrac43 = 8$$
-Eight three-quarter-cup scoops fit into 6 cups.
-
-A **mixed number** like $2\tfrac13$ means $2 + \tfrac13$. Before multiplying or dividing, turn it into one fraction: 2 wholes are $\tfrac63$, so $2\tfrac13 = \tfrac63 + \tfrac13 = \tfrac73$.`,
+One more thing for the next question. A **mixed number** like $2\tfrac13$ means $2 + \tfrac13$. Before multiplying or dividing, turn it into one fraction: 2 wholes are $\tfrac63$, so $2\tfrac13 = \tfrac63 + \tfrac13 = \tfrac73$.`,
             },
             {
               type: 'numeric',
@@ -563,12 +614,12 @@ The number that multiplies every length is the **scale factor**.`,
             {
               type: 'explain',
               title: 'Percent means per hundred',
-              body: r`"Per cent" means "out of 100": $35\% = \tfrac{35}{100} = 0.35$.
+              body: r`"Per cent" means "out of 100", so $1\%$ is just another name for $\tfrac{1}{100}$, and $35\%$ is 35 of those: $\tfrac{35}{100} = 0.35$.
 
-- To find $p\%$ of $x$: multiply $x$ by $\frac{p}{100}$.
-- To find what percent $a$ is of $b$: compute $\frac{a}{b} \times 100\%$.
+**Finding a percentage of something.** What is 35% of £200? Cut £200 into 100 equal parts: each is £2. Take 35 of them: £70. Dividing by 100 and multiplying by 35 is the same as multiplying by $\tfrac{35}{100}$:
+$$35\% \text{ of } 200 = \tfrac{35}{100} \times 200 = 70$$
 
-Handy fact: $x\%$ of $y$ = $y\%$ of $x$. So 8% of 25 is the same as 25% of 8, which is 2.`,
+**Finding what percentage it is.** What percentage is 9 out of 12? As a fraction it's $\tfrac{9}{12} = 0.75$. Now ask how many hundredths that is: 0.75 is 75 hundredths, so 75%. That's why you divide, then multiply by 100.`,
             },
             {
               type: 'numeric',
@@ -627,10 +678,10 @@ Handy fact: $x\%$ of $y$ = $y\%$ of $x$. So 8% of 25 is the same as 25% of 8, wh
               type: 'numeric',
               kicker: 'Challenge',
               title: 'The swap trick',
-              prompt: 'Without a calculator: what is 4% of 75?',
+              prompt: r`Percentages have a surprising symmetry: 4% of 75 is $\tfrac{4}{100} \times 75 = \dfrac{4 \times 75}{100}$. Swap the 4 and the 75, and nothing changes! Use that to work out 4% of 75 without a calculator.`,
               answer: 3,
               wrong: [{ v: 30, why: r`Use the swap: 4% of 75 = 75% of 4 = 3.` }],
-              explain: r`4% of 75 = 75% of 4 = 3. That's because $\frac{4}{100} \times 75 = \frac{75}{100} \times 4$.`,
+              explain: r`4% of 75 = 75% of 4 = 3. Both are $4 \times 75$, shared by 100, so $x\%$ of $y$ always equals $y\%$ of $x$. Next time you need 8% of 25, take a quarter of 8.`,
             },
           ],
           recap: [
@@ -648,12 +699,15 @@ Handy fact: $x\%$ of $y$ = $y\%$ of $x$. So 8% of 25 is the same as 25% of 8, wh
             {
               type: 'explain',
               title: 'Multipliers',
-              body: r`A percentage change is easiest as a **multiplier**:
-- up $p\%$: multiply by $1 + \frac{p}{100}$ (up 20% means × 1.2),
-- down $p\%$: multiply by $1 - \frac{p}{100}$ (down 20% means × 0.8).
+              body: r`A £50 jacket goes **up 20%**. You could work out 20% of 50, which is £10, and add it on. But look at it as one step: you still have the whole price, 100% of it, plus another 20%. Altogether that's **120%** of the old price:
+$$50 \times 1.2 = 60$$
 
-Successive changes multiply together. And the **percent change** from an old value to a new one is
-$$\frac{\text{new} - \text{old}}{\text{old}} \times 100\%.$$`,
+**Down 20%** works the same way. Take 20% away from 100% and 80% is left, so $50 \times 0.8 = 40$.
+
+So a percentage change is really a **multiplier**: up $p\%$ is $\times\left(1 + \frac{p}{100}\right)$, down $p\%$ is $\times\left(1 - \frac{p}{100}\right)$. The $1$ is the price you started with. Two changes in a row are two multiplications in a row.
+
+Going the other way, from two prices back to a percentage: £50 to £60 is a rise of £10. Compare that with the price it **started** from, $\frac{10}{50} = 20\%$:
+$$\text{percent change} = \frac{\text{new} - \text{old}}{\text{old}} \times 100\%$$`,
             },
             {
               type: 'mcq',
@@ -739,7 +793,7 @@ $$\frac{\text{new} - \text{old}}{\text{old}} \times 100\%.$$`,
               body: r`Put £1000 in a savings account paying 5% a year.
 
 - **Simple interest** pays 5% of the original £1000 each year: £50 a year, so after 10 years you'd have £1500.
-- **Compound interest** pays 5% of whatever is in the account, including past interest. Each year multiplies the balance by 1.05:
+- **Compound interest** pays 5% of whatever is in the account, including past interest. You keep the 100% you had and gain 5%, so each year multiplies the balance by 1.05. After $n$ years that has happened $n$ times:
 $$\text{balance after } n \text{ years} = 1000 \times 1.05^n$$`,
             },
             {
@@ -818,6 +872,24 @@ $$\text{balance after } n \text{ years} = 1000 \times 1.05^n$$`,
               },
               after: r`Paying more often helps, but less and less: once a year gives £2000, monthly £2613.04, daily £2714.57. Even paying every instant can't beat **£2718.28**, the dashed curve. That ceiling is $1000 \times e$, where $e = 2.71828\ldots$ is the number Bernoulli found hiding inside compound interest:
             $$\left(1 + \tfrac1n\right)^n \to e \quad\text{as } n \to \infty.$$`,
+            },
+            {
+              type: 'explain',
+              kicker: 'Discover',
+              title: 'How long to double?',
+              body: r`Here is how many years compound interest takes to double your money at different rates. In the last column, multiply the rate by the years.
+
+| Rate | Years to double | Rate × years |
+|---|---|---|
+| 2% | 35.0 | 70 |
+| 4% | 17.7 | 71 |
+| 6% | 11.9 | 71 |
+| 8% | 9.0 | 72 |
+| 12% | 6.1 | 73 |
+
+The product hardly moves! That makes sense: money that grows twice as fast needs about half as long to double.`,
+              after: r`Why about 70? Bernoulli's number again. When interest is added in tiny slices, the growth after $n$ years at $p\%$ depends only on the product $n \times p$, and it reaches a doubling when $n \times p \approx 69$. Adding interest just once a year is a little slower, which pushes the number up to about 72. And 72 is handy, because 2, 3, 4, 6, 8, 9 and 12 all divide into it. So here's the **rule of 72**:
+$$\text{years to double} \approx \frac{72}{\text{rate in percent}}$$`,
             },
             {
               type: 'numeric',

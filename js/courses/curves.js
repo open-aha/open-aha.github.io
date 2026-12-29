@@ -278,7 +278,9 @@ Compare it with the parabola through the same three points. Change how tightly t
                 ],
                 readout: () => 'black: catenary (real chain) · dashed coral: parabola through the same ends and lowest point',
               },
-              after: r`They're close for a taut chain (large $a$), but a slack chain clearly differs: the catenary is flatter at the bottom and steeper near the supports. A chain's own weight is spread evenly along its **length**. A parabola appears instead when the load is spread evenly **horizontally**, like the cables of a suspension bridge carrying a level road.`,
+              after: r`They're close for a taut chain (large $a$), but a slack chain clearly differs: the catenary is flatter at the bottom and steeper near the supports. Where do the exponentials come from? Look at the piece of chain between the lowest point and some point $x$. It is pulled sideways with the same force all along, and the higher end must also carry the **weight** of the piece, which is proportional to its length. So the slope at $x$ equals the length of chain hanging below it, divided by a constant $a$. There's just one kind of curve whose slope keeps step with its own length like that: the $\cosh$, built from $e^x$ and $e^{-x}$.
+
+A chain's own weight is spread evenly along its **length**. A parabola appears instead when the load is spread evenly **horizontally**, like the cables of a suspension bridge carrying a level road.`,
             },
             {
               type: 'interactive',
@@ -605,7 +607,12 @@ $$4\pi A \le L^2,$$
 with equality only for a circle.
 :::
 
-So the circle encloses the most area for a given perimeter, and needs the least perimeter for a given area. The ancient Greeks believed it; a fully rigorous proof only came in the 19th century. It's why bubbles are round, why cells and water droplets tend to be round, and why a cat curls up into a ball to keep warm: the least surface for its volume loses the least heat.`,
+So the circle encloses the most area for a given perimeter, and needs the least perimeter for a given area.
+
+Why the circle? In the 1830s Jakob Steiner had a beautiful idea: show that every **other** shape can be improved without using more fence.
+- Does it have a **dent**? Flip the dent outwards like a mirror image. Same length, more area.
+- Mark two points that cut the fence into two equal lengths and join them with a straight line. If one side has more area, mirror it onto the other side. Now look at one half: a stretch of fence over a straight base. Pick any point $P$ on it. The base and the lines to $P$ form a triangle, and you can open or close the hinge at $P$ without changing the fence. The triangle is largest when the angle at $P$ is $90°$.
+- So in the best shape the angle is $90°$ at **every** point $P$. By Thales' theorem, that's a semicircle, and the whole shape is a circle. (One gap remained: Steiner took for granted that a best shape exists. That was only settled later in the 19th century.) It's why bubbles are round, why cells and water droplets tend to be round, and why a cat curls up into a ball to keep warm: the least surface for its volume loses the least heat.`,
             },
             {
               type: 'numeric',
@@ -660,7 +667,7 @@ So the circle encloses the most area for a given perimeter, and needs the least 
               title: 'The marvellous spiral',
               body: r`In the **logarithmic spiral** $r = a\,e^{b\theta}$, the distance from the centre grows by the same **factor** with every turn. Jacob Bernoulli was so taken with it that he asked for it to be carved on his tombstone, with the motto *Eadem mutata resurgo*: "though changed, I rise again the same".
 
-Its signature property: every line from the centre crosses the spiral at the **same angle** $\alpha$, with $\cot\alpha = b$. That’s why it is also called the **equiangular spiral**.`,
+Its signature property: every line from the centre crosses the spiral at the **same angle** $\alpha$, with $\cot\alpha = b$. You can see it in one tiny step. Turn by a small angle $d\theta$: the point moves $r\,d\theta$ sideways, and $r$ grows by $b\,r\,d\theta$ outwards. The $r$ cancels, so the step always has the same shape, $b$ outwards for every 1 sideways, wherever on the spiral you are. That’s why it is also called the **equiangular spiral**.`,
             },
             {
               type: 'numeric',

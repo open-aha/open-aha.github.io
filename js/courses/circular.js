@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 import { fix } from '../lib/svg.js';
 
 const r = String.raw;
@@ -153,10 +154,32 @@ export default {
             },
             {
               type: 'explain',
+              kicker: 'Discover',
               title: 'How big is the acceleration?',
-              body: r`For an object moving at speed $v$ around a circle of radius $r$:
-$$a = \frac{v^2}{r}$$
-directed toward the centre. Going faster increases it a lot (it depends on $v^2$), and tighter turns (smaller $r$) increase it too. By Newton's second law, something must supply an inward force:
+              body: r`The speed never changes, but the velocity arrow keeps turning, and that's an acceleration. How big? Collect the arrows and look at them side by side.`,
+              widget: {
+                kind: 'walk', h: 270, label: 'Left: velocity arrows around a circle. Right: the same arrows drawn from one point',
+                draw: ({ k }) => {
+                  const c = [150, 140], r = 82, q = [450, 140], v = 78, els = [], cols = ['blue', 'teal', 'violet', 'coral'], n = 8;
+                  els.push(Dw.circle(c, r, { width: 2.5, stroke: 'ink-3' }), Dw.seg(c, Dw.onCircle(c, r, 200), { color: 'ink-3', width: 2, dash: '5 4' }), Dw.label(c[0] - 34, c[1] + 4, 'r', { size: 17, weight: 700 }), Dw.dot(c[0], c[1], 'ink', 4));
+                  for (let i = 0; i < n; i++) { const a = i * 45, p = Dw.onCircle(c, r, a), d = Dw.onCircle([0, 0], v * 0.62, a + 90); els.push(Dw.pointer(p[0], p[1], p[0] + d[0], p[1] + d[1], cols[i % 4], 3.5), Dw.dot(p[0], p[1], cols[i % 4], 5)); }
+                  if (k >= 1) {
+                    if (k >= 2) els.push(Dw.circle(q, v, { width: 3, stroke: 'amber', dash: '7 5' }));
+                    for (let i = 0; i < n; i++) { const e = Dw.onCircle(q, v, i * 45 + 90); els.push(Dw.pointer(q[0], q[1], e[0], e[1], cols[i % 4], 3.5)); }
+                    els.push(Dw.dot(q[0], q[1], 'ink', 5), Dw.label(q[0], 262, 'the same arrows', { size: 14 }));
+                    if (k >= 2) els.push(Dw.label(q[0] + v + 12, q[1] - 34, 'radius v', { size: 15, weight: 700, anchor: 'start' }));
+                  }
+                  els.push(Dw.label(c[0], 262, 'positions', { size: 14 }));
+                  return els;
+                },
+                steps: [
+                  r`In one lap, lasting a time $T$, the **position** goes once round a circle of radius $r$. So the speed is $v = \dfrac{2\pi r}{T}$: how fast the position changes.`,
+                  r`Now move all the velocity arrows to one point. They all have the same length $v$, and they point in every direction.`,
+                  r`So in the same lap, the tip of the **velocity** goes once round a circle too, of radius $v$. Acceleration is how fast the velocity changes: $a = \dfrac{2\pi v}{T}$.`,
+                  r`Divide one by the other. The $2\pi$ and the $T$ cancel: $$\frac av = \frac vr \quad\Rightarrow\quad a = \frac{v^2}{r}$$`,
+                ],
+              },
+              after: r`It points toward the centre. Going faster increases it a lot, because the arrows are longer **and** swing round more quickly: that's why $v$ is squared. Tighter turns (smaller $r$) increase it too. By Newton's second law, something must supply an inward force:
 $$F = \frac{mv^2}{r}$$`,
             },
             {
@@ -314,8 +337,10 @@ If that force can't provide $\dfrac{mv^2}{r}$, the object can't follow the circl
             {
               type: 'explain',
               title: 'Banked curves',
-              body: r`Racetracks and motorway ramps are **banked**: tilted inward. Then the road's normal force leans toward the centre and does some of the turning, without relying on friction. With no friction at all, the ideal bank angle satisfies
-$$\tan\theta = \frac{v^2}{rg}$$`,
+              body: r`Racetracks and motorway ramps are **banked**: tilted inward. Then the road's normal force leans toward the centre and does some of the turning, without relying on friction.
+How steep should it be? Take a road tilted by $\theta$, with no friction at all. The normal force $N$ leans over by the same angle, so it splits into two jobs. Its upward part must carry the car, $N\cos\theta = mg$, and its inward part must turn it, $N\sin\theta = \frac{mv^2}{r}$. Divide the second by the first, and both $N$ and the mass drop out:
+$$\tan\theta = \frac{v^2}{rg}$$
+The same bank works for a motorbike and a lorry, but only at one speed.`,
             },
             {
               type: 'interactive',

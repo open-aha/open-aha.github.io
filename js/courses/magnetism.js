@@ -240,7 +240,7 @@ export default {
             {
               type: 'explain',
               title: 'Circles around a wire',
-              body: r`The field around a straight current-carrying wire forms **circles** centred on the wire. It gets weaker with distance:
+              body: r`The field around a straight current-carrying wire forms **circles** centred on the wire. It gets weaker with distance. Go once round the wire on a circle of radius $r$, adding up the field along the way. Ampère found that this total depends only on the current inside, not on how big a circle you walk: it's always $\mu_0 I$. On a circle twice as wide, the same total is spread over twice the distance $2\pi r$, so the field is half as strong:
 $$B = \frac{\mu_0 I}{2\pi r}$$
 **Right-hand rule:** point your right thumb along the current, and your curled fingers show the direction the field circles.
 
@@ -360,7 +360,7 @@ Change the field strength and the speed.`,
               title: 'Forces on wires: motors',
               body: r`A current is moving charge, so a current-carrying wire in a magnetic field feels a force:
 $$F = B I L$$
-(for a wire of length $L$ perpendicular to the field). In an **electric motor**, a coil sits between magnets. Opposite sides of the coil are pushed in opposite directions, so it spins. A switch called a commutator reverses the current every half turn to keep it spinning the same way.`,
+(for a wire of length $L$ perpendicular to the field). It's the same $qvB$ in disguise. In a time $t$, a charge $q = It$ passes along the wire, and to cover the length $L$ it must move at $v = \frac Lt$. Multiply: $q \times v = It \times \frac Lt = IL$. The time cancels. In an **electric motor**, a coil sits between magnets. Opposite sides of the coil are pushed in opposite directions, so it spins. A switch called a commutator reverses the current every half turn to keep it spinning the same way.`,
             },
             {
               type: 'numeric',
@@ -612,7 +612,7 @@ Mains electricity alternates 50 times a second (50 Hz) in most of the world, and
             {
               type: 'explain',
               title: 'Transformers',
-              body: r`A **transformer** has two coils wound on one iron core. AC in the first coil makes a changing field, which induces a voltage in the second. The voltages are in the ratio of the numbers of turns:
+              body: r`A **transformer** has two coils wound on one iron core. AC in the first coil makes a changing field, which induces a voltage in the second. The iron core leads the same changing field through every turn of both coils, so each single turn gets the **same** small voltage. In a coil the turns are connected one after another, and their voltages add up. So the voltages are in the ratio of the numbers of turns:
 $$\frac{V_s}{V_p} = \frac{N_s}{N_p}$$
 More turns on the secondary coil steps the voltage **up**. Fewer steps it **down**. (Transformers only work with AC, because a steady current makes no changing flux.)`,
             },

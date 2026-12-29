@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 import { sig } from '../lib/svg.js';
 
 const r = String.raw;
@@ -130,7 +131,8 @@ If an atom were the size of a football stadium, its nucleus would be a pea at th
               type: 'numeric',
               kicker: 'Challenge',
               title: 'How small is a nucleus?',
-              prompt: r`A nucleus with $A$ nucleons has radius about $1.2\,A^{1/3}$ femtometres ($1\ \text{fm} = 10^{-15}$ m). What is the radius of a gold-197 nucleus, in fm? (1 decimal place.)`,
+              body: r`Nucleons are packed side by side, like marbles in a bag. Eight times as many marbles take up eight times the **volume**, so the ball is only twice as wide. The radius grows like the cube root of the number of nucleons $A$. Measurements give about $1.2\,A^{1/3}$ femtometres ($1\ \text{fm} = 10^{-15}$ m).`,
+              prompt: r`What is the radius of a gold-197 nucleus, in fm? (1 decimal place.)`,
               unit: 'fm',
               answer: 1.2 * 197 ** (1 / 3),
               tol: 0.06,
@@ -165,18 +167,16 @@ If an atom were the size of a football stadium, its nucleus would be a pea at th
               explain: r`Alpha particles are heavy and highly charged, so they interact strongly with matter and stop quickly: paper or skin stops them. Beta particles go further (stopped by aluminium). Gamma rays penetrate furthest (reduced by lead or concrete).`,
             },
             {
-              type: 'explain',
-              title: 'Three kinds of decay',
-              body: r`Unstable nuclei release energy by **decaying**:
+  type: 'explain',
+  title: 'Why nuclei decay',
+  body: r`A nucleus decays when it can reach a lower energy by changing. There are three common reasons, and each has its own cure.
 
-| Type | What’s emitted | Effect on the nucleus |
-|---|---|---|
-| Alpha (α) | a helium nucleus, $ {}^4_2\text{He}$ | $A$ drops by 4, $Z$ drops by 2 |
-| Beta (β⁻) | an electron (a neutron turns into a proton) | $A$ unchanged, $Z$ rises by 1 |
-| Gamma (γ) | a high-energy photon | no change in $A$ or $Z$ |
+- **Too big.** In a heavy nucleus, every proton pushes on every other, but the strong force only reaches the nearest neighbours. The nucleus sheds a chunk. The favourite chunk is 2 protons + 2 neutrons, a helium nucleus $ {}^4_2\text{He}$, because it's so tightly bound. That's **alpha** decay.
+- **Too many neutrons.** One neutron turns into a proton. Charge can't appear from nothing, so an electron must be made as well, to balance the new proton's $+1$. It shoots out: **beta** decay.
+- **Too excited.** After a decay, the new nucleus is often left with energy to spare, like an atom with its electron in a high level. It drops down and sends out a photon, a **gamma** ray.
 
-In every nuclear equation, both the mass numbers and the charges (atomic numbers) must balance.`,
-            },
+In every case, nothing goes missing: count the nucleons and the charge before and after, and they **balance**. With that alone you can work out what each decay does to a nucleus.`,
+},
             {
               type: 'mcq',
               title: 'Alpha decay of uranium',
@@ -198,6 +198,19 @@ In every nuclear equation, both the mass numbers and the charges (atomic numbers
               wrong: [{ v: 5, why: 'In beta decay a neutron turns into a proton, so Z goes **up** by 1.' }, { v: 6, why: 'The element changes: a neutron becomes a proton.' }],
               explain: r`A neutron turns into a proton (emitting an electron), so $Z = 6 + 1 = 7$: nitrogen. $$ {}^{14}_{6}\text{C} \to {}^{14}_{7}\text{N} + e^-$$ (plus a nearly undetectable antineutrino).`,
             },
+            {
+  type: 'explain',
+  title: 'The three decays side by side',
+  body: r`You've now worked out what each decay does, just by balancing nucleons and charge:
+
+| Type | What leaves | $A$ | $Z$ |
+|---|---|---|---|
+| Alpha (α) | $ {}^4_2\text{He}$ | $-4$ | $-2$ |
+| Beta (β⁻) | an electron | same | $+1$ |
+| Gamma (γ) | a photon | same | same |
+
+There's nothing to memorise here. If you know what leaves, the rest is counting. A gamma photon has no nucleons and no charge, so it changes neither number.`,
+},
             { /*anim:nuclear*/
               type: 'explain',
               kicker: 'Explore',
@@ -558,19 +571,23 @@ Fusion would offer abundant fuel (deuterium from seawater) and no long-lived hig
           icon: 'eye',
           steps: [
             {
-              type: 'explain',
-              title: 'Measuring dose',
-              body: r`The biological effect of radiation is measured by the **effective dose**, in sieverts (Sv). Everyday doses are tiny, so we use millisieverts (mSv) and microsieverts (µSv):
-
-| Source | Dose |
-|---|---|
-| Eating a banana (potassium-40) | 0.1 µSv |
-| Flight across the US | about 40 µSv |
-| Chest X-ray | about 0.02 mSv |
-| Natural background, per year (world average) | about 2.4 mSv |
-| CT scan of the chest | about 7 mSv |
-| Level linked to a measurable rise in cancer risk | about 100 mSv |`,
-            },
+  type: 'explain',
+  title: 'Measuring dose',
+  body: r`Radiation does harm by breaking molecules inside living cells. The **effective dose**, in sieverts (Sv), measures how much harm to expect. Everyday doses are tiny, so we use millisieverts (mSv) and microsieverts (µSv). On this scale, each step up is **10 times** more.`,
+  widget: {
+    kind: 'figure', w: 600, h: 410, label: 'Radiation doses on a scale where each step is ten times larger: banana 0.1 µSv, chest X-ray 0.02 mSv, flight 0.04 mSv, yearly background 2.4 mSv, chest CT 7 mSv, cancer risk measurable 100 mSv',
+    draw: () => {
+      const Y = (sv) => 370 - (Math.log10(sv) + 7) * 56;
+      const ticks = [[1e-7, '0.1 µSv'], [1e-6, '1 µSv'], [1e-5, '10 µSv'], [1e-4, '0.1 mSv'], [1e-3, '1 mSv'], [1e-2, '10 mSv'], [1e-1, '100 mSv']];
+      const items = [[1e-7, 'eating a banana', 'teal', 370], [2e-5, 'chest X-ray', 'blue', 264], [4e-5, 'flight across the US', 'teal', 214], [2.4e-3, 'natural background, a year', 'teal', 142], [7e-3, 'CT scan of the chest', 'blue', 92], [1e-1, 'cancer risk starts to show', 'coral', 34]];
+      const els = [Dw.seg([140, 24], [140, 380], { color: 'ink-3', width: 3 })];
+      for (const [v, t] of ticks) els.push(Dw.seg([132, Y(v)], [148, Y(v)], { color: 'ink-3', width: 2 }), Dw.label(124, Y(v) + 5, t, { size: 15, color: 'ink-2', anchor: 'end' }));
+      for (const [v, t, c, y] of items) els.push(Dw.seg([140, Y(v)], [205, y], { color: c, width: 2 }), Dw.dot(140, Y(v), c, 8), Dw.label(214, y + 5, t, { size: 17, color: c, weight: 700, anchor: 'start' }));
+      return els;
+    },
+  },
+  after: r`Why does a banana appear at all? Its potassium contains a trace of radioactive potassium-40, and so do you. Why a flight? High up, there's less air above you to stop the cosmic rays. The largest natural part comes from **radon**, a gas that seeps out of rocks and collects indoors.`,
+},
             {
               type: 'numeric',
               title: 'A year of background',
@@ -664,7 +681,10 @@ Fusion would offer abundant fuel (deuterium from seawater) and no long-lived hig
             {
               type: 'numeric',
               title: 'Billiard-ball physics',
-              prompt: r`In a head-on elastic collision, a neutron (mass 1) hitting a carbon nucleus (mass 12) at rest keeps a fraction $\left(\frac{A-1}{A+1}\right)^2$ of its energy. What fraction does it keep after a head-on hit on carbon? (3 decimal places.)`,
+              body: r`A neutron (mass 1) hits a nucleus (mass $A$) at rest, head-on, at speed $v$. Their common centre of mass moves along at $\frac{v}{A + 1}$. Ride along with it: the neutron comes in at $v - \frac{v}{A+1} = \frac{A\,v}{A + 1}$ and bounces straight back at the same speed. Step off again, and its speed is
+$$\frac{A\,v}{A+1} - \frac{v}{A+1} = \frac{A - 1}{A + 1}\,v$$
+Energy goes with speed squared, so it keeps a fraction $\left(\frac{A-1}{A+1}\right)^2$.`,
+              prompt: r`What fraction of its energy does it keep after a head-on hit on carbon? (3 decimal places.)`,
               answer: (11 / 13) ** 2,
               tol: 0.002,
               wrong: [{ v: 11 / 13, tol: 0.002, why: 'Square it: energy goes as speed squared.' }],

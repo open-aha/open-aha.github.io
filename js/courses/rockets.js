@@ -133,7 +133,9 @@ That's just "momentum thrown out per second". So rockets want **fast** exhaust. 
             {
               type: 'explain',
               title: 'Tsiolkovsky’s equation',
-              body: r`As a rocket burns fuel it gets lighter, so each kilogram of fuel gives more speed than the last. Adding up the tiny pushes (an integral) gives the **rocket equation**, found by Konstantin Tsiolkovsky in 1903:
+              body: r`Throw 1% of the rocket's mass out of the back at speed $v_e$. By momentum conservation, the other 99% gains about 1% of $v_e$. Do it again: throw out 1% of what's **left** and you gain another 1% of $v_e$.
+
+So every time the mass is multiplied by 0.99, the same amount is **added** to the speed. Multiplying on one side, adding on the other: that's what a logarithm does. This is the **rocket equation**, found by Konstantin Tsiolkovsky in 1903:
 $$\Delta v = v_e \ln\frac{m_0}{m_f}$$
 - $\Delta v$: the change in speed the rocket can achieve;
 - $m_0$: starting mass (with fuel); $m_f$: final mass (fuel used up);
@@ -360,6 +362,8 @@ $$v = \sqrt{\frac{GM}{r}}$$
             {
               type: 'numeric',
               title: 'Around in 90 minutes',
+              body: r`One lap is a circle of length $2\pi r$, flown at $v = \sqrt{\frac{GM}{r}}$. So it takes
+$$T = \frac{2\pi r}{v} = 2\pi\sqrt{\frac{r^3}{GM}}$$`,
               prompt: r`The ISS orbits about 400 km up, so its orbital radius is $r = 6{,}771$ km. Using $T = 2\pi\sqrt{r^3 / GM}$ with $GM = 3.986 \times 10^{14}$ m³/s², what is its period in minutes? (Nearest minute.)`,
               unit: 'min',
               answer: 2 * Math.PI * Math.sqrt((6771e3) ** 3 / 3.986e14) / 60,

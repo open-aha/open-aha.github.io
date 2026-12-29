@@ -100,7 +100,8 @@ With paper 0.1 mm thick:
             {
               type: 'numeric',
               title: 'Gallivan’s formula',
-              prompt: r`Britney Gallivan showed that folding a strip of thickness $t$ in half $n$ times (always in the same direction) needs a length of at least $L = \frac{\pi t}{6}\,(2^n + 4)(2^n - 1)$. For paper 0.1 mm thick, what length is needed for 7 folds? (In metres, 2 decimal places.)`,
+              body: r`Where does the paper go? Every fold uses some up in the bend: each layer has to travel round the layers inside it, along a half circle. The first fold bends 1 layer, the next bends 2, then 4, 8, … and the outer half circles get bigger and bigger. In 2002 Britney Gallivan, a school student, added up all those half circles.`,
+              prompt: r`She found that folding a strip of thickness $t$ in half $n$ times (always in the same direction) needs a length of at least $L = \frac{\pi t}{6}\,(2^n + 4)(2^n - 1)$. For paper 0.1 mm thick, what length is needed for 7 folds? (In metres, 2 decimal places.)`,
               unit: 'm',
               answer: (Math.PI * 1e-4 / 6) * (2 ** 7 + 4) * (2 ** 7 - 1),
               tol: 0.01,
@@ -144,10 +145,49 @@ With paper 0.1 mm thick:
             {
               type: 'explain',
               title: 'Mountains and valleys',
-              body: r`Unfold a flat-folded origami model and you see a **crease pattern**. Each crease is either a **mountain** fold (peak pointing up) or a **valley** fold. Around any single vertex in the interior of a flat-foldable pattern, two rules must hold:
+              body: r`Unfold a flat-folded origami model and you see a **crease pattern**. Each crease is either a **mountain** fold (peak pointing up) or a **valley** fold.
 
-- **Maekawa's theorem**: the numbers of mountains $M$ and valleys $V$ differ by exactly 2: $M - V = \pm 2$.
-- **Kawasaki's theorem**: going around the vertex, the alternate angles between creases each add up to $180°$.`,
+Now look at one point where several creases meet. If the model folds flat, the creases around that point can't be just anything: two hidden rules must hold. To find them, imagine an **ant** walking in a small circle around the point.`,
+            },
+            {
+              type: 'explain',
+              kicker: 'Discover',
+              title: 'The ant’s walk',
+              body: r`On the open sheet the ant simply walks once round the point. Now fold the paper flat, and let it walk the same path again.`,
+              widget: {
+                kind: 'walk', h: 270, label: 'Left: four sectors around a vertex. Right: the same path on the folded paper goes back and forth',
+                draw: ({ k }) => {
+                  const O = [150, 140], ang = [0, 70, 140, 250, 360], cols = ['blue', 'coral', 'blue', 'coral'], els = [], R = 105;
+                  for (let i = 0; i < 4; i++) {
+                    const p = Dw.onCircle(O, R, ang[i]), q = Dw.onCircle(O, R, ang[i + 1]);
+                    els.push(Dw.wire(`M${O[0]} ${O[1]} L${p[0]} ${p[1]} A${R} ${R} 0 0 0 ${q[0]} ${q[1]} Z`, { color: cols[i], width: 0.01 }));
+                    const pm = Dw.onCircle(O, 62, (ang[i] + ang[i + 1]) / 2);
+                    els.push(Dw.wire(`M${p[0]} ${p[1]} A${R} ${R} 0 0 0 ${q[0]} ${q[1]}`, { color: cols[i], width: 6 }));
+                    els.push(Dw.label(pm[0], pm[1] + 5, `${ang[i + 1] - ang[i]}°`, { size: 15, weight: 700, color: cols[i] }));
+                  }
+                  ang.slice(0, 4).forEach((a) => els.push(Dw.seg(O, Dw.onCircle(O, R + 12, a), { width: 2.5 })));
+                  els.push(Dw.dot(O[0], O[1], 'ink', 5), Dw.label(150, 266, 'flat sheet', { size: 14 }));
+                  if (k >= 1) {
+                    const Q = [415, 215], legs = [[0, 70], [70, 0], [0, 110], [110, 0]], n = k === 1 ? 2 : 4;
+                    els.push(Dw.seg(Q, Dw.onCircle(Q, 175, 0), { color: 'ink-3', width: 1.5, dash: '4 5' }), Dw.dot(Q[0], Q[1], 'ink', 5));
+                    for (let i = 0; i < n; i++) {
+                      const r = 100 + i * 18, [a, b] = legs[i], p = Dw.onCircle(Q, r, a), q = Dw.onCircle(Q, r, b);
+                      els.push(Dw.wire(`M${p[0]} ${p[1]} A${r} ${r} 0 0 ${b > a ? 0 : 1} ${q[0]} ${q[1]}`, { color: cols[i], width: 5 }));
+                      if (i < n - 1) { const q2 = Dw.onCircle(Q, r + 18, b); els.push(Dw.seg(q, q2, { color: 'ink-3', width: 2.5 })); }
+                    }
+                    els.push(Dw.label(430, 266, 'folded: back and forth', { size: 14 }));
+                  }
+                  return els;
+                },
+                steps: [
+                  r`Four creases cut the circle into four angles: $70°$, $70°$, $110°$ and $110°$. Once round is $360°$.`,
+                  r`Folded, every crease turns the paper over. So the ant sweeps $70°$ one way, reaches the crease, and comes **back** $70°$ on the next layer. (The layers are drawn slightly apart.)`,
+                  r`It ends where it started. So the angles walked forwards (blue) must equal the angles walked backwards (coral). Together they make $360°$, so each set adds up to exactly $180°$: here, $70 + 110$ and $70 + 110$.`,
+                ],
+              },
+              after: r`That's **Kawasaki's theorem**: going around the point, every second angle adds up to $180°$.
+
+The ant's *turns* give the second rule. Seen from the edge, the folded path is a closed loop squashed flat. At every crease the ant makes a half turn: $180°$ to the left at a mountain, $180°$ to the right at a valley. Going once round any closed loop adds up to one full turn, $360°$. So $180°M - 180°V = \pm 360°$, which is **Maekawa's theorem**: the number of mountains $M$ and valleys $V$ differ by exactly 2.`,
             },
             {
               type: 'interactive',
@@ -176,7 +216,7 @@ With paper 0.1 mm thick:
                 hint: r`You need $70° + (250° - \theta) = 180°$.`,
                 solution: { th: 140 },
               },
-              explain: r`At $140°$ the angles are $70°, 70°, 110°, 110°$: alternate sums $70 + 110 = 180°$ each. Why must it work this way? Folding flat makes you travel round the vertex alternately face-up and face-down, so the angles you sweep go alternately clockwise and anticlockwise; to return to the start, the two sets must cancel, each totalling $180°$.`,
+              explain: r`At $140°$ the angles are $70°, 70°, 110°, 110°$, the ones from the ant's walk: every second angle adds up to $70 + 110 = 180°$. Turn the crease anywhere else and the ant's way back no longer matches its way out, so the paper would have to stretch or tear.`,
             },
             {
               type: 'multi',
@@ -332,6 +372,39 @@ With paper 0.1 mm thick:
               body: r`Dividing a square's side into halves is easy: fold it in half. But thirds? In 1978, Japanese biologist Kazuo Haga noticed a remarkable fold: bring the bottom-right corner up to the **midpoint** of the top edge. The bottom edge, now folded, crosses the left edge exactly **one third** of the way up.`,
             },
             {
+              type: 'explain',
+              kicker: 'Discover',
+              title: 'Why exactly a third?',
+              body: r`No measuring, just one fold, and out comes a perfect third. Where is it hiding? Look at the two triangles left in the top corners. The square has side 1.`,
+              widget: {
+                kind: 'walk', h: 300, label: 'Haga’s fold: the corner lands on the middle of the top edge',
+                draw: ({ k }) => {
+                  const S = 230, X = (x) => 185 + S * x, Y = (y) => 30 + S * (1 - y), pt = (x, y) => [X(x), Y(y)];
+                  const P = pt(0.5, 1), K = pt(1, 0.625), H = pt(0, 1 / 3), TR = pt(1, 1), TL = pt(0, 1);
+                  const els = [Dw.poly([pt(0, 0), pt(1, 0), TR, TL], { width: 2, stroke: 'ink-3' })];
+                  els.push(Dw.poly([P, TR, K], { fill: 'coral', stroke: 'coral', width: 3 }));
+                  if (k >= 2) els.push(Dw.poly([TL, P, H], { fill: 'blue', stroke: 'blue', width: 3 })); else els.push(Dw.seg(P, H, { color: 'ink-2', width: 2.5 }));
+                  els.push(Dw.rightAngle(TR, P, K), Dw.rightAngle(TL, P, H));
+                  if (k >= 2) els.push(Dw.rightAngle(P, H, K, 14, 'ink'));
+                  els.push(Dw.dot(P[0], P[1], 'coral', 7), Dw.dot(H[0], H[1], 'blue', 7));
+                  els.push(Dw.label((P[0] + TR[0]) / 2, 22, '½', { size: 17, weight: 700 }), Dw.label((P[0] + TL[0]) / 2, 22, '½', { size: 17, weight: 700 }));
+                  els.push(Dw.label(TR[0] + 12, (TR[1] + K[1]) / 2 + 6, k >= 1 ? '⅜' : '1 − y', { size: 16, weight: 700, anchor: 'start' }));
+                  els.push(Dw.label((P[0] + K[0]) / 2 - 14, (P[1] + K[1]) / 2 + 22, k >= 1 ? '⅝' : 'y', { size: 16, weight: 700 }));
+                  if (k >= 3) els.push(Dw.label(TL[0] - 12, (TL[1] + H[1]) / 2 + 6, '⅔', { size: 17, weight: 700, anchor: 'end' }), Dw.label(TL[0] - 12, (H[1] + Y(0)) / 2 + 6, '⅓', { size: 17, weight: 700, anchor: 'end', color: 'blue' }));
+                  return els;
+                },
+                steps: [
+                  r`**Coral triangle.** One side is half the top edge. The right edge of the sheet got folded over: a length $y$ of it became the slanted side, and $1 - y$ is left standing.`,
+                  r`Pythagoras: $\left(\tfrac12\right)^2 + (1 - y)^2 = y^2$, which gives $y = \tfrac58$. So the sides are $\tfrac38$, $\tfrac48$, $\tfrac58$: a **3-4-5 triangle**, out of nowhere!`,
+                  r`**Blue triangle.** The corner of the sheet at the top is still a right angle, so the two angles beside it add up to $90°$. That gives both triangles the same angles: the blue one is 3-4-5 as well.`,
+                  r`Its short side, the "3", is the other half of the top edge, $\tfrac12$. So its "4" is $\tfrac12 \times \tfrac43 = \tfrac23$. The fold cuts the left edge $\tfrac23$ from the top, which is **one third** from the bottom.`,
+                ],
+              },
+              after: r`Nothing forces the corner to land in the middle. If it lands a distance $t$ along the top, the same two similar triangles give a crossing at height
+$$\frac{t}{2 - t}.$$
+With $t = \tfrac12$ that's $\frac{1/2}{3/2} = \frac13$. ✓`,
+            },
+            {
               type: 'interactive',
               kicker: 'Try it',
               title: 'Halfway up',
@@ -434,6 +507,36 @@ Around 1980, Hisashi Abe published a folding method that trisects any acute angl
                 'Unfold: the lines from the corner through these marks trisect the angle.',
               ],
               explain: r`The single fold in step 2 is the magic: it satisfies two conditions at once, which amounts to solving a cubic equation. A compass and straightedge can't do that in one move.`,
+            },
+            {
+              type: 'explain',
+              kicker: 'Discover',
+              title: 'Three equal triangles',
+              body: r`Why does Abe's fold cut the angle into thirds? The fold carried the left edge of the paper, with its two equal pieces of height $h$, to a new slanted place. Look at what it left behind.`,
+              widget: {
+                kind: 'walk', h: 290, label: 'Three congruent right triangles inside the angle',
+                draw: ({ k }) => {
+                  const O = [150, 262], h = 78, a = 22, L = h / Math.sin((a * Math.PI) / 180), m = L * Math.cos((a * Math.PI) / 180);
+                  const P1 = Dw.onCircle(O, L, a), R1 = Dw.onCircle(O, m, 2 * a), Q1 = Dw.onCircle(O, L, 3 * a), F = [P1[0], O[1]];
+                  const els = [];
+                  if (k >= 2) els.push(Dw.poly([O, F, P1], { fill: 'teal', stroke: null }));
+                  if (k >= 1) els.push(Dw.poly([O, P1, R1], { fill: 'blue', stroke: null }), Dw.poly([O, R1, Q1], { fill: 'coral', stroke: null }));
+                  els.push(Dw.seg(O, [O[0] + 270, O[1]], { width: 3 }), Dw.seg(O, Dw.onCircle(O, L + 46, 3 * a), { width: 3 }));
+                  els.push(Dw.seg(P1, Q1, { color: 'violet', width: 5 }));
+                  if (k >= 1) els.push(Dw.seg(O, R1, { width: 2.5 }), Dw.seg(O, P1, { width: 2.5 }), Dw.rightAngle(R1, O, P1));
+                  if (k >= 2) els.push(Dw.seg(P1, F, { color: 'teal', width: 4 }), Dw.rightAngle(F, O, P1));
+                  els.push(Dw.sideLabel(P1, R1, 'h', { off: -16, size: 17 }), Dw.sideLabel(R1, Q1, 'h', { off: -16, size: 17 }));
+                  if (k >= 2) els.push(Dw.label(F[0] + 14, (F[1] + P1[1]) / 2 + 6, 'h', { size: 17, weight: 700, anchor: 'start' }));
+                  els.push(Dw.dot(P1[0], P1[1], 'violet', 6), Dw.dot(R1[0], R1[1], 'violet', 6), Dw.dot(Q1[0], Q1[1], 'violet', 6), Dw.dot(O[0], O[1], 'ink', 6));
+                  return els;
+                },
+                steps: [
+                  r`The violet strip is the folded-over left edge. Its two halves are both $h$ long, because folding never stretches paper. One end lies on the slanted line, the other at height $h$ above the bottom edge.`,
+                  r`Join the corner to the middle of the strip. By the mirror symmetry of the fold it meets the strip at a **right angle**. So the coral and blue triangles are mirror images: same $h$, same shared side.`,
+                  r`Drop a perpendicular of height $h$ to the bottom edge. The teal triangle shares its long side with the blue one, and both have a right angle and a side $h$. So they match too.`,
+                  r`Three identical right triangles fan out from the corner. Their angles are equal, and together they fill the whole angle: it is cut into **exact thirds**.`,
+                ],
+              },
             },
             {
               type: 'mcq',

@@ -573,8 +573,8 @@ $$2\pi \text{ radians} = 360°, \qquad 1 \text{ radian} \approx 57.3°$$`,
               type: 'explain',
               title: 'Stretching waves',
               body: r`In $y = \blue{A}\sin(\violet{B}x)$:
-- $\blue{A}$ is the **amplitude**: the height of the peaks.
-- $\violet{B}$ squeezes the wave sideways. The period becomes $\dfrac{2\pi}{B}$.`,
+- $\blue{A}$ is the **amplitude**. Sine itself never goes above 1, so multiplying by $A$ puts the peaks at height $A$.
+- $\violet{B}$ squeezes the wave sideways. One wave is finished when the angle inside, $Bx$, has gone all the way round to $2\pi$. With $B = 2$ that happens already at $x = \pi$: twice as fast, half as wide. In general the period is $\dfrac{2\pi}{B}$.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 2 * Math.PI, ymin: -3.2, ymax: 3.2, grid: Math.PI / 2, gridY: 1, height: 300,
                 axes: { xlabel: 'x', ylabel: 'y', xfmt: (v) => ({ 0: '0', 1: 'π/2', 2: 'π', 3: '3π/2', 4: '2π' })[Math.round(v / (Math.PI / 2))] || '' },
@@ -684,11 +684,30 @@ $$h(t) = 12 - 10\cos\!\left(\frac{2\pi t}{120}\right)$$`,
             },
             {
               type: 'explain',
+              kicker: 'Discover',
               title: 'The law of cosines',
-              body: r`For any triangle with sides $a$, $b$ and the angle $C$ between them, the third side $c$ satisfies
-$$c^2 = a^2 + b^2 - 2ab\cos C$$
-
-When $C = 90°$, $\cos C = 0$ and it becomes Pythagoras. For angles under 90°, $\cos C > 0$, so $c$ is shorter. For angles over 90°, $\cos C < 0$, so $c$ is longer. It's a correction term that measures how far the angle is from 90°.`,
+              body: r`Pythagoras only works for right angles. But any triangle can be **cut into** right triangles, so let's do that. We know $a$, $b$ and the angle $C$ between them, and want $c$.`,
+              widget: {
+                kind: 'walk', h: 270, label: 'A triangle cut into two right triangles by its height',
+                draw: ({ k }) => {
+                  const C = [90, 225], A = [480, 225], B = [270, 36], F = [270, 225];
+                  const els = [];
+                  if (k >= 1) els.push(Dw.poly([C, F, B], { fill: 'blue', stroke: null }), Dw.poly([F, A, B], { fill: k >= 2 ? 'teal' : 'surface', soft: k >= 2, stroke: null }));
+                  els.push(Dw.angle(C, A, B, { r: 40, text: 'C', color: 'violet', size: 17, fill: k === 0 }));
+                  els.push(Dw.seg(C, A, { color: 'coral', width: 4 }), Dw.seg(C, B, { color: 'blue', width: 4 }), Dw.seg(A, B, { color: 'teal', width: 4 }));
+                  els.push(Dw.label(166, 122, 'a', { size: 20, color: 'blue', weight: 700 }), Dw.label(394, 122, 'c', { size: 20, color: 'teal', weight: 700 }));
+                  if (k >= 1) els.push(Dw.seg(B, F, { width: 2.5, dash: '6 5' }), Dw.rightAngle(F, A, B), Dw.label(282, 152, 'a sin C', { size: 16, weight: 700, anchor: 'start' }), Dw.label(180, 250, 'a cos C', { size: 16, weight: 700 }), Dw.label(375, 250, 'b − a cos C', { size: 16, weight: 700 }));
+                  else els.push(Dw.label(285, 252, 'b', { size: 20, color: 'coral', weight: 700 }));
+                  return els;
+                },
+                steps: [
+                  r`No right angle anywhere. So make one: drop a height from the top corner onto side $b$.`,
+                  r`The blue triangle has long side $a$ and angle $C$. So its height is $a\sin C$, and it covers $a\cos C$ of the base. The rest of the base is $b - a\cos C$.`,
+                  r`The teal triangle has a right angle, and $c$ is its long side. **Now** Pythagoras works: $$c^2 = (a\sin C)^2 + (b - a\cos C)^2$$`,
+                  r`Multiply out, and use $\sin^2 C + \cos^2 C = 1$: $$c^2 = a^2 + b^2 - 2ab\cos C$$`,
+                ],
+              },
+              after: r`Read it as Pythagoras with a **correction**. When $C = 90°$, $\cos C = 0$ and the correction vanishes. For angles under 90°, $\cos C > 0$, so $c$ is shorter. For angles over 90°, $\cos C < 0$, so $c$ is longer (the height then lands outside the triangle, but the algebra is the same).`,
             },
             {
               type: 'numeric',
@@ -809,6 +828,8 @@ When $C = 90°$, $\cos C = 0$ and it becomes Pythagoras. For angles under 90°, 
               body: r`For any triangle,
 $$\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}$$
 **Why:** drop a perpendicular of height $h$ from $C$ to side $c$. In the two right triangles this creates, $h = b\sin A$ and $h = a \sin B$. So $b \sin A = a \sin B$, which rearranges to $\frac{a}{\sin A} = \frac{b}{\sin B}$. The same works for any pair of sides.
+
+**And the diameter?** Slide the corner $C$ around the circumcircle. Angle $C$ and side $c$ don't change, so you can slide it until side $a$ becomes a diameter $d$. Now the angle in the semicircle is a right angle, and in that right triangle $\sin C = \frac{c}{d}$. So $\frac{c}{\sin C} = d$.
 
 Use it when you know a side and its opposite angle, plus one more side or angle.`,
             },
@@ -1095,10 +1116,10 @@ $$\text{height} = \text{distance} \times \tan(\text{elevation})$$`,
             {
               type: 'explain',
               title: 'When you can’t reach the base',
-              body: r`To measure a mountain, you can't walk to the point directly below its summit. Instead, measure the elevation $\alpha$ from one point, walk a distance $d$ straight towards the mountain, and measure a larger elevation $\beta$. If the unknown remaining distance is $x$:
-$$h = x \tan\beta = (x + d)\tan\alpha$$
-Solving these two equations gives
-$$h = \frac{d}{\cot\alpha - \cot\beta}, \qquad \cot\theta = \frac{1}{\tan\theta}$$`,
+              body: r`To measure a mountain, you can't walk to the point directly below its summit. Instead, measure the elevation $\alpha$ from one point, walk a distance $d$ straight towards the mountain, and measure a larger elevation $\beta$.
+Turn the height formula round: a mountain of height $h$ seen at elevation $\theta$ is $\dfrac{h}{\tan\theta}$ away. Write $\cot\theta$ for $\dfrac{1}{\tan\theta}$, and the two distances are $h\cot\alpha$ and $h\cot\beta$. You don't know either one. But you do know their **difference**, because you walked it:
+$$h\cot\alpha - h\cot\beta = d \quad\Rightarrow\quad h = \frac{d}{\cot\alpha - \cot\beta}$$
+The part you can't measure cancels out.`,
             },
             {
               type: 'mcq',

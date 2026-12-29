@@ -124,7 +124,9 @@ where $c$ is the material's **specific heat**: the energy needed for 1 kg to ris
 | Water | 4186 |
 | Aluminium | 900 |
 | Sand | ~800 |
-| Iron | 450 |`,
+| Iron | 450 |
+
+The numbers aren't random. Heat goes into the jiggling of **atoms**, and at the same temperature every atom in a solid holds about the same amount. An iron atom is twice as heavy as an aluminium atom, so a kilogram of iron has only half as many atoms, and takes only half the heat: 450 against 900. Water is the champion because its light molecules can also store energy by loosening the grip they have on each other.`,
             },
             {
               type: 'mcq',
@@ -245,7 +247,7 @@ where $c$ is the material's **specific heat**: the energy needed for 1 kg to ris
             {
               type: 'explain',
               title: 'The ideal gas law',
-              body: r`All these effects combine into one law:
+              body: r`Think about what the walls feel. Put in **twice as many** molecules, and there are twice as many hits. Give the same molecules **half the volume**, and they reach a wall twice as often. Heat them up, and they move faster, so they hit harder **and** more often. Both grow with the speed, so together they grow with the speed squared, and that is exactly what temperature measures: double $T$, double the pressure. Pressure goes as $\frac{nT}{V}$, and one law says it all:
 $$PV = nRT$$
 where $P$ is pressure, $V$ is volume, $n$ is the amount of gas (in moles), $R = 8.31$ J/(mol·K), and $T$ is the temperature **in kelvin**.
 
@@ -456,7 +458,11 @@ $$W = Q_h - Q_c, \qquad \text{efficiency} = \frac{W}{Q_h}$$`,
               title: 'The Carnot limit',
               body: r`In 1824, Sadi Carnot showed that no engine working between a hot temperature $T_h$ and a cold temperature $T_c$ (in kelvin) can beat
 $$\eta_\text{max} = 1 - \frac{T_c}{T_h}$$
-To make engines more efficient, run them hotter, or dump the heat somewhere colder.`,
+To make engines more efficient, run them hotter, or dump the heat somewhere colder.
+
+Where does the ratio come from? Let a gas expand while it's kept at $T_h$, and later squeeze it back while it's kept at $T_c$. By the gas law, its pressure is proportional to its temperature, so the cold gas pushes back only $\frac{T_c}{T_h}$ as hard. You pay back that fraction of the energy, and the heat dumped is $\frac{Q_c}{Q_h} = \frac{T_c}{T_h}$ of the heat taken in. The rest is work.
+
+And why can't a cleverer engine do better? Because this one also runs **backwards**, as a refrigerator. Let the cleverer engine drive it, and heat would flow from cold to hot with nothing else happening. That never happens, as you'll see in the lesson on entropy.`,
             },
             { /*anim:thermo*/
               type: 'explain',
@@ -633,7 +639,7 @@ Things don't move toward high entropy because of a mysterious force. High-entrop
               title: 'Engines in reverse',
               body: r`Heat flows naturally from hot to cold. A **refrigerator** or **heat pump** uses work $W$ to move heat the other way: from a cold place (inside the fridge, or outdoor air) to a warm one (your kitchen, or your home's radiators).
 
-A heat pump's performance is its **coefficient of performance**: heat delivered per unit of work, $\text{COP} = \frac{Q_h}{W}$. The best possible (Carnot) value, with temperatures in kelvin, is
+A heat pump's performance is its **coefficient of performance**: heat delivered per unit of work, $\text{COP} = \frac{Q_h}{W}$. How good can it get? Run the perfect engine backwards. It moves heat in proportion to temperature: for every $T_c$ units taken from the cold side it delivers $T_h$ on the warm side, and you only pay the difference, $T_h - T_c$. So the best possible (Carnot) value, with temperatures in kelvin, is
 $$\text{COP}_{\max} = \frac{T_h}{T_h - T_c}$$`,
             },
             {
@@ -708,8 +714,10 @@ $$\text{COP}_{\max} = \frac{T_h}{T_h - T_c}$$`,
             {
               type: 'explain',
               title: 'No time for heat to escape',
-              body: r`Squeeze a gas quickly and the work you do goes into its molecules, raising its temperature before heat can leak away. Such a process is **adiabatic**. For air ($\gamma = 1.4$), squeezing to a fraction $\frac1r$ of the volume raises the temperature by a factor
-$$\frac{T_2}{T_1} = r^{\gamma - 1} = r^{0.4}$$
+              body: r`Squeeze a gas quickly and the work you do goes into its molecules, raising its temperature before heat can leak away. Such a process is **adiabatic**.
+By how much? Squeeze in tiny steps. Making the volume 1% smaller takes work equal to 1% of $PV$, or $0.01 \times nRT$. Air molecules can move in 3 directions and tumble in 2, and storing energy in these 5 ways means that warming the gas by 1% takes $\frac52 \times 0.01 \times nRT$. So **1% less volume makes the air $\frac25 = 0.4$% hotter**. Repeat that over and over, and squeezing to a fraction $\frac1r$ of the volume raises the temperature by a factor
+$$\frac{T_2}{T_1} = r^{0.4}$$
+The 0.4 is often written $\gamma - 1$, with $\gamma = 1.4$ for air.
 Let the gas expand quickly, and it cools in the same way.`,
             },
             {

@@ -251,7 +251,7 @@ One factor $R^2$ comes from the area, and another $R^2$ from the centre speed, w
 
 He found that what matters is a single combination, now called the **Reynolds number**:
 $$Re = \frac{\rho\, v\, L}{\mu}$$
-where $\rho$ is density, $v$ speed, $L$ a typical size and $\mu$ viscosity. It compares the fluid's tendency to keep moving (inertia) with viscous damping. In a pipe, flow is laminar below about $Re \approx 2000$ and becomes turbulent above a few thousand.`,
+where $\rho$ is density, $v$ speed, $L$ a typical size and $\mu$ viscosity. It's a tug of war between two forces. To swing a lump of fluid of size $L$ around takes a force of about $\rho v^2 L^2$: that's its **inertia**, which likes to keep going and break into swirls. The **viscous** force that holds neighbouring layers together is about $\mu v L$. Divide one by the other and you get $Re$. A large $Re$ means inertia wins. In a pipe, flow is laminar below about $Re \approx 2000$ and becomes turbulent above a few thousand.`,
             },
             {
               type: 'numeric',
@@ -423,11 +423,12 @@ In this world, flows are also **reversible**: run the motion backwards and every
             {
               type: 'explain',
               title: 'Drag on a tiny sphere',
-              body: r`At low Reynolds number, drag is proportional to speed, not speed squared. George Stokes found (1851) that a sphere of radius $r$ moving at speed $v$ through a fluid feels
+              body: r`At low Reynolds number inertia doesn't matter, so the fluid's density can't matter either. The drag on a sphere can only depend on its radius $r$, its speed $v$ and the viscosity $\mu$. And there's only one way to multiply these three into a force: $\mu\, r\, v$. So the drag is proportional to speed, not speed squared. George Stokes worked out the number in front (1851):
 $$F = 6\pi \mu r v$$
-Setting this equal to the sphere's weight (minus buoyancy) gives its terminal speed:
+
+How fast does such a sphere fall? Its weight (minus buoyancy) grows with its **volume**, as $r^3$, but the drag only grows as $r$. Setting them equal leaves two powers of $r$ over:
 $$v = \frac{2}{9}\,\frac{\Delta\rho\, g\, r^2}{\mu}$$
-Small things fall **very** slowly, because speed scales as $r^2$.`,
+Half the radius, a quarter of the speed. That's why small things fall **very** slowly.`,
             },
             {
               type: 'explain',
@@ -638,7 +639,8 @@ That's the definition of viscosity in action. A thin oil film replaces scraping 
             {
               type: 'numeric',
               title: 'Running faster',
-              prompt: r`The power lost in a lubricating film is $P = \frac{\mu A v^2}{h}$. If a shaft spins twice as fast, by what factor does the power lost to the oil rise?`,
+              body: r`The oil drags on the shaft with a force $F = \frac{\mu A v}{h}$. Power is force × speed, so the shaft loses $P = \frac{\mu A v^2}{h}$ to the oil.`,
+              prompt: r`If a shaft spins twice as fast, by what factor does the power lost to the oil rise?`,
               answer: 4,
               explain: r`$2^2 = 4$. Frictional heating grows quickly with speed, which is why high-speed engines need oil cooling.`,
             },

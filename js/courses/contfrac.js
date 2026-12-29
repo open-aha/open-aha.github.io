@@ -662,6 +662,8 @@ $$\tfrac01,\ \tfrac15,\ \tfrac14,\ \tfrac13,\ \tfrac25,\ \tfrac12,\ \tfrac35,\ \
 Neighbours $\frac ab < \frac cd$ in a Farey sequence always satisfy $bc - ad = 1$, and the first fraction to appear between them, as the denominators grow, is their **mediant** $\dfrac{a + c}{b + d}$.
 :::
 
+The mediant always lands in between, for a simple reason. Score 1 out of 3 in one game and 2 out of 5 in the next, and overall you've scored 3 out of 8. Your overall rate can't be better than your better game or worse than your worse one.
+
 Check: $\frac13$ and $\frac25$ give $3 \times 2 - 1 \times 5 = 1$. Starting from $\frac01$ and $\frac11$ and inserting mediants forever produces every fraction exactly once, in lowest terms (the **Stern–Brocot tree**).`,
             },
             {

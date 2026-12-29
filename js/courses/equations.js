@@ -807,7 +807,7 @@ Check: $12 \cdot 2 + 8 \cdot 4 = 24 + 32 = 56$. ✓`,
             {
               type: 'explain',
               title: 'Every equation is a line',
-              body: r`An equation in two unknowns, like $x + y = 10$, has infinitely many solutions: $(0, 10)$, $(3, 7)$, $(6, 4)$, … Plot them all and you get a **straight line**.
+              body: r`An equation in two unknowns, like $x + y = 10$, has infinitely many solutions: $(0, 10)$, $(3, 7)$, $(6, 4)$, … Each time $x$ goes up by 1, $y$ has to go **down** by 1 to keep the total at 10. The same step every time means the points march along a **straight line**.
 
 A system of two equations asks for a pair $(x, y)$ that satisfies **both**. On a graph, that's where the two lines **cross**.`,
             },

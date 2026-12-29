@@ -190,10 +190,10 @@ Two electrons pass from each zinc atom to a copper ion. Losing electrons is **ox
             {
               type: 'explain',
               title: 'Oxidation numbers',
-              body: r`For molecules, chemists track electrons with **oxidation numbers**: pretend every bond is ionic, giving the shared electrons to the more electronegative atom. Rules of thumb:
-- free elements: 0; simple ions: their charge,
-- oxygen is usually −2, hydrogen +1 (with non-metals),
-- the numbers add up to the overall charge.
+              body: r`For molecules, chemists track electrons with **oxidation numbers**: pretend every bond is ionic, giving the shared electrons to the more electronegative atom. You can work most of them out from that one idea:
+- In a pure element nobody pulls harder than anybody else: 0. For a simple ion it's just the charge.
+- Oxygen is 2 electrons short of a full shell and pulls hard, so it gets 2 extra: −2. Hydrogen has one electron and loses it to any non-metal: +1.
+- No electrons vanish, so the numbers add up to the overall charge.
 
 An increase in oxidation number is oxidation; a decrease is reduction.`,
             },
@@ -355,7 +355,7 @@ The metal that is oxidised is the **negative** electrode (anode); the one where 
             {
               type: 'explain',
               title: 'Measured against hydrogen',
-              body: r`Each half-cell has a **standard reduction potential** $E^\circ$, measured against a hydrogen electrode set to 0 V (1 M ions, 1 atm, 25 °C). The more positive, the more the ion wants electrons:
+              body: r`A voltage is always a **difference**, like the difference in height between two villages. You can't measure one half-cell alone. So chemists chose a sea level: the hydrogen electrode counts as 0 V. Every other half-cell is measured against it (with 1 M ions, 1 atm, 25 °C), and the reading is its **standard reduction potential** $E^\circ$. The more positive, the more the ion wants electrons:
 
 | half-reaction | $E^\circ$ (V) |
 |---|---|
@@ -368,7 +368,7 @@ The metal that is oxidised is the **negative** electrode (anode); the one where 
 | $\mathrm{Ag^+ + e^- \to Ag}$ | +0.80 |
 | $\mathrm{O_2 + 4H^+ + 4e^- \to 2H_2O}$ | +1.23 |
 
-A cell's voltage is $E^\circ_{\text{cell}} = E^\circ_{\text{cathode}} - E^\circ_{\text{anode}}$.`,
+Now you can predict a cell without building it. If you know how high two villages are above sea level, you subtract to find the climb between them. Voltages work the same way: $E^\circ_{\text{cell}} = E^\circ_{\text{cathode}} - E^\circ_{\text{anode}}$.`,
             },
             {
               type: 'numeric',
@@ -419,7 +419,8 @@ A cell's voltage is $E^\circ_{\text{cell}} = E^\circ_{\text{cathode}} - E^\circ_
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Energy from a cell',
-              prompt: r`The energy a cell delivers is $\Delta G = -nFE$. For the Daniell cell ($n = 2$, $E = 1.10$ V, $F = 96{,}485$ C/mol), what is $\Delta G$ per mole of zinc, in kJ?`,
+              body: r`A voltage is energy **per unit of charge**. Each zinc atom sends $n$ electrons through the wire, and a mole of electrons carries a charge $F$. So a mole of zinc delivers an energy of $nF \times E$. The chemicals lose that energy, which makes it negative: $\Delta G = -nFE$.`,
+              prompt: r`For the Daniell cell ($n = 2$, $E = 1.10$ V, $F = 96{,}485$ C/mol), what is $\Delta G$ per mole of zinc, in kJ?`,
               unit: 'kJ',
               answer: -212,
               tol: 1,
@@ -442,7 +443,9 @@ A cell's voltage is $E^\circ_{\text{cell}} = E^\circ_{\text{cathode}} - E^\circ_
             {
               type: 'explain',
               title: 'Off-standard',
-              body: r`$E^\circ$ is for 1 M ions. At other concentrations the voltage shifts, following the **Nernst equation** (at 25 °C):
+              body: r`$E^\circ$ is for 1 M ions. What if the solution is more dilute? Ions that come out into a thinner solution have more room, so more ways to be arranged: their entropy rises. Every **tenfold** dilution adds the same amount, worth $RT\ln 10 = 5.7$ kJ per mole at 25 °C. Shared among the electrons that carry it, that's $\frac{5700}{96{,}485} = 0.0592$ volts for one electron per ion, and less for more.
+
+So the voltage shifts by $\frac{0.0592}{n}$ for each power of ten in $Q$. That's the **Nernst equation**:
 $$E = E^\circ - \frac{0.0592}{n}\log_{10} Q$$
 For the Daniell cell $Q = [\mathrm{Zn^{2+}}]/[\mathrm{Cu^{2+}}]$. More copper ions (the reactant) push the voltage up; more zinc ions (the product) pull it down.`,
               widget: cell({ a0: 1, c0: 4, fixed: true, conc: true }),
@@ -479,7 +482,7 @@ For the Daniell cell $Q = [\mathrm{Zn^{2+}}]/[\mathrm{Cu^{2+}}]$. More copper io
               type: 'numeric',
               kicker: 'Challenge',
               title: 'Nerves run on Nernst',
-              prompt: r`A concentration cell has the same metal on both sides; only the ion concentrations differ. Nerve cells work like this with potassium ($n = 1$): about 140 mM inside and 5 mM outside. Using $E = 0.0615\log_{10}(c_{\text{out}}/c_{\text{in}})$ at body temperature, what is the voltage, in mV?`,
+              prompt: r`A concentration cell has the same metal on both sides; only the ion concentrations differ. Nerve cells work like this with potassium ($n = 1$): about 140 mM inside and 5 mM outside. At body temperature each power of ten is worth a little more, 0.0615 V, so $E = 0.0615\log_{10}(c_{\text{out}}/c_{\text{in}})$. What is the voltage, in mV?`,
               unit: 'mV',
               answer: -89,
               tol: 2,
@@ -510,9 +513,11 @@ For the Daniell cell $Q = [\mathrm{Zn^{2+}}]/[\mathrm{Cu^{2+}}]$. More copper io
               title: 'Pushing uphill',
               body: r`A power supply can push electrons the "wrong" way, forcing a non-spontaneous reaction: **electrolysis**. It splits water into hydrogen and oxygen, plates metals onto objects, and makes aluminium and chlorine.
 
-Michael Faraday found that the amount of product is set by the **charge** passed. One mole of electrons is $F = 96{,}485$ coulombs (the **Faraday constant**), so
-$$\text{moles of metal} = \frac{I\,t}{n\,F}$$
-with $I$ in amps, $t$ in seconds and $n$ the electrons per ion.`,
+Michael Faraday found that the amount of product is set by the **charge** passed. That makes sense: each ion needs its electrons, so you only have to count electrons.
+- A current of $I$ amps for $t$ seconds delivers a charge of $I \times t$ coulombs.
+- A mole of electrons carries $F = 96{,}485$ coulombs (the **Faraday constant**). So divide by $F$ to get moles of electrons.
+- Each ion takes $n$ of them. So divide by $n$ to get moles of metal:
+$$\text{moles of metal} = \frac{I\,t}{n\,F}$$`,
             },
             {
               type: 'interactive',

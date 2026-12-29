@@ -247,7 +247,9 @@ In the nine-voter election, B beats A (5 to 4) and B beats C (7 to 2), so B is t
 2. The group's ranking of X versus Y should depend only on how voters rank X versus Y (adding or removing a third candidate shouldn't flip it).
 3. There's no dictator whose preference always decides.
 
-Arrow proved that with three or more candidates, **no method satisfies all three**. He won the Nobel Prize in Economics in 1972, partly for this result.`,
+Arrow proved that with three or more candidates, **no method satisfies all three**. He won the Nobel Prize in Economics in 1972, partly for this result.
+
+Where does the trouble come from? From the cycle you just met: A beats B, B beats C and C beats A. If the group's ranking may only look at one pair at a time (condition 2), ballots like those give it three verdicts that can't be put in any order. Arrow showed that the only rule that never gets caught in such a loop is one that ignores everybody except a single voter.`,
             },
             {
               type: 'numeric',
@@ -683,7 +685,9 @@ The **Banzhaf power index** counts how often each party is critical, across all 
               title: 'Many imperfect judges',
               body: r`In 1785 the Marquis de Condorcet asked: if each member of a jury is right with probability $p$, independently of the others, how often is the **majority** right?
 
-His answer, the **jury theorem**: if $p > \frac12$, the majority is more reliable than any single juror, and its reliability climbs towards certainty as the jury grows. If $p < \frac12$, the opposite happens.`,
+His answer, the **jury theorem**: if $p > \frac12$, the majority is more reliable than any single juror, and its reliability climbs towards certainty as the jury grows. If $p < \frac12$, the opposite happens.
+
+You already know the reason from tossing coins. In a small group, luck can swing the vote. In a large one, the share of correct votes settles very close to $p$. If $p$ is 60%, a big jury ends up with about 60% correct votes, and 60% is a safe majority. Even a slim edge, repeated often enough, stops being a matter of luck.`,
             },
             {
               type: 'numeric',

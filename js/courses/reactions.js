@@ -211,11 +211,34 @@ On the right there are $3 \times 2 + 4 \times 1 = 10$ oxygen atoms, which is fiv
           icon: 'atom',
           steps: [
             {
+  type: 'explain',
+  kicker: 'Discover',
+  title: 'Counting without counting',
+  body: r`Atoms are far too small to count one by one. But a bank doesn't count coins one by one either: it **weighs** the bag. Can that work for atoms?`,
+  widget: {
+    kind: 'walk', h: 230, label: 'A bag of hydrogen atoms and a bag of oxygen atoms with equal numbers in each',
+    draw: ({ k }) => {
+      const n = [1, 10, 10, 10][k] ?? 10, els = [];
+      [[165, 'blue', 'hydrogen', 1], [435, 'coral', 'oxygen', 16]].forEach(([x, c, name, w]) => {
+        els.push(Dw.box(x - 95, 46, 190, 110, c, { soft: true, stroke: c, rx: 14 }), Dw.label(x, 32, name, { size: 17, color: c, weight: 700 }));
+        for (let i = 0; i < n; i++) els.push(Dw.dot(n === 1 ? x : x - 64 + (i % 5) * 32, n === 1 ? 101 : 82 + Math.floor(i / 5) * 38, c, w === 1 ? 7 : 12));
+        els.push(Dw.label(x, 190, k < 2 ? `weighs ${n * w}` : w === 1 ? '1 gram' : '16 grams', { size: 19, weight: 700 }));
+      });
+      if (k >= 2) els.push(Dw.label(300, 107, '=', { size: 30, weight: 700, color: 'violet' }), Dw.label(300, 220, 'the same number of atoms', { size: 16, color: 'violet', weight: 700 }));
+      return els;
+    },
+    steps: [
+      r`One oxygen atom weighs 16 times as much as one hydrogen atom. Call their weights 1 and 16. (We don't need to know them in grams.)`,
+      r`Take ten of each: 10 against 160. Take a million of each: still 1 to 16. **Equal numbers** of atoms always weigh 1 to 16.`,
+      r`So read it backwards! Weigh out 1 gram of hydrogen and 16 grams of oxygen. The weights are 1 to 16, so the two bags hold the **same number** of atoms.`,
+      r`The same goes for 12 grams of carbon or 14 grams of nitrogen. It's always one and the same number, and it was measured later: about $6.022 \times 10^{23}$.`,
+    ],
+  },
+},
+            {
               type: 'explain',
               title: 'Counting by the scoop',
-              body: r`Atoms are far too small to count one by one, so chemists count them by **weighing**, the way a bank counts coins by weighing bags of them.
-
-The counting unit is the **mole**: $6.022 \times 10^{23}$ particles (**Avogadro's number**). It's chosen so that a mole of atoms weighs, in grams, the same number as the atom's relative mass:
+              body: r`That number got a name: $6.022 \times 10^{23}$ particles are one **mole** (and the number itself is **Avogadro's number**). To count out a mole of any atom, weigh out its relative mass in grams:
 - hydrogen H: 1, carbon C: 12, nitrogen N: 14, oxygen O: 16 (to the nearest whole number).
 
 So 12 g of carbon contains one mole of atoms, and a mole of water, $\mathrm{H_2O}$, weighs $1 + 1 + 16 = 18$ g. That's the **molar mass**: 18 g/mol.`,
@@ -404,9 +427,9 @@ It works just like a sandwich recipe: 2 slices of bread + 1 slice of cheese → 
               type: 'explain',
               kicker: 'Explore',
               title: 'Rates and half-lives',
-              body: r`The **rate** of a reaction is how fast the concentration changes. For many reactions in which one substance breaks down, the rate is proportional to how much is left, which gives exponential decay:
+              body: r`The **rate** of a reaction is how fast the concentration changes. Often one substance simply breaks down by itself. Each molecule then has the same chance of breaking in the next second, no matter how many others there are. So in every second the **same fraction** disappears, not the same amount. Losing a fixed fraction again and again is exponential decay:
 $$[A] = [A]_0\, e^{-kt}$$
-where $k$ is the **rate constant**. Change $k$ and watch the half-life markers.`,
+where the **rate constant** $k$ is that fraction per second (when it's small). Change $k$ and watch the half-life markers.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 60, ymin: 0, ymax: 1.05, grid: false, height: 300, axes: { xlabel: 'time (s)', ylabel: '[A] / [A]₀', xticks: 10, yticks: 0.25 },
                 params: { k: { min: 0.02, max: 0.3, step: 0.01, value: 0.07, label: '$k$', color: 'coral', format: (v) => `${fix(v, 2)} s⁻¹` } },
@@ -421,7 +444,7 @@ where $k$ is the **rate constant**. Change $k$ and watch the half-life markers.`
                 },
                 readout: (p) => `half-life $t_{1/2} = \\ln 2 / k = ${fix(Math.LN2 / p.k, 1)}$ s`,
               },
-              after: r`Each half-life halves what's left: after one, $\frac12$ remains; after two, $\frac14$; after three, $\frac18$. The half-life $t_{1/2} = \frac{\ln 2}{k}$ doesn't depend on how much you start with, exactly like radioactive decay.`,
+              after: r`Each half-life halves what's left: after one, $\frac12$ remains; after two, $\frac14$; after three, $\frac18$. To find the half-life, ask when $e^{-kt}$ reaches $\frac12$: that's at $t_{1/2} = \frac{\ln 2}{k}$. How much you start with never comes into it, exactly like radioactive decay.`,
             },
             {
               type: 'interactive',
@@ -507,7 +530,9 @@ where $k$ is the **rate constant**. Change $k$ and watch the half-life markers.`
             {
               type: 'numeric',
               title: 'From 20 °C to 40 °C',
-              prompt: r`The **Arrhenius equation** says a rate constant changes with temperature as $k \propto e^{-E_a/RT}$, so $\dfrac{k_2}{k_1} = e^{\frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)}$. For $E_a = 50$ kJ/mol, by what factor does the rate rise from 20 °C (293 K) to 40 °C (313 K)? ($R = 8.314$ J/(mol·K); 1 decimal place.)`,
+              body: r`How big is the tail beyond $E_a$? A molecule collects energy through lucky knocks. Each extra bit of energy needs one more piece of luck, and chances **multiply**. So every step up in energy cuts the number of molecules by the same factor, and the size of a step is set by the temperature, $RT$. That makes the fraction beyond $E_a$ equal to $e^{-E_a/RT}$, and the rate constant goes with it. This is the **Arrhenius equation**. Compare two temperatures, and
+$$\frac{k_2}{k_1} = e^{\frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)}$$`,
+              prompt: r`For $E_a = 50$ kJ/mol, by what factor does the rate rise from 20 °C (293 K) to 40 °C (313 K)? ($R = 8.314$ J/(mol·K); 1 decimal place.)`,
               answer: arr(50, 293, 313),
               tol: 0.06,
               wrong: [{ v: 2, why: 'That’s for 10 degrees. Twenty degrees is two doublings, roughly.' }, { v: 1.07, tol: 0.02, why: 'That’s the ratio of the temperatures. The exponential makes the rate far more sensitive.' }],
@@ -785,7 +810,7 @@ A catalyst doesn't change the starting or ending energies, so it doesn't change 
             {
               type: 'explain',
               title: 'Counting hydrogen ions',
-              body: r`Acids release hydrogen ions, $\mathrm{H^+}$, into water; bases soak them up. The concentration of $\mathrm{H^+}$ ranges over a huge span, from about 1 mol/L in strong acid to $10^{-14}$ mol/L in strong alkali, so chemists use a logarithmic scale:
+              body: r`Acids release hydrogen ions, $\mathrm{H^+}$, into water; bases soak them up. The concentration of $\mathrm{H^+}$ ranges over a huge span, from about 1 mol/L in strong acid to $10^{-14}$ mol/L in strong alkali, and writing all those zeros gets tiresome. The only part that really matters is the **power of ten**: $10^{-1}$, $10^{-2}$, $10^{-3}$… So chemists write down just that number, and drop the minus sign:
 $$\mathrm{pH} = -\log_{10}[\mathrm{H^+}]$$
 Pure water has $[\mathrm{H^+}] = 10^{-7}$ mol/L: pH 7, **neutral**. Lower pH means more acidic (lemon juice is about 2); higher means more alkaline (soap is about 10).`,
             },

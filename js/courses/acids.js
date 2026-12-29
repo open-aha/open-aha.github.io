@@ -173,7 +173,7 @@ When hydrogen chloride meets water, water's oxygen uses a lone pair to grab the 
               title: 'Conjugate pairs',
               body: r`Every acid–base reaction has two pairs that differ by one proton. HCl loses a proton to become $\mathrm{Cl^-}$, its **conjugate base**; $\mathrm{H_2O}$ gains one to become $\mathrm{H_3O^+}$, its **conjugate acid**:
 $$\underbrace{\mathrm{HCl}}_{\text{acid}} + \underbrace{\mathrm{H_2O}}_{\text{base}} \to \underbrace{\mathrm{H_3O^+}}_{\text{conj. acid}} + \underbrace{\mathrm{Cl^-}}_{\text{conj. base}}$$
-The stronger an acid, the weaker its conjugate base: chloride has almost no urge to take a proton back.`,
+The stronger an acid, the weaker its conjugate base. It's the same fact told twice: HCl lets go of its proton easily **because** chloride has almost no urge to hold one, or to take it back.`,
             },
             {
               type: 'mcq',
@@ -327,7 +327,7 @@ The approximation works when only a few percent ionises, which is true for most 
               type: 'numeric',
               kicker: 'Challenge',
               title: 'A weak base',
-              prompt: r`Ammonia is a weak base: $\mathrm{NH_3 + H_2O \rightleftharpoons NH_4^+ + OH^-}$, $K_b = 1.8 \times 10^{-5}$. What is the pH of 0.10 M ammonia? (Find $[\mathrm{OH^-}]$ the same way, then pH = 14 − pOH.)`,
+              prompt: r`Ammonia is a weak base: $\mathrm{NH_3 + H_2O \rightleftharpoons NH_4^+ + OH^-}$, $K_b = 1.8 \times 10^{-5}$. What is the pH of 0.10 M ammonia? Find $[\mathrm{OH^-}]$ the same way as before. Then remember that in water $[\mathrm{H_3O^+}][\mathrm{OH^-}]$ is always $10^{-14}$, so the two powers of ten add up to 14: pH = 14 − pOH.`,
               answer: 11.13,
               tol: 0.03,
               wrong: [{ v: 2.87, why: 'That’s the pOH. Subtract it from 14.' }],
@@ -355,9 +355,10 @@ The approximation works when only a few percent ionises, which is true for most 
             {
               type: 'explain',
               title: 'Shock absorbers for pH',
-              body: r`A **buffer** is a mixture of a weak acid HA and its conjugate base $\mathrm{A^-}$. Add strong acid and $\mathrm{A^-}$ mops it up; add strong base and HA neutralises it. Either way the pH barely moves. Rearranging $K_a$ gives the **Henderson–Hasselbalch equation**:
+              body: r`A **buffer** is a mixture of a weak acid HA and its conjugate base $\mathrm{A^-}$. Add strong acid and $\mathrm{A^-}$ mops it up; add strong base and HA neutralises it. Either way the pH barely moves.
+What is the pH of such a mixture? Start from $K_a = \frac{[\mathrm{H^+}][\mathrm{A^-}]}{[\mathrm{HA}]}$ and solve for the hydrogen ions: $[\mathrm{H^+}] = K_a \times \frac{[\mathrm{HA}]}{[\mathrm{A^-}]}$. Now take $-\log_{10}$ of both sides. Multiplying turns into adding, and the minus sign flips the fraction. That's the **Henderson–Hasselbalch equation**:
 $$\mathrm{pH} = \mathrm pK_a + \log_{10}\frac{[\mathrm{A^-}]}{[\mathrm{HA}]}$$
-With equal amounts of each, pH = $\mathrm pK_a$.`,
+With equal amounts of each, the fraction is 1, its log is 0, and pH = $\mathrm pK_a$. And you can see why a buffer is so steady: the pH only feels the **log** of the ratio. Even a ratio of 10 to 1 moves it by just one unit.`,
             },
             { /*chemanim:acids.buffers*/
               type: 'explain',
@@ -645,7 +646,7 @@ With equal amounts of each, pH = $\mathrm pK_a$.`,
             {
               type: 'explain',
               title: 'An acid that changes colour',
-              body: r`An **indicator** is itself a weak acid whose acid form HIn and base form $\mathrm{In^-}$ have different colours. It switches over a range of about 2 pH units around its $\mathrm pK_a$. Slide the pH:`,
+              body: r`An **indicator** is itself a weak acid whose acid form HIn and base form $\mathrm{In^-}$ have different colours. One unit below its $\mathrm pK_a$ there are 10 HIn for every $\mathrm{In^-}$, and your eye sees only the first colour. One unit above, it's 10 to 1 the other way. So it switches over a range of about 2 pH units around its $\mathrm pK_a$. Slide the pH:`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 10, ymin: 0, ymax: 5, grid: false, axes: false, height: 260,
                 params: { ph: { min: 1, max: 13, step: 0.1, value: 7, label: 'pH', format: (v) => fix(v, 1) } },
@@ -736,7 +737,7 @@ With equal amounts of each, pH = $\mathrm pK_a$.`,
                 goal: (p) => (Math.abs(p.ph - 5.97) <= 0.3 ? true : { ok: false, msg: 'Not zero yet. The flat middle of the curve is where it crosses zero.' }),
                 solution: { ph: 5.97 },
               },
-              explain: r`Midway between the two $\mathrm pK_a$ values: $(2.34 + 9.60)/2 = 5.97$. The curve is very flat there, so the charge is essentially zero over a wide range, but the exact isoelectric point is the average.`,
+              explain: r`Midway between the two $\mathrm pK_a$ values: $(2.34 + 9.60)/2 = 5.97$. There you're equally far from both, so as many molecules still have their extra proton (+1) as have lost both (−1), and the charges cancel. The curve is very flat there, so the charge is essentially zero over a wide range, but the exact isoelectric point is the average.`,
             },
             {
               type: 'mcq',
@@ -757,7 +758,7 @@ With equal amounts of each, pH = $\mathrm pK_a$.`,
               unit: '%',
               answer: 99.4,
               tol: 0.1,
-              explain: r`Fraction protonated $= 1/(1 + 10^{7.4 - 9.6}) = 1/(1 + 0.0063) \approx 99.4\%$. Two pH units below the $\mathrm pK_a$, almost every group holds its proton.`,
+              explain: r`By Henderson–Hasselbalch, the ratio of $\mathrm{NH_2}$ to $\mathrm{NH_3^+}$ is $10^{\mathrm{pH} - \mathrm pK_a} = 10^{7.4 - 9.6} = 0.0063$. So for every 1 that's protonated, 0.0063 aren't: the fraction is $1/(1 + 0.0063) \approx 99.4\%$. Two pH units below the $\mathrm pK_a$, almost every group holds its proton.`,
             },
           ],
           recap: [

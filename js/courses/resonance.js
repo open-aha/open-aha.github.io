@@ -349,7 +349,7 @@ Keep these three ideas in mind for the famous bridges in this lesson.`,
             {
               type: 'explain',
               title: 'An electrical swing',
-              body: r`A circuit with an inductor ($L$) and a capacitor ($C$) is an electrical oscillator: energy sloshes back and forth between the capacitor's electric field and the inductor's magnetic field. Its natural frequency is
+              body: r`A circuit with an inductor ($L$) and a capacitor ($C$) is an electrical oscillator: energy sloshes back and forth between the capacitor's electric field and the inductor's magnetic field. It works just like a mass on a spring. The inductor plays the **mass**: it resists any change in the current. The capacitor plays the **spring**: the more charge you squeeze onto it, the harder it pushes back, and a small capacitor is a stiff one, so its "stiffness" is $\frac1C$. Put $m = L$ and $k = \frac1C$ into the spring's frequency, $\frac{1}{2\pi}\sqrt{\frac km}$:
 $$f = \frac{1}{2\pi\sqrt{LC}}$$
 An antenna picks up signals from thousands of stations at once, but the $LC$ circuit resonates strongly with just one frequency, amplifying that station and ignoring the rest.`,
             },

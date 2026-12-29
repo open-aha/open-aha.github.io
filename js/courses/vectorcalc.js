@@ -357,9 +357,9 @@ Tailwind counts positive, headwind negative, and crosswind (perpendicular) count
             {
               type: 'explain',
               title: 'Downhill fields',
-              body: r`Some fields are the **gradient** of a function: $\mathbf F = \nabla\phi = \left(\frac{\partial\phi}{\partial x}, \frac{\partial\phi}{\partial y}\right)$. Then $\phi$ is a **potential**, and the work along any path is just the change in $\phi$:
+              body: r`Some fields are the **gradient** of a function: $\mathbf F = \nabla\phi = \left(\frac{\partial\phi}{\partial x}, \frac{\partial\phi}{\partial y}\right)$. Then $\phi$ is a **potential**. Think of $\phi$ as the height of a landscape. On each little step $d\mathbf r$, the product $\nabla\phi \cdot d\mathbf r$ is just how much the height changes. Walk along a path and add up all these little changes, and you get the total change in height, however you wandered:
 $$\int_C \nabla\phi \cdot d\mathbf r = \phi(B) - \phi(A)$$
-the **fundamental theorem for line integrals**. The path doesn't matter, and the work around any closed loop is zero. Such fields are called **conservative**: gravity and electrostatic forces are examples, and $-\phi$ is their potential energy.`,
+This is the **fundamental theorem for line integrals**. The path doesn't matter, and the work around any closed loop is zero. Such fields are called **conservative**: gravity and electrostatic forces are examples, and $-\phi$ is their potential energy.`,
             },
             {
               type: 'numeric',
@@ -636,7 +636,9 @@ Here $\nabla\cdot\mathbf F = 2x + 1$: positive (a source) to the right of $x = -
                 readout: (p) => { const c = curlAt(FIELDS[p.k].f, p.px, p.py); return `curl here: **${fix(c, 2)}** · the wheel spins ${Math.abs(c) < 1e-6 ? 'not at all' : c > 0 ? 'anticlockwise' : 'clockwise'}`; },
               },
               after: r`In the whirl $(-y, x)$ the wheel spins anticlockwise everywhere, at the same rate. Surprisingly, in the shear flow $(y, 0)$, where every arrow points straight sideways, the wheel spins **clockwise**: the flow above it is faster than below. The spin rate (times 2) is the **curl**:
-$$\text{curl}\,\mathbf F = \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$$`,
+$$\text{curl}\,\mathbf F = \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$$
+
+You can read the formula off the wheel. $\frac{\partial Q}{\partial x}$ says how much stronger the upward push is on the right side of the wheel than on the left: that turns it anticlockwise. $\frac{\partial P}{\partial y}$ says how much stronger the rightward push is at the top than at the bottom: that turns it clockwise, so it counts with a minus sign.`,
             },
             {
               type: 'numeric',

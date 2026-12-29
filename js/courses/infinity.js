@@ -254,7 +254,7 @@ Here $x = 0.6555\ldots$ It differs from the $n$th number in the $n$th digit, so 
             {
               type: 'numeric',
               title: 'Your turn',
-              body: r`Using the rule "5, unless the diagonal digit is 5, then 6", and the list above, the first four digits of $x$ are 6, 5, 5, 5.`,
+              body: r`Using the rule "5, unless the diagonal digit is 5, then 6", and the list on the slide before, the first four digits of $x$ are 6, 5, 5, 5.`,
               prompt: r`If the 5th number on the list were 0.2 7 1 8 **5** 9…, what would the 5th digit of x be?`,
               answer: 6,
               wrong: [{ v: 5, why: 'The 5th number’s 5th digit is 5, so x must use 6 there to differ.' }],
@@ -290,7 +290,9 @@ Here $x = 0.6555\ldots$ It differs from the $n$th number in the $n$th digit, so 
               title: 'Uncountable',
               body: r`So the real numbers are **uncountable**: a strictly bigger infinity than the counting numbers. There are "more" points on a line than there are whole numbers, even though both sets are infinite.
 
-Cantor went further. For **any** set, the set of all its subsets is strictly bigger. So there's an endless tower of ever-larger infinities. Many mathematicians of his day found this disturbing, but Hilbert later declared: "No one shall expel us from the paradise that Cantor has created."`,
+Cantor went further, with the same trick. Take **any** set, and suppose someone claims to have paired each of its members with one of its subsets. Walk along the pairs and build a new subset: put a member in **exactly when its own partner leaves it out**. This subset differs from every partner in at least one place, so it was never on the list. The subsets of a set always outnumber its members!
+
+Now take the subsets of the subsets, and so on. There's an endless tower of ever-larger infinities. Many mathematicians of his day found this disturbing, but Hilbert later declared: "No one shall expel us from the paradise that Cantor has created."`,
             },
             {
               type: 'mcq',
@@ -342,10 +344,10 @@ Cantor went further. For **any** set, the set of all its subsets is strictly big
               title: 'Adding forever',
               body: r`A sum that goes on forever is called a **series**. To make sense of one, add the terms one at a time and watch the running totals, the **partial sums**:
 
-- If the partial sums settle down towards one number, that number **is** the sum, and the series **converges**. For example $1 + \frac12 + \frac14 + \frac18 + \cdots$ has partial sums $1, 1.5, 1.75, 1.875, \ldots$, closing in on 2. (A geometric series $a + ar + ar^2 + \cdots$ with $|r| < 1$ always adds up to $\frac{a}{1 - r}$.)
+- If the partial sums settle down towards one number, that number **is** the sum, and the series **converges**. For example $1 + \frac12 + \frac14 + \frac18 + \cdots$ has partial sums $1, 1.5, 1.75, 1.875, \ldots$, closing in on 2. (The same works for any geometric series $S = a + ar + ar^2 + \cdots$ with $|r| < 1$. Everything after the first term is just $r$ copies of the whole sum, so $S = a + rS$, which gives $S = \frac{a}{1 - r}$.)
 - If they never settle, the series **diverges** and has no sum at all.
 
-Shrinking terms are not enough to converge: $1 + \frac12 + \frac13 + \frac14 + \cdots$ grows past any number you name, just very slowly.
+Shrinking terms are not enough to converge. Look at $1 + \frac12 + \frac13 + \frac14 + \cdots$ in groups: $\frac13 + \frac14$ is more than $\frac12$, the next four terms add up to more than $\frac12$, the next eight as well. You can collect as many halves as you like, so the sum grows past any number you name, just very slowly.
 
 Infinite sums break everyday rules in surprising ways. Each puzzle in this lesson is a "paradox" that disappears once you ask carefully what the partial sums do.`,
             },
@@ -592,7 +594,8 @@ Infinite sums break everyday rules in surprising ways. Each puzzle in this lesso
               type: 'numeric',
               kicker: 'Challenge',
               title: 'A fractional dimension',
-              prompt: r`Shrinking the Cantor set by a factor of 3 gives a copy of one of its 2 halves. For a shape made of $N$ copies of itself scaled by $\frac1s$, the dimension $d$ satisfies $s^d = N$. Find the Cantor set's dimension. (3 decimal places.)`,
+              body: r`Shrink a line to a third and you need $3 = 3^1$ copies to rebuild it. Shrink a square to a third and you need $9 = 3^2$, and for a cube $27 = 3^3$. The **power** is the dimension! So for any shape made of $N$ copies of itself, each shrunk by a factor $s$, the dimension $d$ is the number with $s^d = N$.`,
+              prompt: r`Shrinking the Cantor set by a factor of 3 gives a copy of one of its 2 halves. Find the Cantor set's dimension. (3 decimal places.)`,
               lhs: r`$d =$`,
               answer: Math.log(2) / Math.log(3),
               tol: 0.001,

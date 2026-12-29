@@ -151,6 +151,7 @@ code {
 .c-pink { color: var(--pink); }
 .c-green { color: var(--success); }
 .c-red { color: var(--error); }
+.c-ink { color: var(--ink); font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {
   *,

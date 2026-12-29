@@ -188,10 +188,10 @@ To spot one, check each carbon: does it have four single bonds to four groups th
             {
               type: 'explain',
               title: 'Who comes first?',
-              body: r`To name a stereocentre, first rank its four groups (Cahn, Ingold and Prelog, 1956):
-1. Look at the atom directly attached: higher **atomic number** wins (Br > Cl > S > F > O > N > C > H).
-2. If those tie, compare the sets of atoms one bond further out, highest first, until there's a difference.
-3. A double bond counts as two single bonds to that atom (C=O counts as C bonded to O, O).`,
+              body: r`Two mirror-image molecules need two different names. To describe which is which, you first need an **order** for the four groups that everyone agrees on. This isn't a law of nature, just a clever agreement (Cahn, Ingold and Prelog, 1956). It has to work for any molecule, with no measuring and no arguments:
+1. Look at the atom directly attached. Every element has its own **atomic number**, so use that: the higher one wins (Br > Cl > S > F > O > N > C > H).
+2. The same atom twice? Then look one bond further out, and compare the sets of atoms there, highest first, until there's a difference. If the groups really are different, there must be one.
+3. A double bond shares two pairs, so it counts as two single bonds to that atom (C=O counts as C bonded to O, O).`,
             },
             {
               type: 'interactive',
@@ -240,7 +240,7 @@ To spot one, check each carbon: does it have four single bonds to four groups th
             {
               type: 'explain',
               title: 'Steering wheel rule',
-              body: r`With priorities known:
+              body: r`With the groups ranked 1 to 4, go round them in order. Do you turn clockwise or anticlockwise? In the mirror image it's the other way round, so that's a perfect label. There's just one catch: seen from **behind**, clockwise looks anticlockwise. So everyone has to look from the same side:
 1. Turn the molecule so the **lowest-priority** group (usually H) points **away** from you, behind the carbon.
 2. Trace 1 → 2 → 3 around the other three groups.
 3. **Clockwise** is **R** (Latin *rectus*, right); **anticlockwise** is **S** (*sinister*, left).
@@ -306,7 +306,7 @@ It's like holding a steering wheel with the column (the H) pointing away from yo
 - RR and SS are mirror images of each other: **enantiomers**.
 - RR and RS are stereoisomers but **not** mirror images: **diastereomers**.
 
-Enantiomers have identical physical properties (except how they twist light and how they interact with other chiral things). Diastereomers differ in everything: melting point, solubility, taste.`,
+In a mirror image, every distance between atoms stays the same. So enantiomers attract and pack in exactly the same way, and have identical physical properties (except how they twist light and how they interact with other chiral things). In diastereomers some of the distances **are** different, so they differ in everything: melting point, solubility, taste.`,
             },
             {
               type: 'numeric',

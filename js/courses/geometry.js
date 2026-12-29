@@ -106,7 +106,7 @@ When two lines cross, they make four angles. Drag the point to rotate one line.`
                   ];
                 },
               },
-              after: r`**Vertically opposite** angles (across the crossing point) are always equal. Neighbouring angles sit on a straight line, so they add up to 180°.`,
+              after: r`**Vertically opposite** angles (across the crossing point) are always equal. Here's why: each of them sits next to the *same* neighbour on a straight line. If that neighbour is 130°, both must be $180° - 130° = 50°$ to complete the half turn.`,
             },
             {
               type: 'numeric',
@@ -797,9 +797,9 @@ That's the whole proof. It works for **every** right triangle.`,
             {
               type: 'explain',
               title: 'π is a ratio',
-              body: r`For **every** circle, the circumference divided by the diameter is the same number:
+              body: r`Take any circle and enlarge it: make the diameter 3 times as long. The circle is the same shape, only bigger, so **every** length in it grows 3 times, including the distance around the edge. The two grow together, so circumference divided by diameter never changes. That one number, shared by every circle in the universe, is called $\pi$:
 $$\pi = \frac{C}{d} \approx 3.14159\ldots$$
-So $C = \pi d = 2\pi r$. Change the size: the ratio never changes.`,
+So $C = \pi d = 2\pi r$. Change the size and watch the ratio.`,
               widget: {
                 kind: 'graph', equal: true, xmin: -3.4, xmax: 3.4, ymin: -3.2, ymax: 3.2, grid: 1, axes: false,
                 params: { R: { min: 0.5, max: 3, step: 0.1, value: 2, label: '$r$', color: 'blue' } },
@@ -936,11 +936,9 @@ $$A = \pi r \times r = \pi r^2.$$`,
             {
               type: 'explain',
               title: 'Lengths, areas, volumes',
-              body: r`Scale a shape by a factor $k$ (keeping its proportions) and you get a **similar** shape:
+              body: r`Scale a shape by a factor $k$, keeping its proportions, and you get a **similar** shape. Every **length** is $k$ times as long. What about the area?
 
-- lengths multiply by $k$,
-- areas multiply by $k^2$,
-- volumes multiply by $k^3$.`,
+Imagine the shape covered in tiny squares. Each square becomes $k$ times as wide **and** $k$ times as tall, so it covers $k \times k = k^2$ times as much. That happens to every square, so the whole **area** grows by $k^2$, whatever the shape. A solid filled with tiny cubes also gets $k$ times as deep: its **volume** grows by $k \times k \times k = k^3$.`,
               widget: {
                 kind: 'graph', equal: true, xmin: -0.3, xmax: 9, ymin: -0.3, ymax: 4.6, grid: 1, axes: false,
                 params: { k: { min: 1, max: 4, step: 0.5, value: 2, label: '$k$', color: 'violet' } },
@@ -1141,14 +1139,33 @@ Shapes that can be matched by these moves are **congruent**: identical copies.`,
           steps: [
             {
               type: 'explain',
+              kicker: 'Discover',
               title: 'Enough information',
-              body: r`How much do you need to know to pin down a triangle completely? Any of these is enough to guarantee two triangles are **congruent**:
-
-- **SSS**: all three sides match.
-- **SAS**: two sides and the angle **between** them match.
-- **ASA**: two angles and the side between them match.
-
-But beware **SSA**: two sides and an angle that isn't between them.`,
+              body: r`You describe a triangle to a friend over the phone. How little can you say and still be sure they draw exactly **your** triangle? Try to build it from each description.`,
+              widget: {
+                kind: 'walk', h: 280, label: 'Building a triangle on the base AB',
+                draw: ({ k }) => {
+                  const A = [180, 235], B = [420, 235], C = [323, 95], AC = 200, BC = 170;
+                  const arc = (c, r, a0, a1, color) => { const p = D.onCircle(c, r, a0), q = D.onCircle(c, r, a1); return `M${p[0]} ${p[1]} A${r} ${r} 0 0 0 ${q[0]} ${q[1]}`; };
+                  const swing = (c, r, a0, a1, color) => D.wire(arc(c, r, a0, a1), { color, width: 2.5, dash: '6 6' });
+                  const far = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+                  const els = [];
+                  if (k === 0) els.push(swing(A, AC, 12, 78, 'blue'), swing(B, BC, 95, 168, 'coral'));
+                  if (k === 1) els.push(D.angle(A, B, C, { r: 44, color: 'amber' }), D.seg(A, far(A, C, 1.25), { color: 'ink-3', width: 2, dash: '5 6' }));
+                  if (k === 2) els.push(D.angle(A, B, C, { r: 44, color: 'amber' }), D.angle(B, C, A, { r: 44, color: 'violet' }), D.seg(A, far(A, C, 1.3), { color: 'ink-3', width: 2, dash: '5 6' }), D.seg(B, far(B, C, 1.3), { color: 'ink-3', width: 2, dash: '5 6' }));
+                  if (k === 3) { const t = 0.55, A2 = [300 - 120 * t, 235], B2 = [300 + 120 * t, 235], C2 = [300 + 23 * t, 235 - 140 * t]; els.push(D.poly([A2, B2, C2], { stroke: 'coral', width: 3, dash: '7 5' })); }
+                  els.push(D.seg(A, B, { width: 4 }), D.seg(A, C, { color: 'blue', width: 4 }), D.seg(B, C, { color: 'coral', width: 4 }));
+                  els.push(D.point(A, 'A', { dy: 24 }), D.point(B, 'B', { dy: 24 }), D.point(C, 'C', { dy: -16 }));
+                  return els;
+                },
+                steps: [
+                  r`**Three sides (SSS).** Draw AB. C is a known distance from A, so it lies somewhere on the blue circle, and a known distance from B, so it's on the coral one. They cross at just one point above AB (the crossing below is the same triangle flipped over). No choice left.`,
+                  r`**Two sides and the angle between them (SAS).** The angle at A tells you which way to go, the length AC tells you when to stop. C is pinned down.`,
+                  r`**Two angles and the side between them (ASA).** Follow the ray from A and the ray from B. Two straight lines cross only once, and that's C.`,
+                  r`**Three angles are not enough.** The small dashed triangle has the same angles as the big one. Angles fix the shape but not the size.`,
+                ],
+              },
+              after: r`When the description leaves no choice, any two triangles that fit it are identical copies, or **congruent**. That's what the famous rules **SSS**, **SAS** and **ASA** say. But beware **SSA**, two sides and an angle that *isn't* between them. On the next slide you'll find out what goes wrong.`,
             },
             {
               type: 'interactive',
@@ -1180,7 +1197,7 @@ But beware **SSA**: two sides and an angle that isn't between them.`,
               title: 'Similar triangles',
               body: r`Two triangles are **similar** (same shape, possibly different size) if their angles match. Since angles add to $180°$, matching **two** angles is enough: the **AA** rule. Similar triangles have all their sides in the same ratio.
 
-A beautiful example: draw the altitude from the right angle of a right triangle to the hypotenuse. It splits the triangle into two smaller triangles, **both similar to the original**.`,
+A beautiful example: draw the altitude from the right angle of a right triangle to the hypotenuse. It splits the triangle into two smaller triangles, **both similar to the original**. Why? Each small triangle has a right angle, just like the big one, and shares one of the big triangle's other corners. That's two matching angles, which is enough.`,
             },
             {
               type: 'numeric',

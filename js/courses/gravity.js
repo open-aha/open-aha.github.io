@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 import { fix } from '../lib/svg.js';
 
 const r = String.raw;
@@ -66,7 +67,7 @@ export default {
 $$F = \frac{G\,m_1 m_2}{r^2}$$
 where $r$ is the distance between their centres and $G = 6.67 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$ is a tiny universal constant.
 
-The force is proportional to each mass and **inversely proportional to the square of the distance**.`,
+The masses are **multiplied**: two apples are pulled twice as hard as one, and two Earths would pull twice as hard as one. The distance is **squared** because the pull spreads out evenly in all directions. Twice as far away, it's spread over a sphere with 4 times the area, so it's 4 times weaker.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 5.2, ymin: 0, ymax: 1.1, grid: 1, gridY: 0.25, height: 280, axes: { xlabel: 'distance (×r)', ylabel: 'force', yfmt: (v) => `${Math.round(v * 100)}%` },
                 params: { d: { min: 1, max: 5, step: 0.5, value: 2, label: 'distance', color: 'violet', format: (v) => `${fix(v, 1)}×` } },
@@ -156,12 +157,16 @@ The force is proportional to each mass and **inversely proportional to the squar
 $$g = \frac{GM}{R^2}$$
 A more massive planet pulls harder. A bigger radius puts you farther from its centre, which weakens the pull.
 
-| World | $g$ (m/s²) |
-|---|---|
-| Moon | 1.6 |
-| Mars | 3.7 |
-| Earth | 9.8 |
-| Jupiter (cloud tops) | 24.8 |`,
+You can work out any world by comparing it with Earth: take its mass (in Earths) and divide twice by its radius (in Earths). Mars has only 0.107 of Earth's mass, but it's also half as wide, so $\frac{0.107}{0.532^2} = 0.38$. A little over a third of $9.8$:
+
+| World | Mass | Radius | $g$ (m/s²) |
+|---|---|---|---|
+| Moon | 0.0123 | 0.273 | 1.6 |
+| Mars | 0.107 | 0.532 | 3.7 |
+| Earth | 1 | 1 | 9.8 |
+| Jupiter (cloud tops) | 318 | 11.2 | 24.8 |
+
+Jupiter has 318 times our mass, yet its pull is only two and a half times ours: its cloud tops are so far from the centre.`,
             },
             {
               type: 'numeric',
@@ -192,7 +197,7 @@ A more massive planet pulls harder. A bigger radius puts you farther from its ce
             {
               type: 'interactive',
               title: 'A jump on a small world',
-              body: r`For worlds with the same density as Earth, surface gravity is proportional to radius: $g = 9.8\ \text{m/s}^2 \times \frac{R}{6371\ \text{km}}$. A jump that rises 0.5 m on Earth rises $0.5\ \text{m} \times \frac{9.8}{g}$. Find the radius where the same jump rises **1.5 m**.`,
+              body: r`Take worlds with the same density as Earth. Twice the radius means $2^3 = 8$ times the mass, but you also stand twice as far from the centre, which divides the pull by $2^2 = 4$. That leaves twice the gravity. So surface gravity is proportional to radius: $g = 9.8\ \text{m/s}^2 \times \frac{R}{6371\ \text{km}}$. A jump that rises 0.5 m on Earth rises $0.5\ \text{m} \times \frac{9.8}{g}$. Find the radius where the same jump rises **1.5 m**.`,
               widget: {
                 kind: 'graph', equal: true, xmin: -1.2, xmax: 1.2, ymin: -1.25, ymax: 1.55, grid: false, axes: false, maxWidth: 300,
                 params: { R: { min: 500, max: 12000, step: 1, value: 4000, label: 'radius', color: 'blue', format: (v) => `${v} km` } },
@@ -340,6 +345,34 @@ Notice that the satellite's mass cancels out. A tennis ball and a space station 
               after: r`Kepler's **second law**: a line from the Sun to a planet sweeps out equal areas in equal times. So planets move **fastest when closest** to the Sun and slowest when farthest. Earth is fastest in early January, at its closest approach.`,
             },
             {
+              type: 'explain',
+              kicker: 'Discover',
+              title: 'Why equal areas?',
+              body: r`Kepler found this law by studying tables of Mars's positions. He had no idea **why** it held. Newton explained it with a few triangles, on the first pages of his *Principia*. Chop the motion into short ticks of time.`,
+              widget: {
+                kind: 'walk', h: 280, label: 'Newton’s triangles: the Sun S and the planet’s positions A, B and C',
+                draw: ({ k }) => {
+                  const S = [90, 236], A = [540, 226], B = [440, 124], c = [340, 22], u = [S[0] - B[0], S[1] - B[1]], L = Math.hypot(...u), C = [c[0] + (u[0] / L) * 78, c[1] + (u[1] / L) * 78], els = [];
+                  els.push(Dw.poly([S, A, B], { fill: 'blue', stroke: null }));
+                  if (k === 1 || k === 2) els.push(Dw.poly([S, B, c], { fill: 'coral', stroke: null }));
+                  if (k >= 3) els.push(Dw.poly([S, B, C], { fill: 'teal', stroke: null }));
+                  els.push(Dw.seg(S, A, { color: 'ink-3', width: 1.8 }), Dw.seg(S, B, { width: 2.5 }), Dw.seg(A, B, { width: 4 }));
+                  if (k >= 1) els.push(Dw.seg(B, c, { color: 'ink-3', width: 3, dash: '7 6' }), Dw.seg(S, c, { color: 'ink-3', width: 1.8 }), Dw.point(c, 'c', { dx: 16, dy: 2, color: 'ink-3', size: 17 }));
+                  if (k >= 2) els.push(Dw.pointer(B[0], B[1], B[0] + (u[0] / L) * 78, B[1] + (u[1] / L) * 78, 'coral', 4.5), Dw.pointer(c[0], c[1], C[0], C[1], 'coral', 3.5), Dw.point(C, 'C', { dx: -10, dy: -12, size: 17 }));
+                  if (k >= 3) els.push(Dw.seg(B, C, { width: 4 }), Dw.seg(S, C, { color: 'ink-3', width: 1.8 }));
+                  els.push(Dw.circle(S, 13, { fill: 'amber', soft: false, stroke: 'amber' }), Dw.label(S[0], S[1] + 32, 'Sun', { size: 14 }), Dw.point(A, 'A', { dy: 24, size: 17 }), Dw.point(B, 'B', { dx: 16, dy: 6, size: 17 }));
+                  return els;
+                },
+                steps: [
+                  r`In one tick the planet moves from A to B. The line from the Sun sweeps out the blue triangle.`,
+                  r`Suppose the Sun now stopped pulling. The planet would coast straight on, just as far, to c. The coral triangle has an equal base (AB = Bc, on one line) and the same tip, the Sun. So its area is the **same**.`,
+                  r`But the Sun does pull, and always straight towards itself, along BS. That tug moves the end point from c to C, **parallel** to BS.`,
+                  r`Slide a triangle's corner parallel to the opposite side, and its height doesn't change. So the teal triangle has the same area as the coral one, and as the blue one. **Equal areas, tick after tick.**`,
+                ],
+              },
+              after: r`Nowhere did we use how **strong** the pull is, only its direction. So the law holds for any force that always points at one centre.`,
+            },
+            {
               type: 'mcq',
               title: 'Comet speed',
               prompt: 'A comet on a long, stretched orbit swings close to the Sun, then travels far out. Where does it move fastest?',
@@ -425,7 +458,7 @@ Newton later derived it from his law of gravity. For a circular orbit, $v = \sqr
             {
               type: 'explain',
               title: 'The escape speed formula',
-              body: r`The energy needed to climb from distance $R$ all the way out of a planet's gravity is $\frac{GMm}{R}$. Set the kinetic energy equal to it:
+              body: r`Climbing out of a planet's gravity gets easier the higher you are, because the pull fades. Add up the work over the whole endless climb and something neat comes out: it costs exactly as much as climbing **one planet radius** against full surface gravity, $mg \times R$. With $g = \frac{GM}{R^2}$ that's $\frac{GMm}{R}$. The kinetic energy at launch has to pay for it:
 $$\tfrac12 m v^2 = \frac{GMm}{R} \quad\Rightarrow\quad v_\text{esc} = \sqrt{\frac{2GM}{R}} = \sqrt2 \times v_\text{orbit}$$
 From Earth's surface, $v_\text{esc} \approx 11.2$ km/s, about 40,000 km/h.`,
             },

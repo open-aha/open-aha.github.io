@@ -70,7 +70,7 @@ To keep drawings readable, the builder below fills in hydrogens automatically: e
             {
               type: 'explain',
               title: 'The alkanes',
-              body: r`Chains of carbons joined by single bonds, with hydrogens everywhere else, are **alkanes**: methane ($\mathrm{CH_4}$), ethane, propane, butane, pentane, hexane... Each extra carbon adds a $\mathrm{CH_2}$, so the formula is always
+              body: r`Chains of carbons joined by single bonds, with hydrogens everywhere else, are **alkanes**: methane ($\mathrm{CH_4}$), ethane, propane, butane, pentane, hexane... Every carbon in the chain carries two hydrogens, one above and one below, and the two ends each carry one more. So with $n$ carbons, there are always $2n + 2$ hydrogens:
 $$\mathrm{C}_n\mathrm{H}_{2n+2}$$
 The names after butane come from Greek numbers: pent-5, hex-6, hept-7, oct-8.`,
             },
@@ -270,14 +270,15 @@ In the hunts below, build a molecule and tap **Save this one**. The builder know
           icon: 'book',
           steps: [
             {
-              type: 'explain',
-              title: 'The rules',
-              body: r`IUPAC names give every structure exactly one name:
-1. Find the **longest chain** of carbons; it gives the parent name (pentane, hexane...).
-2. **Number** the chain from the end nearer a branch.
-3. Name each branch (methyl $\mathrm{CH_3}$, ethyl $\mathrm{C_2H_5}$) with its position: 2-methylpentane.
-4. Repeated branches get di-, tri-: 2,3-dimethylbutane.`,
-            },
+  type: 'explain',
+  title: 'One molecule, one name',
+  body: r`Imagine telling a friend on the phone which molecule you mean. "The one with a branch" won't do. A good system gives every structure exactly **one** name, however it's drawn. Each of the IUPAC rules clears up one possible muddle:
+
+1. **Which chain is the main one?** There may be several ways through the molecule. Always take the **longest**: it gives the parent name (pentane, hexane...).
+2. **From which end do you count?** You could read the chain from the left or the right. **Number** it from the end nearer a branch.
+3. **What's attached, and where?** Name each branch (methyl $\mathrm{CH_3}$, ethyl $\mathrm{C_2H_5}$) with its position: 2-methylpentane.
+4. **More than one of the same?** Say it once, with di- or tri-: 2,3-dimethylbutane.`,
+},
             {
               type: 'interactive',
               title: 'Find the longest chain',
@@ -332,20 +333,19 @@ In the hunts below, build a molecule and tap **Save this one**. The builder know
           icon: 'sparkle',
           steps: [
             {
-              type: 'explain',
-              title: 'The working parts',
-              body: r`The hydrocarbon skeleton is mostly inert. The action happens at **functional groups**, small clusters of atoms that behave the same way whatever skeleton they sit on:
+  type: 'explain',
+  title: 'The working parts',
+  body: r`Most of an organic molecule is C–C and C–H bonds. They're strong and share their electrons almost equally, so other molecules find nothing to grab. Now put in one **oxygen**. It pulls electrons towards itself, leaves its neighbour slightly positive, and has lone pairs to offer. That's where the action is! Such a spot is called a **functional group**, and it behaves the same way whatever skeleton it sits on.
 
-| group | looks like | example |
-|---|---|---|
-| alcohol | C–OH | ethanol (drinks) |
-| ether | C–O–C | diethyl ether (old anaesthetic) |
-| aldehyde | C(=O)H at a chain end | ethanal |
-| ketone | C(=O) mid-chain | acetone (nail-polish remover) |
-| carboxylic acid | C(=O)OH | acetic acid (vinegar) |
-| ester | C(=O)O–C | ethyl ethanoate (pear drops) |
-| amine | C–N | methylamine (fishy smell) |`,
-            },
+Which groups can oxygen make? Just ask where it sits:
+
+- Between a carbon and a hydrogen, C–O–H: an **alcohol**.
+- Between two carbons, C–O–C: an **ether**.
+- On a double bond, C=O. At the end of a chain, with a hydrogen beside it, it's an **aldehyde**. In the middle of a chain it's a **ketone**.
+- Both at once on the same carbon, C(=O)–O–H: a **carboxylic acid**. Swap that last hydrogen for a carbon, and it's an **ester**.
+
+Put nitrogen where the alcohol has its oxygen, C–N, and you have an **amine**.`,
+},
             {
               type: 'interactive',
               title: 'Alcohol or acid?',
@@ -381,6 +381,23 @@ In the hunts below, build a molecule and tap **Save this one**. The builder know
               widget: skel({ palette: { C: 4, O: 2 }, target: 'CCOC(C)=O', h: 330 }),
               explain: r`$\mathrm{CH_3C(=O)OCH_2CH_3}$. Tap a bond twice to make it double. Ethyl acetate is the solvent in many nail-polish removers and smells of pear drops.`,
             },
+            {
+  type: 'explain',
+  title: 'A field guide',
+  body: r`Here are all the groups you've met, side by side:
+
+| group | looks like | where you meet it |
+|---|---|---|
+| alcohol | C–OH | drinks |
+| ether | C–O–C | old anaesthetics |
+| aldehyde | C(=O)H, at an end | vanilla, cinnamon |
+| ketone | C(=O), mid-chain | nail-polish remover |
+| carboxylic acid | C(=O)OH | vinegar |
+| ester | C(=O)O–C | fruit smells |
+| amine | C–N | fishy smells |
+
+Every line is just an answer to "where does the oxygen (or nitrogen) sit?" If you forget a name, look at the molecule and ask.`,
+},
           ],
           recap: [
             'Functional groups (OH, C=O, COOH, COOR, NH₂...) carry a molecule’s chemistry.',
@@ -398,7 +415,7 @@ In the hunts below, build a molecule and tap **Save this one**. The builder know
               title: 'Missing hydrogens',
               body: r`An alkane with $n$ carbons has $2n + 2$ hydrogens: it is **saturated**. Every ring or double bond removes two hydrogens (a triple bond, four). So from a formula alone you can count the **degree of unsaturation**:
 $$\text{DoU} = \frac{2C + 2 - H}{2}$$
-(Halogens count like H; oxygen doesn't change it.) Each unit is one ring or one double bond.`,
+Each unit is one ring or one double bond. (What about other atoms? A halogen makes one bond, so it simply takes the place of an H: count it like one. Oxygen makes two bonds, so it can slip into the middle of any bond without costing a hydrogen: leave it out.)`,
             },
             {
               type: 'numeric',

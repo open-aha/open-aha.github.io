@@ -64,8 +64,9 @@ What matters for tides is the **difference** between the pull on each part of th
             {
               type: 'explain',
               title: 'An inverse cube',
-              body: r`The Moon's gravity at distance $d$ is $\frac{GM}{d^2}$. The difference across the Earth (radius $R$) is roughly the rate of change times $R$:
-$$a_{\text{tidal}} \approx \frac{2GMR}{d^3}$$
+              body: r`The Moon's gravity at distance $d$ is $\frac{GM}{d^2}$. How much stronger is it one Earth radius $R$ closer? Move closer by 1% and, because of the square, gravity grows by 2%. In general, moving closer by the fraction $\frac Rd$ makes it grow by the fraction $\frac{2R}{d}$. So the difference is
+$$a_{\text{tidal}} \approx \frac{GM}{d^2} \times \frac{2R}{d} = \frac{2GMR}{d^3}$$
+One extra $d$ on the bottom, because the farther the Moon, the less one Earth radius matters.
 Gravity falls off as $\frac{1}{d^2}$, but tidal forces fall off **faster**, as $\frac{1}{d^3}$.`,
             },
             {
@@ -375,7 +376,10 @@ To someone riding the merry-go-round, the ball seems to **curve**. Physicists ac
             {
               type: 'numeric',
               title: 'A small sideways push',
-              prompt: r`The Coriolis acceleration on something moving horizontally at speed $v$ is $2\Omega v\sin\varphi$, with $\Omega = 7.29 \times 10^{-5}$ rad/s. For wind at 20 m/s at latitude 45°, how big is it in mm/s²? (2 decimal places.)`,
+              body: r`How strong is the effect? Go back to the merry-go-round, turning at $\Omega$ radians per second. After a time $t$ the ball has rolled a distance $vt$ from the centre. Meanwhile the floor out there has turned by $\Omega t$, so it has moved sideways by $vt \times \Omega t = \Omega v t^2$. A rider sees the ball miss by that much, and compares it with a steady acceleration, $\tfrac12 a t^2$. So $a = 2\Omega v$.
+
+On the round Earth the ground turns fully about the vertical only at the poles. At latitude $\varphi$ just the fraction $\sin\varphi$ of the spin is left, giving $a = 2\Omega v\sin\varphi$.`,
+              prompt: r`Earth spins at $\Omega = 7.29 \times 10^{-5}$ rad/s. For wind at 20 m/s at latitude 45°, how big is it in mm/s²? (2 decimal places.)`,
               unit: 'mm/s²',
               answer: 2 * 7.292e-5 * 20 * Math.sin(Math.PI / 4) * 1000,
               tol: 0.02,
@@ -410,7 +414,8 @@ To someone riding the merry-go-round, the ball seems to **curve**. Physicists ac
               title: 'The Panthéon, 1851',
               body: r`Léon Foucault hung a 28 kg iron ball on a 67 m wire from the dome of the Panthéon in Paris. A pendulum keeps swinging in the same plane in space, while the Earth turns beneath it. Over the hours, the swing appeared to rotate slowly around the floor, knocking over a ring of markers.
 
-At the North Pole, the floor turns a full circle beneath the pendulum in a day. At the equator the floor doesn't turn around the vertical at all. In between, the swing rotates once every
+At the North Pole, the floor turns a full circle beneath the pendulum in a day. At the equator the floor doesn't turn around the vertical at all.
+What about in between? The Earth's spin is an arrow along its axis. What turns the floor under the pendulum is only the part of that arrow pointing along **your** vertical. At the pole that's all of it, at the equator nothing, and at latitude $\varphi$ it's the fraction $\sin\varphi$. The floor turns that much more slowly, so the swing rotates once every
 $$T = \frac{24\text{ h}}{\sin\varphi}$$
 where $\varphi$ is the latitude. (Strictly, it's one **sidereal** day, about 23.9 h.)`,
             },

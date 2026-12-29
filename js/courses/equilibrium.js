@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 import { fix, sig } from '../lib/svg.js';
 import { sup } from '../lib/chem.js';
 import { r, FS } from './_chem.js';
@@ -204,11 +205,44 @@ export default {
           icon: 'sigma',
           steps: [
             {
+  type: 'explain',
+  kicker: 'Discover',
+  title: 'Counting the meetings',
+  body: r`For $\mathrm{A \rightleftharpoons B}$ the ratio [B]/[A] settled at a fixed number. What stays fixed when **two** kinds of molecule have to meet? Start by counting the possible meetings.`,
+  widget: {
+    kind: 'walk', h: 250, label: 'Dots for A molecules on the left, B molecules on the right, and a line for every possible meeting',
+    draw: ({ k }) => {
+      const nA = [2, 4, 4, 4, 4][k] ?? 4, nB = [3, 3, 6, 6, 6][k] ?? 6, els = [];
+      if (k <= 2) {
+        const YA = (i) => 118 + (i - (nA - 1) / 2) * 44, YB = (i) => 118 + (i - (nB - 1) / 2) * 36;
+        for (let i = 0; i < nA; i++) for (let j = 0; j < nB; j++) els.push(Dw.seg([170, YA(i)], [430, YB(j)], { color: 'ink-3', width: 1.8 }));
+        for (let i = 0; i < nA; i++) els.push(Dw.dot(170, YA(i), 'blue', 13));
+        for (let j = 0; j < nB; j++) els.push(Dw.dot(430, YB(j), 'coral', 13));
+        els.push(Dw.label(110, 124, `${nA} A`, { size: 20, color: 'blue', weight: 700 }), Dw.label(492, 124, `${nB} B`, { size: 20, color: 'coral', weight: 700 }), Dw.label(300, 240, `${nA * nB} possible meetings`, { size: 18, weight: 700, color: 'violet' }));
+      } else {
+        const on = k === 3;
+        els.push(Dw.box(50, 82, 170, 76, 'blue', { soft: true, stroke: 'blue', rx: 12 }), Dw.label(135, 128, 'A + B', { size: 24, weight: 700, color: 'blue' }));
+        els.push(Dw.box(380, 82, 170, 76, 'teal', { soft: true, stroke: 'teal', rx: 12 }), Dw.label(465, 128, 'C + D', { size: 24, weight: 700, color: 'teal' }));
+        els.push(Dw.pointer(234, 104, 366, 104, 'blue', 6), Dw.pointer(366, 138, 234, 138, 'teal', 6));
+        els.push(Dw.label(300, 88, on ? '[A] × [B]' : 'equal', { size: 18, weight: 700, color: 'blue' }), Dw.label(300, 170, on ? '[C] × [D]' : 'equal', { size: 18, weight: 700, color: 'teal' }));
+      }
+      return els;
+    },
+    steps: [
+      r`2 molecules of {blue:A} and 3 of {coral:B} in a flask. A reaction needs one of each to meet. There are $2 \times 3 = 6$ possible meetings.`,
+      r`Double A, and every B has twice as many partners to run into: 12 possible meetings. So the reaction goes twice as fast.`,
+      r`Double B as well, and the meetings double again, to 24. The speed goes with the **product**, [A] × [B]. (If two A's have to meet, that's [A] × [A], or $[\mathrm A]^2$.)`,
+      r`The same goes for the way back: C and D have to meet too. So the backward speed goes with [C] × [D].`,
+      r`At equilibrium the two speeds are equal: $k_f[\mathrm A][\mathrm B] = k_b[\mathrm C][\mathrm D]$. Divide, and $\dfrac{[\mathrm C][\mathrm D]}{[\mathrm A][\mathrm B]} = \dfrac{k_f}{k_b}$. That's the number that stays fixed!`,
+    ],
+  },
+},
+            {
               type: 'explain',
               title: 'Products over reactants',
-              body: r`For a general reaction $a\mathrm{A} + b\mathrm{B} \rightleftharpoons c\mathrm{C} + d\mathrm{D}$, the concentrations at equilibrium always satisfy
+              body: r`If a reaction needs $a$ molecules of A, then [A] appears $a$ times in the product, which makes $[\mathrm A]^a$. So for any reaction $a\mathrm{A} + b\mathrm{B} \rightleftharpoons c\mathrm{C} + d\mathrm{D}$, the fixed number is
 $$K = \frac{[\mathrm C]^c\,[\mathrm D]^d}{[\mathrm A]^a\,[\mathrm B]^b}$$
-the **law of mass action** (Guldberg and Waage, 1864). Coefficients become powers; products go on top. $K$ depends only on the temperature.
+the **law of mass action** (Guldberg and Waage, 1864). It holds even when the reaction really happens in several steps: each step has its own fixed ratio, and when you multiply them, everything in between cancels. $K$ depends only on the temperature, because $k_f$ and $k_b$ do.
 
 Pure solids and pure liquids are left out: their "concentration" can't change, so it is folded into $K$.`,
             },
@@ -235,7 +269,7 @@ Pure solids and pure liquids are left out: their "concentration" can't change, s
             {
               type: 'explain',
               title: 'What the size of K tells you',
-              body: r`For a simple $\mathrm{A \rightleftharpoons B}$, the fraction that ends up as B is $K/(1+K)$. Slide $K$ across twelve powers of ten:`,
+              body: r`For a simple $\mathrm{A \rightleftharpoons B}$ there are $K$ parts of B for every 1 part of A, so out of $1 + K$ parts, the fraction that's B is $K/(1+K)$. Slide $K$ across twelve powers of ten:`,
               widget: {
                 kind: 'graph', xmin: -6, xmax: 6, ymin: 0, ymax: 1, height: 280, grid: false,
                 axes: { xticks: 2, yticks: 0.25, xlabel: 'K', ylabel: 'fraction as product', yAt: 0, xAt: -6, xfmt: pow10, yfmt: (v) => `${Math.round(v * 100)}%` },
@@ -284,9 +318,9 @@ Pure solids and pure liquids are left out: their "concentration" can't change, s
               type: 'explain',
               title: 'Q: the same fraction, any time',
               body: r`The **reaction quotient** $Q$ has the same form as $K$ but uses the concentrations right now, at any moment. Comparing it with $K$ says which way the reaction will move:
-- $Q < K$: too few products; the reaction goes **forwards**.
-- $Q > K$: too many products; it goes **backwards**.
-- $Q = K$: already at equilibrium.`,
+- $Q < K$: too few products, so few molecules are coming back. Forward traffic wins, and the reaction goes **forwards**.
+- $Q > K$: too many products. Now the way back is busier, and it goes **backwards**.
+- $Q = K$: the traffic is equal both ways. Already at equilibrium.`,
             },
             {
               type: 'interactive',
@@ -354,7 +388,7 @@ Pure solids and pure liquids are left out: their "concentration" can't change, s
             {
               type: 'explain',
               title: 'Initial, Change, Equilibrium',
-              body: r`To find the equilibrium mixture, track an unknown amount $x$ that reacts. For $\mathrm{H_2 + I_2 \rightleftharpoons 2HI}$ starting with 1.0 M each of $\mathrm{H_2}$ and $\mathrm{I_2}$:
+              body: r`You know what went into the flask. How much is there of everything at equilibrium? There seem to be three unknowns, but the recipe ties them together. In $\mathrm{H_2 + I_2 \rightleftharpoons 2HI}$, every $\mathrm{H_2}$ that reacts takes one $\mathrm{I_2}$ with it and makes **two** HI. So a single unknown is enough: let $x$ be the amount of $\mathrm{H_2}$ that reacts. Starting with 1.0 M each of $\mathrm{H_2}$ and $\mathrm{I_2}$:
 
 | | $\mathrm{H_2}$ | $\mathrm{I_2}$ | $\mathrm{HI}$ |
 |---|---|---|---|
@@ -419,16 +453,6 @@ Then put the bottom row into $K$: $\dfrac{(2x)^2}{(1-x)^2} = 50$, and solve for 
           summary: 'Push it and it pushes back',
           icon: 'hand',
           steps: [
-            {
-              type: 'explain',
-              title: 'Push and push back',
-              body: r`Henri Le Chatelier (1884): when you disturb a system at equilibrium, it shifts in the direction that partly undoes the disturbance.
-
-Cobalt chloride shows it in colour. In water, cobalt is pink $\mathrm{Co(H_2O)_6^{2+}}$; with lots of chloride it becomes blue $\mathrm{CoCl_4^{2-}}$:
-$$\mathrm{Co(H_2O)_6^{2+} + 4Cl^- \rightleftharpoons CoCl_4^{2-} + 6H_2O} \qquad \Delta H > 0$$
-Try changing the temperature and the chloride concentration.`,
-              widget: cobalt({}),
-            },
             { /*chemanim:equilibrium.lechatelier*/
               type: 'explain',
               kicker: 'Explore',
@@ -458,7 +482,19 @@ Try changing the temperature and the chloride concentration.`,
                   return `Q = [B]/[A] = ${fix(q, 2)} · K = 2.00 · ${Math.abs(q - 2) < 0.02 ? 'at equilibrium' : q < 2 ? 'Q < K: shifting towards B' : 'Q > K: shifting towards A'}`;
                 },
               },
-              after: r`Adding A drops $Q$ below $K$, so some A turns into B until the ratio is back to 2: the extra A is **partly** used up, not completely. Removing B also drops $Q$, and again the mixture shifts towards B to replace part of what was taken. In both cases the system ends at a **new** mixture with the **same** $K$. That is Le Chatelier's principle, seen as a ratio finding its way home.`,
+              after: r`Adding A drops $Q$ below $K$, so some A turns into B until the ratio is back to 2: the extra A is **partly** used up, not completely. Removing B also drops $Q$, and again the mixture shifts towards B to replace part of what was taken. In both cases the system ends at a **new** mixture with the **same** $K$: a ratio finding its way home.`,
+            },
+            {
+              type: 'explain',
+              title: 'Push and push back',
+              body: r`You've just watched a mixture push back, twice. Henri Le Chatelier (1884) made it a principle: when you disturb a system at equilibrium, it shifts in the direction that partly undoes the disturbance.
+
+**Heat** works the same way, but for a deeper reason: it changes $K$ itself. The direction that takes in heat has the higher energy hill to climb, and heating helps the higher hill more. So heating pushes a reaction in its endothermic direction.
+
+Cobalt chloride shows it in colour. In water, cobalt is pink $\mathrm{Co(H_2O)_6^{2+}}$; with lots of chloride it becomes blue $\mathrm{CoCl_4^{2-}}$:
+$$\mathrm{Co(H_2O)_6^{2+} + 4Cl^- \rightleftharpoons CoCl_4^{2-} + 6H_2O} \qquad \Delta H > 0$$
+Try changing the temperature and the chloride concentration.`,
+              widget: cobalt({}),
             },
             {
               type: 'interactive',
@@ -681,14 +717,19 @@ $K_{sp}$, the **solubility product**, leaves out the solid as usual. If $s$ mol/
             {
               type: 'explain',
               title: 'Tests by precipitate',
-              body: r`Different metal ions form insoluble salts with different partners, often in tell-tale colours. Adding a few drops of a reagent and watching for a precipitate is a classic way to identify an ion:
+              body: r`Will a pair of ions stay dissolved, or drop out as a solid? It's a tug of war. The ions pull on **each other**, and water pulls on each of them.
+- $\mathrm{Ba^{2+}}$ and sulfate are both large and doubly charged. They hold each other firmly, while water can't get a good grip on such big ions. They drop out.
+- $\mathrm{Fe^{3+}}$ is small and triply charged, so it seizes hydroxide ions, which carry their charge on a small oxygen.
+- Silver and chloride share electrons a little as well as attracting, and that extra bond tips the balance.
 
-| ion | + chloride | + sulfate | + hydroxide |
+Nobody can work out every pair in their head, so chemists tried them and kept notes. This is a detective's notebook, not something to learn by heart. It shows the colour of the solid you get with chloride, sulfate and hydroxide:
+
+| ion | $\mathrm{Cl^-}$ | $\mathrm{SO_4^{2-}}$ | $\mathrm{OH^-}$ |
 |---|---|---|---|
 | $\mathrm{Ag^+}$ | white | none | brown |
 | $\mathrm{Ba^{2+}}$ | none | white | none |
-| $\mathrm{Cu^{2+}}$ | none | none | pale blue |
-| $\mathrm{Fe^{3+}}$ | none | none | rusty brown |
+| $\mathrm{Cu^{2+}}$ | none | none | blue |
+| $\mathrm{Fe^{3+}}$ | none | none | rusty |
 | $\mathrm{Pb^{2+}}$ | white | white | white |`,
             },
             {

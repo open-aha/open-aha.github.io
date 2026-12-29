@@ -65,9 +65,11 @@ export default {
             {
               type: 'explain',
               title: 'Momentum',
-              body: r`**Momentum** is
+              body: r`How hard is it to stop something? Push against it with a steady force $F$ and see how long it takes. The force slows it by $a = \frac Fm$ every second, so stopping from speed $v$ takes a time $t = \frac{v}{a}$, and
+$$F \times t = m\,v$$
+Force × time is the effort you put in, and it depends only on the product of mass and speed. Twice the mass or twice the speed: twice the effort. That product deserves a name, **momentum**:
 $$p = m\,v$$
-measured in kg·m/s. Like velocity, it has a **direction**: in one dimension, the sign tells you which way.
+It's measured in kg·m/s. Like velocity, it has a **direction**: in one dimension, the sign tells you which way.
 
 Newton originally wrote his second law in terms of momentum: the net force equals the rate of change of momentum, $F = \frac{\Delta p}{\Delta t}$. For a constant mass, this is the same as $F = ma$.`,
             },
@@ -375,12 +377,24 @@ Energy is **not** conserved in the impact itself (it's sticky), but it is during
             },
             {
               type: 'explain',
+              kicker: 'Discover',
               title: 'Elastic collisions',
-              body: r`In an **elastic** collision, both momentum and kinetic energy are conserved. For a moving mass $m_1$ (speed $v$) hitting $m_2$ at rest, solving both equations gives
-$$v_1' = \frac{m_1 - m_2}{m_1 + m_2}\,v, \qquad v_2' = \frac{2m_1}{m_1 + m_2}\,v$$
+              body: r`In an **elastic** collision, both momentum and kinetic energy are conserved. A mass $m_1$ with speed $v$ hits $m_2$ at rest. What are the two speeds afterwards? Squares in the energy equation look nasty, but they hide something simple.`,
+              widget: {
+                kind: 'walk',
+                steps: [
+                  r`**Momentum.** What the first cart loses, the second one gains: $$m_1(v - v_1') = m_2 v_2'$$`,
+                  r`**Energy.** The same bookkeeping, with squares. Write the left side as a difference of two squares: $$m_1(v - v_1')(v + v_1') = m_2 v_2'^2$$`,
+                  r`Divide the second line by the first. Almost everything cancels: $$v + v_1' = v_2'$$ So $v_2' - v_1' = v$: the carts **separate as fast as they came together**.`,
+                  r`Now it's easy. Put $v_2' = v + v_1'$ into the momentum line and solve: $$v_1' = \frac{m_1 - m_2}{m_1 + m_2}\,v, \qquad v_2' = \frac{2m_1}{m_1 + m_2}\,v$$`,
+                ],
+              },
+              after: r`Test it on what you saw with the carts:
 - Equal masses: $v_1' = 0$ and $v_2' = v$. They swap.
 - Very heavy hits light: the light one shoots off at almost $2v$.
-- Light hits very heavy: the light one bounces back at almost $v$.`,
+- Light hits very heavy: the light one bounces back at almost $v$.
+
+If you only remember one thing, remember the third step: in an elastic collision, the relative speed simply reverses.`,
             },
             { /*anim:momentum*/
               type: 'explain',
@@ -692,7 +706,10 @@ To see why, imagine both balls hitting the floor at speed $v$, and every collisi
               type: 'interactive',
               kicker: 'Try it',
               title: 'Mass matters',
-              prompt: r`For a real pair, the elastic rebound speed of the top ball is $v' = \frac{3M - m}{M + m}\,v$, where $M$ is the bottom ball’s mass and $m$ the top ball’s. Find the mass ratio $\frac{m}{M}$ that sends the top ball up at **2.5 v**.`,
+              body: r`A real bottom ball isn't infinitely heavy, so it gives up some speed. Call its mass $M$, the top ball's $m$, and their speeds after the hit $V'$ and $v'$ (upwards). Before the hit, $M$ moves up at $v$ and $m$ down at $v$. Momentum is conserved, $Mv - mv = MV' + mv'$, and the relative speed reverses, $v' - V' = 2v$. Put the second into the first:
+$$v' = \frac{3M - m}{M + m}\,v$$
+(With $m$ tiny, that's $3v$ again. ✓)`,
+              prompt: r`Find the mass ratio $\frac{m}{M}$ that sends the top ball up at **2.5 v**.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 1, ymin: 0, ymax: 3.2, grid: false, height: 260, axes: { xlabel: 'mass ratio m / M', ylabel: 'rebound speed (× v)', xticks: 0.2, yticks: 0.5 },
                 params: { r: { min: 0, max: 1, step: 0.001, value: 0.5, label: 'm / M', color: 'coral', format: (v) => v.toFixed(3) } },

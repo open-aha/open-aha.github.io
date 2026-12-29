@@ -192,9 +192,15 @@ Objects become charged by gaining or losing electrons. Protons are locked inside
             {
               type: 'explain',
               title: 'Coulomb’s law',
-              body: r`The force between two point charges $q_1$ and $q_2$, a distance $r$ apart, is
+              body: r`How strongly do two charges push each other? Two simple ideas get you almost all the way.
+
+**Double one of the charges.** Two charges side by side each feel the push, so the total force doubles. The same goes for the other charge. So the force is proportional to $q_1 \times q_2$.
+
+**Double the distance.** Picture the influence of a charge streaming out evenly in all directions. At distance $r$ it is spread over a sphere of area $4\pi r^2$. Twice as far away, the sphere is 4 times as big, so the influence is spread 4 times as thin. The force falls as $\frac{1}{r^2}$.
+
+An experiment supplies the last piece, the overall strength $k$:
 $$F = k\,\frac{q_1 q_2}{r^2}, \qquad k \approx 9 \times 10^9\ \text{N·m}^2/\text{C}^2$$
-It has the same inverse-square form as gravity, but it can repel as well as attract, and it's vastly stronger.`,
+This is **Coulomb's law**. It has the same inverse-square form as gravity, for the same reason, but it can repel as well as attract, and it's vastly stronger.`,
             },
             {
               type: 'mcq',
@@ -319,6 +325,7 @@ measured in newtons per coulomb (N/C). A charge $q$ placed in the field feels a 
             {
               type: 'numeric',
               title: 'Between two plates',
+              body: r`Carry a charge $q$ from one plate to the other. The field pushes with force $qE$ over a distance $d$, so it does work $qEd$. But voltage **is** the energy per charge, so $V = Ed$, and $E = \frac Vd$.`,
               prompt: r`Two parallel plates 2 cm apart are held at a voltage difference of 100 V. What is the (uniform) field between them, $E = \frac{V}{d}$, in V/m?`,
               unit: 'V/m',
               answer: 5000,
@@ -365,9 +372,11 @@ measured in newtons per coulomb (N/C). A charge $q$ placed in the field feels a 
             {
               type: 'explain',
               title: 'Voltage in a uniform field',
-              body: r`Between two parallel metal plates with a voltage $V$ across them, separated by a distance $d$, the field is uniform:
+              body: r`Voltage is energy per charge: moving a charge $q$ across a voltage $V$ changes its energy by $qV$. Between two parallel metal plates a distance $d$ apart, the field is uniform, so you can work out the same energy in a second way, as force × distance. The force is $qE$, and it acts all the way across:
+$$qE \times d = qV$$
+The charge cancels, and you know the field:
 $$E = \frac{V}{d}$$
-So field strength can also be measured in volts per metre (1 V/m = 1 N/C). Moving a charge $q$ across a voltage $V$ changes its energy by $qV$.`,
+So field strength can also be measured in volts per metre (1 V/m = 1 N/C). The same voltage across a thinner gap means a stronger field, like a steeper slope between the same two heights.`,
             },
             {
               type: 'numeric',
@@ -383,7 +392,7 @@ So field strength can also be measured in volts per metre (1 V/m = 1 N/C). Movin
               title: 'Capacitors',
               body: r`A **capacitor** (like two parallel plates) stores separated charge: $+Q$ on one plate and $-Q$ on the other. The charge is proportional to the voltage:
 $$Q = CV$$
-where $C$ is the **capacitance**, measured in farads (F). The stored energy is $\tfrac12 CV^2$.
+where $C$ is the **capacitance**, measured in farads (F). And the stored energy? The first bit of charge moves across for free, because there's no voltage yet, while the last bit has to climb the full $V$. On average each bit climbs $\tfrac12 V$, so the energy is $\tfrac12 V \times Q = \tfrac12 CV^2$.
 
 Capacitors power camera flashes, smooth power supplies, and store each bit in some kinds of computer memory.`,
             },

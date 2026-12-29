@@ -138,13 +138,6 @@ A matching is **unstable** if some student and some school would both rather be 
               explain: r`$10! = 3{,}628{,}800$. For the tens of thousands of doctors in the US residency match, checking every matching is hopeless. We need an algorithm that finds a stable one directly.`,
             },
             {
-              type: 'numeric',
-              title: 'How many proposals?',
-              prompt: r`In the Gale–Shapley algorithm with $n$ proposers and $n$ reviewers, there can be at most $n^2 - n + 1$ proposals in total. What is that bound for $n = 4$?`,
-              answer: 13,
-              explain: r`$16 - 4 + 1 = 13$. Since each proposer proposes to each reviewer at most once, the algorithm always finishes quickly: about $n^2$ steps, even though the number of possible matchings is $n!$.`,
-            },
-            {
               type: 'mcq',
               kicker: 'Challenge',
               title: 'Roommates',
@@ -172,13 +165,14 @@ A matching is **unstable** if some student and some school would both rather be 
             {
               type: 'explain',
               title: 'Deferred acceptance',
-              body: r`In 1962, David Gale and Lloyd Shapley found a procedure that **always** produces a stable matching:
-
+              body: r`How could you find a stable matching without checking them all? In 1962, David Gale and Lloyd Shapley let the two sides sort it out themselves:
 1. Every unmatched student applies to their favourite school that hasn't yet rejected them.
 2. Each school **holds** the best applicant it has seen so far and rejects the rest. (Holding isn't final: a better applicant can bump the current one.)
 3. Repeat until every student is held somewhere.
 
-Run it on our example: A applies to X, B to Y, C to X. X prefers A to C, so it rejects C. C applies to Y, but Y prefers B, so it rejects C. C applies to Z, which accepts. Done: A–X, B–Y, C–Z.`,
+Run it on our example: A applies to X, B to Y, C to X. X prefers A to C, so it rejects C. C applies to Y, but Y prefers B, so it rejects C. C applies to Z, which accepts. Done: A–X, B–Y, C–Z.
+
+**Why is the result always stable?** Suppose some student would rather be at school S than where they ended up. Then they applied to S earlier, going down their list, and S turned them away for someone it liked better. A school only ever trades **up**, so it still has someone it prefers. S doesn't want to swap, so the pair can't be a blocking pair. That argument works for every student and every school, however many there are.`,
             },
             {
               type: 'numeric',
@@ -224,6 +218,15 @@ Run it on our example: A applies to X, B to Y, C to X. X prefers A to C, so it r
                 readout: (p) => { const M = ['A', 'B', 'C', 'D'], Wn = ['W', 'X', 'Y', 'Z'], mp = [[0, 1, 2, 3], [0, 2, 1, 3], [1, 0, 3, 2], [0, 3, 1, 2]], wp = [[3, 1, 0, 2], [0, 2, 1, 3], [2, 1, 3, 0], [1, 0, 3, 2]], next = [0, 0, 0, 0], held = [-1, -1, -1, -1], free = [0, 1, 2, 3]; let msg = 'Everyone starts free.'; for (let step = 0; step < p.k && free.length; step++) { const m = free.shift(), w = mp[m][next[m]++], cur = held[w]; if (cur < 0) { held[w] = m; msg = `${M[m]} proposes to ${Wn[w]}, who is free and **holds** the offer.`; } else if (wp[w].indexOf(m) < wp[w].indexOf(cur)) { held[w] = m; free.unshift(cur); msg = `${M[m]} proposes to ${Wn[w]}, who prefers ${M[m]} and **drops ${M[cur]}**.`; } else { free.unshift(m); msg = `${M[m]} proposes to ${Wn[w]}, who prefers ${M[cur]} and **rejects** ${M[m]}.`; } } return free.length ? msg : msg + ' Everyone is matched: the matching is **stable**.'; },
               },
               after: r`After 8 proposals everyone is matched, and no proposer and reviewer prefer each other to their partners. Notice that reviewers only ever trade up, while proposers only ever move down their lists: that asymmetry is why the proposing side gets its best possible stable partner.`,
+            },
+            {
+              type: 'numeric',
+              title: 'How many proposals?',
+              body: r`How long can this go on? With $n$ on each side, a proposer has $n$ names on their list. But hardly anyone reaches the last name. You only get there after $n - 1$ reviewers have rejected you, and each of them is then holding someone else. That accounts for all $n - 1$ other proposers, so you must be the **last** one still free, and the algorithm ends with your proposal. So at most one proposer uses all $n$ names, and the others use at most $n - 1$: that's $n(n - 1) + 1$ proposals.`,
+              prompt: r`What is the largest possible number of proposals for $n = 4$?`,
+              answer: 13,
+              wrong: [{ v: 16, why: r`That would mean everyone goes through their whole list. Only one proposer can reach their last choice.` }, { v: 12, why: r`Don't forget the one proposer who may reach their last choice: $4 \times 3 + 1$.` }],
+              explain: r`$4 \times 3 + 1 = 13$. The algorithm always finishes within about $n^2$ steps, even though the number of possible matchings is $n!$.`,
             },
             {
               type: 'mcq',

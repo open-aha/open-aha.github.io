@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 import { fix } from '../lib/svg.js';
 import { chem } from '../lib/chem.js';
 import { r, FS, bars } from './_chem.js';
@@ -261,9 +262,8 @@ For example, $\mathrm{CH_4 + 2O_2 \to CO_2 + 2H_2O(l)}$ has $\Delta H = -890$ kJ
             {
               type: 'explain',
               title: 'Let water do the measuring',
-              body: r`To measure a reaction's heat, run it in water and watch the temperature. The heat that warms the water is
-$$q = m\,c\,\Delta T$$
-with $m$ the mass of water, $c = 4.18$ J/(g·°C) its specific heat and $\Delta T$ the temperature rise. A simple **coffee-cup calorimeter** (two nested polystyrene cups and a thermometer) is surprisingly accurate.`,
+              body: r`To measure a reaction's heat, run it in water and watch the temperature. Warming **one** gram of water by **one** degree always takes 4.18 J. That's its specific heat, $c$. So $m$ grams take $m$ times as much, and $\Delta T$ degrees take $\Delta T$ times as much again:
+$$q = m\,c\,\Delta T$$ A simple **coffee-cup calorimeter** (two nested polystyrene cups and a thermometer) is surprisingly accurate.`,
             },
             {
               type: 'interactive',
@@ -402,6 +402,8 @@ If the new bonds are stronger than the old ones, more energy comes out than went
               title: 'Any route, same total',
               body: r`Germain Hess found in 1840 that the heat of a reaction is the same whether it happens in one step or several. Enthalpy is like altitude: walk from the valley to the summit by any path and you climb the same height.
 
+It couldn't be otherwise. Suppose one route gave out more heat than another. Then you could go forwards by the first and back by the second, end up with exactly the chemicals you started with, and have heat left over. Do it again and again, and you'd have energy from nothing.
+
 So reactions can be **added like equations**. Reverse a reaction and its $\Delta H$ changes sign; multiply it by a number and $\Delta H$ is multiplied too. Species that appear on both sides cancel.
 
 In the puzzles that follow, each card can be switched off, used as written (×1), scaled (×½, ×2) or reversed (the negative choices).`,
@@ -464,7 +466,7 @@ In the puzzles that follow, each card can be switched off, used as written (×1)
               title: 'Measuring from sea level',
               body: r`The **standard enthalpy of formation**, $\Delta H_f^\circ$, is $\Delta H$ for making one mole of a compound from its elements in their standard states (such as $\mathrm{O_2(g)}$, C as graphite). Elements themselves are the "sea level": their $\Delta H_f^\circ = 0$.
 
-With one table of formation enthalpies, Hess's law gives any reaction:
+Now any reaction can take a detour through sea level. First pull the reactants apart into their elements: that's their formation run backwards, so it counts with a **minus**. Then build the products from those same elements. By Hess's law, the detour gives the right answer:
 $$\Delta H^\circ = \sum \Delta H_f^\circ(\text{products}) - \sum \Delta H_f^\circ(\text{reactants})$$`,
               widget: bars([['O₂', 0, 'muted'], ['CH₄', -74.8, 'blue'], ['C₂H₅OH(l)', -277.7, 'blue'], ['H₂O(l)', -285.8, 'blue'], ['CO₂', -393.5, 'blue'], ['Fe₂O₃', -824.2, 'coral'], ['Al₂O₃', -1675.7, 'coral']], { ymin: -1800, ymax: 100, yticks: 400, ylabel: 'ΔHf° (kJ/mol)', height: 300, labelSize: 12 }),
             },
@@ -627,9 +629,32 @@ Rough rules: gases have far more entropy than liquids, liquids more than solids;
           icon: 'target',
           steps: [
             {
+  type: 'explain',
+  kicker: 'Discover',
+  title: 'Two ways to spread',
+  body: r`Some reactions run because they give out heat, others because they spread things out. Which one wins? There's a single rule behind both: the entropy of **everything together** must go up.`,
+  widget: {
+    kind: 'walk', h: 250, label: 'Chemicals inside their surroundings, with heat flowing out',
+    draw: ({ k }) => {
+      const els = [k >= 1 ? Dw.box(20, 16, 560, 214, 'amber', { soft: true, stroke: 'ink-3', rx: 18 }) : Dw.poly([[20, 16], [580, 16], [580, 230], [20, 230]], { stroke: 'ink-3', width: 2 }), Dw.label(300, 46, 'the surroundings, at temperature T', { size: 16, weight: 700, color: 'ink-2' })];
+      els.push(Dw.box(200, 76, 200, 84, 'blue', { soft: true, stroke: 'blue', rx: 12 }), Dw.label(300, 112, 'chemicals', { size: 18, weight: 700, color: 'blue' }), Dw.label(300, 140, 'ΔS', { size: 20, weight: 700 }));
+      if (k >= 1) els.push(Dw.pointer(192, 118, 96, 118, 'coral', 6), Dw.pointer(408, 118, 504, 118, 'coral', 6), Dw.label(144, 100, 'heat', { size: 16, color: 'coral', weight: 700 }), Dw.label(456, 100, 'heat', { size: 16, color: 'coral', weight: 700 }));
+      if (k >= 2) els.push(Dw.label(300, 206, k === 2 ? 'surroundings gain −ΔH ÷ T' : k === 3 ? 'ΔS − ΔH ÷ T  must be above 0' : 'ΔH − TΔS  must be below 0', { size: 19, weight: 700, color: k === 4 ? 'violet' : 'coral' }));
+      return els;
+    },
+    steps: [
+      r`Draw a line round the chemicals. Their own entropy changes by $\Delta S$. But they aren't alone in the world: the surroundings have an entropy too, and it can change as well.`,
+      r`If the reaction gives out heat, that heat goes into the surroundings and shakes them up. More shaking means more ways to arrange the energy, so **their** entropy rises.`,
+      r`By how much? A cough is a big event in a silent library, but nobody notices it in a busy street. In the same way, heat counts for **less** where it's already hot: divide it by $T$. The heat given out is $-\Delta H$.`,
+      r`Add up both: the total entropy changes by $\Delta S - \frac{\Delta H}{T}$. A reaction can run by itself only if that total goes **up**.`,
+      r`Multiply by $T$ to get rid of the fraction, and turn the signs round: $\Delta H - T\Delta S$ must be **negative**. One number, and it knows about the whole world.`,
+    ],
+  },
+},
+            {
               type: 'explain',
               title: 'Energy versus spreading',
-              body: r`Josiah Willard Gibbs combined the two into one number. A reaction runs by itself (it is **spontaneous**) when
+              body: r`That one number is named after Josiah Willard Gibbs, who found it in the 1870s: the change in **Gibbs free energy**, $\Delta G$. A reaction runs by itself (it is **spontaneous**) when
 $$\Delta G = \Delta H - T\Delta S < 0$$
 with $T$ in kelvin. Giving out heat helps ($\Delta H < 0$); gaining entropy helps ($\Delta S > 0$), and the entropy term counts for more the hotter it is. Change the signs and watch where the line crosses into the green.`,
               widget: gibbsPlot({ H0: 100, S0: 200 }),

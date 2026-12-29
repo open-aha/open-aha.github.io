@@ -105,7 +105,9 @@ Where the pattern demanded it, he left **gaps**, and predicted the missing eleme
             {
               type: 'interactive',
               title: 'Moseley’s X-rays',
-              body: r`In 1913 Henry Moseley fired electrons at metal targets and measured the X-rays they emitted. The strongest line has energy close to $10.2\ \text{eV} \times (Z - 1)^2$, where $Z$ is the number of protons. A copper target gives X-rays of 8.0 keV. Find copper's atomic number.`,
+              body: r`In 1913 Henry Moseley fired electrons at metal targets and measured the X-rays they emitted. The strongest line comes from an electron dropping from the second shell into a hole in the first.
+
+In hydrogen that drop releases $13.6 - \frac{13.6}{4} = 10.2$ eV. With $Z$ protons the pull is $Z$ times stronger, and the electron also sits $Z$ times closer, so energies grow like $Z^2$. But one electron is still left in the first shell, and it hides one proton. So the line has energy close to $10.2\ \text{eV} \times (Z - 1)^2$. A copper target gives X-rays of 8.0 keV. Find copper's atomic number.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 50, ymin: 0, ymax: 25, grid: false, height: 280, axes: { xlabel: 'atomic number Z', ylabel: 'X-ray energy (keV)', xticks: 10, yticks: 5 },
                 params: { z: { min: 2, max: 50, step: 1, value: 20, label: 'Z', color: 'violet', format: (v) => `${v} (${ALL[v - 1]})` } },
@@ -153,13 +155,57 @@ Where the pattern demanded it, he left **gaps**, and predicted the missing eleme
           icon: 'layers',
           steps: [
             {
+  type: 'explain',
+  kicker: 'Discover',
+  title: 'Waves on a ball',
+  body: r`An electron in an atom is a wave wrapped round the nucleus. Which shapes can such a wave have? Draw it on a ball: {coral:coral} where the wave is up, {blue:blue} where it's down. Count the ways, and you've found the plan of the whole periodic table.`,
+  widget: {
+    kind: 'walk', h: 300, label: 'Wave patterns on balls: one with no dividing line, three with one dividing line, five with two dividing lines',
+    draw: ({ k, s }) => {
+      const D = Math.PI / 180, el = 24 * D, az = 32 * D;
+      const R = [-Math.sin(az), Math.cos(az), 0], V = [Math.cos(el) * Math.cos(az), Math.cos(el) * Math.sin(az), Math.sin(el)];
+      const U = [-Math.sin(el) * Math.cos(az), -Math.sin(el) * Math.sin(az), Math.cos(el)], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+      const lats = [-90, -72, -54, -35.264, -18, 0, 18, 35.264, 54, 72, 90], P = (la, lo) => [Math.cos(la * D) * Math.cos(lo * D), Math.cos(la * D) * Math.sin(lo * D), Math.sin(la * D)];
+      const ball = (cx, cy, r, f) => {
+        const d = ['', ''];
+        for (let i = 0; i + 1 < lats.length; i++) for (let lo = 0; lo < 360; lo += 15) {
+          const c = P((lats[i] + lats[i + 1]) / 2, lo + 7.5);
+          if (dot(c, V) < -0.06) continue;
+          const q = [[lats[i], lo], [lats[i], lo + 15], [lats[i + 1], lo + 15], [lats[i + 1], lo]].map(([a, b]) => { const p = P(a, b); return `${(cx + r * dot(p, R)).toFixed(1)} ${(cy - r * dot(p, U)).toFixed(1)}`; });
+          d[f(c) > 0 ? 0 : 1] += `M${q.join('L')}Z`;
+        }
+        return [...['coral', 'blue'].map((c, i) => (d[i] ? s('path', { d: d[i], fill: `var(--${c})`, stroke: `var(--${c})`, 'stroke-width': 0.8 }) : null)), Dw.circle([cx, cy], r, { stroke: 'ink', width: 2 })];
+      };
+      const rows = [
+        ['s', [() => 1]],
+        ['p', [([, , z]) => z, ([x]) => x, ([, y]) => y]],
+        ['d', [([, , z]) => 3 * z * z - 1, ([x, , z]) => x * z, ([, y, z]) => y * z, ([x, y]) => x * x - y * y, ([x, y]) => x * y]],
+      ];
+      const els = [];
+      rows.slice(0, Math.min(3, k + 1)).forEach(([name, fs], i) => {
+        const y = 50 + i * 98;
+        els.push(Dw.label(28, y + 7, name, { size: 22, weight: 700, italic: true }));
+        fs.forEach((f, j) => els.push(...ball(300 + (j - (fs.length - 1) / 2) * 96, y, 41, f)));
+        els.push(Dw.label(574, y + 7, String(fs.length), { size: 22, weight: 700, color: 'violet' }));
+      });
+      return els;
+    },
+    steps: [
+      r`The simplest wave has the same sign all the way round. There's only **one** way to do that. Waves like this are called **s**.`,
+      r`Now let the wave change sign once, across one dividing line. The line can lie flat, or stand upright in two directions: **three** ways. These are called **p**.`,
+      r`With two dividing lines there are **five** ways: both flat, one flat and one upright (in two directions), or both upright (again in two). These are called **d**.`,
+      r`1, 3, 5: always two more, because a pattern with more upright lines can be turned to give a second one. So three lines give **7** ways, called **f**.`,
+      r`Call the number of dividing lines $\ell$. Then there are $2\ell + 1$ patterns. Each one is a separate place for electrons to be: an **orbital**.`,
+    ],
+  },
+},
+            {
               type: 'explain',
               title: 'An address for each electron',
-              body: r`Quantum mechanics gives each electron in an atom a set of **quantum numbers**:
-
-- $n = 1, 2, 3, \dots$: the **shell** (roughly, energy and distance from the nucleus).
-- $\ell = 0, 1, \dots, n - 1$: the **subshell**, labelled s, p, d, f for $\ell = 0, 1, 2, 3$.
-- $m_\ell$ from $-\ell$ to $+\ell$: one of $2\ell + 1$ **orbitals** in the subshell.
+              body: r`So you can give every electron in an atom an address, made of its **quantum numbers**:
+- $n = 1, 2, 3, \dots$ is the **shell**. A wave in shell $n$ changes sign $n - 1$ times in all, counting the changes on the way out from the nucleus too. More changes mean more energy, and a bigger wave.
+- $\ell$ is the **subshell**: s, p, d or f, for 0, 1, 2 or 3 dividing lines through the nucleus. There are only $n - 1$ sign changes to share out, so $\ell$ can be at most $n - 1$.
+- $m_\ell$ says which of the $2\ell + 1$ **orbitals** it is.
 - Spin: up or down.
 
 In 1925, Wolfgang Pauli stated the **exclusion principle**: no two electrons in an atom can share all four quantum numbers. So each orbital holds at most **2** electrons (spin up and spin down), and a subshell holds $2(2\ell + 1)$: 2 for s, 6 for p, 10 for d, 14 for f.`,
@@ -172,7 +218,7 @@ In 1925, Wolfgang Pauli stated the **exclusion principle**: no two electrons in 
               unit: 'electrons',
               answer: 18,
               wrong: [{ v: 8, why: r`That's s + p only. The $n = 3$ shell also has a d subshell ($\ell = 2$) with room for 10.` }, { v: 9, why: r`There are 9 orbitals, but each holds 2 electrons.` }],
-              explain: r`$2 + 6 + 10 = 18$. In general, shell $n$ holds $2n^2$ electrons: 2, 8, 18, 32, …`,
+              explain: r`$2 + 6 + 10 = 18$. In general, shell $n$ has $1 + 3 + 5 + \cdots$ orbitals, and adding up the first $n$ odd numbers always gives a square, $n^2$. With two electrons in each, it holds $2n^2$: 2, 8, 18, 32, …`,
             },
             {
               type: 'explain',
@@ -416,7 +462,7 @@ In 1925, Wolfgang Pauli stated the **exclusion principle**: no two electrons in 
             {
               type: 'numeric',
               title: 'Helium’s lone electron',
-              prompt: r`The energy to remove hydrogen’s electron is 13.6 eV. For a one-electron ion with nuclear charge $Z$ it is $13.6 Z^2$ eV. How much energy does it take to remove the last electron from helium ($Z = 2$)?`,
+              prompt: r`The energy to remove hydrogen’s electron is 13.6 eV. A nucleus with charge $Z$ pulls $Z$ times as hard, and that also draws the electron in $Z$ times closer. Both raise the energy, so for a one-electron ion it's $13.6 Z^2$ eV. How much energy does it take to remove the last electron from helium ($Z = 2$)?`,
               unit: 'eV',
               answer: 54.4,
               tol: 0.01,
@@ -531,9 +577,9 @@ Small, nearly full atoms near the top right of the table pull hardest; big atoms
             {
               type: 'explain',
               title: 'Electrons near light speed',
-              body: r`In a heavy atom, the innermost (1s) electrons feel the full charge of a huge nucleus and move astonishingly fast. A simple estimate gives their speed as
-$$\frac{v}{c} \approx \frac{Z}{137}$$
-where $Z$ is the atomic number and 137 is the inverse of the **fine-structure constant**. At those speeds, special relativity matters: the electrons' effective mass grows by $\gamma$, and their orbitals shrink.`,
+              body: r`In a heavy atom, the innermost (1s) electrons feel the full charge of a huge nucleus and move astonishingly fast. How fast? Two conditions fix it. The pull of the nucleus has to bend the electron round, $\frac{kZe^2}{r^2} = \frac{mv^2}{r}$, and exactly one electron wave has to fit round the circle, which means $mvr = \hbar$. The first says $mv^2r = kZe^2$. Divide it by the second, and out comes the speed:
+$$v = \frac{kZe^2}{\hbar} \quad\Rightarrow\quad \frac{v}{c} \approx \frac{Z}{137}$$
+Here $Z$ is the atomic number, and 137 is just what the constants of nature work out to (its inverse is called the **fine-structure constant**). At those speeds, special relativity matters: the electrons' effective mass $m$ grows by $\gamma$. And since $r = \frac{\hbar}{mv}$, a heavier electron has a **smaller** orbital.`,
             },
             {
               type: 'interactive',
@@ -655,7 +701,11 @@ Corner atoms are shared by 8 neighbouring cells and face atoms by 2, so a BCC ce
             {
               type: 'numeric',
               title: 'How full?',
-              prompt: r`In BCC, the atoms (treated as touching spheres) fill $\frac{\pi\sqrt3}{8}$ of the space. What percentage is that? (Nearest whole number.)`,
+              body: r`Treat the atoms as spheres of radius $r$. In BCC they touch along the cube's long diagonal: a corner atom, the whole centre atom, and the opposite corner atom. So the diagonal is $4r$. For a cube of side $a$ it's also $\sqrt3\,a$, which gives $r = \frac{\sqrt3}{4}a$.
+
+The cell holds 2 atoms, so they take up a fraction
+$$\frac{2 \times \frac43\pi r^3}{a^3} = \frac{\pi\sqrt3}{8}$$`,
+              prompt: r`What percentage of the space do the atoms fill in BCC? (Nearest whole number.)`,
               unit: '%',
               answer: (Math.PI * Math.sqrt(3) / 8) * 100,
               tol: 0.6,

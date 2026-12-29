@@ -355,11 +355,13 @@ $$x = (R - g)\cos t + p\cos\left(\tfrac{R - g}{g}t\right), \quad y = (R - g)\sin
             {
               type: 'explain',
               title: 'Counting the points',
-              body: r`When does the pattern close? The gear's teeth must line up with the ring's teeth exactly where they started. With a ring of radius $R$ and gear of radius $g$ (both whole numbers, proportional to tooth counts), let $c = \gcd(R, g)$, their greatest common divisor. Then:
-- the pattern has $\dfrac{R}{c}$ points (loops or petals),
-- the gear goes round the ring $\dfrac{g}{c}$ times before the pattern repeats.
+              body: r`When does the pattern close? Give the ring 60 teeth and the gear 24, and follow the pen. It reaches the outside once for every full turn of the gear, that is, every 24 teeth along the ring. So the points sit at teeth
+$$0, \; 24, \; 48, \; 72, \; 96, \; 120, \dots$$
+The curve closes when a point lands back on tooth 0, which happens when the count is a multiple of **both** 24 and 60. The first such number is 120. That took $120 \div 24 = 5$ points and $120 \div 60 = 2$ trips round the ring.
 
-For example, $R = 60$ and $g = 24$: $\gcd = 12$, so 5 points and 2 trips round the ring.`,
+In general the closing count is the least common multiple of $R$ and $g$, which is $\dfrac{R \times g}{c}$ with $c = \gcd(R, g)$. Divide by $g$ and by $R$:
+- the pattern has $\dfrac{R}{c}$ points (loops or petals),
+- the gear goes round the ring $\dfrac{g}{c}$ times before the pattern repeats.`,
             },
             {
               type: 'interactive',
@@ -523,7 +525,7 @@ $$r = \sqrt{x^2 + y^2}, \qquad \tan\theta = \frac{y}{x}$$`,
                 extra: (ctx) => [ctx.s('path', { d: polarPath(ctx.plot, FAMS[ctx.p.k].f, ctx.p.th), fill: 'none', stroke: 'var(--teal)', 'stroke-width': 3.5 }), ...sweepMarks(ctx, FAMS[ctx.p.k].f, ctx.p.th)],
                 readout: (p) => r`$\theta = ${fix(p.th / D, 0)}°$ · $r = ${fix(FAMS[p.k].f(p.th), 2)}$`,
               },
-              after: r`$r = 2$ is a circle (constant distance). $r = 4\cos\theta$ is also a circle, through the pole. $r = 2(1 + \cos\theta)$ is a heart-shaped **cardioid**. $r = 1 + 2\cos\theta$ has a small inner loop: there $r$ is negative and the point is plotted backwards. And $r = \frac{\theta}{2}$ spirals outwards.`,
+              after: r`$r = 2$ is a circle (constant distance). $r = 4\cos\theta$ is also a circle, through the pole. (Why? A right triangle with long side 4 and angle $\theta$ has the side $4\cos\theta$ next to that angle. So the point always makes a right angle with the segment of length 4 along the axis, and the points that do that form the circle with that segment as diameter: Thales' theorem.) $r = 2(1 + \cos\theta)$ is a heart-shaped **cardioid**. $r = 1 + 2\cos\theta$ has a small inner loop: there $r$ is negative and the point is plotted backwards. And $r = \frac{\theta}{2}$ spirals outwards.`,
             },
             {
               type: 'interactive',

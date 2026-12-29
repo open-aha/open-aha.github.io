@@ -261,9 +261,11 @@ This **stimulated emission** is the "SE" in LASER: **L**ight **A**mplification b
               body: r`Laser light is:
 - **Monochromatic**: almost a single wavelength, because all the photons come from the same energy gap.
 - **Coherent**: the waves are in step, because stimulated photons copy each other's phase.
-- **Collimated**: the beam stays narrow, spreading only by diffraction, at an angle of roughly
+- **Collimated**: the beam stays narrow. It spreads only by diffraction.
+
+How much does it spread? Straight ahead, light from every part of the beam's width $D$ arrives in step. Look off to the side by a small angle $\theta$, and light from one edge has to travel about $D\theta$ further than light from the other. Once that's a whole wavelength, the parts of the beam cancel one another. So the light stays within an angle of roughly
 $$\theta \approx \frac{\lambda}{D}$$
-where $D$ is the beam's width at the start.`,
+A wider beam spreads **less**.`,
             },
             {
               type: 'numeric',
@@ -390,7 +392,7 @@ where $D$ is the beam's width at the start.`,
             {
               type: 'interactive',
               title: 'A spot on the Moon',
-              body: r`Even a perfect beam spreads by diffraction, to a spot of diameter about $2.44\,\lambda L / D$ at distance $L$, where $D$ is the width of the telescope sending it. For green light (532 nm) to the Moon (384,400 km), find the smallest telescope that keeps the spot within **2 km**.`,
+              body: r`Even a perfect beam spreads by diffraction, by an angle of about $\lambda/D$ to each side, where $D$ is the width of the telescope sending it. (For a round opening it's $1.22\,\lambda/D$.) At distance $L$, both sides together make a spot of diameter about $2.44\,\lambda L / D$. For green light (532 nm) to the Moon (384,400 km), find the smallest telescope that keeps the spot within **2 km**.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 150, ymin: 0, ymax: 20, grid: false, height: 260, axes: { xlabel: 'telescope aperture D (cm)', ylabel: 'spot on the Moon (km)', xticks: 25, yticks: 4 },
                 params: { D: { min: 2, max: 150, step: 1, value: 10, label: 'aperture', color: 'teal', format: (v) => `${v} cm` } },
@@ -437,8 +439,9 @@ where $D$ is the beam's width at the start.`,
             {
               type: 'explain',
               title: 'Waves between mirrors',
-              body: r`Between two mirrors a distance $L$ apart, light can only build up as a **standing wave** with a whole number of half-wavelengths across the cavity, just like a guitar string. The allowed frequencies, called **longitudinal modes**, are evenly spaced:
-$$\Delta f = \frac{c}{2L}$$
+              body: r`Between two mirrors a distance $L$ apart, light can only build up as a **standing wave** with a whole number of half-wavelengths across the cavity, just like a guitar string. If $n$ half-wavelengths fit, then $L = n\frac\lambda2$, so $\lambda = \frac{2L}{n}$ and the frequency is
+$$f = \frac c\lambda = n \times \frac{c}{2L}$$
+Fit in one more half-wave, and the frequency goes up by one more step of the same size. So the allowed frequencies, called **longitudinal modes**, are evenly spaced, $\Delta f = \frac{c}{2L}$ apart.
 A laser emits only those modes that fall within its gain medium's range of colours.`,
             },
             {
@@ -591,8 +594,9 @@ A laser emits only those modes that fall within its gain medium's range of colou
             {
               type: 'explain',
               title: 'How small a spot?',
-              body: r`A laser beam can be focused far more tightly than ordinary light, but diffraction still sets a limit. For a beam of radius $w$ entering a lens of focal length $f$, the focused spot (the **beam waist**) has radius about
-$$w_0 \approx \frac{\lambda f}{\pi w}.$$
+              body: r`A laser beam can be focused far more tightly than ordinary light, but diffraction still sets a limit. Run the film backwards: light leaving a tiny spot of radius $w_0$ spreads out by diffraction, at an angle of about $\frac{\lambda}{\pi w_0}$. The smaller the spot, the wider the cone. Now play it forwards. A lens of focal length $f$ squeezes a beam of radius $w$ into a cone of angle about $\frac wf$, and the spot must be the one that belongs to that cone:
+$$\frac{\lambda}{\pi w_0} \approx \frac wf \quad\Rightarrow\quad w_0 \approx \frac{\lambda f}{\pi w}$$
+This $w_0$ is the radius of the **beam waist**.
 A wider beam or a shorter focal length gives a smaller spot. Concentrating the power into a tiny area gives enormous **intensities**, enough to cut steel.`,
             },
             {
@@ -635,7 +639,9 @@ A wider beam or a shorter focal length gives a smaller spot. Concentrating the p
             {
               type: 'numeric',
               title: 'Depth of focus',
-              prompt: r`The **Rayleigh range** $z_R = \frac{\pi w_0^2}{\lambda}$ is how far the beam stays focused on either side of the waist. For $w_0 = 10$ µm and $\lambda = 1.064$ µm, what is $z_R$ in millimetres? (2 decimal places.)`,
+              body: r`From the waist, the beam spreads at an angle of about $\frac{\lambda}{\pi w_0}$. After a distance $z$ that adds up to $\frac{\lambda z}{\pi w_0}$. The beam counts as focused until this spread is as big as the waist $w_0$ itself. That happens at the **Rayleigh range**
+$$z_R = \frac{\pi w_0^2}{\lambda}$$`,
+              prompt: r`For $w_0 = 10$ µm and $\lambda = 1.064$ µm, what is $z_R$ in millimetres? (2 decimal places.)`,
               unit: 'mm',
               answer: (Math.PI * (10e-6) ** 2) / 1.064e-6 * 1000,
               tol: 0.01,

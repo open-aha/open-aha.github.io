@@ -52,7 +52,7 @@ export default {
             {
               type: 'explain',
               title: 'The drag equation',
-              body: r`Moving through air means shoving air out of the way. At everyday speeds, the drag force is
+              body: r`Moving through air means shoving air out of the way. How hard is that? In one second you sweep out a tube of air as long as your speed $v$ and as wide as your front, $A$. That's a mass of $\rho A v$. And you have to get that air moving at about your own speed, $v$. Force is momentum per second, mass per second times speed: $\rho A v \times v$. So twice the speed means twice as much air, pushed twice as fast. The exact amount depends on your shape, and that goes into a number $C_D$:
 $$F_D = \tfrac12 \rho v^2 C_D A$$
 - $\rho$: air density, about 1.2 kg/m³ at sea level;
 - $v$: speed;
@@ -324,8 +324,10 @@ where $A$ is now the **wing area** and $C_L$, the **lift coefficient**, depends 
             {
               type: 'explain',
               title: 'Trading height for distance',
-              body: r`A glider has no engine. It descends gently, using gravity to keep moving. The steepness of its glide path is set by its **lift-to-drag ratio** $L/D$:
-$$\text{glide distance} = \text{height} \times \frac{L}{D}$$
+              body: r`A glider has no engine. It descends gently, using gravity to keep moving.
+In a steady glide three forces balance: the weight straight down, the lift $L$ square to the path, and the drag $D$ straight back along it. Lift and drag together must point straight **up** to hold the weight. If the path slopes down by some angle, the lift leans forward by that same angle, and it's the drag that brings the sum back to vertical. So the triangle with sides $L$ and $D$ has the same shape as the triangle with sides "distance" and "height":
+$$\frac{\text{glide distance}}{\text{height}} = \frac{L}{D}$$
+This **lift-to-drag ratio** says how far you get for every metre you give up:
 | Aircraft | Glide ratio |
 |---|---|
 | Space Shuttle (landing) | about 4.5 : 1 |
@@ -455,7 +457,8 @@ Airliners cruise efficiently with a small $C_L$, but for take-off and landing th
             {
               type: 'numeric',
               title: 'Flaps and stall speed',
-              prompt: r`Stall speed is proportional to $\frac{1}{\sqrt{C_{L,\max}}}$. If flaps double the maximum lift coefficient, by what factor does the stall speed change? (3 decimal places.)`,
+              body: r`At stall speed, the wing can only just hold up the weight, even at its best: $mg = \frac12\rho v^2 S\,C_{L,\max}$. The weight, the air and the wing area don't change, so $v^2$ has to go as $\frac{1}{C_{L,\max}}$.`,
+              prompt: r`If flaps double the maximum lift coefficient, by what factor does the stall speed change? (3 decimal places.)`,
               answer: 1 / Math.sqrt(2),
               tol: 0.001,
               explain: r`$\frac{1}{\sqrt2} \approx 0.707$: about 30% slower, which shortens the take-off and landing runs (proportional to speed squared) by half.`,
@@ -487,7 +490,10 @@ Airliners cruise efficiently with a small $C_L$, but for take-off and landing th
             {
               type: 'explain',
               title: 'Pushing air down',
-              body: r`A hovering helicopter or drone stays up by throwing air downwards: its thrust equals the momentum given to the air each second. Momentum theory shows that the ideal power needed to hover with thrust $T$ and rotor disc area $A$ is
+              body: r`A hovering helicopter or drone stays up by throwing air downwards: its thrust equals the momentum given to the air each second.
+Let the air pass through the rotor at speed $w$. Then $\rho A w$ kilograms go through every second, and by the time that air is far below it moves at $2w$ (half of the speeding up happens above the rotor, half below). So the thrust is $T = \rho A w \times 2w$, and
+$$w = \sqrt{\frac{T}{2\rho A}}$$
+Power is force × speed, $T \times w$. That's the ideal power needed to hover:
 $$P = \sqrt{\frac{T^3}{2\rho A}}$$
 Moving a lot of air slowly (big rotor) is much cheaper than moving a little air fast (small rotor).`,
             },
@@ -565,8 +571,10 @@ Moving a lot of air slowly (big rotor) is much cheaper than moving a little air 
               title: 'Push a lot of air gently',
               body: r`A jet engine makes thrust by throwing air backwards. Thrust is the mass of air per second times the speed it is sped up by: $F = \dot m\,(v_j - v)$, where $v$ is the plane’s speed and $v_j$ the exhaust speed.
 
-The same thrust can come from a small mass thrown very fast or a large mass thrown gently. The difference is efficiency: any speed left in the exhaust is wasted kinetic energy. The **propulsive efficiency** is
-$$\eta = \frac{2}{1 + v_j/v}.$$`,
+The same thrust can come from a small mass thrown very fast or a large mass thrown gently. The difference is efficiency: any speed left in the exhaust is wasted kinetic energy.
+Do the bookkeeping for one second. The useful power is thrust × speed, $\dot m\,(v_j - v)\,v$. The energy given to the air is $\tfrac12\dot m\,(v_j^2 - v^2)$, and $v_j^2 - v^2 = (v_j - v)(v_j + v)$. Divide the first by the second, and almost everything cancels. What's left is the **propulsive efficiency**:
+$$\eta = \frac{2v}{v_j + v} = \frac{2}{1 + v_j/v}$$
+The closer the exhaust speed is to the plane's own speed, the better.`,
             },
             {
               type: 'numeric',

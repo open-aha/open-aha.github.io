@@ -249,7 +249,7 @@ $$\frac{dy}{dt} = ky, \qquad y(0) = y_0$$
 - $k > 0$: **exponential growth** (bacteria, compound interest, chain reactions).
 - $k < 0$: **exponential decay** (radioactivity, drug levels in the blood).
 
-The amount **doubles** (or **halves**) in a fixed time, whatever the current size: $T = \dfrac{\ln 2}{|k|} \approx \dfrac{0.693}{|k|}$.`,
+How long does it take to double? Wait a time $T$ and the amount is multiplied by $e^{kT}$, whatever it was before. For a doubling that factor has to be 2, so $kT = \ln 2$. (Halving works the same way.) So the amount **doubles** (or **halves**) in a fixed time: $T = \dfrac{\ln 2}{|k|} \approx \dfrac{0.693}{|k|}$.`,
             },
             {
               type: 'numeric',

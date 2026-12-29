@@ -45,9 +45,12 @@ export default {
             {
               type: 'explain',
               title: 'Filling a capacitor',
-              body: r`Connect an empty capacitor $C$ to a battery $V_0$ through a resistor $R$. At first the capacitor offers no opposition, so current flows freely. As charge builds up, the capacitor's voltage pushes back, the current shrinks, and charging slows down. The capacitor's voltage follows
-$$V(t) = V_0\left(1 - e^{-t/RC}\right)$$
-The product $\tau = RC$ is the **time constant** (ohms × farads = seconds). After one time constant, the capacitor reaches $1 - e^{-1} \approx 63\%$ of the battery voltage.`,
+              body: r`Connect an empty capacitor $C$ to a battery $V_0$ through a resistor $R$. At first the capacitor offers no opposition, so current flows freely. As charge builds up, the capacitor's voltage pushes back, the current shrinks, and charging slows down.
+Watch the **gap** between the battery's voltage and the capacitor's. The gap is what drives the current, $I = \frac{\text{gap}}{R}$, and the current is what closes the gap. So a gap half as big closes half as fast. In every equal stretch of time it loses the same **fraction** of itself, and a quantity that does that shrinks exponentially:
+$$\text{gap} = V_0\,e^{-t/RC}$$
+The capacitor has whatever the gap has lost:
+$$V(t) = V_0 - V_0\,e^{-t/RC} = V_0\left(1 - e^{-t/RC}\right)$$
+The product $\tau = RC$ is the **time constant** (ohms × farads = seconds). It makes sense that both are in it: a bigger resistor lets charge through more slowly, and a bigger capacitor needs more of it. After one time constant, the gap is down to $e^{-1} \approx 37\%$, so the capacitor has reached 63% of the battery voltage.`,
             },
             {
               type: 'interactive',
@@ -209,15 +212,16 @@ After each time constant, the voltage drops to $e^{-1} \approx 37\%$ of what it 
             {
               type: 'explain',
               title: 'Capacitors and AC',
-              body: r`A capacitor blocks steady (DC) current once it's charged, but alternating current keeps charging and discharging it, so AC gets through. The faster the alternation, the more easily it passes. The capacitor's opposition to AC, its **reactance**, is
+              body: r`A capacitor blocks steady (DC) current once it's charged, but alternating current keeps charging and discharging it, so AC gets through.
+How easily? In every cycle the capacitor has to be filled and emptied, and the charge that takes is $Q = CV$. Make the cycles twice as fast and the same charge must flow in half the time, so the current **doubles**. A bigger $C$ needs more charge, so that raises the current too. More current at the same voltage means less opposition. This opposition to AC is called the **reactance**:
 $$X_C = \frac{1}{2\pi f C}$$
-large at low frequencies, small at high frequencies.`,
+It's large at low frequencies and small at high frequencies. (The $2\pi$ turns cycles per second into radians per second.)`,
             },
             {
               type: 'explain',
               kicker: 'Explore',
               title: 'A low-pass filter',
-              body: r`A resistor followed by a capacitor to ground forms a **low-pass filter**: high frequencies leak away through the capacitor, low frequencies pass. The **cutoff frequency** $f_c = \frac{1}{2\pi RC}$ marks the changeover. Change the capacitor (with $R = 1$ kΩ).`,
+              body: r`A resistor followed by a capacitor to ground forms a **low-pass filter**: high frequencies leak away through the capacitor, low frequencies pass. It's a voltage divider whose lower half, the capacitor, shrinks as the frequency rises. The changeover comes where the two halves are equal, $X_C = R$. Solve that for $f$ and you get the **cutoff frequency** $f_c = \frac{1}{2\pi RC}$. Change the capacitor (with $R = 1$ kΩ).`,
               widget: {
                 kind: 'graph', xmin: 1, xmax: 5, ymin: 0, ymax: 1.1, grid: 1, gridY: 0.25, height: 280, padL: 48,
                 axes: { xlabel: 'frequency', ylabel: 'output', xfmt: (v) => ['', '10 Hz', '100 Hz', '1 kHz', '10 kHz', '100 kHz'][Math.round(v)] ?? '' },
@@ -484,9 +488,15 @@ $$E = \tfrac12 QV = \tfrac12 CV^2$$`,
             {
               type: 'explain',
               title: 'Two plates',
-              body: r`The simplest capacitor is two metal plates of area $A$, separated by a gap $d$ filled with an insulator. Its capacitance is
+              body: r`The simplest capacitor is two metal plates of area $A$, separated by a gap $d$ filled with an insulator. Capacitance is how much charge you can store per volt. What makes that easy?
+
+- **Bigger plates.** The same charge spreads out more thinly, so its field is weaker, and it takes less voltage to hold it there. Two capacitors side by side hold twice the charge.
+- **A thinner gap.** Voltage is field × distance, so across half the gap the same charge needs only half the voltage.
+- **A good insulator in between.** Its molecules turn towards the plates and cancel part of the field.
+
+Put together:
 $$C = \frac{\varepsilon_0 \varepsilon_r A}{d}$$
-where $\varepsilon_0 = 8.85 \times 10^{-12}$ F/m and $\varepsilon_r$ is the insulator's **dielectric constant** (1 for air, about 3.7 for paper, about 7 for glass). Bigger plates, a thinner gap or a better dielectric all increase $C$.`,
+where $\varepsilon_0 = 8.85 \times 10^{-12}$ F/m and $\varepsilon_r$ is the insulator's **dielectric constant** (1 for air, about 3.7 for paper, about 7 for glass).`,
             },
             {
               type: 'explain',
@@ -573,7 +583,7 @@ where $\varepsilon_0 = 8.85 \times 10^{-12}$ F/m and $\varepsilon_r$ is the insu
 - the chip then discharges it through $R_2$ alone until it falls to $\frac13$;
 - and repeats.
 
-Each stage lasts $\ln 2 \approx 0.693$ time constants, so the frequency is
+In each stage the capacitor covers exactly half of the way it is heading: from $\frac13$ towards full, it stops at $\frac23$; from $\frac23$ towards empty, it stops at $\frac13$. Halving a gap takes $\ln 2 \approx 0.693$ time constants. The first stage has $R_1 + R_2$ in its way, the second only $R_2$, which makes $R_1 + 2R_2$ in total. So the frequency is
 $$f = \frac{1}{0.693\,(R_1 + 2R_2)\,C} \approx \frac{1.44}{(R_1 + 2R_2)\,C}.$$`,
             },
             {

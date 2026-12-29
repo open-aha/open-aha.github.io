@@ -667,6 +667,8 @@ Joining the ends isn't enough for a good-looking shape. If the two pieces arrive
 - **Scale** by $k$: $(x, y) \to (kx, ky)$.
 - **Rotate** by angle $\theta$ about the origin: $(x, y) \to (x\cos\theta - y\sin\theta,\ x\sin\theta + y\cos\theta)$.
 
+The rotation rule looks complicated, but it follows two arrows. Turn by $\theta$, and the arrow $(1, 0)$ swings to $(\cos\theta, \sin\theta)$. The arrow $(0, 1)$ is a quarter turn ahead of it, so it lands at $(-\sin\theta, \cos\theta)$. The point $(x, y)$ is $x$ steps along the first arrow and $y$ along the second, before **and** after the turn. Add those steps up and you get the formula.
+
 Rotation and scaling are matrix multiplications. Games apply these to millions of vertices every frame, on graphics chips built to do little else.`,
             },
             {
@@ -959,7 +961,9 @@ where $\mathbf n$ is the surface's **normal** (a unit vector pointing straight o
             {
               type: 'numeric',
               title: 'The reflected ray',
-              prompt: r`A mirror reflection of a light direction $\mathbf l$ about a normal $\mathbf n$ is $\mathbf r = 2(\mathbf n \cdot \mathbf l)\mathbf n - \mathbf l$. In 2D, with $\mathbf n = (0, 1)$ and $\mathbf l = (0.6, 0.8)$, what is the $x$-component of $\mathbf r$?`,
+              body: r`Where does a mirror send the light? Split $\mathbf l$ into a part along the normal, $(\mathbf n \cdot \mathbf l)\mathbf n$, and the rest, which lies along the surface. The mirror keeps the first part and flips the second. Adding the reflected ray to the original therefore cancels the surface parts and doubles the normal part: $\mathbf r + \mathbf l = 2(\mathbf n \cdot \mathbf l)\mathbf n$, so
+$$\mathbf r = 2(\mathbf n \cdot \mathbf l)\mathbf n - \mathbf l$$`,
+              prompt: r`In 2D, with $\mathbf n = (0, 1)$ and $\mathbf l = (0.6, 0.8)$, what is the $x$-component of $\mathbf r$?`,
               answer: -0.6,
               wrong: [{ v: 0.6, why: r`$\mathbf r = 2(0.8)(0, 1) - (0.6, 0.8) = (0 - 0.6, 1.6 - 0.8)$: the $x$-part flips sign.` }, { v: 0.8, why: 'That’s the y-component of r.' }],
               explain: r`$\mathbf n \cdot \mathbf l = 0.8$, so $\mathbf r = (0, 1.6) - (0.6, 0.8) = (-0.6, 0.8)$. The part of $\mathbf l$ along the normal stays, and the part along the surface flips: the angle of incidence equals the angle of reflection.`,

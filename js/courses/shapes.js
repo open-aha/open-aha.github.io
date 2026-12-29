@@ -1,3 +1,4 @@
+import * as Dw from '../lib/draw.js';
 import { fix } from '../lib/svg.js';
 import { shape3d } from '../lib/chem.js';
 import { r, FS, view, pick } from './_chem.js';
@@ -153,8 +154,39 @@ Each bond counts as one **electron domain**, whether it is single, double or tri
               answer: 109.5,
               tol: 0.15,
               wrong: [{ v: 90, why: 'That would be a flat square. In 3D the bonds can get further apart than 90°.' }, { v: 120, why: 'Only three bonds fit at 120°, and only in a flat plane.' }],
-              explain: r`$109.5°$ (exactly $\cos^{-1}(-\tfrac13)$). Four bonds in a flat square would be only 90° apart; going into three dimensions lets them spread out much more. This shape underlies nearly all of organic chemistry.`,
+              explain: r`$109.5°$ (the next slide shows where that comes from). Four bonds in a flat square would be only 90° apart; going into three dimensions lets them spread out much more. This shape underlies nearly all of organic chemistry.`,
             },
+            {
+  type: 'explain',
+  kicker: 'Discover',
+  title: 'Why 109.5°?',
+  body: r`Such an odd number! But it isn't something to remember. You can work it out by asking for one thing only: **balance**.`,
+  widget: {
+    kind: 'walk', h: 290, label: 'Four equal bonds from a central atom: one straight up, three leaning down',
+    draw: ({ k }) => {
+      const C = [300, 150], L = 118, th = (109.47 * Math.PI) / 180, sn = Math.sin(th), cs = -Math.cos(th);
+      const T = [C[0], C[1] - L], A = [C[0] + L * sn, C[1] + L * cs], els = [];
+      const lean = [120, 240].map((a) => [C[0] + L * sn * Math.cos((a * Math.PI) / 180), C[1] + L * cs + 0.28 * L * sn * Math.sin((a * Math.PI) / 180)]);
+      if (k !== 2) for (const p of lean) els.push(Dw.seg(C, p, { color: 'blue', width: 6 }), Dw.dot(p[0], p[1], 'blue', 13));
+      els.push(Dw.seg(C, A, { color: 'blue', width: 6 }), Dw.dot(A[0], A[1], 'blue', 13), Dw.seg(C, T, { color: 'coral', width: 6 }), Dw.dot(T[0], T[1], 'coral', 13));
+      if (k === 1) els.push(Dw.label(C[0] + 24, T[1] + 40, 'up 1', { size: 18, color: 'coral', weight: 700, anchor: 'start' }), Dw.label(A[0] + 26, A[1] + 6, 'down ⅓', { size: 18, color: 'blue', weight: 700, anchor: 'start' }), Dw.label(lean[0][0] - 24, lean[0][1] + 14, 'down ⅓', { size: 18, color: 'blue', weight: 700, anchor: 'end' }), Dw.label(lean[1][0] - 24, lean[1][1] + 2, 'down ⅓', { size: 18, color: 'blue', weight: 700, anchor: 'end' }));
+      if (k === 2) {
+        const F = [C[0], A[1]];
+        els.push(Dw.seg(C, [C[0], C[1] + 110], { color: 'ink-3', width: 2, dash: '6 5' }), Dw.seg(C, F, { color: 'violet', width: 6 }), Dw.seg(F, A, { color: 'ink-3', width: 2, dash: '6 5' }));
+        els.push(Dw.label(C[0] - 14, C[1] + 26, '⅓', { size: 18, color: 'violet', weight: 700, anchor: 'end' }), Dw.label((C[0] + A[0]) / 2 + 8, C[1] + 8, '1', { size: 18, color: 'blue', weight: 700 }), Dw.angle(C, F, A, { r: 62, text: '70.5°', size: 16, lr: 92 }));
+      }
+      if (k >= 3) els.push(Dw.angle(C, T, A, { r: 44, text: '109.5°', size: 18, lr: 82 }));
+      els.push(Dw.dot(C[0], C[1], 'ink', 16));
+      return els;
+    },
+    steps: [
+      r`Four identical bonds, spread as evenly as they can. Think of them as four ropes, all pulling on the carbon with the same strength, 1. Spread evenly, the pulls **cancel**.`,
+      r`Look at the coral rope, pulling straight up with strength 1. The three blue ropes must cancel it together. They're all alike, so each one pulls down by exactly $\frac13$.`,
+      r`Now take one blue rope. Its full strength is 1, and its downward part is $\frac13$. That's a right triangle, and it fixes the angle from straight down: $\cos^{-1}\frac13 = 70.5°$.`,
+      r`Measured from the coral rope, that's $180° - 70.5° = 109.5°$. The same idea gives the others: with three ropes, two share the work, $\frac12$ each, and the angle is $120°$.`,
+    ],
+  },
+},
             {
               type: 'explain',
               title: 'Six around one',
@@ -730,15 +762,6 @@ A **π (pi) bond** forms when two parallel p orbitals overlap **side by side**, 
           summary: 'Why oxygen is magnetic',
           icon: 'bolt',
           steps: [
-            {
-              type: 'explain',
-              title: 'Orbitals that belong to the whole molecule',
-              body: r`When two atoms bond, their atomic orbitals combine into **molecular orbitals** spread over both. Two waves can add in step (a **bonding** orbital, lower in energy, electrons between the nuclei) or out of step (an **antibonding** orbital, marked *, higher in energy, electrons pushed outside).
-
-Electrons fill the lowest orbitals first, two per orbital. The **bond order** is
-$$\text{bond order} = \frac{\text{bonding electrons} - \text{antibonding electrons}}{2}$$
-For $\mathrm{H_2}$: two electrons in σ1s and none in σ*1s, bond order 1.`,
-            },
             { /*chemanim:shapes.mo*/
               type: 'explain',
               kicker: 'Explore',
@@ -781,7 +804,16 @@ For $\mathrm{H_2}$: two electrons in σ1s and none in σ*1s, bond order 1.`,
                 },
                 readout: (p) => (p.t < 1.2 ? 'Far apart: the two waves barely touch.' : p.t < 3.2 ? 'Overlapping: the waves start to add (top) or cancel (bottom).' : 'Bonded: density piles up between the nuclei, or vanishes there.'),
               },
-              after: r`In the {blue:bonding} orbital the two waves reinforce each other between the nuclei, so the electrons spend time where **both** nuclei pull on them: that glue lowers the energy. In the {coral:antibonding} orbital the waves cancel exactly halfway, leaving a **node** with no electron density at all; its electrons sit on the outside and push the atoms apart. One electron in σ* roughly undoes one in σ, which is why counting them gives the bond order.`,
+              after: r`In the {blue:bonding} orbital the two waves reinforce each other between the nuclei, so the electrons spend time where **both** nuclei pull on them: that glue lowers the energy. In the {coral:antibonding} orbital the waves cancel exactly halfway, leaving a **node** with no electron density at all; its electrons sit on the outside and push the atoms apart. One electron in σ* (say "sigma star") roughly undoes one in σ.`,
+            },
+            {
+              type: 'explain',
+              title: 'Orbitals that belong to the whole molecule',
+              body: r`The two combined waves no longer belong to one atom: they're **molecular orbitals**, spread over both. Electrons fill the lowest one first, two per orbital, just as in an atom.
+
+So how strong is the bond? Every electron in a bonding orbital helps to hold the atoms together, and every electron in an antibonding orbital (marked *) undoes the work of one. Count what's left over. Then divide by 2, because an ordinary bond is a **pair** of electrons. That's the **bond order**:
+$$\text{bond order} = \frac{\text{bonding electrons} - \text{antibonding electrons}}{2}$$
+For $\mathrm{H_2}$: two electrons in σ1s and none in σ*1s, bond order 1.`,
             },
             {
               type: 'numeric',
@@ -794,7 +826,7 @@ For $\mathrm{H_2}$: two electrons in σ1s and none in σ*1s, bond order 1.`,
             {
               type: 'explain',
               title: 'The second row',
-              body: r`For pairs of second-row atoms the valence orbitals are 2s and 2p, giving the ladder below (blue bonding, coral antibonding). In degenerate pairs (π and π*), electrons go one per orbital before pairing up (Hund's rule). Up to $\mathrm{N_2}$ the π2p pair lies below σ2p; from $\mathrm{O_2}$ on the order swaps.`,
+              body: r`For pairs of second-row atoms the valence orbitals are 2s and 2p, giving the ladder below (blue bonding, coral antibonding). In degenerate pairs (π and π*), electrons go one per orbital before pairing up (Hund's rule). Up to $\mathrm{N_2}$ the π2p pair lies below σ2p; from $\mathrm{O_2}$ on the order swaps. That's because in the lighter atoms 2s and 2p are close in energy, so the two σ orbitals mix, which pushes σ2p up. In oxygen and fluorine the 2s electrons sit much deeper, and the mixing fades away.`,
               widget: moFigure({ mol: 2 }),
             },
             {

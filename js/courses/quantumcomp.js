@@ -80,7 +80,9 @@ export default {
               title: 'More than a bit',
               body: r`An ordinary bit is 0 or 1. A **qubit** (quantum bit) can be in a **superposition** of both:
 $$|\psi\rangle = \alpha\,|0\rangle + \beta\,|1\rangle$$
-The numbers $\alpha$ and $\beta$ are called **amplitudes**. When you measure the qubit, you get 0 with probability $|\alpha|^2$ and 1 with probability $|\beta|^2$, and afterwards the qubit **is** whatever you measured. Since the probabilities add to 1:
+The numbers $\alpha$ and $\beta$ are called **amplitudes**. When you measure the qubit, you get 0 with probability $|\alpha|^2$ and 1 with probability $|\beta|^2$, and afterwards the qubit **is** whatever you measured. (Why squares? Amplitudes behave like the heights of waves: they can add up or cancel. What you detect is a wave's **strength**, and that goes with the square of its height, as in the stripes of the double slit.)
+
+Since the probabilities add to 1:
 $$|\alpha|^2 + |\beta|^2 = 1$$
 In general amplitudes are complex numbers, but real amplitudes (which can be negative!) already show the key ideas.`,
             },
@@ -161,7 +163,7 @@ In general amplitudes are complex numbers, but real amplitudes (which can be neg
               title: 'Quantum gates',
               body: r`Quantum programs are built from **gates** that transform amplitudes. The **X gate** is a quantum NOT: it swaps $|0\rangle$ and $|1\rangle$. The **Hadamard gate** $H$ creates superpositions:
 $$H|0\rangle = \tfrac{1}{\sqrt2}\big(|0\rangle + |1\rangle\big), \qquad H|1\rangle = \tfrac{1}{\sqrt2}\big(|0\rangle - |1\rangle\big)$$
-On the qubit circle, $H$ is a **reflection** across the dashed line at $22.5°$.`,
+On the qubit circle, $H$ sends $|0\rangle$, at $0°$, to $45°$. It's a **reflection**, and its mirror is the dashed line halfway between, at $22.5°$. The same mirror sends $|1\rangle$, at $90°$, to $-45°$: that's where the minus sign comes from.`,
             },
             {
               type: 'explain',
@@ -278,7 +280,7 @@ Measure either qubit and you get 0 or 1 with equal probability, but the two resu
             {
               type: 'interactive',
               title: 'Tilted detectors',
-              body: r`Alice and Bob measure the two halves of a Bell pair with detectors turned to angles $a$ and $b$. For this entangled state, their results agree with probability $\cos^2(a - b)$. Set Bob's detector so that they agree exactly **75%** of the time.`,
+              body: r`Alice and Bob measure the two halves of a Bell pair with detectors turned to angles $a$ and $b$. Once Alice gets a result, Bob's half is left pointing along **her** direction $a$. He measures along $b$. That's an ordinary qubit measurement with an angle of $a - b$ between the two, so they agree with probability $\cos^2(a - b)$. Set Bob's detector so that they agree exactly **75%** of the time.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 90, ymin: 0, ymax: 1.05, grid: false, height: 260, axes: { xlabel: 'angle between detectors (°)', ylabel: 'P(agree)', xticks: 15, yticks: 0.25 },
                 params: { b: { min: 0, max: 90, step: 0.5, value: 10, label: 'Bob’s angle', color: 'coral', format: (v) => `${fix(v, 1)}°` } },
@@ -294,6 +296,9 @@ Measure either qubit and you get 0 or 1 with equal probability, but the two resu
             {
               type: 'numeric',
               title: 'Breaking Bell’s limit',
+              body: r`Alice switches between two settings, $A$ and $A'$, and Bob between $B$ and $B'$. Every result counts as $+1$ or $-1$. The score is the average of $A(B + B') + A'(B - B')$.
+
+If all four answers were fixed in advance, $B$ and $B'$ would be either equal or opposite. Then one bracket is 0 and the other is $\pm2$, so the score could never beat 2. Quantum mechanics has no such fixed answers. At the best angles, each of the four products averages $\frac{1}{\sqrt2}$ in the right direction, which makes $\frac{4}{\sqrt2} = 2\sqrt2$.`,
               prompt: r`In the CHSH version of Bell's test, any local hidden-variable theory gives a score $S \le 2$. Quantum mechanics predicts a maximum of $2\sqrt 2$. What is that? (3 decimal places.)`,
               lhs: r`$S =$`,
               answer: 2 * Math.SQRT2,
@@ -350,6 +355,7 @@ Measure either qubit and you get 0 or 1 with equal probability, but the two resu
             {
               type: 'numeric',
               title: 'Grover’s search',
+              body: r`With $N$ possible answers, a quantum computer starts with an equal amplitude for each. The squares add up to 1, so each amplitude is $\frac{1}{\sqrt N}$, not $\frac1N$. Every step of Grover's method raises the right answer's **amplitude** by about $\frac{2}{\sqrt N}$ at first. So it takes only about $\sqrt N$ steps to make it large, rather than $N$.`,
               prompt: r`To find one marked item among $N$ unsorted items, a classical search needs about $N/2$ checks on average. Lov Grover's quantum algorithm (1996) needs about $\frac{\pi}{4}\sqrt N$. How many steps for $N = 1{,}000{,}000$? (Nearest whole number.)`,
               unit: 'steps',
               answer: Math.round((Math.PI / 4) * 1000),
@@ -525,7 +531,8 @@ If Bob's basis matches Alice's, he reads her bit correctly. If not, his result i
             {
               type: 'interactive',
               title: 'Three are safer than one',
-              body: r`The simplest code stores 0 as $|000\rangle$ and 1 as $|111\rangle$ (by entangling, not copying). If any **one** qubit flips, a majority vote recovers the bit; two or more flips fool it. If each qubit flips with probability $p$, the code fails with probability $3p^2 - 2p^3$. Find the error rate above which the code makes things **worse**.`,
+              body: r`The simplest code stores 0 as $|000\rangle$ and 1 as $|111\rangle$ (by entangling, not copying). If any **one** qubit flips, a majority vote recovers the bit; two or more flips fool it.
+Say each qubit flips with probability $p$. Exactly two flips can happen in 3 ways, each with probability $p^2(1 - p)$, and all three flip with probability $p^3$. So the code fails with probability $3p^2(1 - p) + p^3 = 3p^2 - 2p^3$. Find the error rate above which the code makes things **worse**.`,
               widget: {
                 kind: 'graph', xmin: 0, xmax: 1, ymin: 0, ymax: 1, grid: false, height: 280, axes: { xlabel: 'physical error rate p', ylabel: 'failure probability', xticks: 0.25, yticks: 0.25 },
                 params: { p: { min: 0, max: 1, step: 0.01, value: 0.2, label: '$p$', color: 'coral', format: (v) => v.toFixed(2) } },
@@ -599,7 +606,10 @@ If Bob's basis matches Alice's, he reads her bit correctly. If not, his result i
               title: 'From factors to rhythms',
               body: r`Shor’s algorithm factors a number $N$ by turning factoring into finding a **period**. Pick a number $a$ that shares no factor with $N$ and look at the powers
 $$a^0, a^1, a^2, \dots \pmod N.$$
-They repeat with some period $r$. If $r$ is even, then $a^r - 1 = (a^{r/2} - 1)(a^{r/2} + 1)$ is a multiple of $N$, and usually $\gcd(a^{r/2} \pm 1, N)$ gives a factor.
+They repeat with some period $r$.
+Why does that help? After a full period the powers are back at 1, so $a^r - 1$ is a multiple of $N$. If $r$ is even, it splits in two:
+$$a^r - 1 = (a^{r/2} - 1)(a^{r/2} + 1)$$
+$N$ divides the product, but usually neither bracket on its own. So the prime factors of $N$ must be **shared out** between the brackets, and $\gcd(a^{r/2} \pm 1, N)$ picks them out.
 
 Finding $r$ is hard for classical computers when $N$ is huge. A quantum computer finds it efficiently using interference (the quantum Fourier transform).`,
             },

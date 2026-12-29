@@ -243,7 +243,7 @@ $$v = f\lambda$$`,
               title: 'Warm air is faster',
               body: r`In a gas, sound is passed along by molecules bumping into each other, so faster molecules carry it faster. In air near room temperature:
 $$v \approx 331 + 0.6\,T \ \text{m/s}$$
-where $T$ is the temperature in °C. At 20 °C that gives 343 m/s.`,
+where $T$ is the temperature in °C. At 20 °C that gives 343 m/s. (The molecules' typical speed grows as the square root of the absolute temperature. Over the small range of everyday weather, that curve looks like this straight line.)`,
             },
             {
               type: 'numeric',
@@ -322,17 +322,19 @@ Double your distance and the intensity drops to **a quarter**: an **inverse-squa
             {
               type: 'explain',
               title: 'An enormous range',
-              body: r`Your ears handle a staggering range: the loudest sound you can stand is more than **a trillion** ($10^{12}$) times as intense as the faintest one you can hear. To tame that range, we use a logarithmic scale, the **decibel** (dB):
-$$L = 10 \log_{10}\!\left(\frac{I}{I_0}\right), \qquad I_0 = 10^{-12}\ \text{W/m}^2$$
+              body: r`Your ears handle a staggering range: the loudest sound you can stand is more than **a trillion** ($10^{12}$) times as intense as the faintest one you can hear. Numbers like that are hopeless to compare. So do what you do with big numbers: **count the zeros**.
 
-| Sound | Level |
-|---|---|
-| Threshold of hearing | 0 dB |
-| Quiet library | 30 dB |
-| Normal conversation | 60 dB |
-| Busy traffic | 80 dB |
-| Rock concert | 110 dB |
-| Threshold of pain | about 130 dB |
+Compare every sound with the faintest one, $I_0 = 10^{-12}\ \text{W/m}^2$. A sound 1,000 times as intense has 3 zeros, so give it 3 steps. A step is a bit coarse, so split each one into ten **decibels** (dB), and 3 steps become 30 dB. "Counting the zeros" is what the logarithm does, also for numbers in between:
+$$L = 10 \log_{10}\!\left(\frac{I}{I_0}\right)$$
+
+| Sound | Times the faintest | Level |
+|---|---|---|
+| Threshold of hearing | 1 | 0 dB |
+| Quiet library | 1,000 | 30 dB |
+| Normal conversation | 1,000,000 | 60 dB |
+| Busy traffic | 100,000,000 | 80 dB |
+| Rock concert | $10^{11}$ | 110 dB |
+| Threshold of pain | $10^{13}$ | about 130 dB |
 
 ::: key
 Every **+10 dB** means **10×** the intensity. Long exposure above about 85 dB can permanently damage your hearing.
@@ -421,9 +423,11 @@ Every **+10 dB** means **10×** the intensity. Long exposure above about 85 dB c
             {
               type: 'explain',
               title: 'The formula',
-              body: r`For a source moving at speed $v_s$ (with the air and listener still), the frequency heard is
+              body: r`How much higher does it sound? Look at two wavefronts in a row, sent out a time $T = \frac1f$ apart. The first one gets a head start of $vT$, where $v$ is the speed of sound. But in that time the source, moving at $v_s$, has followed it by $v_sT$. So ahead of the source the fronts are only $(v - v_s)T$ apart, and behind it $(v + v_s)T$.
+
+They all still travel at speed $v$, so the number that reach you each second is $v$ divided by the spacing:
 $$f' = f\,\frac{v}{v \mp v_s}$$
-Use **minus** when the source approaches (a smaller denominator gives a higher pitch) and **plus** when it moves away. Here $v$ is the speed of sound.`,
+Use **minus** when the source approaches (a smaller gap, so a higher pitch) and **plus** when it moves away. (The air and the listener are standing still.)`,
             },
             {
               type: 'numeric',
@@ -491,7 +495,7 @@ Use **minus** when the source approaches (a smaller denominator gives a higher p
               body: r`The blue lines are slices of air sliding back and forth. Try both end types and step through the modes.`,
               widget: pipe,
               after: r`**Open–open**: the fundamental fits half a wavelength, $L = \lambda/2$, so $f_1 = \dfrac{v}{2L}$, and **every** multiple $1, 2, 3, \dots$ of $f_1$ is allowed.
-**Closed–open**: the fundamental fits only a quarter wavelength, $L = \lambda/4$, so $f_1 = \dfrac{v}{4L}$, and only **odd** multiples $1, 3, 5, \dots$ are allowed.`,
+**Closed–open**: one end stands still and the other moves freely. From a still point to the nearest free-moving point is a quarter of a wavelength, and then every further **half** wavelength brings you to another one. So the pipe holds 1, 3, 5, … quarters, never an even number. The fundamental fits only a quarter wavelength, $L = \lambda/4$, so $f_1 = \dfrac{v}{4L}$, and only **odd** multiples $1, 3, 5, \dots$ are allowed.`,
             },
             {
               type: 'numeric',
@@ -679,7 +683,9 @@ Our ears merge reflections arriving within about 0.1 s of the original sound. La
               title: 'Sabine’s formula',
               body: r`In 1895, the young physicist Wallace Sabine was asked to fix the dreadful acoustics of a Harvard lecture hall. Using a stopwatch and borrowed seat cushions, he found that the **reverberation time** (how long a sound takes to fade by 60 dB) is
 $$T_{60} \approx \frac{0.161\,V}{A}$$
-where $V$ is the room's volume in m³, and $A$ is its total **absorption**: each surface's area times its absorption coefficient (0 for a perfect reflector, 1 for an open window), added up.`,
+where $V$ is the room's volume in m³, and $A$ is its total **absorption**: each surface's area times its absorption coefficient (0 for a perfect reflector, 1 for an open window), added up.
+
+It makes sense if you follow the sound. A bigger room holds more sound energy, and there's a longer flight between bounces, so the fading takes longer: $V$ is on top. More absorbing surface swallows more at every bounce: $A$ is on the bottom. An open window is the perfect absorber, because the sound that hits it never comes back. In effect, $A$ is the size of the "open window" through which all the sound leaks away.`,
             },
             {
               type: 'interactive',
